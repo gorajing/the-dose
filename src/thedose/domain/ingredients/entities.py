@@ -1,0 +1,136 @@
+"""Ingredient domain entity and sub-entities.
+
+Pure Python -- ZERO framework imports (no SQLAlchemy, no Pydantic).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import date, datetime
+from enum import Enum
+
+from thedose.domain.ingredients.value_objects import (
+    CASNumber,
+    INCIName,
+    IngredientClass,
+    Jurisdiction,
+)
+from thedose.domain.products.value_objects import ProductType
+
+
+# --------------------------------------------------------------------------- #
+# RegulatoryStatus
+# --------------------------------------------------------------------------- #
+class RegulatoryStatus(Enum):
+    """Regulatory approval status of an ingredient in a jurisdiction."""
+
+    approved = "approved"
+    restricted = "restricted"
+    banned = "banned"
+    not_assessed = "not_assessed"
+
+
+# --------------------------------------------------------------------------- #
+# EvidenceQuality
+# --------------------------------------------------------------------------- #
+class EvidenceQuality(Enum):
+    """Quality / breadth of safety evidence for an ingredient."""
+
+    extensive = "extensive"
+    moderate = "moderate"
+    limited = "limited"
+    none = "none"
+
+
+# --------------------------------------------------------------------------- #
+# RegulatoryEntry (sub-entity)
+# --------------------------------------------------------------------------- #
+@dataclass
+class RegulatoryEntry:
+    """A single regulatory record for an ingredient in a jurisdiction."""
+
+    ingredient_id: str
+    jurisdiction: Jurisdiction
+    status: RegulatoryStatus
+    max_concentration: float | None
+    conditions: str | None
+    assessment_date: date | None
+    source_id: str
+
+
+# --------------------------------------------------------------------------- #
+# SafetyThreshold (sub-entity)
+# --------------------------------------------------------------------------- #
+@dataclass
+class SafetyThreshold:
+    """A safe concentration threshold for an ingredient in a product type."""
+
+    ingredient_id: str
+    product_type: ProductType
+    safe_concentration: float
+    threshold_source: str
+    threshold_date: date | None
+    source_id: str
+
+
+# --------------------------------------------------------------------------- #
+# Byproduct (sub-entity)
+# --------------------------------------------------------------------------- #
+@dataclass
+class Byproduct:
+    """A contaminant or byproduct associated with an ingredient."""
+
+    ingredient_id: str
+    byproduct_name: str
+    byproduct_cas: str | None
+    formation_process: str
+    typical_contamination_level: str | None
+    safety_threshold: float | None
+    detectable_on_label: bool
+    source_id: str
+
+
+# --------------------------------------------------------------------------- #
+# Ingredient
+# --------------------------------------------------------------------------- #
+@dataclass
+class Ingredient:
+    """Core ingredient entity with regulatory, safety, and evidence data."""
+
+    id: str
+    cas_number: CASNumber | None
+    inci_name: INCIName
+    common_names: list[str]
+    chemical_formula: str | None
+    ingredient_class: IngredientClass | None
+    lookup_completed_at: datetime | None
+    regulatory_entries: list[RegulatoryEntry] = field(default_factory=list)
+    safety_thresholds: list[SafetyThreshold] = field(default_factory=list)
+    byproducts: list[Byproduct] = field(default_factory=list)
+    pubmed_pmids: list[str] = field(default_factory=list)
+    evidence_summary: str | None = None
+    evidence_quality: EvidenceQuality = EvidenceQuality.none
+    known_concerns: list[str] = field(default_factory=list)
+    known_benefits: list[str] = field(default_factory=list)
+    ewg_score: int | None = None
+    ewg_score_date: date | None = None
+    ewg_data_gaps: str | None = None
+
+    @property
+    def is_stub(self) -> bool:
+        """True when the ingredient has not yet been fully looked up."""
+        return self.lookup_completed_at is None
+
+    def get_threshold_for(self, product_type: ProductType) -> SafetyThreshold | None:
+        """Return the safety threshold for a given product type, or None."""
+        for t in self.safety_thresholds:
+            if t.product_type is product_type:
+                return t
+        return None
+
+    def get_regulatory_entry_for(self, jurisdiction: Jurisdiction) -> RegulatoryEntry | None:
+        """Return the regulatory entry for a given jurisdiction, or None."""
+        for e in self.regulatory_entries:
+            if e.jurisdiction is jurisdiction:
+                return e
+        return None
