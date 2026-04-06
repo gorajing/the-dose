@@ -2310,6 +2310,9 @@ class ProductRepository(ABC):
     @abstractmethod
     def list_comparable(self, comparison_key: ProductComparisonKey) -> list[Product]: ...
 
+    @abstractmethod
+    def count_by_category(self, category: str) -> int: ...
+
 
 class BrandRepository(ABC):
     @abstractmethod
@@ -2601,9 +2604,11 @@ from thedose.application.ports.repositories import (
     AssessmentRepository,
     IngredientRepository,
     ProductRepository,
+    SourceRepository,
 )
 from thedose.domain.assessments.entities import SafetyAssessment
 from thedose.domain.ingredients.entities import Ingredient
+from thedose.domain.sources.entities import AuthorityLevel
 from thedose.domain.scoring.engine import assess_product
 
 
@@ -2636,10 +2641,12 @@ class AssessProductUseCase:
         product_repo: ProductRepository,
         ingredient_repo: IngredientRepository,
         assessment_repo: AssessmentRepository,
+        source_repo: SourceRepository,
     ) -> None:
         self._product_repo = product_repo
         self._ingredient_repo = ingredient_repo
         self._assessment_repo = assessment_repo
+        self._source_repo = source_repo
 
     def check_readiness(self, product_id: str) -> ReadinessReport:
         """Check if a product is ready for assessment.
@@ -2716,6 +2723,15 @@ class AssessProductUseCase:
 
         # assess_product raises ValueError if stubs detected
         assessment = assess_product(product, ingredients)
+
+        # Resolve authoritative_source_count (engine sets it to None)
+        authoritative_count = 0
+        for sid in assessment.source_ids:
+            source = self._source_repo.get_by_id(sid)
+            if source and source.authority_level in (AuthorityLevel.REGULATORY, AuthorityLevel.PEER_REVIEWED):
+                authoritative_count += 1
+        assessment.trust_metadata.authoritative_source_count = authoritative_count
+
         self._assessment_repo.save(assessment)
         return assessment
 ```
@@ -4044,6 +4060,9 @@ class SQLAlchemyProductRepository(ProductRepository):
         if comparison_key.subcategory:
             query = query.filter_by(subcategory=comparison_key.subcategory)
         return [_to_domain(m) for m in query.all()]
+
+    def count_by_category(self, category: str) -> int:
+        return self._session.query(ProductModel).filter_by(category=category).count()
 
 
 def _to_domain(m: ProductModel) -> Product:
