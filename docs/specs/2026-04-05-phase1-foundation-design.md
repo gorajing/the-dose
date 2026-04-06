@@ -109,10 +109,15 @@ Per product type (leave_on, rinse_off, lip, eye, baby, spray_inhalation):
 
 - `id` — UUID
 - `brand_id` — reference to Brand
-- `product_name`, `upc_barcode`, `category`, `subcategory`
+- `product_name`, `upc_barcode`
+- `category` — normalized top-level category (skincare / supplement / baby / cleaning). Required for category rankings.
+- `subcategory` — normalized subcategory (moisturizer / sunscreen / serum / cleanser / etc.). Required for comparison queries.
 - `product_type` — ProductType (leave_on / rinse_off / lip / eye / body_spray / baby). Determines which safety thresholds apply.
+- `format` — optional, normalized product form (cream / gel / serum / spray / balm / foam / toner_pad / oil / lotion). Enables finer comparison within subcategories.
 - `price`, `size`, `price_per_oz`
 - `purchase_urls` — list with affiliate info
+
+**Comparison key:** A product's comparison identity is `(category, subcategory, product_type)`. "Safer alternatives" = products with same comparison key and higher tier or confidence. Future: add `format` and price band to the comparison key. This is formalized as a `ProductComparisonKey` value object.
 
 **Structured INCI list** (association entity: `ProductIngredient`):
 - `ingredient_id` — reference to Ingredient
@@ -152,16 +157,33 @@ Normalized citation table. Every claim traces here.
 
 ### Entity 5: SafetyAssessment (versioned)
 
+**Core:**
 - `id`
 - `product_id`
 - `assessment_date`
 - `algorithm_version` — which version of the scoring methodology
 - `composite_tier` — VERIFIED_SAFE / GENERALLY_SAFE / INSUFFICIENT_DATA / CONCERNS_IDENTIFIED
 - `confidence_level` — high / moderate / low
-- `ingredient_flags` — list, each with: ingredient_id, flag_type, explanation
-- `preservation_assessment` — evaluation of the product's preservative system. Rates whether preservation is adequate/inadequate/unknown. TheDose does NOT penalize products for containing preservatives (unlike EWG). Inadequate preservation is a safety concern; effective preservation is a positive.
-- `editorial_notes` — Jin's human-authored notes
 - `status` — draft / approved / published / archived
+
+**Trust metadata (first-class, not derived ad hoc):**
+These fields power trust surfaces on product pages, category rankings, and comparison tables. The scoring engine computes them and stores them explicitly.
+- `data_coverage_percent` — fraction (0-100) of ingredient weight with adequate evidence (extensive/moderate)
+- `jurisdictions_checked` — number of jurisdictions with data for this product's ingredients (0-5)
+- `jurisdictions_total` — constant: 5 (stored for forward compatibility if new jurisdictions added)
+- `source_count` — total unique Source records informing this assessment
+- `authoritative_source_count` — count of sources with authority_level = regulatory or peer_reviewed
+- `freshness_status` — overall evidence freshness: current / aging / stale (worst-case across ingredients)
+- `assessment_scope_note` — optional disclaimer, e.g. "Based on 2/5 jurisdictions (CosIng, CIR). SCCS, FDA, Prop 65 data not yet available."
+
+**Flags and explanations (structured for reuse across UIs):**
+- `ingredient_flags` — list, each with: ingredient_id, flag_type, explanation. Powers per-ingredient detail views.
+- `product_flags` — list of product-level flags (e.g., preservation issues, overall data gaps). Separate from ingredient-level flags for cleaner UI composition.
+- `preservation_assessment` — evaluation of the product's preservative system. Rates whether preservation is adequate/inadequate/unknown. TheDose does NOT penalize products for containing preservatives (unlike EWG). Inadequate preservation is a safety concern; effective preservation is a positive.
+
+**Editorial:**
+- `editorial_notes` — Jin's human-authored notes
+- `source_ids` — list of all Source record IDs that informed this assessment (collected from ingredient regulatory entries, thresholds, and citations)
 
 ### Entity 6: Content
 
@@ -292,6 +314,27 @@ Product entity with:
 - **moderate** — 50-80% of ingredients have adequate data, or concentration estimates primarily from INCI position heuristics
 - **low** — <50% of ingredients have adequate data, or significant concentration uncertainty
 
+### Trust Metadata Assembly
+
+The scoring engine computes trust metadata as a side effect of dimension evaluation and persists it on the assessment. The engine MUST NOT discard intermediate values:
+
+- `data_coverage_percent` — computed from weight of ingredients with adequate evidence / total weight
+- `jurisdictions_checked` — max jurisdiction count across all ingredients' regulatory entries
+- `source_count` — count of unique Source IDs collected from all ingredient regulatory entries, thresholds, byproducts, and citations
+- `authoritative_source_count` — subset where authority_level = regulatory or peer_reviewed
+- `freshness_status` — worst-case across all ingredient evidence recency results (current/aging/stale)
+- `assessment_scope_note` — auto-generated: "Based on {N}/{total} jurisdictions ({names}). {missing} data not yet available."
+
+### Source Aggregation
+
+When producing an assessment, the engine collects all Source IDs that informed it:
+- From each ingredient's regulatory_entries → source_id
+- From each ingredient's safety_thresholds → source_id
+- From each ingredient's byproducts → source_id
+- Deduplicated into `source_ids` on the assessment
+
+This enables "X sources, Y authoritative" trust surfaces and full audit trails.
+
 ### Algorithm Versioning
 - Version string format: `MAJOR.MINOR` (e.g., "1.0")
 - MAJOR increments when tier assignment logic changes
@@ -399,12 +442,27 @@ All agents inherit from `BaseAgent` which provides:
 ### Assessment Agent (Layer 2 — Automated, Mandatory Review)
 
 **Input:** Product ID
-**Readiness gate:** Before scoring, the agent checks ingredient readiness. The key distinction is between **stubs** (ingredient created by product intake, lookup never attempted) and **researched-but-data-poor** ingredients (lookup agent ran, sources returned limited/no data):
+
+**Structured ReadinessReport:** Before scoring, the agent produces a detailed readiness report that distinguishes operational blockers from scientific insufficiency:
+
+```
+ReadinessReport:
+  ready: bool                              # Can we score right now?
+  blocking_reasons: list[BlockingReason]    # Stubs that prevent scoring entirely
+    - ingredient_id, ingredient_name, reason: "lookup_not_attempted"
+  warning_reasons: list[WarningReason]      # Data gaps that scoring will handle as flags
+    - ingredient_id, ingredient_name, reason: "no_regulatory_data" | "no_threshold" | "limited_evidence"
+  estimated_outcome: str | None             # If scored now, likely tier (e.g., "likely INSUFFICIENT_DATA")
+  message: str                              # Human-readable summary
+```
+
+**Readiness rules:**
 1. Query all ProductIngredient records for the product
-2. For each linked ingredient, check: has the ingredient lookup agent been run? (tracked via a `lookup_completed_at` timestamp on the Ingredient entity — null means stub, non-null means researched)
-3. If ANY ingredient is a **stub** (lookup never attempted), the agent **refuses to score** and returns a readiness report listing which ingredients need lookup
-4. If an ingredient was researched but came back with limited/no data, it flows through scoring normally — producing `no_data` / `no_threshold` flags and potentially contributing to an INSUFFICIENT_DATA tier. This is a legitimate assessment outcome, not a readiness failure.
-5. The CLI surfaces stubs: `thedose assess <product_id>` → "Cannot assess: 3 ingredients need lookup. Run: thedose ingest ingredient <name> for each."
+2. For each linked ingredient, check: has the ingredient lookup agent been run? (tracked via `lookup_completed_at` on the Ingredient entity)
+3. **Blockers** (prevent scoring): Any ingredient where `lookup_completed_at` is null (stub — lookup never attempted)
+4. **Warnings** (scoring proceeds, but flags will fire): Ingredients where lookup ran but returned limited/no data, no thresholds available, or no regulatory entries. These flow through scoring normally and may produce INSUFFICIENT_DATA.
+5. If blockers exist → agent refuses to score, returns report with blocking_reasons and CLI guidance
+6. If only warnings exist → agent scores, but surfaces warnings so Jin knows to expect data gaps
 
 **Process (when ready):**
 1. Run scoring engine (5 dimensions per ingredient, product-level synthesis)
@@ -413,6 +471,38 @@ All agents inherit from `BaseAgent` which provides:
 4. Set assessment status to `draft`
 
 **Output:** Draft SafetyAssessment. NOT published until Jin reviews and sets status to `approved`.
+
+---
+
+## Repository Contracts for Future Discovery
+
+Phase 1 does not implement rankings or recommendations, but the repository interfaces must support the queries they'll need. This prevents ad hoc query sprawl later.
+
+**ProductRepository additional contracts:**
+- `list_by_category(category, subcategory?, product_type?) -> list[Product]` — Base query for category pages
+- `list_comparable(comparison_key: ProductComparisonKey) -> list[Product]` — Products matching a comparison key. Foundation for "safer alternatives."
+- `count_by_category(category) -> int` — For category overview pages
+
+**AssessmentRepository additional contracts:**
+- `get_latest_approved_for_product(product_id) -> SafetyAssessment | None` — Latest assessment with status=approved. The default query for product pages.
+- `list_latest_approved_by_category(category, subcategory?, limit?) -> list[SafetyAssessment]` — Powers category rankings. Returns one assessment per product, most recent approved, filterable by category.
+
+**ProductComparisonKey value object:**
+```
+ProductComparisonKey:
+  category: str
+  subcategory: str | None
+  product_type: ProductType
+```
+
+A product's comparison identity. "Safer alternatives" = products with same key but higher tier or confidence. Future extensions: add `format`, price band, intended use area.
+
+**Application use cases (Phase 1 stubs, Phase 2+ implementation):**
+- `list_comparable_products(product_id) -> list[Product]` — Stub in Phase 1
+- `list_products_by_category(category, filters) -> list[Product]` — Stub in Phase 1
+- `find_safer_alternatives(product_id) -> list[Product]` — Stub in Phase 1
+
+These use cases exist as interface definitions now. Implementation deferred to Phase 2 but contracts are locked.
 
 ---
 
@@ -444,6 +534,21 @@ thedose readiness <product_id>              # Show which ingredients need data b
 thedose approve <assessment_id>             # Jin approves a draft assessment
 thedose status <product_id>                 # Show current assessment status
 ```
+
+---
+
+## Architectural Boundary: Scientific Scoring vs Community Signals
+
+**If TheDose ever adds user reviews, tolerability feedback, or repurchase signals, they MUST live in a separate bounded context.** This is a design constraint, not a Phase 2 decision.
+
+**Rules:**
+- No review/rating fields on SafetyAssessment
+- No popularity or community data inputs to the scoring algorithm
+- No user-generated data affects composite_tier or confidence_level
+- Community signals (if added) get their own entity, namespace (`domain/community/`), and repository
+- Product pages may display both scientific assessment and community feedback, but they are clearly separated in the UI and always sourced from different domain objects
+
+**Reason:** TheDose's credibility depends on the scoring being purely evidence-based. If user reviews ever leak into safety tiers, the entire value proposition collapses. This boundary is as important as the domain isolation import rules.
 
 ---
 
