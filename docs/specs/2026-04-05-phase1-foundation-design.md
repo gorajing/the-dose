@@ -70,6 +70,7 @@ The most valuable long-term asset.
 - `common_names` — list of common names
 - `chemical_formula` — optional
 - `ingredient_class` — functional category (preservative, surfactant, emollient, humectant, UV filter, fragrance, colorant, active, etc.)
+- `lookup_completed_at` — timestamp, null if ingredient is a stub (created by product intake but never researched). Non-null means the ingredient lookup agent has run, regardless of how much data it found. This drives the assessment readiness gate.
 
 **Regulatory data** (separate entity: `RegulatoryEntry`):
 Per jurisdiction (CosIng, CIR, SCCS, FDA, Prop 65):
@@ -205,6 +206,7 @@ Every Source record carries: `source_url`, `publication_date`, `last_verified_da
 - `product_ingredients` — association table with extra fields (position, concentration, threshold comparison)
 - `safety_assessments` — foreign key to product, versioned (multiple assessments per product over time)
 - `assessment_ingredient_flags` — foreign key to assessment and ingredient
+- `assessment_sources` — join table linking SafetyAssessment to the Source records that informed it
 
 ### SQLite/Postgres Portability Constraints
 
@@ -283,7 +285,7 @@ Product entity with:
 - **CONCERNS_IDENTIFIED** — Any ingredient flagged `exceeds_threshold` OR `banned_somewhere` OR multiple `byproduct_risk` flags
 - **INSUFFICIENT_DATA** — >30% of ingredients by estimated weight have `no_data` OR `no_threshold`, AND no concerns identified
 - **GENERALLY_SAFE** — All ingredients have at least moderate data, all within thresholds, but minor flags (aging_data, single byproduct_risk, regulatory_discrepancy)
-- **VERIFIED_SAFE** — All ingredients well-studied (extensive/moderate), all safely below thresholds (margin >10x), no byproduct flags, data current, no regulatory discrepancies
+- **VERIFIED_SAFE** — All ingredients well-studied (extensive/moderate), all safely below thresholds (margin >10x), no byproduct flags, data current, no regulatory discrepancies, AND no `limited_jurisdiction_coverage` flags (requires ≥3 jurisdictions checked per ingredient). **Phase 1 implication:** With only 2 jurisdiction sources, VERIFIED_SAFE is unreachable. The highest achievable tier in Phase 1 is GENERALLY_SAFE. This is intentional — "verified" means verified across sufficient jurisdictions.
 
 **Confidence level:**
 - **high** — >80% of ingredients (by estimated weight) have extensive/moderate data, concentration estimates from brand disclosure or regulatory max
@@ -348,7 +350,7 @@ All agents inherit from `BaseAgent` which provides:
 - Structured logging (every action logged with timestamp)
 - Retry with exponential backoff for external API calls
 - Rate limiting per external source
-- Provenance auto-population (retrieval_method, date_retrieved)
+- Source record creation: when ingesting data from an external source, agents auto-create a Source record with `retrieval_method=automated_agent`, `date_retrieved=now()`, and the source URL. This Source record is then linked to the leaf-level records (RegulatoryEntry, SafetyThreshold, etc.) that were populated from it.
 - Error handling: if source unreachable, flag as `no_data`, never infer
 
 ### Ingredient Lookup Agent (Layer 1 — Fully Automated)
@@ -397,11 +399,12 @@ All agents inherit from `BaseAgent` which provides:
 ### Assessment Agent (Layer 2 — Automated, Mandatory Review)
 
 **Input:** Product ID
-**Readiness gate:** Before scoring, the agent checks ingredient readiness:
+**Readiness gate:** Before scoring, the agent checks ingredient readiness. The key distinction is between **stubs** (ingredient created by product intake, lookup never attempted) and **researched-but-data-poor** ingredients (lookup agent ran, sources returned limited/no data):
 1. Query all ProductIngredient records for the product
-2. For each linked ingredient, check: has at least one RegulatoryEntry AND evidence_quality != none
-3. If ANY ingredient is a stub (no data populated), the agent **refuses to score** and returns a readiness report listing which ingredients need lookup
-4. The CLI surfaces this: `thedose assess <product_id>` → "Cannot assess: 3 ingredients need data. Run: thedose ingest ingredient <name> for each."
+2. For each linked ingredient, check: has the ingredient lookup agent been run? (tracked via a `lookup_completed_at` timestamp on the Ingredient entity — null means stub, non-null means researched)
+3. If ANY ingredient is a **stub** (lookup never attempted), the agent **refuses to score** and returns a readiness report listing which ingredients need lookup
+4. If an ingredient was researched but came back with limited/no data, it flows through scoring normally — producing `no_data` / `no_threshold` flags and potentially contributing to an INSUFFICIENT_DATA tier. This is a legitimate assessment outcome, not a readiness failure.
+5. The CLI surfaces stubs: `thedose assess <product_id>` → "Cannot assess: 3 ingredients need lookup. Run: thedose ingest ingredient <name> for each."
 
 **Process (when ready):**
 1. Run scoring engine (5 dimensions per ingredient, product-level synthesis)
