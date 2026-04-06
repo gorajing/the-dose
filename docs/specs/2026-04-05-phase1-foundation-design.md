@@ -1,0 +1,578 @@
+# Phase 1 Design: TheDose Foundation
+
+## Overview
+
+TheDose is a science-based consumer product safety platform that rates products by dose-contextualized safety. Phase 1 builds the foundational data layer, scoring engine, and first agent pipelines.
+
+**Phase 1 scope:** Database schema, domain entities, scoring engine, three external data source clients (CosIng, CIR, PubMed), ingredient lookup agent, product intake agent, assessment agent, CLI entry points, tests.
+
+**Out of scope:** Astro site, newsletter, REST API, monitoring agents, admin UI, premium features. All Phase 2+.
+
+---
+
+## Tech Stack
+
+- **Python 3.12+**, managed with **uv**
+- **SQLAlchemy 2.0** (ORM, async-ready) + **Alembic** (migrations)
+- **Pydantic v2** (validation of external data at ingestion boundary)
+- **httpx** (async HTTP client for external API calls)
+- **pytest** (testing framework)
+- **SQLite** (initial database, migrates to Postgres via connection string change)
+
+---
+
+## Architecture: Clean Architecture with Domain Isolation
+
+Three-layer separation, enforced by import rules:
+
+### Domain Layer (`domain/`)
+Pure Python. Zero framework imports. Contains:
+- **Entities** — Business objects (Ingredient, Product, Brand, Source, SafetyAssessment, Content)
+- **Value objects** — Self-validating types (CASNumber, INCIName, ConcentrationRange, ProductType, Jurisdiction)
+- **Scoring engine** — The algorithm that produces safety assessments
+- **Business rules** — Ingredient safety rules, product assessment rules
+
+**Import rule:** `domain/` may not import from `application/`, `infrastructure/`, or `agents/`.
+
+### Application Layer (`application/`)
+Use cases that orchestrate domain logic. Contains:
+- **Use cases** — `assess_product`, `lookup_ingredient`, `intake_product`, `audit_brand`, `check_affiliate_integrity`
+- **Ports** — Abstract interfaces (repositories, data sources, services) that define what the system needs without specifying how
+
+**Import rule:** `application/` may import from `domain/` only. Infrastructure is injected via ports.
+
+### Infrastructure Layer (`infrastructure/`)
+Concrete implementations. Contains:
+- **Persistence** — SQLAlchemy ORM models, repository implementations, database connection management
+- **External clients** — CosIng, CIR, PubMed API clients
+- **Validation** — Pydantic schemas for external data ingestion
+- **Mappers** — Domain entity <-> ORM model conversion
+
+**Import rule:** `infrastructure/` may import from `domain/` and `application/`.
+
+### Agents Layer (`agents/`)
+Pipeline orchestration. Composes application use cases into automated workflows.
+
+**Import rule:** `agents/` may import from `application/` (and transitively, `domain/`). Never directly from `infrastructure/` — uses injected ports.
+
+---
+
+## Data Model: Six Core Entities
+
+### Entity 1: Ingredient
+
+The most valuable long-term asset.
+
+**Domain entity fields:**
+- `id` — internal UUID
+- `cas_number` — CASNumber value object (validated format)
+- `inci_name` — INCIName value object (normalized)
+- `common_names` — list of common names
+- `chemical_formula` — optional
+- `ingredient_class` — functional category (preservative, surfactant, emollient, humectant, UV filter, fragrance, colorant, active, etc.)
+
+**Regulatory data** (separate entity: `RegulatoryEntry`):
+Per jurisdiction (CosIng, CIR, SCCS, FDA, Prop 65):
+- `jurisdiction` — Jurisdiction value object
+- `status` — approved / restricted / banned / not_assessed
+- `max_concentration` — if restricted
+- `conditions` — conditions on use
+- `assessment_date`
+- `source` — reference to Source entity
+
+**Safety thresholds** (separate entity: `SafetyThreshold`):
+Per product type (leave_on, rinse_off, lip, eye, baby, spray_inhalation):
+- `product_type` — ProductType value object
+- `safe_concentration` — maximum safe use level
+- `threshold_source` — which authority
+- `threshold_date`
+
+**Byproduct data** (separate entity: `Byproduct`):
+- `byproduct_name`, `byproduct_cas`
+- `formation_process` (e.g., "ethoxylation")
+- `typical_contamination_level`
+- `safety_threshold`
+- `detectable_on_label` — boolean (almost always false)
+
+**Research data:**
+- `pubmed_citation_pmids` — list
+- `evidence_summary` — human-reviewed summary
+- `evidence_quality` — extensive / moderate / limited / none
+- `known_concerns` — list, each with dose context
+- `known_benefits` — list
+
+**EWG comparison:**
+- `ewg_score`, `ewg_score_date`, `ewg_data_gaps`
+
+### Entity 2: Product
+
+- `id` — UUID
+- `brand_id` — reference to Brand
+- `product_name`, `upc_barcode`, `category`, `subcategory`
+- `product_type` — ProductType (leave_on / rinse_off / lip / eye / body_spray / baby). Determines which safety thresholds apply.
+- `price`, `size`, `price_per_oz`
+- `purchase_urls` — list with affiliate info
+
+**Structured INCI list** (association entity: `ProductIngredient`):
+- `ingredient_id` — reference to Ingredient
+- `inci_position` — order on label
+- `estimated_concentration_min` — percentage
+- `estimated_concentration_max` — percentage
+- `concentration_estimation_method` — brand_disclosure / regulatory_max / inci_position / one_percent_rule
+- `exceeds_threshold` — boolean
+- `threshold_applied` — which threshold was used
+
+**Formulation tracking:**
+- `inci_source_url`, `inci_verified_date`
+- `formulation_version` — increments on reformulation, old versions archived
+
+**Brand claims:**
+- `brand_claims` — list (e.g., "paraben-free", "EWG Verified", "clean")
+- Each with: `verified` boolean, `discrepancy_note` if analysis contradicts claim
+
+### Entity 3: Brand
+
+- `id`, `brand_name`
+- `parent_company` — many "indie clean" brands owned by conglomerates
+- `transparency_score` — disclosure level
+- `ewg_partnership` — boolean (conflict of interest tracking)
+- `fda_caers_event_count`
+- `affiliate_programs` — list with commission_rate, cookie_duration, link_template
+
+### Entity 4: Source
+
+Normalized citation table. Every claim traces here.
+- `id`
+- `source_type` — cir_report / sccs_opinion / pubmed_study / prop65_listing / cosing_entry / fda_caers / ewg_page / brand_website / retailer_page / lab_report
+- `title`, `url`
+- `publication_date`
+- `last_verified_date`
+- `authority_level` — regulatory / peer_reviewed / industry / brand_self_reported
+
+### Entity 5: SafetyAssessment (versioned)
+
+- `id`
+- `product_id`
+- `assessment_date`
+- `algorithm_version` — which version of the scoring methodology
+- `composite_tier` — VERIFIED_SAFE / GENERALLY_SAFE / INSUFFICIENT_DATA / CONCERNS_IDENTIFIED
+- `confidence_level` — high / moderate / low
+- `ingredient_flags` — list, each with: ingredient_id, flag_type, explanation
+- `preservation_assessment` — evaluation of the product's preservative system. Rates whether preservation is adequate/inadequate/unknown. TheDose does NOT penalize products for containing preservatives (unlike EWG). Inadequate preservation is a safety concern; effective preservation is a positive.
+- `editorial_notes` — Jin's human-authored notes
+- `status` — draft / approved / published / archived
+
+### Entity 6: Content
+
+- `id`
+- `content_type` — ingredient_deep_dive / product_roundup / brand_audit / methodology / glossary
+- `title`, `slug`
+- `publish_date`, `last_updated`
+- `referenced_ingredients`, `referenced_products`, `referenced_brands` — lists of IDs
+- `data_freshness_status` — current / stale_data_detected / needs_review
+- `affiliate_links_present` — boolean
+- `ftc_disclosure_included` — boolean
+
+---
+
+## Persistence Design
+
+### Mixins (applied to all ORM models)
+
+**ProvenanceMixin:**
+- `source_url` — where the data came from
+- `date_retrieved` — when it was fetched
+- `source_publication_date` — when the source was published
+- `retrieval_method` — manual / automated_agent / api
+- `verified_by` — null if unverified, "jin" if human-reviewed
+
+**TimestampMixin:**
+- `created_at`, `updated_at`
+
+**VersionMixin:**
+- `version` — integer, auto-incremented on update
+
+### Key table relationships
+
+- `ingredient_regulatory_entries` — composite key: `(ingredient_id, jurisdiction)`
+- `ingredient_safety_thresholds` — composite key: `(ingredient_id, product_type)`
+- `ingredient_byproducts` — foreign key to ingredient
+- `product_ingredients` — association table with extra fields (position, concentration, threshold comparison)
+- `safety_assessments` — foreign key to product, versioned (multiple assessments per product over time)
+- `assessment_ingredient_flags` — foreign key to assessment and ingredient
+
+### Domain <-> ORM Mapping
+
+Domain entities and SQLAlchemy models are separate classes. `infrastructure/persistence/mappers/` contains explicit conversion functions:
+- `to_domain(orm_model) -> domain_entity`
+- `to_orm(domain_entity) -> orm_model`
+
+This prevents SQLAlchemy from leaking into the domain layer.
+
+---
+
+## Scoring Algorithm
+
+### Input
+Product entity with:
+- Linked ingredients (each with populated regulatory data, safety thresholds, research data)
+- Concentration estimates per ingredient
+- Product type (determines which thresholds apply)
+
+### Per-Ingredient Assessment (5 Dimensions)
+
+**1. Data Sufficiency**
+- extensive (50+ citations, multiple regulatory assessments) → score: 1.0
+- moderate (10-50 citations, at least one regulatory assessment) → score: 0.7
+- limited (1-10 citations, no regulatory assessment) → score: 0.3
+- none → score: 0.0, flag: `no_data`
+
+**2. Dose Safety (Margin of Safety)**
+- Compare estimated concentration to safety threshold for this product type
+- margin = threshold / estimated_concentration
+- \>10x below → safe
+- 2-10x below → safely_below
+- <2x below → caution
+- at/above threshold → concern, flag: `exceeds_threshold`
+- no threshold available → unassessable, flag: `no_threshold`
+
+**3. Regulatory Consensus**
+- All jurisdictions: approved → consensus_safe
+- Mixed (some approved, some restricted) → flag: `regulatory_discrepancy`
+- Any jurisdiction: banned → flag: `banned_somewhere`
+- No jurisdiction has assessed → unassessed
+
+**4. Byproduct Risk**
+- No known byproducts → clear
+- Known byproducts with established safety thresholds → monitored
+- Known byproducts without safety data → flag: `byproduct_risk`
+- Ingredient produced via process known for contamination (e.g., ethoxylation → 1,4-dioxane) → flag: `contamination_process`
+
+**5. Evidence Recency**
+- Most recent authoritative assessment <5 years → current
+- 5-10 years → aging, flag: `aging_data`
+- \>10 years → stale, flag: `stale_data`
+- No assessment → flag: `no_assessment`
+
+### Product-Level Synthesis
+
+**Tier assignment (worst-case driven):**
+- **CONCERNS_IDENTIFIED** — Any ingredient flagged `exceeds_threshold` OR `banned_somewhere` OR multiple `byproduct_risk` flags
+- **INSUFFICIENT_DATA** — >30% of ingredients by estimated weight have `no_data` OR `no_threshold`, AND no concerns identified
+- **GENERALLY_SAFE** — All ingredients have at least moderate data, all within thresholds, but minor flags (aging_data, single byproduct_risk, regulatory_discrepancy)
+- **VERIFIED_SAFE** — All ingredients well-studied (extensive/moderate), all safely below thresholds (margin >10x), no byproduct flags, data current, no regulatory discrepancies
+
+**Confidence level:**
+- **high** — >80% of ingredients (by estimated weight) have extensive/moderate data, concentration estimates from brand disclosure or regulatory max
+- **moderate** — 50-80% of ingredients have adequate data, or concentration estimates primarily from INCI position heuristics
+- **low** — <50% of ingredients have adequate data, or significant concentration uncertainty
+
+### Algorithm Versioning
+- Version string format: `MAJOR.MINOR` (e.g., "1.0")
+- MAJOR increments when tier assignment logic changes
+- MINOR increments when dimension scoring adjustments are made
+- Every SafetyAssessment records the algorithm version that produced it
+
+---
+
+## Concentration Estimation
+
+### The Problem
+INCI lists are ordered by concentration (highest first in EU/US), but exact percentages aren't disclosed. Estimation is required for dose safety scoring.
+
+### Four-Method Approach (in priority order)
+
+**Method 1: Brand Disclosure**
+- Some brands publish exact concentrations (e.g., "10% niacinamide")
+- Highest confidence. Use when available.
+- `concentration_estimation_method = "brand_disclosure"`
+
+**Method 2: Regulatory Maximum**
+- If an ingredient has a legal maximum concentration for this product type, that's an upper bound.
+- Example: Salicylic acid max 2% in leave-on products (EU).
+- `concentration_estimation_method = "regulatory_max"`
+
+**Method 3: INCI Position + Ingredient Class Heuristics**
+- Industry norms by functional category and position.
+- Preservatives (typically 0.1-2%), surfactants (5-30%), emollients (3-20%), humectants (2-10%), UV filters (2-10%), fragrances (0.1-2%), colorants (0.01-1%), actives (varies widely).
+- Position in INCI list narrows the range within category norms.
+- `concentration_estimation_method = "inci_position"`
+
+**Method 4: The 1% Rule**
+- In EU/US, ingredients at or below 1% can be listed in any order.
+- Identify the "1% line" by spotting known low-concentration ingredients (preservatives, fragrances) that mark the transition.
+- Ingredients after this line get a 0-1% estimate.
+- `concentration_estimation_method = "one_percent_rule"`
+
+### Confidence Propagation
+Each method has an inherent confidence:
+- Brand disclosure → high
+- Regulatory max → moderate (it's an upper bound, not actual)
+- INCI position → low
+- 1% rule → low
+
+This feeds into the assessment confidence level. A product where most ingredients are estimated via INCI position gets lower confidence than one with brand-disclosed concentrations.
+
+---
+
+## Phase 1 Agent Pipelines
+
+### Integrity Principle
+Automate research, never automate judgment. Agents propose; Jin approves.
+
+### Agent Base Class
+All agents inherit from `BaseAgent` which provides:
+- Structured logging (every action logged with timestamp)
+- Retry with exponential backoff for external API calls
+- Rate limiting per external source
+- Provenance auto-population (retrieval_method, date_retrieved)
+- Error handling: if source unreachable, flag as `no_data`, never infer
+
+### Ingredient Lookup Agent (Layer 1 — Fully Automated)
+
+**Input:** CAS number or INCI name
+**Process:**
+1. Normalize input (CAS format validation, INCI name normalization)
+2. Query CosIng, CIR, PubMed in parallel via httpx async
+3. Validate each response through source-specific Pydantic schemas
+4. Map validated data to domain entities
+5. Store via repository ports with full provenance
+6. Flag any data gaps
+
+**Output:** Research dossier — structured ingredient record with all populated fields and data gap flags.
+
+**CosIng Client:**
+- Source: EU Cosmetic Ingredients database
+- Data: regulatory status, restrictions, conditions of use
+- Access: REST API / structured data download
+- Rate limit: respectful (1 req/sec)
+
+**CIR Client:**
+- Source: Cosmetic Ingredient Review
+- Data: safety assessments, concentration of use data, toxicological summaries
+- Access: web scraping (no public API) — requires careful parsing
+- Rate limit: conservative (0.5 req/sec)
+
+**PubMed Client:**
+- Source: NCBI PubMed / PubMed Central
+- Data: research citations, abstracts, publication dates
+- Access: E-utilities API (free, requires API key for higher rate limits)
+- Rate limit: 3 req/sec without API key, 10 req/sec with
+
+### Product Intake Agent (Layer 1 — Fully Automated)
+
+**Input:** Product URL or manual INCI list string
+**Process:**
+1. Parse INCI list into ordered ingredients
+2. For each ingredient: match to existing ingredient records by INCI name/CAS, or create stub
+3. Estimate concentrations using the 4-method approach
+4. Compare estimated concentrations to safety thresholds for this product type
+5. Flag any ingredients that need lookup (stubs without data)
+
+**Output:** Structured product record with linked ingredients, concentration estimates, and threshold comparisons.
+
+### Assessment Agent (Layer 2 — Automated, Mandatory Review)
+
+**Input:** Product with fully-populated linked ingredients
+**Process:**
+1. Run scoring engine (5 dimensions per ingredient, product-level synthesis)
+2. Generate per-ingredient flag explanations
+3. Draft assessment text
+4. Set assessment status to `draft`
+
+**Output:** Draft SafetyAssessment. NOT published until Jin reviews and sets status to `approved`.
+
+---
+
+## Composition Root
+
+Dependency injection wiring lives in `cli/__main__.py`. This is where concrete implementations are created and injected into use cases and agents:
+
+```
+CLI entry point
+  → creates SQLAlchemy engine + session factory
+  → creates concrete repositories (SQLAlchemyIngredientRepo, etc.)
+  → creates concrete data source clients (CosIngClient, CIRClient, PubMedClient)
+  → injects these into use cases (LookupIngredient, IntakeProduct, AssessProduct)
+  → injects use cases into agents (IngredientAgent, ProductAgent, AssessmentAgent)
+```
+
+No global singletons. No service locator. Explicit construction at the top, used everywhere below.
+
+---
+
+## CLI Entry Points
+
+```
+thedose ingest ingredient <cas_or_name>     # Run ingredient lookup agent
+thedose ingest product <url_or_inci>        # Run product intake agent
+thedose assess <product_id>                 # Run assessment agent (draft)
+thedose approve <assessment_id>             # Jin approves a draft assessment
+thedose status <product_id>                 # Show current assessment status
+```
+
+---
+
+## Testing Strategy
+
+### Unit Tests (`tests/unit/`)
+- **Domain scoring engine** — Test each dimension, tier synthesis, confidence calculation. Pure functions, no DB.
+- **Value objects** — CASNumber validation, ConcentrationRange invariants, ProductType behavior.
+- **Business rules** — Ingredient safety rules, product assessment rules.
+- **Use cases** — With mock repositories injected via ports.
+
+### Integration Tests (`tests/integration/`)
+- **Persistence** — Repository implementations against real SQLite. CRUD operations, relationship navigation.
+- **External clients** — Against recorded fixtures (VCR-style). Not live API calls in CI.
+- **Agent pipelines** — End-to-end with test database and recorded API responses.
+
+### Fixtures (`tests/fixtures/`)
+- Sample ingredients with known safety profiles (for scoring validation)
+- Sample INCI lists (for parsing validation)
+- Recorded API responses from CosIng, CIR, PubMed
+
+---
+
+## Project Structure
+
+```
+thedose/
+├── pyproject.toml
+├── CLAUDE.md
+├── .env.example
+├── .gitignore
+│
+├── src/
+│   └── thedose/
+│       ├── __init__.py
+│       ├── domain/
+│       │   ├── __init__.py
+│       │   ├── ingredients/
+│       │   │   ├── __init__.py
+│       │   │   ├── entities.py
+│       │   │   ├── value_objects.py
+│       │   │   └── rules.py
+│       │   ├── products/
+│       │   │   ├── __init__.py
+│       │   │   ├── entities.py
+│       │   │   ├── value_objects.py
+│       │   │   └── rules.py
+│       │   ├── scoring/
+│       │   │   ├── __init__.py
+│       │   │   ├── engine.py
+│       │   │   ├── dimensions.py
+│       │   │   ├── tiers.py
+│       │   │   └── confidence.py
+│       │   ├── brands/
+│       │   │   ├── __init__.py
+│       │   │   └── entities.py
+│       │   ├── sources/
+│       │   │   ├── __init__.py
+│       │   │   └── entities.py
+│       │   ├── assessments/
+│       │   │   ├── __init__.py
+│       │   │   └── entities.py
+│       │   └── content/
+│       │       ├── __init__.py
+│       │       └── entities.py
+│       │
+│       ├── application/
+│       │   ├── __init__.py
+│       │   ├── assess_product.py
+│       │   ├── lookup_ingredient.py
+│       │   ├── intake_product.py
+│       │   ├── audit_brand.py
+│       │   ├── check_affiliate_integrity.py
+│       │   └── ports/
+│       │       ├── __init__.py
+│       │       ├── repositories.py
+│       │       ├── data_sources.py
+│       │       └── services.py
+│       │
+│       ├── infrastructure/
+│       │   ├── __init__.py
+│       │   ├── persistence/
+│       │   │   ├── __init__.py
+│       │   │   ├── database.py
+│       │   │   ├── models/
+│       │   │   │   ├── __init__.py
+│       │   │   │   ├── base.py
+│       │   │   │   ├── ingredient.py
+│       │   │   │   ├── product.py
+│       │   │   │   ├── brand.py
+│       │   │   │   ├── source.py
+│       │   │   │   ├── assessment.py
+│       │   │   │   └── content.py
+│       │   │   ├── repositories/
+│       │   │   │   ├── __init__.py
+│       │   │   │   ├── ingredient_repo.py
+│       │   │   │   ├── product_repo.py
+│       │   │   │   ├── brand_repo.py
+│       │   │   │   ├── source_repo.py
+│       │   │   │   ├── assessment_repo.py
+│       │   │   │   └── content_repo.py
+│       │   │   └── mappers/
+│       │   │       ├── __init__.py
+│       │   │       ├── ingredient_mapper.py
+│       │   │       └── product_mapper.py
+│       │   ├── external/
+│       │   │   ├── __init__.py
+│       │   │   ├── cosing_client.py
+│       │   │   ├── cir_client.py
+│       │   │   └── pubmed_client.py
+│       │   └── validation/
+│       │       ├── __init__.py
+│       │       ├── cosing_schemas.py
+│       │       ├── cir_schemas.py
+│       │       └── pubmed_schemas.py
+│       │
+│       ├── agents/
+│       │   ├── __init__.py
+│       │   ├── base.py
+│       │   ├── retrieval/
+│       │   │   ├── __init__.py
+│       │   │   ├── ingredient_agent.py
+│       │   │   └── product_agent.py
+│       │   ├── analysis/
+│       │   │   ├── __init__.py
+│       │   │   └── assessment_agent.py
+│       │   └── scheduler.py
+│       │
+│       └── cli/
+│           ├── __init__.py
+│           └── __main__.py
+│
+├── migrations/
+│   ├── alembic.ini
+│   ├── env.py
+│   └── versions/
+│
+├── tests/
+│   ├── __init__.py
+│   ├── unit/
+│   │   ├── __init__.py
+│   │   ├── domain/
+│   │   │   ├── __init__.py
+│   │   │   ├── test_scoring_engine.py
+│   │   │   ├── test_tiers.py
+│   │   │   ├── test_dimensions.py
+│   │   │   ├── test_value_objects.py
+│   │   │   └── test_concentration_rules.py
+│   │   └── application/
+│   │       ├── __init__.py
+│   │       └── test_assess_product.py
+│   ├── integration/
+│   │   ├── __init__.py
+│   │   ├── persistence/
+│   │   │   └── __init__.py
+│   │   └── external/
+│   │       └── __init__.py
+│   └── fixtures/
+│
+├── data/
+├── docs/
+│   ├── specs/
+│   ├── solutions/
+│   └── methodology/
+│
+└── site/
