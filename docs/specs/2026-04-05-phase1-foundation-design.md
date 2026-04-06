@@ -177,20 +177,25 @@ Normalized citation table. Every claim traces here.
 
 ## Persistence Design
 
-### Mixins (applied to all ORM models)
+### Mixins
 
-**ProvenanceMixin:**
-- `source_url` — where the data came from
-- `date_retrieved` — when it was fetched
-- `source_publication_date` — when the source was published
-- `retrieval_method` — manual / automated_agent / api
-- `verified_by` — null if unverified, "jin" if human-reviewed
-
-**TimestampMixin:**
+**TimestampMixin** (applied to all ORM models):
 - `created_at`, `updated_at`
 
-**VersionMixin:**
-- `version` — integer, auto-incremented on update
+**VersionMixin** (applied to models that need optimistic locking):
+- `version` — integer, auto-incremented on update. This is ORM-level concurrency control, distinct from business versioning (e.g., `formulation_version` on Product, or versioned SafetyAssessment records).
+
+### Provenance Model
+
+Provenance is NOT a mixin. Composite entities (Ingredient, Product) are assembled from multiple sources — a single `source_url` is meaningless.
+
+**Provenance strategy:**
+- **Leaf-level records** (RegulatoryEntry, SafetyThreshold, Byproduct, research citations) each link to a Source entity via foreign key. This is where provenance lives.
+- **Composite entities** (Ingredient, Product) derive their provenance from their child records. "What sources support this ingredient?" = the union of Sources linked to its RegulatoryEntries, SafetyThresholds, Byproducts, and research citations.
+- **SafetyAssessment** links to the Source records that informed it (via a join table `assessment_sources`).
+- **Content** links to referenced ingredients/products/brands, which transitively link to sources.
+
+Every Source record carries: `source_url`, `publication_date`, `last_verified_date`, `authority_level`, `retrieval_method` (manual / automated_agent / api), `date_retrieved`.
 
 ### Key table relationships
 
@@ -200,6 +205,18 @@ Normalized citation table. Every claim traces here.
 - `product_ingredients` — association table with extra fields (position, concentration, threshold comparison)
 - `safety_assessments` — foreign key to product, versioned (multiple assessments per product over time)
 - `assessment_ingredient_flags` — foreign key to assessment and ingredient
+
+### SQLite/Postgres Portability Constraints
+
+To ensure the SQLite → Postgres migration is a connection string change (not a schema rewrite), the following constraints apply to all ORM models:
+
+- **Enums:** Use string enums (stored as VARCHAR), not native database enum types. SQLAlchemy `Enum(value, native_enum=False)`.
+- **JSON columns:** Use SQLAlchemy's dialect-agnostic `JSON` type. Works on both SQLite (stored as TEXT) and Postgres (native JSONB).
+- **Arrays:** Do NOT use Postgres `ARRAY` type. Store lists as JSON columns or use association tables.
+- **UUIDs:** Store as `String(36)` for SQLite compatibility. Postgres migration can optionally switch to native UUID.
+- **Timestamps:** Use SQLAlchemy `DateTime(timezone=True)`. Store as UTC always.
+- **Text search:** No full-text search features in Phase 1. When needed (Phase 2+), add Postgres-specific search behind a port interface.
+- **Alembic migrations:** Test migrations against SQLite in CI. When Postgres is adopted, maintain dialect-aware migration branches if needed.
 
 ### Domain <-> ORM Mapping
 
@@ -229,18 +246,24 @@ Product entity with:
 
 **2. Dose Safety (Margin of Safety)**
 - Compare estimated concentration to safety threshold for this product type
-- margin = threshold / estimated_concentration
+- **Uses the upper bound** (`estimated_concentration_max`) for the margin calculation. Conservative: if worst-case concentration is still safe, the product is safe. If worst case is concerning, flag it.
+- margin = threshold / estimated_concentration_max
 - \>10x below → safe
 - 2-10x below → safely_below
 - <2x below → caution
 - at/above threshold → concern, flag: `exceeds_threshold`
 - no threshold available → unassessable, flag: `no_threshold`
+- **Range width affects confidence:** If `estimated_concentration_max / estimated_concentration_min > 5`, flag: `wide_concentration_range` (contributes to lower assessment confidence)
 
 **3. Regulatory Consensus**
-- All jurisdictions: approved → consensus_safe
+- Evaluates across all jurisdictions **with available data**. Phase 1 populates CosIng and CIR only; SCCS, FDA, and Prop 65 clients are Phase 2.
+- The dimension tracks `jurisdictions_checked` vs `jurisdictions_total` (5). Conclusions are scoped to available data:
+- All checked jurisdictions: approved, AND ≥3 jurisdictions checked → consensus_safe
+- All checked jurisdictions: approved, BUT <3 jurisdictions checked → partial_consensus, flag: `limited_jurisdiction_coverage`
 - Mixed (some approved, some restricted) → flag: `regulatory_discrepancy`
 - Any jurisdiction: banned → flag: `banned_somewhere`
 - No jurisdiction has assessed → unassessed
+- **Phase 1 implication:** With only 2 jurisdiction sources, no ingredient can achieve `consensus_safe`. This is intentional — it keeps confidence honest until more data sources are connected.
 
 **4. Byproduct Risk**
 - No known byproducts → clear
@@ -361,20 +384,26 @@ All agents inherit from `BaseAgent` which provides:
 
 ### Product Intake Agent (Layer 1 — Fully Automated)
 
-**Input:** Product URL or manual INCI list string
+**Input:** Manual INCI list string + product metadata (name, brand, product type, category). Phase 1 does NOT include retailer/brand URL scraping — INCI lists are entered manually or pasted. URL-based extraction is Phase 2.
 **Process:**
-1. Parse INCI list into ordered ingredients
-2. For each ingredient: match to existing ingredient records by INCI name/CAS, or create stub
+1. Parse INCI list into ordered ingredients (split on commas, normalize names)
+2. For each ingredient: match to existing ingredient records by INCI name/CAS, or create stub flagged for lookup
 3. Estimate concentrations using the 4-method approach
 4. Compare estimated concentrations to safety thresholds for this product type
-5. Flag any ingredients that need lookup (stubs without data)
+5. Return a readiness report: which ingredients are fully populated vs. stubs needing lookup
 
-**Output:** Structured product record with linked ingredients, concentration estimates, and threshold comparisons.
+**Output:** Structured product record with linked ingredients, concentration estimates, threshold comparisons, and a list of ingredients requiring data via the ingredient lookup agent.
 
 ### Assessment Agent (Layer 2 — Automated, Mandatory Review)
 
-**Input:** Product with fully-populated linked ingredients
-**Process:**
+**Input:** Product ID
+**Readiness gate:** Before scoring, the agent checks ingredient readiness:
+1. Query all ProductIngredient records for the product
+2. For each linked ingredient, check: has at least one RegulatoryEntry AND evidence_quality != none
+3. If ANY ingredient is a stub (no data populated), the agent **refuses to score** and returns a readiness report listing which ingredients need lookup
+4. The CLI surfaces this: `thedose assess <product_id>` → "Cannot assess: 3 ingredients need data. Run: thedose ingest ingredient <name> for each."
+
+**Process (when ready):**
 1. Run scoring engine (5 dimensions per ingredient, product-level synthesis)
 2. Generate per-ingredient flag explanations
 3. Draft assessment text
@@ -405,8 +434,10 @@ No global singletons. No service locator. Explicit construction at the top, used
 
 ```
 thedose ingest ingredient <cas_or_name>     # Run ingredient lookup agent
-thedose ingest product <url_or_inci>        # Run product intake agent
-thedose assess <product_id>                 # Run assessment agent (draft)
+thedose ingest product --inci "water, ..." --name "..." --brand "..." --type leave_on
+                                            # Run product intake agent (manual INCI input)
+thedose assess <product_id>                 # Run assessment agent (checks readiness first)
+thedose readiness <product_id>              # Show which ingredients need data before assessment
 thedose approve <assessment_id>             # Jin approves a draft assessment
 thedose status <product_id>                 # Show current assessment status
 ```
