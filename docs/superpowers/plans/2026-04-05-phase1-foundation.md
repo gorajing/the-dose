@@ -527,6 +527,27 @@ class ConcentrationMethod(Enum):
             ConcentrationMethod.INCI_POSITION: "low",
             ConcentrationMethod.ONE_PERCENT_RULE: "low",
         }[self]
+
+
+class ProductFormat(Enum):
+    CREAM = "cream"
+    GEL = "gel"
+    SERUM = "serum"
+    SPRAY = "spray"
+    BALM = "balm"
+    FOAM = "foam"
+    TONER_PAD = "toner_pad"
+    OIL = "oil"
+    LOTION = "lotion"
+
+
+@dataclass(frozen=True)
+class ProductComparisonKey:
+    """A product's comparison identity for 'safer alternatives' queries."""
+
+    category: str
+    subcategory: str | None
+    product_type: ProductType
 ```
 
 - [ ] **Step 5: Run tests**
@@ -994,6 +1015,7 @@ class Product:
     category: str
     subcategory: str | None
     product_type: ProductType
+    format: ProductFormat | None  # cream/gel/serum/spray — for finer comparison
     price: float | None
     size: str | None
     price_per_oz: float | None
@@ -1009,6 +1031,15 @@ class Product:
 
     # Brand claims
     brand_claims: list[BrandClaim] = field(default_factory=list)
+
+    @property
+    def comparison_key(self) -> ProductComparisonKey:
+        """Comparison identity for 'safer alternatives' queries."""
+        return ProductComparisonKey(
+            category=self.category,
+            subcategory=self.subcategory,
+            product_type=self.product_type,
+        )
 ```
 
 - [ ] **Step 7: Implement Assessment entity**
@@ -1074,6 +1105,25 @@ class IngredientFlag:
 
 
 @dataclass
+class ProductFlag:
+    flag_type: FlagType
+    explanation: str
+
+
+@dataclass
+class TrustMetadata:
+    """First-class trust metadata. Computed by scoring engine, stored on assessment."""
+
+    data_coverage_percent: float  # 0-100
+    jurisdictions_checked: int
+    jurisdictions_total: int  # constant: 5
+    source_count: int
+    authoritative_source_count: int
+    freshness_status: str  # "current" | "aging" | "stale"
+    assessment_scope_note: str
+
+
+@dataclass
 class SafetyAssessment:
     id: str
     product_id: str
@@ -1081,7 +1131,9 @@ class SafetyAssessment:
     algorithm_version: str
     composite_tier: AssessmentTier
     confidence_level: ConfidenceLevel
+    trust_metadata: TrustMetadata
     ingredient_flags: list[IngredientFlag] = field(default_factory=list)
+    product_flags: list[ProductFlag] = field(default_factory=list)
     preservation_assessment: PreservationAssessment = PreservationAssessment.UNKNOWN
     editorial_notes: str | None = None
     status: AssessmentStatus = AssessmentStatus.DRAFT
@@ -2091,6 +2143,11 @@ def assess_product(
     adequate_weight = 0.0
     concentration_methods = []
     has_limited_jurisdiction = False
+    all_source_ids: set[str] = set()
+    max_jurisdictions_checked = 0
+    worst_freshness = "current"
+    freshness_order = {"current": 0, "aging": 1, "stale": 2, "no_assessment": 3}
+    jurisdiction_names: set[str] = set()
 
     for pi in product.ingredients:
         ing = ingredients[pi.ingredient_id]
@@ -2118,11 +2175,48 @@ def assess_product(
         # Track jurisdiction coverage
         if any(f.flag_type == FlagType.LIMITED_JURISDICTION_COVERAGE for f in d3.flags):
             has_limited_jurisdiction = True
+        jurisdictions_for_ing = len(ing.regulatory_entries)
+        max_jurisdictions_checked = max(max_jurisdictions_checked, jurisdictions_for_ing)
+        for entry in ing.regulatory_entries:
+            jurisdiction_names.add(entry.jurisdiction.value)
+
+        # Collect source IDs for trust metadata
+        for entry in ing.regulatory_entries:
+            all_source_ids.add(entry.source_id)
+        for threshold in ing.safety_thresholds:
+            all_source_ids.add(threshold.source_id)
+        for bp in ing.byproducts:
+            all_source_ids.add(bp.source_id)
+
+        # Track worst freshness
+        if freshness_order.get(d5.label, 0) > freshness_order.get(worst_freshness, 0):
+            worst_freshness = d5.label
 
     weight_coverage = adequate_weight / total_weight if total_weight > 0 else 0.0
 
     tier = synthesize_tier(all_flags, weight_coverage, has_limited_jurisdiction)
     confidence = calculate_confidence(weight_coverage, concentration_methods)
+
+    # Assemble trust metadata (never discard intermediate values)
+    from thedose.domain.scoring.dimensions import JURISDICTIONS_TOTAL
+    missing_jurisdictions = {"cosing", "cir", "sccs", "fda", "prop65"} - jurisdiction_names
+    scope_note = (
+        f"Based on {len(jurisdiction_names)}/{JURISDICTIONS_TOTAL} jurisdictions "
+        f"({', '.join(sorted(jurisdiction_names))}). "
+        f"{', '.join(sorted(missing_jurisdictions))} data not yet available."
+        if missing_jurisdictions
+        else f"All {JURISDICTIONS_TOTAL} jurisdictions checked."
+    )
+    # Count authoritative sources (would need Source entities; use source_ids count as proxy for now)
+    trust = TrustMetadata(
+        data_coverage_percent=round(weight_coverage * 100, 1),
+        jurisdictions_checked=len(jurisdiction_names),
+        jurisdictions_total=JURISDICTIONS_TOTAL,
+        source_count=len(all_source_ids),
+        authoritative_source_count=len(all_source_ids),  # refined when Source entities are loaded
+        freshness_status=worst_freshness if worst_freshness != "no_assessment" else "stale",
+        assessment_scope_note=scope_note,
+    )
 
     return SafetyAssessment(
         id=str(uuid.uuid4()),
@@ -2131,11 +2225,12 @@ def assess_product(
         algorithm_version=ALGORITHM_VERSION,
         composite_tier=tier,
         confidence_level=confidence,
+        trust_metadata=trust,
         ingredient_flags=all_flags,
         preservation_assessment=PreservationAssessment.UNKNOWN,
         editorial_notes=None,
         status=AssessmentStatus.DRAFT,
-        source_ids=[],
+        source_ids=sorted(all_source_ids),
     )
 ```
 
@@ -2206,6 +2301,14 @@ class ProductRepository(ABC):
     @abstractmethod
     def save(self, product: Product) -> None: ...
 
+    @abstractmethod
+    def list_by_category(
+        self, category: str, subcategory: str | None = None, product_type: ProductType | None = None,
+    ) -> list[Product]: ...
+
+    @abstractmethod
+    def list_comparable(self, comparison_key: ProductComparisonKey) -> list[Product]: ...
+
 
 class BrandRepository(ABC):
     @abstractmethod
@@ -2235,6 +2338,14 @@ class AssessmentRepository(ABC):
 
     @abstractmethod
     def get_latest_for_product(self, product_id: str) -> SafetyAssessment | None: ...
+
+    @abstractmethod
+    def get_latest_approved_for_product(self, product_id: str) -> SafetyAssessment | None: ...
+
+    @abstractmethod
+    def list_latest_approved_by_category(
+        self, category: str, subcategory: str | None = None, limit: int = 50,
+    ) -> list[SafetyAssessment]: ...
 
     @abstractmethod
     def save(self, assessment: SafetyAssessment) -> None: ...
@@ -2496,9 +2607,25 @@ from thedose.domain.scoring.engine import assess_product
 
 
 @dataclass
+class BlockingReason:
+    ingredient_id: str
+    ingredient_name: str
+    reason: str  # "lookup_not_attempted"
+
+
+@dataclass
+class WarningReason:
+    ingredient_id: str
+    ingredient_name: str
+    reason: str  # "no_regulatory_data" | "no_threshold" | "limited_evidence"
+
+
+@dataclass
 class ReadinessReport:
     ready: bool
-    stubs: list[str]  # ingredient IDs that need lookup
+    blocking_reasons: list[BlockingReason]  # Stubs that prevent scoring
+    warning_reasons: list[WarningReason]  # Data gaps scoring will handle as flags
+    estimated_outcome: str | None  # e.g., "likely INSUFFICIENT_DATA"
     message: str
 
 
