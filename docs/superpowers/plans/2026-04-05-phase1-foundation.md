@@ -1118,7 +1118,7 @@ class TrustMetadata:
     jurisdictions_checked: int
     jurisdictions_total: int  # constant: 5
     source_count: int
-    authoritative_source_count: int
+    authoritative_source_count: int | None  # None until resolved by use case with SourceRepository
     freshness_status: str  # "current" | "aging" | "stale"
     assessment_scope_note: str
 
@@ -2207,13 +2207,14 @@ def assess_product(
         if missing_jurisdictions
         else f"All {JURISDICTIONS_TOTAL} jurisdictions checked."
     )
-    # Count authoritative sources (would need Source entities; use source_ids count as proxy for now)
+    # authoritative_source_count requires loading Source entities to check authority_level.
+    # Set to None here; the use case layer resolves it before persisting.
     trust = TrustMetadata(
         data_coverage_percent=round(weight_coverage * 100, 1),
         jurisdictions_checked=len(jurisdiction_names),
         jurisdictions_total=JURISDICTIONS_TOTAL,
         source_count=len(all_source_ids),
-        authoritative_source_count=len(all_source_ids),  # refined when Source entities are loaded
+        authoritative_source_count=None,  # resolved by use case with SourceRepository
         freshness_status=worst_freshness if worst_freshness != "no_assessment" else "stale",
         assessment_scope_note=scope_note,
     )
@@ -2641,24 +2642,64 @@ class AssessProductUseCase:
         self._assessment_repo = assessment_repo
 
     def check_readiness(self, product_id: str) -> ReadinessReport:
-        """Check if a product is ready for assessment."""
+        """Check if a product is ready for assessment.
+        Distinguishes blockers (stubs) from warnings (data gaps scoring handles)."""
         product = self._product_repo.get_by_id(product_id)
         if product is None:
             raise ValueError(f"Product not found: {product_id}")
 
-        stubs = []
+        blockers: list[BlockingReason] = []
+        warnings: list[WarningReason] = []
+
         for pi in product.ingredients:
             ing = self._ingredient_repo.get_by_id(pi.ingredient_id)
             if ing is None or ing.is_stub:
-                stubs.append(pi.ingredient_id)
+                name = ing.inci_name.value if ing else pi.ingredient_id
+                blockers.append(BlockingReason(
+                    ingredient_id=pi.ingredient_id,
+                    ingredient_name=name,
+                    reason="lookup_not_attempted",
+                ))
+            elif ing is not None:
+                # Researched but data-poor — not a blocker, but a warning
+                if not ing.regulatory_entries:
+                    warnings.append(WarningReason(
+                        ingredient_id=pi.ingredient_id,
+                        ingredient_name=ing.inci_name.value,
+                        reason="no_regulatory_data",
+                    ))
+                elif ing.get_threshold_for(product.product_type) is None:
+                    warnings.append(WarningReason(
+                        ingredient_id=pi.ingredient_id,
+                        ingredient_name=ing.inci_name.value,
+                        reason="no_threshold",
+                    ))
+                elif ing.evidence_quality.value in ("none", "limited"):
+                    warnings.append(WarningReason(
+                        ingredient_id=pi.ingredient_id,
+                        ingredient_name=ing.inci_name.value,
+                        reason="limited_evidence",
+                    ))
 
-        if stubs:
-            return ReadinessReport(
-                ready=False,
-                stubs=stubs,
-                message=f"Cannot assess: {len(stubs)} ingredients need lookup.",
-            )
-        return ReadinessReport(ready=True, stubs=[], message="Ready for assessment.")
+        ready = len(blockers) == 0
+        estimated_outcome = None
+        if ready and len(warnings) > len(product.ingredients) * 0.3:
+            estimated_outcome = "likely INSUFFICIENT_DATA"
+
+        parts = []
+        if blockers:
+            parts.append(f"{len(blockers)} ingredients need lookup")
+        if warnings:
+            parts.append(f"{len(warnings)} ingredients have data gaps")
+        message = ". ".join(parts) if parts else "Ready for assessment."
+
+        return ReadinessReport(
+            ready=ready,
+            blocking_reasons=blockers,
+            warning_reasons=warnings,
+            estimated_outcome=estimated_outcome,
+            message=message,
+        )
 
     def execute(self, product_id: str) -> SafetyAssessment:
         """Run the scoring engine on a product. Raises if not ready."""
@@ -3336,6 +3377,7 @@ class ProductModel(Base, TimestampMixin, VersionMixin):
     category: Mapped[str] = mapped_column(String(50))
     subcategory: Mapped[str | None] = mapped_column(String(50), nullable=True)
     product_type: Mapped[str] = mapped_column(String(30))
+    format: Mapped[str | None] = mapped_column(String(30), nullable=True)
     price: Mapped[float | None] = mapped_column(Float, nullable=True)
     size: Mapped[str | None] = mapped_column(String(50), nullable=True)
     price_per_oz: Mapped[float | None] = mapped_column(Float, nullable=True)
@@ -3397,10 +3439,25 @@ class SafetyAssessmentModel(Base, TimestampMixin):
     algorithm_version: Mapped[str] = mapped_column(String(10))
     composite_tier: Mapped[str] = mapped_column(String(30))
     confidence_level: Mapped[str] = mapped_column(String(20))
+
+    # Trust metadata (first-class, persisted)
+    data_coverage_percent: Mapped[float] = mapped_column(Float, default=0.0)
+    jurisdictions_checked: Mapped[int] = mapped_column(Integer, default=0)
+    jurisdictions_total: Mapped[int] = mapped_column(Integer, default=5)
+    source_count: Mapped[int] = mapped_column(Integer, default=0)
+    authoritative_source_count: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    freshness_status: Mapped[str] = mapped_column(String(20), default="stale")
+    assessment_scope_note: Mapped[str | None] = mapped_column(String(1000), nullable=True)
+
+    # Flags and explanations
     ingredient_flags: Mapped[list] = mapped_column(JSON, default=list)
+    product_flags: Mapped[list] = mapped_column(JSON, default=list)
     preservation_assessment: Mapped[str] = mapped_column(String(20), default="unknown")
+
+    # Editorial and provenance
     editorial_notes: Mapped[str | None] = mapped_column(String(5000), nullable=True)
     status: Mapped[str] = mapped_column(String(20), default="draft")
+    source_ids: Mapped[list] = mapped_column(JSON, default=list)
 ```
 
 - [ ] **Step 8: Implement Content ORM model**
@@ -3961,6 +4018,33 @@ class SQLAlchemyProductRepository(ProductRepository):
         self._session.merge(model)
         self._session.commit()
 
+    def list_by_category(
+        self, category: str, subcategory: str | None = None, product_type: ProductType | None = None,
+    ) -> list[Product]:
+        query = (
+            self._session.query(ProductModel)
+            .options(joinedload(ProductModel.ingredients))
+            .filter_by(category=category)
+        )
+        if subcategory:
+            query = query.filter_by(subcategory=subcategory)
+        if product_type:
+            query = query.filter_by(product_type=product_type.value)
+        return [_to_domain(m) for m in query.all()]
+
+    def list_comparable(self, comparison_key: ProductComparisonKey) -> list[Product]:
+        query = (
+            self._session.query(ProductModel)
+            .options(joinedload(ProductModel.ingredients))
+            .filter_by(
+                category=comparison_key.category,
+                product_type=comparison_key.product_type.value,
+            )
+        )
+        if comparison_key.subcategory:
+            query = query.filter_by(subcategory=comparison_key.subcategory)
+        return [_to_domain(m) for m in query.all()]
+
 
 def _to_domain(m: ProductModel) -> Product:
     return Product(
@@ -3971,6 +4055,7 @@ def _to_domain(m: ProductModel) -> Product:
         category=m.category,
         subcategory=m.subcategory,
         product_type=ProductType(m.product_type),
+        format=ProductFormat(m.format) if m.format else None,
         price=m.price,
         size=m.size,
         price_per_oz=m.price_per_oz,
@@ -3992,6 +4077,7 @@ def _to_model(e: Product) -> ProductModel:
         category=e.category,
         subcategory=e.subcategory,
         product_type=e.product_type.value,
+        format=e.format.value if e.format else None,
         price=e.price,
         size=e.size,
         price_per_oz=e.price_per_oz,
@@ -4127,6 +4213,48 @@ class SQLAlchemyAssessmentRepository(AssessmentRepository):
         )
         return _to_domain(model) if model else None
 
+    def get_latest_approved_for_product(self, product_id: str) -> SafetyAssessment | None:
+        model = (
+            self._session.query(SafetyAssessmentModel)
+            .filter_by(product_id=product_id, status="approved")
+            .order_by(SafetyAssessmentModel.assessment_date.desc())
+            .first()
+        )
+        return _to_domain(model) if model else None
+
+    def list_latest_approved_by_category(
+        self, category: str, subcategory: str | None = None, limit: int = 50,
+    ) -> list[SafetyAssessment]:
+        from sqlalchemy import func
+        from thedose.infrastructure.persistence.models.product import ProductModel
+
+        # Subquery: latest approved assessment per product
+        latest_sq = (
+            self._session.query(
+                SafetyAssessmentModel.product_id,
+                func.max(SafetyAssessmentModel.assessment_date).label("max_date"),
+            )
+            .filter_by(status="approved")
+            .group_by(SafetyAssessmentModel.product_id)
+            .subquery()
+        )
+
+        query = (
+            self._session.query(SafetyAssessmentModel)
+            .join(ProductModel, ProductModel.id == SafetyAssessmentModel.product_id)
+            .join(latest_sq, (
+                SafetyAssessmentModel.product_id == latest_sq.c.product_id
+            ) & (
+                SafetyAssessmentModel.assessment_date == latest_sq.c.max_date
+            ))
+            .filter(ProductModel.category == category)
+        )
+        if subcategory:
+            query = query.filter(ProductModel.subcategory == subcategory)
+
+        models = query.limit(limit).all()
+        return [_to_domain(m) for m in models]
+
     def save(self, assessment: SafetyAssessment) -> None:
         model = _to_model(assessment)
         self._session.merge(model)
@@ -4141,13 +4269,27 @@ def _to_domain(m: SafetyAssessmentModel) -> SafetyAssessment:
         algorithm_version=m.algorithm_version,
         composite_tier=AssessmentTier(m.composite_tier),
         confidence_level=ConfidenceLevel(m.confidence_level),
+        trust_metadata=TrustMetadata(
+            data_coverage_percent=m.data_coverage_percent,
+            jurisdictions_checked=m.jurisdictions_checked,
+            jurisdictions_total=m.jurisdictions_total,
+            source_count=m.source_count,
+            authoritative_source_count=m.authoritative_source_count,
+            freshness_status=m.freshness_status,
+            assessment_scope_note=m.assessment_scope_note or "",
+        ),
         ingredient_flags=[
             IngredientFlag(f["ingredient_id"], FlagType(f["flag_type"]), f["explanation"])
             for f in (m.ingredient_flags or [])
         ],
+        product_flags=[
+            ProductFlag(FlagType(f["flag_type"]), f["explanation"])
+            for f in (m.product_flags or [])
+        ],
         preservation_assessment=PreservationAssessment(m.preservation_assessment),
         editorial_notes=m.editorial_notes,
         status=AssessmentStatus(m.status),
+        source_ids=m.source_ids or [],
     )
 
 
@@ -4159,13 +4301,25 @@ def _to_model(e: SafetyAssessment) -> SafetyAssessmentModel:
         algorithm_version=e.algorithm_version,
         composite_tier=e.composite_tier.value,
         confidence_level=e.confidence_level.value,
+        data_coverage_percent=e.trust_metadata.data_coverage_percent,
+        jurisdictions_checked=e.trust_metadata.jurisdictions_checked,
+        jurisdictions_total=e.trust_metadata.jurisdictions_total,
+        source_count=e.trust_metadata.source_count,
+        authoritative_source_count=e.trust_metadata.authoritative_source_count,
+        freshness_status=e.trust_metadata.freshness_status,
+        assessment_scope_note=e.trust_metadata.assessment_scope_note,
         ingredient_flags=[
             {"ingredient_id": f.ingredient_id, "flag_type": f.flag_type.value, "explanation": f.explanation}
             for f in e.ingredient_flags
         ],
+        product_flags=[
+            {"flag_type": f.flag_type.value, "explanation": f.explanation}
+            for f in e.product_flags
+        ],
         preservation_assessment=e.preservation_assessment.value,
         editorial_notes=e.editorial_notes,
         status=e.status.value,
+        source_ids=e.source_ids,
     )
 ```
 
