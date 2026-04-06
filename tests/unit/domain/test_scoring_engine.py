@@ -549,3 +549,42 @@ class TestAssessProduct:
 
         assert result.id  # non-empty
         assert result.assessment_date is not None
+
+    def test_raises_when_ingredient_missing_from_map(self) -> None:
+        """Raises ValueError if product references ingredient not in supplied list."""
+        product = _make_product(
+            ingredients=[
+                _product_ingredient(ingredient_id="ing-missing"),
+            ],
+        )
+        # Supply no ingredients at all
+        with pytest.raises(ValueError, match="not supplied"):
+            assess_product(product=product, ingredients=[], reference_date=date(2026, 1, 1))
+
+    def test_scope_note_names_missing_jurisdictions(self) -> None:
+        """Scope note lists which jurisdictions are missing, not a generic message."""
+        ref = date(2026, 1, 1)
+        ingredient = _make_ingredient(
+            id="ing-001",
+            evidence_quality=EvidenceQuality.extensive,
+            pubmed_pmids=[f"pmid-{i}" for i in range(55)],
+            regulatory_entries=[
+                _reg(Jurisdiction.cosing, assessment_date=date(2023, 6, 1), source_id="src-cosing"),
+                _reg(Jurisdiction.cir, assessment_date=date(2024, 1, 1), source_id="src-cir"),
+            ],
+            safety_thresholds=[_threshold(safe_concentration=10.0, source_id="src-thresh")],
+        )
+        product = _make_product(
+            ingredients=[_product_ingredient(ingredient_id="ing-001")],
+        )
+
+        result = assess_product(product=product, ingredients=[ingredient], reference_date=ref)
+
+        note = result.trust_metadata.assessment_scope_note
+        assert "2/5" in note
+        assert "cosing" in note
+        assert "cir" in note
+        # Missing jurisdictions should be named
+        assert "fda" in note
+        assert "prop65" in note
+        assert "sccs" in note

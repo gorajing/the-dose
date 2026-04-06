@@ -89,7 +89,10 @@ def assess_product(
     for pi in product.ingredients:
         ing = ingredient_map.get(pi.ingredient_id)
         if ing is None:
-            continue
+            raise ValueError(
+                f"Ingredient '{pi.ingredient_id}' referenced by product but not supplied. "
+                "All product ingredients must be provided to the scoring engine."
+            )
 
         # Collect source_ids from ingredient data
         for re_entry in ing.regulatory_entries:
@@ -142,9 +145,13 @@ def assess_product(
         worst_freshness = "stale"
 
     # --- Synthesize tier ---
-    # Phase 1 constraint: has_limited_jurisdiction defaults True
-    # because we only have 2 jurisdiction sources
-    has_limited_jurisdiction = max_jurisdictions < JURISDICTIONS_TOTAL
+    # Per-ingredient check: VERIFIED_SAFE requires every ingredient to have
+    # sufficient jurisdiction coverage, not just the aggregate product level.
+    # This is derived from whether any ingredient produced a LIMITED_JURISDICTION_COVERAGE flag.
+    from thedose.domain.assessments.entities import FlagType
+    has_limited_jurisdiction = any(
+        f.flag_type == FlagType.limited_jurisdiction_coverage for f in all_flags
+    )
     tier = synthesize_tier(
         flags=all_flags,
         ingredient_weight_data_coverage=weight_coverage,
@@ -158,12 +165,18 @@ def assess_product(
     )
 
     # --- Assemble trust metadata ---
-    jurisdiction_names = sorted(all_jurisdiction_names)
-    missing_note = "Missing not yet available."
-    scope_note = (
-        f"Based on {max_jurisdictions}/{JURISDICTIONS_TOTAL} jurisdictions "
-        f"({', '.join(jurisdiction_names)}). {missing_note}"
-    )
+    jurisdiction_names_sorted = sorted(all_jurisdiction_names)
+    all_known_jurisdictions = {"cosing", "cir", "sccs", "fda", "prop65"}
+    missing_jurisdictions = sorted(all_known_jurisdictions - all_jurisdiction_names)
+
+    if missing_jurisdictions:
+        scope_note = (
+            f"Based on {max_jurisdictions}/{JURISDICTIONS_TOTAL} jurisdictions "
+            f"({', '.join(jurisdiction_names_sorted)}). "
+            f"{', '.join(missing_jurisdictions)} data not yet available."
+        )
+    else:
+        scope_note = f"All {JURISDICTIONS_TOTAL} jurisdictions checked."
 
     trust_metadata = TrustMetadata(
         data_coverage_percent=weight_coverage * 100,
