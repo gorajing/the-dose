@@ -18,6 +18,7 @@ from thedose.domain.ingredients.value_objects import (
     INCIName,
     IngredientClass,
     Jurisdiction,
+    ResearchScope,
 )
 from thedose.domain.products.value_objects import ProductType
 from thedose.infrastructure.persistence.models.ingredient import (
@@ -137,7 +138,9 @@ def to_domain(model: IngredientModel) -> Ingredient:
             if model.ingredient_class is not None
             else None
         ),
-        lookup_completed_at=model.lookup_completed_at,
+        last_researched_at=model.last_researched_at,
+        imported_at=model.imported_at,
+        coverage_scope=[ResearchScope(s) for s in (model.coverage_scope or [])],
         regulatory_entries=[
             _regulatory_entry_to_domain(r) for r in model.regulatory_entries
         ],
@@ -169,7 +172,9 @@ def to_model(entity: Ingredient) -> IngredientModel:
             if entity.ingredient_class is not None
             else None
         ),
-        lookup_completed_at=entity.lookup_completed_at,
+        last_researched_at=entity.last_researched_at,
+        imported_at=entity.imported_at,
+        coverage_scope=[s.value for s in entity.coverage_scope],
         pubmed_pmids=entity.pubmed_pmids,
         evidence_summary=entity.evidence_summary,
         evidence_quality=entity.evidence_quality.value,

@@ -199,7 +199,7 @@ class IntakeProductUseCase:
             inci = INCIName(name)
             ingredient = self._ingredient_repo.find_by_inci_name(inci)
             if ingredient is None:
-                # Create stub
+                # Create stub (no research coverage yet)
                 ingredient = Ingredient(
                     id=str(uuid.uuid4()),
                     cas_number=None,
@@ -207,7 +207,9 @@ class IntakeProductUseCase:
                     common_names=[],
                     chemical_formula=None,
                     ingredient_class=None,
-                    lookup_completed_at=None,
+                    last_researched_at=None,
+                    imported_at=None,
+                    coverage_scope=[],
                 )
                 self._ingredient_repo.save(ingredient)
                 stubs_needing_lookup.append(str(inci))

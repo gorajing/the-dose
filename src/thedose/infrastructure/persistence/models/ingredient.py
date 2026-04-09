@@ -43,8 +43,14 @@ class IngredientModel(Base, TimestampMixin, VersionMixin):
     common_names: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
     chemical_formula: Mapped[str | None] = mapped_column(String(500), nullable=True)
     ingredient_class: Mapped[str | None] = mapped_column(String(50), nullable=True)
-    lookup_completed_at: Mapped[datetime | None] = mapped_column(
+    last_researched_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
+    )
+    imported_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    coverage_scope: Mapped[list] = mapped_column(
+        JSON, default=list, nullable=False
     )
 
     # Evidence fields

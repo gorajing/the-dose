@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from sqlalchemy import or_
 from sqlalchemy.orm import Session, joinedload
 
 from thedose.application.ports.repositories import IngredientRepository
@@ -76,7 +77,12 @@ class SQLAlchemyIngredientRepository(IngredientRepository):
                 ProductIngredientModel.ingredient_id == IngredientModel.id,
             )
             .filter(ProductIngredientModel.product_id == product_id)
-            .filter(IngredientModel.lookup_completed_at.is_(None))
+            .filter(
+                or_(
+                    IngredientModel.coverage_scope == "[]",
+                    IngredientModel.coverage_scope.is_(None),
+                )
+            )
             .all()
         )
         return [ingredient_mapper.to_domain(m) for m in models]

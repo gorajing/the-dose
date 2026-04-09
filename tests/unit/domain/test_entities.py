@@ -18,6 +18,7 @@ from thedose.domain.ingredients.value_objects import (
     INCIName,
     IngredientClass,
     Jurisdiction,
+    ResearchScope,
 )
 from thedose.domain.products.value_objects import (
     ConcentrationMethod,
@@ -245,7 +246,9 @@ class TestIngredient:
             common_names=["Water"],
             chemical_formula="H2O",
             ingredient_class=IngredientClass.humectant,
-            lookup_completed_at=datetime(2025, 1, 1, 0, 0),
+            last_researched_at=datetime(2025, 1, 1, 0, 0),
+            imported_at=datetime(2025, 1, 1, 0, 0),
+            coverage_scope=[ResearchScope.cosing],
             regulatory_entries=[],
             safety_thresholds=[],
             byproducts=[],
@@ -272,12 +275,14 @@ class TestIngredient:
         assert ing.evidence_quality is EvidenceQuality.extensive
         assert ing.ewg_score == 1
 
-    def test_is_stub_true_when_lookup_not_completed(self) -> None:
-        ing = self._make_ingredient(lookup_completed_at=None)
+    def test_is_stub_true_when_coverage_scope_empty(self) -> None:
+        ing = self._make_ingredient(
+            coverage_scope=[], last_researched_at=None, imported_at=None
+        )
         assert ing.is_stub is True
 
-    def test_is_stub_false_when_lookup_completed(self) -> None:
-        ing = self._make_ingredient(lookup_completed_at=datetime(2025, 1, 1))
+    def test_is_stub_false_when_coverage_scope_nonempty(self) -> None:
+        ing = self._make_ingredient(coverage_scope=[ResearchScope.cosing])
         assert ing.is_stub is False
 
     def test_get_threshold_for_found(self) -> None:
@@ -694,3 +699,50 @@ class TestContent:
         assert content.data_freshness_status is FreshnessStatus.current
         assert content.affiliate_links_present is False
         assert content.ftc_disclosure_included is False
+
+
+class TestIngredientStubSemantics:
+    """Stub = empty coverage_scope. Covers both new fields and is_stub rewrite."""
+
+    def test_ingredient_with_empty_coverage_is_stub(self) -> None:
+        from datetime import UTC, datetime
+
+        from thedose.domain.ingredients.entities import Ingredient
+        from thedose.domain.ingredients.value_objects import INCIName
+
+        ing = Ingredient(
+            id="ing-stub",
+            cas_number=None,
+            inci_name=INCIName("NEW INGREDIENT"),
+            common_names=[],
+            chemical_formula=None,
+            ingredient_class=None,
+            last_researched_at=None,
+            imported_at=None,
+            coverage_scope=[],
+        )
+
+        assert ing.is_stub is True
+
+    def test_ingredient_with_nonempty_coverage_is_not_stub(self) -> None:
+        from datetime import UTC, datetime
+
+        from thedose.domain.ingredients.entities import Ingredient
+        from thedose.domain.ingredients.value_objects import (
+            INCIName,
+            ResearchScope,
+        )
+
+        ing = Ingredient(
+            id="ing-real",
+            cas_number=None,
+            inci_name=INCIName("GLYCERIN"),
+            common_names=[],
+            chemical_formula=None,
+            ingredient_class=None,
+            last_researched_at=datetime(2026, 1, 1, tzinfo=UTC),
+            imported_at=datetime(2026, 4, 9, tzinfo=UTC),
+            coverage_scope=[ResearchScope.cosing, ResearchScope.cir],
+        )
+
+        assert ing.is_stub is False

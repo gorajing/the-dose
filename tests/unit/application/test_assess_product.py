@@ -30,6 +30,7 @@ from thedose.domain.ingredients.value_objects import (
     INCIName,
     IngredientClass,
     Jurisdiction,
+    ResearchScope,
 )
 from thedose.domain.products.entities import Product, ProductIngredient
 from thedose.domain.products.value_objects import (
@@ -52,7 +53,9 @@ def _make_ingredient(**overrides) -> Ingredient:
         common_names=["Water"],
         chemical_formula="H2O",
         ingredient_class=IngredientClass.humectant,
-        lookup_completed_at=datetime(2025, 1, 1, 0, 0),
+        last_researched_at=datetime(2025, 1, 1, 0, 0, tzinfo=UTC),
+        imported_at=datetime(2025, 1, 1, 0, 0, tzinfo=UTC),
+        coverage_scope=[ResearchScope.cosing, ResearchScope.cir],
         regulatory_entries=[],
         safety_thresholds=[],
         byproducts=[],
@@ -334,7 +337,9 @@ class TestAssessProductCheckReadiness:
         stub_ingredient = _make_ingredient(
             id="ing-stub",
             inci_name=INCIName("CETEARYL ALCOHOL"),
-            lookup_completed_at=None,  # is_stub == True
+            coverage_scope=[],
+            last_researched_at=None,
+            imported_at=None,
         )
 
         product = _make_product(

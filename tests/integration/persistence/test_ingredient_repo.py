@@ -21,6 +21,7 @@ from thedose.domain.ingredients.value_objects import (
     CASNumber,
     INCIName,
     Jurisdiction,
+    ResearchScope,
 )
 from thedose.domain.products.entities import Product, ProductIngredient
 from thedose.domain.products.value_objects import (
@@ -87,7 +88,9 @@ class TestIngredientRepository:
             common_names=["glycerol"],
             chemical_formula="C3H8O3",
             ingredient_class=None,
-            lookup_completed_at=datetime.now(timezone.utc),
+            last_researched_at=datetime.now(timezone.utc),
+            imported_at=datetime.now(timezone.utc),
+            coverage_scope=[ResearchScope.cosing, ResearchScope.cir],
             regulatory_entries=[
                 RegulatoryEntry(
                     ingredient_id="ing-001",
@@ -124,7 +127,9 @@ class TestIngredientRepository:
             common_names=[],
             chemical_formula=None,
             ingredient_class=None,
-            lookup_completed_at=None,
+            last_researched_at=None,
+            imported_at=None,
+            coverage_scope=[],
         )
         repo.save(ingredient)
 
@@ -144,7 +149,9 @@ class TestIngredientRepository:
             common_names=["water"],
             chemical_formula="H2O",
             ingredient_class=None,
-            lookup_completed_at=None,
+            last_researched_at=None,
+            imported_at=None,
+            coverage_scope=[],
         )
         repo.save(ingredient)
 
@@ -180,7 +187,9 @@ class TestProductRepository:
             common_names=[],
             chemical_formula=None,
             ingredient_class=None,
-            lookup_completed_at=None,
+            last_researched_at=None,
+            imported_at=None,
+            coverage_scope=[],
         )
         ing_repo.save(ingredient)
 

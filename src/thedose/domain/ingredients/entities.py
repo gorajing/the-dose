@@ -14,6 +14,7 @@ from thedose.domain.ingredients.value_objects import (
     INCIName,
     IngredientClass,
     Jurisdiction,
+    ResearchScope,
 )
 from thedose.domain.products.value_objects import ProductType
 
@@ -103,7 +104,9 @@ class Ingredient:
     common_names: list[str]
     chemical_formula: str | None
     ingredient_class: IngredientClass | None
-    lookup_completed_at: datetime | None
+    last_researched_at: datetime | None
+    imported_at: datetime | None = None
+    coverage_scope: list[ResearchScope] = field(default_factory=list)
     regulatory_entries: list[RegulatoryEntry] = field(default_factory=list)
     safety_thresholds: list[SafetyThreshold] = field(default_factory=list)
     byproducts: list[Byproduct] = field(default_factory=list)
@@ -118,8 +121,14 @@ class Ingredient:
 
     @property
     def is_stub(self) -> bool:
-        """True when the ingredient has not yet been fully looked up."""
-        return self.lookup_completed_at is None
+        """True when the ingredient has no research coverage.
+
+        Stubs are a normal intermediate state created by product
+        intake for ingredients that have not had a research packet
+        imported yet. The readiness gate blocks assessment on
+        products whose ingredients are still stubs.
+        """
+        return not self.coverage_scope
 
     def get_threshold_for(self, product_type: ProductType) -> SafetyThreshold | None:
         """Return the safety threshold for a given product type, or None."""
