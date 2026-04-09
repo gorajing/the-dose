@@ -116,3 +116,24 @@ class Jurisdiction(Enum):
     sccs = "sccs"
     fda = "fda"
     prop65 = "prop65"
+
+
+# --------------------------------------------------------------------------- #
+# ResearchScope
+# --------------------------------------------------------------------------- #
+class ResearchScope(Enum):
+    """Research dimensions a packet can claim to cover.
+
+    Distinct from :class:`Jurisdiction`: ``pubmed`` is a research
+    dimension (literature evidence) that sits outside the regulatory
+    model. An ingredient's ``coverage_scope`` is a list of these
+    values; the readiness gate checks it against a configured required
+    scope (see ``application/readiness.py``).
+    """
+
+    cosing = "cosing"
+    cir = "cir"
+    pubmed = "pubmed"
+    sccs = "sccs"
+    fda = "fda"
+    prop65 = "prop65"

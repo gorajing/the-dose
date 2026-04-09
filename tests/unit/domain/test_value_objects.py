@@ -412,3 +412,24 @@ class TestProductComparisonKey:
         b = ProductComparisonKey("skincare", "moisturizer", ProductType.leave_on)
         assert hash(a) == hash(b)
         assert len({a, b}) == 1
+
+
+# =========================================================================== #
+# ResearchScope
+# =========================================================================== #
+class TestResearchScope:
+    """ResearchScope enum — declares which research dimensions a packet covered."""
+
+    def test_has_all_six_members(self) -> None:
+        from thedose.domain.ingredients.value_objects import ResearchScope
+
+        expected = {"cosing", "cir", "pubmed", "sccs", "fda", "prop65"}
+        actual = {member.value for member in ResearchScope}
+        assert actual == expected
+
+    def test_is_distinct_from_jurisdiction(self) -> None:
+        """ResearchScope.pubmed must exist; Jurisdiction.pubmed must not."""
+        from thedose.domain.ingredients.value_objects import Jurisdiction, ResearchScope
+
+        assert ResearchScope.pubmed.value == "pubmed"
+        assert not hasattr(Jurisdiction, "pubmed")
