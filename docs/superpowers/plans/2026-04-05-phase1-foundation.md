@@ -1,5 +1,7 @@
 # Phase 1: TheDose Foundation — Implementation Plan
 
+> **SUPERSEDED IN PART (2026-04-09).** Tasks 1-9 of this plan have been implemented and committed on branch `phase1-foundation`. Tasks 10-16 are superseded by the packet-based research pipeline design at [`docs/specs/2026-04-09-packet-based-research-pipeline-design.md`](../../specs/2026-04-09-packet-based-research-pipeline-design.md). A new implementation plan for the pivot will be written by the superpowers:writing-plans skill. Do not execute Tasks 10-16 from this document.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Build the foundational data layer, scoring engine, and first agent pipelines for a dose-contextualized product safety platform.
