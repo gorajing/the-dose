@@ -98,7 +98,9 @@ The field's semantic shifts from "we queried external sources" (query verb) to "
 
 ### 5.2 Add `imported_at: datetime | None`
 
-`last_researched_at` comes from the packet (when Claude ran). `imported_at` is set by the import use case (when the DB row was written). They can diverge — a packet researched weeks ago might only be imported today — and "when did the research happen upstream" is a distinct question from "when did the data land in our DB". Both are useful: `last_researched_at` is what the scoring engine's freshness dimension should read (if it ever does); `imported_at` is audit metadata.
+`last_researched_at` comes from the packet (when Claude ran). `imported_at` is set by the import use case (when the DB row was written). They can diverge — a packet researched weeks ago might only be imported today — and "when did the research happen upstream" is a distinct question from "when did the data land in our DB". Both are useful: `last_researched_at` feeds the readiness gate's freshness warning and is preserved as audit metadata; `imported_at` is audit metadata only.
+
+**Neither of these fields is read by the scoring engine's freshness dimension.** The scoring engine continues to read `regulatory_entries[*].assessment_date` (see §8.6 for details). If per-source freshness is ever wanted in the scoring engine, that is a deliberate Phase 2 redesign, not a side-effect of the `lookup_completed_at` rename.
 
 ### 5.3 Add `coverage_scope: list[ResearchScope]`
 
@@ -108,7 +110,14 @@ This is the key new field. It declares which research dimensions the packet cove
 
 ### 5.4 Redefine `Ingredient.is_stub`
 
-Old: `lookup_completed_at is None`. New: `not self.coverage_scope`. An ingredient is a stub if it has empty coverage — even if it was imported once with an empty-scope packet (which the import validator rejects, making this degenerate case unreachable in practice).
+Old: `lookup_completed_at is None`. New: `not self.coverage_scope`. An ingredient is a stub when its `coverage_scope` is empty.
+
+Stubs are a **normal intermediate state**, not a pathological one. The `intake-product` use case legitimately creates new `Ingredient` rows with empty `coverage_scope` when it encounters an INCI name it has never seen before — those ingredients are stubs until research is imported for them. The readiness gate blocks assessment on any product whose ingredients are still stubs, which is exactly the signal Jin needs to know what to research next.
+
+What **is** rejected is an empty-scope *research packet* — the import validator refuses to accept a packet that claims to have researched nothing (see §6.3 rule 2). The distinction is:
+
+- Empty `coverage_scope` on an existing `Ingredient` row → legitimate stub awaiting research
+- Empty `coverage_scope` inside an incoming research packet → invalid input, rejected at validation
 
 ### 5.5 New value object: `ResearchScope`
 
@@ -210,12 +219,13 @@ The packet is a JSON file produced by Claude Code, validated by the importer, an
 | `common_names` is a list | Glycerin/Glycerol/glycerine — multiple common names are the norm. |
 | No `id` on the packet's ingredient | Identity is resolved by CAS or INCI; the DB id is either the existing ingredient's or a freshly generated UUID. |
 | `evidence` groups PubMed + concerns + benefits | These are narrative-derived-from-research as a unit, distinct from regulatory facts. |
+| `sources[].retrieval_method` is an open string | v1 does not constrain this field to an enum, but producers should align with the existing domain `Source.retrieval_method` vocabulary (`"web_search"`, `"api"`, `"direct_fetch"`, and similar values already in use). A Phase 2 tightening to a closed enum is possible once the observed vocabulary stabilizes. |
 
 ### 6.3 Integrity rules
 
 The Pydantic validator enforces these rules before the packet reaches the use case:
 
-1. **`schema_version` must equal `"1.0"`.** Any other value is rejected with a clear error message. Extension point: a no-op `_upgrade_packet(raw_json, from_version) -> raw_json` hook exists but is a no-op in v1.
+1. **`schema_version` must equal `"1.0"`.** Any other value is rejected as a Pydantic validation error with a clear message naming both the supported version and the version found. Version rejection is a single Pydantic field validator — there is no separate exception class and no pre-validation upgrade step in v1.
 2. **`coverage_scope` must be non-empty.** A scope-less packet is not useful input.
 3. **All `sources[].id` values must be unique within the packet.**
 4. **Every `source_id` reference in `regulatory_entries`, `safety_thresholds`, `byproducts` must resolve to a declared `source`.**
@@ -229,9 +239,9 @@ Any violation rejects the whole packet — no partial imports.
 
 ### 6.4 Schema versioning
 
-v1 accepts exactly `"1.0"`. The importer has a `_upgrade_packet(raw, from_version)` function that is a no-op today but gives Phase 2 a clean extension point: if 1.1 is added with backward-compatible additions, the upgrade function can normalize 1.0 → 1.1 before validation. If 2.0 is introduced with breaking changes, the upgrade function decides whether to reject or migrate.
+v1 accepts exactly `"1.0"` via Pydantic field validation (see rule 1 above). There is no pre-validation upgrade hook in v1. If v1.1 is ever introduced with backward-compatible field additions, a normalization step can be inserted at the CLI layer *before* Pydantic validation — at that point the hook becomes a small function that reads the `schema_version` from the raw JSON and rewrites the payload into the current shape. Until there is a v1.1 to migrate *from*, the hook would be YAGNI.
 
-This is three lines of code now (an `if version != "1.0": raise UnsupportedSchemaVersion`) but prevents a future ingestion disaster.
+The string-based version field (`"1.0"` not `1` or `1.0` as a float) leaves room for both backward-compatible (1.1, 1.2) and breaking (2.0) successors without the field type itself being a breaking change.
 
 ### 6.5 JSON schema export
 
@@ -330,11 +340,8 @@ All errors reject the whole import. No partial writes.
 
 | Category | Trigger | Exception | Exit code |
 |---|---|---|---|
-| Schema validation | Pydantic fails | `ValidationError` | 1 |
-| Unsupported version | `schema_version != "1.0"` | `UnsupportedSchemaVersion` | 1 |
-| Integrity rule violation | Source reference missing, pubmed without evidence, etc. | `ValidationError` (Pydantic) | 1 |
-| Identity conflict | CAS↔INCI resolve to different ingredients | `IdentityConflictError` | 3 |
-| Invalid CAS checksum | `CASNumber()` raises | `ValidationError` (bubbled up) | 1 |
+| Schema validation | Pydantic fails for any reason — shape, types, `schema_version != "1.0"`, integrity rules, CAS checksum, empty INCI, etc. | `ValidationError` | 1 |
+| Identity conflict | CAS↔INCI resolve to different existing ingredients | `IdentityConflictError` | 3 |
 | DB error during write | SQLAlchemy exception | propagated | nonzero |
 
 **No partial imports, ever.** The CLI catches these, formats them, exits with the right code. The user fixes the packet and retries.
