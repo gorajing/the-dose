@@ -1,37 +1,21 @@
 """ORM model for the SafetyAssessment entity.
 
-Also defines the ``assessment_sources`` many-to-many join table.
+Source references are persisted as a JSON list in the ``source_ids``
+column, not via a join table. An earlier revision defined an
+``assessment_sources`` many-to-many join table alongside the JSON
+column; the join table was never written to or queried, so it was
+removed to eliminate the split-brain persistence path.
 """
 
 from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import Column, DateTime, Float, ForeignKey, Integer, String, Table
+from sqlalchemy import DateTime, Float, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.types import JSON
 
 from thedose.infrastructure.persistence.models.base import Base, TimestampMixin
-
-# --------------------------------------------------------------------------- #
-# assessment_sources join table
-# --------------------------------------------------------------------------- #
-assessment_sources = Table(
-    "assessment_sources",
-    Base.metadata,
-    Column(
-        "assessment_id",
-        String(36),
-        ForeignKey("safety_assessments.id", ondelete="CASCADE"),
-        primary_key=True,
-    ),
-    Column(
-        "source_id",
-        String(36),
-        ForeignKey("sources.id", ondelete="CASCADE"),
-        primary_key=True,
-    ),
-)
 
 
 class SafetyAssessmentModel(Base, TimestampMixin):
