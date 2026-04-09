@@ -35,4 +35,3 @@ class SQLAlchemySourceRepository(SourceRepository):
     def save(self, source: Source) -> None:
         model = source_mapper.to_model(source)
         self._session.merge(model)
-        self._session.commit()

@@ -89,4 +89,3 @@ class SQLAlchemyBrandRepository(BrandRepository):
     def save(self, brand: Brand) -> None:
         model = _to_model(brand)
         self._session.merge(model)
-        self._session.commit()

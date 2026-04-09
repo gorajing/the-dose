@@ -7,6 +7,8 @@ portable to Postgres via DATABASE_URL environment variable.
 from __future__ import annotations
 
 import os
+from collections.abc import Iterator
+from contextlib import contextmanager
 
 from sqlalchemy import create_engine
 from sqlalchemy.engine import Engine
@@ -39,3 +41,33 @@ def get_session_factory(database_url: str | None = None) -> sessionmaker[Session
     """
     engine = get_engine(database_url)
     return sessionmaker(bind=engine, expire_on_commit=False)
+
+
+@contextmanager
+def session_scope(
+    database_url: str | None = None,
+    factory: sessionmaker[Session] | None = None,
+) -> Iterator[Session]:
+    """Open a session, commit on clean exit, rollback on exception.
+
+    This is the **single transaction boundary** for CLI commands and any
+    other caller that needs a short-lived unit of work. Repositories
+    constructed against the yielded session must not call
+    ``session.commit()`` themselves — this context manager owns the
+    transaction.
+
+    ``factory`` is accepted for test injection. Production callers pass
+    ``database_url`` (or rely on the default).
+    """
+    if factory is None:
+        factory = get_session_factory(database_url)
+
+    session = factory()
+    try:
+        yield session
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+    finally:
+        session.close()

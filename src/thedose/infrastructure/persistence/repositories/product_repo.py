@@ -37,7 +37,6 @@ class SQLAlchemyProductRepository(ProductRepository):
     def save(self, product: Product) -> None:
         model = product_mapper.to_model(product)
         self._session.merge(model)
-        self._session.commit()
 
     def list_by_category(
         self,

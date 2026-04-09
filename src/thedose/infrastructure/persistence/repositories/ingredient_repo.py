@@ -63,7 +63,6 @@ class SQLAlchemyIngredientRepository(IngredientRepository):
     def save(self, ingredient: Ingredient) -> None:
         model = ingredient_mapper.to_model(ingredient)
         self._session.merge(model)
-        self._session.commit()
 
     def list_stubs_for_product(self, product_id: str) -> list[Ingredient]:
         from thedose.infrastructure.persistence.models.product import (

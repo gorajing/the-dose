@@ -106,4 +106,3 @@ class SQLAlchemyAssessmentRepository(AssessmentRepository):
     def save(self, assessment: SafetyAssessment) -> None:
         model = assessment_mapper.to_model(assessment)
         self._session.merge(model)
-        self._session.commit()
