@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from sqlalchemy import or_
+from sqlalchemy import func, or_
 from sqlalchemy.orm import Session, joinedload
 
 from thedose.application.ports.repositories import IngredientRepository
@@ -79,7 +79,7 @@ class SQLAlchemyIngredientRepository(IngredientRepository):
             .filter(ProductIngredientModel.product_id == product_id)
             .filter(
                 or_(
-                    IngredientModel.coverage_scope == "[]",
+                    func.json_array_length(IngredientModel.coverage_scope) == 0,
                     IngredientModel.coverage_scope.is_(None),
                 )
             )
