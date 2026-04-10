@@ -36,6 +36,7 @@ class BlockingReason:
     ingredient_id: str
     ingredient_name: str
     reason: str
+    missing_scopes: list[str] | None = None  # populated for coverage_incomplete
 
 
 @dataclass
@@ -188,7 +189,8 @@ class AssessProductUseCase:
                     BlockingReason(
                         ingredient_id=ingredient.id,
                         ingredient_name=str(ingredient.inci_name),
-                        reason=f"coverage_incomplete: missing {missing_names}",
+                        reason="coverage_incomplete",
+                        missing_scopes=missing_names,
                     )
                 )
                 continue
@@ -285,7 +287,13 @@ class AssessProductUseCase:
         ingredients: list[Ingredient] = []
         for pi in product.ingredients:
             ingredient = ingredients_by_id[pi.ingredient_id]
-            assert ingredient is not None  # enforced by rule 1
+            if ingredient is None:
+                raise RuntimeError(
+                    f"Invariant violation: ingredient {pi.ingredient_id!r} should "
+                    f"have been caught by _evaluate_readiness rule 1 "
+                    f"(ingredient_unknown). This indicates a bug in the readiness "
+                    f"gate, not a normal runtime condition."
+                )
             ingredients.append(ingredient)
 
         # Run domain scoring engine (preserved verbatim).

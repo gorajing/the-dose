@@ -43,7 +43,9 @@ def _make_ingredient(
         common_names=["water"],
         chemical_formula="H2O",
         ingredient_class=IngredientClass.humectant,
-        last_researched_at=last_researched_at or datetime.now(UTC),
+        last_researched_at=(
+            last_researched_at if last_researched_at is not None else datetime.now(UTC)
+        ),
         imported_at=datetime.now(UTC),
         coverage_scope=(
             coverage_scope
@@ -146,10 +148,10 @@ class TestBlockingReasons:
 
         assert report.ready is False
         incomplete = [
-            br for br in report.blocking_reasons if "coverage_incomplete" in br.reason
+            br for br in report.blocking_reasons if br.reason == "coverage_incomplete"
         ]
         assert len(incomplete) == 1
-        assert "cir" in incomplete[0].reason
+        assert incomplete[0].missing_scopes == ["cir"]
 
 
 class TestWarningReasons:
