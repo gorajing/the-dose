@@ -1,0 +1,171 @@
+{
+  "$defs": {
+    "BrandInfoModel": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "website": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Website"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "BrandInfoModel",
+      "type": "object"
+    },
+    "ProductFormat": {
+      "description": "Physical form of the product.",
+      "enum": [
+        "cream",
+        "gel",
+        "serum",
+        "spray",
+        "balm",
+        "foam",
+        "toner_pad",
+        "oil",
+        "lotion"
+      ],
+      "title": "ProductFormat",
+      "type": "string"
+    },
+    "ProductInfoModel": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "minLength": 1,
+          "title": "Category",
+          "type": "string"
+        },
+        "format": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProductFormat"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "price": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Price"
+        },
+        "product_name": {
+          "minLength": 1,
+          "title": "Product Name",
+          "type": "string"
+        },
+        "product_type": {
+          "$ref": "#/$defs/ProductType"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size"
+        },
+        "subcategory": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subcategory"
+        },
+        "upc_barcode": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upc Barcode"
+        }
+      },
+      "required": [
+        "product_name",
+        "product_type",
+        "category"
+      ],
+      "title": "ProductInfoModel",
+      "type": "object"
+    },
+    "ProductType": {
+      "description": "Product exposure category (affects dose calculation).",
+      "enum": [
+        "leave_on",
+        "rinse_off",
+        "lip",
+        "eye",
+        "baby",
+        "spray_inhalation"
+      ],
+      "title": "ProductType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "brand": {
+      "$ref": "#/$defs/BrandInfoModel"
+    },
+    "inci_string": {
+      "minLength": 1,
+      "title": "Inci String",
+      "type": "string"
+    },
+    "product": {
+      "$ref": "#/$defs/ProductInfoModel"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "brand",
+    "product",
+    "inci_string"
+  ],
+  "title": "ProductIntakePacketModel",
+  "type": "object"
+}
