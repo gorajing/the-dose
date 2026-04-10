@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from thedose.domain.sources.entities import AuthorityLevel, Source, SourceType
+from thedose.infrastructure.persistence.mappers import ensure_utc
 from thedose.infrastructure.persistence.models.source import SourceModel
 
 
@@ -17,7 +18,7 @@ def to_domain(model: SourceModel) -> Source:
         last_verified_date=model.last_verified_date,
         authority_level=AuthorityLevel(model.authority_level),
         retrieval_method=model.retrieval_method,
-        date_retrieved=model.date_retrieved,
+        date_retrieved=ensure_utc(model.date_retrieved),
     )
 
 

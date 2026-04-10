@@ -21,6 +21,7 @@ from thedose.domain.ingredients.value_objects import (
     ResearchScope,
 )
 from thedose.domain.products.value_objects import ProductType
+from thedose.infrastructure.persistence.mappers import ensure_utc
 from thedose.infrastructure.persistence.models.ingredient import (
     ByproductModel,
     IngredientModel,
@@ -138,8 +139,8 @@ def to_domain(model: IngredientModel) -> Ingredient:
             if model.ingredient_class is not None
             else None
         ),
-        last_researched_at=model.last_researched_at,
-        imported_at=model.imported_at,
+        last_researched_at=ensure_utc(model.last_researched_at),
+        imported_at=ensure_utc(model.imported_at),
         coverage_scope=[ResearchScope(s) for s in (model.coverage_scope or [])],
         regulatory_entries=[
             _regulatory_entry_to_domain(r) for r in model.regulatory_entries

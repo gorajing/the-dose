@@ -119,22 +119,6 @@ def _extract_product_id(stdout: str) -> str:
 class TestEndToEndCli:
     """Real-subprocess tests against an Alembic-migrated temp DB."""
 
-    @pytest.mark.xfail(
-        strict=True,
-        reason=(
-            "Infra bug: SQLite strips tzinfo on DateTime(timezone=True) "
-            "round-trips, so ingredient_mapper.to_domain() returns "
-            "last_researched_at as offset-naive. AssessProductUseCase."
-            "_evaluate_readiness then crashes on "
-            "`datetime.now(UTC) - ingredient.last_researched_at` (rule 4: "
-            "research_stale) because Glycerin's imported last_researched_at "
-            "is naive after read. Fix: normalize datetimes to UTC-aware in "
-            "ingredient_mapper.to_domain() (and any other mappers with "
-            "DateTime(timezone=True) columns). Remove this xfail once the "
-            "mapper is fixed — the test will start passing and strict=True "
-            "turns it back into a regular pass."
-        ),
-    )
     def test_intake_import_readiness_assess_sequence(self, temp_db) -> None:
         """Full pipeline proof: intake -> import -> readiness -> assess.
 

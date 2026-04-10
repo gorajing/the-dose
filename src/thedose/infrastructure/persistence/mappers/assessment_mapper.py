@@ -16,6 +16,7 @@ from thedose.domain.assessments.entities import (
     SafetyAssessment,
     TrustMetadata,
 )
+from thedose.infrastructure.persistence.mappers import ensure_utc
 from thedose.infrastructure.persistence.models.assessment import (
     SafetyAssessmentModel,
 )
@@ -80,7 +81,7 @@ def to_domain(model: SafetyAssessmentModel) -> SafetyAssessment:
     return SafetyAssessment(
         id=model.id,
         product_id=model.product_id,
-        assessment_date=model.assessment_date,
+        assessment_date=ensure_utc(model.assessment_date),
         algorithm_version=model.algorithm_version,
         composite_tier=AssessmentTier(model.composite_tier),
         confidence_level=ConfidenceLevel(model.confidence_level),
