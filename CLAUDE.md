@@ -1,17 +1,18 @@
 # TheDose — Project Conventions
 
 ## Architecture
-Clean architecture with domain isolation. Four layers with strict import rules:
-- `domain/` — Pure Python. ZERO framework imports. No SQLAlchemy, no Pydantic, no httpx.
-- `application/` — Use cases + abstract port interfaces. Imports only from `domain/`.
-- `infrastructure/` — SQLAlchemy ORM, external API clients, Pydantic schemas. Implements ports.
-- `agents/` — Pipeline orchestration. Imports from `application/` only, never `infrastructure/`.
+Clean architecture with domain isolation. Three layers with strict import rules:
+- `domain/` — Pure Python. ZERO framework imports. No SQLAlchemy, no Pydantic, no click.
+- `application/` — Use cases + abstract port interfaces + plain dataclass DTOs. Imports only from `domain/`.
+- `infrastructure/` — SQLAlchemy ORM, Pydantic validation, concrete repositories. Implements ports. Pydantic is allowed ONLY here.
+- `cli/` — click commands, composition root, output formatters. Imports from `application/` and `infrastructure/`.
+
+Research is produced outside the app by Claude Code; the app never makes HTTP calls. See the Research workflow section below.
 
 ## Tech Stack
 - Python 3.14, managed with uv
 - SQLAlchemy 2.0 + Alembic for persistence
-- Pydantic v2 for external data validation (NOT in domain layer)
-- httpx for async HTTP
+- Pydantic v2 for packet validation at the infrastructure boundary (NOT in domain or application layer)
 - pytest for testing
 - click for CLI
 - SQLite (migrating to Postgres later)
@@ -37,4 +38,15 @@ Clean architecture with domain isolation. Four layers with strict import rules:
 ## Integrity
 - Agents propose; Jin approves. Never automate judgment.
 - No data -> flag as "insufficient data", never infer safety.
-- Every data point traces to a Source record.
+- Every data point traces to a Source record (URL-level provenance).
+- **Never accept partial truth at a system boundary.** The readiness gate refuses to score incomplete products; the importer refuses to write incomplete packets. Same rule, two layers. If data is not in a state the app can trust, the app refuses to make a partial claim.
+- **Soft signals affect confidence, hard signals block.** Missing coverage, identity conflicts, and invalid packets are hard — they block the relevant operation. Stale research, sparse evidence, and data quality concerns are soft — they feed the confidence dimension but don't block.
+
+## Research workflow
+- Research is produced by Claude Code (outside the app) as `IngredientResearchPacket` JSON files matching `docs/schemas/ingredient_research_packet.schema.json`.
+- The app validates packets via Pydantic in `infrastructure/validation/`, converts to application-layer DTOs (plain dataclasses), and imports atomically via `ImportIngredientResearchUseCase`.
+- Importing is REPLACE semantics: a new packet overwrites the prior research payload for that ingredient. Ingredient id and product linkages are preserved; research sub-entities and sources are rewritten.
+- Old sources from prior imports are kept as historical audit records (orphan-but-keep). True import history is a Phase 2 concern.
+- Pydantic is NOT allowed in the application or domain layer. Validation lives at the infrastructure boundary only.
+- Transactions are owned by `session_scope()` at the CLI boundary. Repositories must NOT call `session.commit()` internally.
+- CLI commands: `intake-product <file>`, `import-research <file>`, `readiness <product-id>`, `assess <product-id>`. Exit codes: 0 success, 1 validation error, 2 readiness blocked, 3 identity conflict.
