@@ -1,7 +1,9 @@
 """Tests for AssessProductUseCase.
 
-Written TDD-first: these tests define the expected behaviour
-before the implementation exists.
+Focused on orchestration and execute()-enforcement. The readiness
+rule matrix is the single responsibility of
+``tests/unit/application/test_readiness_policy.py`` -- those tests
+are NOT duplicated here.
 """
 
 from __future__ import annotations
@@ -171,7 +173,7 @@ def _build_mock_repos():
 # AssessProductUseCase Tests
 # =========================================================================== #
 class TestAssessProductExecute:
-    """Tests for AssessProductUseCase.execute()."""
+    """Tests for AssessProductUseCase.execute() -- orchestration + enforcement."""
 
     def test_successful_assessment_saves_and_returns_draft(self) -> None:
         """A successful assessment is saved to the repo and returned with status=DRAFT."""
@@ -211,6 +213,7 @@ class TestAssessProductExecute:
                     source_id="src-thresh",
                 ),
             ],
+            last_researched_at=datetime.now(UTC),
         )
 
         product = _make_product(
@@ -292,6 +295,7 @@ class TestAssessProductExecute:
                     source_id="src-thresh",
                 ),
             ],
+            last_researched_at=datetime.now(UTC),
         )
 
         product = _make_product(
@@ -324,28 +328,28 @@ class TestAssessProductExecute:
         # src-cosing (regulatory) + src-cir (peer_reviewed) = 2 authoritative
         assert result.trust_metadata.authoritative_source_count == 2
 
+    def test_execute_raises_not_ready_error_when_blocking(self) -> None:
+        """execute() must refuse to assess if readiness is blocked.
 
-class TestAssessProductCheckReadiness:
-    """Tests for AssessProductUseCase.check_readiness()."""
-
-    def test_blocking_reasons_for_stubs(self) -> None:
-        """Stub ingredients produce blocking_reasons and ready=False."""
-        from thedose.application.assess_product import AssessProductUseCase
+        Closes the "CLI bypasses the gate" integrity hole -- any path
+        to scoring must pass through readiness enforcement.
+        """
+        from thedose.application.assess_product import (
+            AssessProductUseCase,
+            NotReadyError,
+        )
 
         product_repo, ingredient_repo, assessment_repo, source_repo = _build_mock_repos()
 
         stub_ingredient = _make_ingredient(
             id="ing-stub",
-            inci_name=INCIName("CETEARYL ALCOHOL"),
             coverage_scope=[],
             last_researched_at=None,
             imported_at=None,
         )
 
         product = _make_product(
-            ingredients=[
-                _product_ingredient(ingredient_id="ing-stub"),
-            ],
+            ingredients=[_product_ingredient(ingredient_id="ing-stub")],
         )
 
         product_repo.get_by_id.return_value = product
@@ -358,129 +362,21 @@ class TestAssessProductCheckReadiness:
             source_repo=source_repo,
         )
 
-        report = uc.check_readiness("prod-001")
+        with pytest.raises(NotReadyError) as excinfo:
+            uc.execute("prod-001")
 
-        assert report.ready is False
-        assert len(report.blocking_reasons) >= 1
-        assert any("CETEARYL ALCOHOL" in br.ingredient_name for br in report.blocking_reasons)
+        assert excinfo.value.product_id == "prod-001"
+        assert len(excinfo.value.report.blocking_reasons) >= 1
+        # Scoring engine must not have been called.
+        assessment_repo.save.assert_not_called()
 
-    def test_blocking_reasons_for_missing_ingredient(self) -> None:
-        """Ingredient not found in repo produces a blocking reason."""
-        from thedose.application.assess_product import AssessProductUseCase
 
-        product_repo, ingredient_repo, assessment_repo, source_repo = _build_mock_repos()
+class TestAssessProductCheckReadiness:
+    """Tests for AssessProductUseCase.check_readiness() orchestration.
 
-        product = _make_product(
-            ingredients=[
-                _product_ingredient(ingredient_id="ing-missing"),
-            ],
-        )
-
-        product_repo.get_by_id.return_value = product
-        ingredient_repo.get_by_id.return_value = None
-
-        uc = AssessProductUseCase(
-            product_repo=product_repo,
-            ingredient_repo=ingredient_repo,
-            assessment_repo=assessment_repo,
-            source_repo=source_repo,
-        )
-
-        report = uc.check_readiness("prod-001")
-
-        assert report.ready is False
-        assert len(report.blocking_reasons) >= 1
-        assert any("lookup_not_attempted" in br.reason for br in report.blocking_reasons)
-
-    def test_ready_with_complete_ingredients(self) -> None:
-        """Fully researched ingredients -> ready=True."""
-        from thedose.application.assess_product import AssessProductUseCase
-
-        product_repo, ingredient_repo, assessment_repo, source_repo = _build_mock_repos()
-
-        ingredient = _make_ingredient(
-            id="ing-001",
-            regulatory_entries=[
-                RegulatoryEntry(
-                    ingredient_id="ing-001",
-                    jurisdiction=Jurisdiction.cosing,
-                    status=RegulatoryStatus.approved,
-                    max_concentration=None,
-                    conditions=None,
-                    assessment_date=date(2023, 6, 1),
-                    source_id="src-cosing",
-                ),
-            ],
-            safety_thresholds=[
-                SafetyThreshold(
-                    ingredient_id="ing-001",
-                    product_type=ProductType.leave_on,
-                    safe_concentration=10.0,
-                    threshold_source="CIR",
-                    threshold_date=None,
-                    source_id="src-thresh",
-                ),
-            ],
-        )
-
-        product = _make_product(
-            ingredients=[_product_ingredient(ingredient_id="ing-001")],
-        )
-
-        product_repo.get_by_id.return_value = product
-        ingredient_repo.get_by_id.return_value = ingredient
-
-        uc = AssessProductUseCase(
-            product_repo=product_repo,
-            ingredient_repo=ingredient_repo,
-            assessment_repo=assessment_repo,
-            source_repo=source_repo,
-        )
-
-        report = uc.check_readiness("prod-001")
-
-        assert report.ready is True
-        assert len(report.blocking_reasons) == 0
-
-    def test_warning_no_regulatory_data(self) -> None:
-        """Ingredient with no regulatory entries produces a warning."""
-        from thedose.application.assess_product import AssessProductUseCase
-
-        product_repo, ingredient_repo, assessment_repo, source_repo = _build_mock_repos()
-
-        ingredient = _make_ingredient(
-            id="ing-001",
-            regulatory_entries=[],  # No regulatory data
-            safety_thresholds=[
-                SafetyThreshold(
-                    ingredient_id="ing-001",
-                    product_type=ProductType.leave_on,
-                    safe_concentration=10.0,
-                    threshold_source="CIR",
-                    threshold_date=None,
-                    source_id="src-thresh",
-                ),
-            ],
-        )
-
-        product = _make_product(
-            ingredients=[_product_ingredient(ingredient_id="ing-001")],
-        )
-
-        product_repo.get_by_id.return_value = product
-        ingredient_repo.get_by_id.return_value = ingredient
-
-        uc = AssessProductUseCase(
-            product_repo=product_repo,
-            ingredient_repo=ingredient_repo,
-            assessment_repo=assessment_repo,
-            source_repo=source_repo,
-        )
-
-        report = uc.check_readiness("prod-001")
-
-        assert report.ready is True
-        assert any("no_regulatory_data" in w.reason for w in report.warning_reasons)
+    The rule matrix itself lives in test_readiness_policy.py -- these
+    tests cover only the plumbing / error surface of check_readiness().
+    """
 
     def test_check_readiness_raises_for_missing_product(self) -> None:
         """Raises ValueError when product not found."""
@@ -498,38 +394,3 @@ class TestAssessProductCheckReadiness:
 
         with pytest.raises(ValueError, match="not found"):
             uc.check_readiness("prod-missing")
-
-    def test_estimated_outcome_likely_insufficient_when_many_warnings(self) -> None:
-        """When >30% of ingredients have warnings, estimated_outcome says likely INSUFFICIENT_DATA."""
-        from thedose.application.assess_product import AssessProductUseCase
-
-        product_repo, ingredient_repo, assessment_repo, source_repo = _build_mock_repos()
-
-        # Create an ingredient with no regulatory data (will warn)
-        ingredient = _make_ingredient(
-            id="ing-001",
-            regulatory_entries=[],
-            safety_thresholds=[],
-            evidence_quality=EvidenceQuality.none,
-        )
-
-        product = _make_product(
-            ingredients=[_product_ingredient(ingredient_id="ing-001")],
-        )
-
-        product_repo.get_by_id.return_value = product
-        ingredient_repo.get_by_id.return_value = ingredient
-
-        uc = AssessProductUseCase(
-            product_repo=product_repo,
-            ingredient_repo=ingredient_repo,
-            assessment_repo=assessment_repo,
-            source_repo=source_repo,
-        )
-
-        report = uc.check_readiness("prod-001")
-
-        # 1/1 = 100% > 30%, so estimated outcome should indicate insufficient data
-        assert report.ready is True
-        assert report.estimated_outcome is not None
-        assert "INSUFFICIENT_DATA" in report.estimated_outcome

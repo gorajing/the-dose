@@ -6,6 +6,7 @@ Coordinates domain scoring through port interfaces.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import UTC, datetime, timedelta
 
 from thedose.application.ports.repositories import (
     AssessmentRepository,
@@ -13,8 +14,13 @@ from thedose.application.ports.repositories import (
     ProductRepository,
     SourceRepository,
 )
+from thedose.application.readiness import (
+    DEFAULT_REQUIRED_SCOPE,
+    STALE_THRESHOLD,
+)
 from thedose.domain.assessments.entities import SafetyAssessment
-from thedose.domain.ingredients.entities import EvidenceQuality, Ingredient
+from thedose.domain.ingredients.entities import Ingredient
+from thedose.domain.ingredients.value_objects import ResearchScope
 from thedose.domain.products.entities import Product
 from thedose.domain.scoring.engine import assess_product
 from thedose.domain.sources.entities import AuthorityLevel
@@ -45,11 +51,31 @@ class WarningReason:
 class ReadinessReport:
     """Report on whether a product is ready for safety assessment."""
 
+    product_id: str
     ready: bool
     blocking_reasons: list[BlockingReason] = field(default_factory=list)
     warning_reasons: list[WarningReason] = field(default_factory=list)
     estimated_outcome: str | None = None
     message: str = ""
+
+
+# --------------------------------------------------------------------------- #
+# NotReadyError
+# --------------------------------------------------------------------------- #
+class NotReadyError(Exception):
+    """Raised by AssessProductUseCase.execute when blocking readiness issues exist.
+
+    Carries the full ReadinessReport so callers (CLI) can display
+    blocking reasons without issuing a second query.
+    """
+
+    def __init__(self, product_id: str, report: ReadinessReport) -> None:
+        self.product_id = product_id
+        self.report = report
+        super().__init__(
+            f"Product {product_id} is not ready for assessment: "
+            f"{len(report.blocking_reasons)} blocking issues"
+        )
 
 
 # --------------------------------------------------------------------------- #
@@ -73,104 +99,148 @@ class AssessProductUseCase:
     # ------------------------------------------------------------------ #
     # check_readiness
     # ------------------------------------------------------------------ #
-    def check_readiness(self, product_id: str) -> ReadinessReport:
+    def check_readiness(
+        self,
+        product_id: str,
+        required_scope: frozenset[ResearchScope] | None = None,
+        stale_threshold: timedelta | None = None,
+    ) -> ReadinessReport:
         """Check whether a product is ready for safety assessment.
 
         Returns a ReadinessReport with blocking/warning reasons and an
-        estimated outcome.
+        estimated outcome. ``required_scope`` and ``stale_threshold``
+        override the module-level defaults for testability.
         """
         product = self._product_repo.get_by_id(product_id)
         if product is None:
             raise ValueError(f"Product '{product_id}' not found")
 
-        blocking_reasons: list[BlockingReason] = []
-        warning_reasons: list[WarningReason] = []
-        ingredients_with_warnings: int = 0
-        total_ingredients: int = len(product.ingredients)
+        ingredients_by_id: dict[str, Ingredient | None] = {
+            pi.ingredient_id: self._ingredient_repo.get_by_id(pi.ingredient_id)
+            for pi in product.ingredients
+        }
+
+        return self._evaluate_readiness(
+            product=product,
+            ingredients_by_id=ingredients_by_id,
+            required_scope=required_scope or DEFAULT_REQUIRED_SCOPE,
+            stale_threshold=stale_threshold or STALE_THRESHOLD,
+        )
+
+    # ------------------------------------------------------------------ #
+    # _evaluate_readiness -- single source of truth for the policy matrix
+    # ------------------------------------------------------------------ #
+    def _evaluate_readiness(
+        self,
+        product: Product,
+        ingredients_by_id: dict[str, Ingredient | None],
+        required_scope: frozenset[ResearchScope],
+        stale_threshold: timedelta,
+    ) -> ReadinessReport:
+        """Run the 5-step readiness rule set against loaded data.
+
+        Called by both ``check_readiness`` (for status display) and
+        ``execute`` (for enforcement gate). Accepts already-loaded
+        ingredients to avoid double-querying the repo.
+
+        Rule set:
+            1. ingredient_unknown (blocking)
+            2. no_research_imported (blocking, coverage_scope empty)
+            3. coverage_incomplete (blocking, missing required scopes)
+            4. research_stale (warning, older than stale_threshold)
+            5. no_regulatory_data (defensive warning)
+        """
+        now = datetime.now(UTC)
+        blocking: list[BlockingReason] = []
+        warnings: list[WarningReason] = []
 
         for pi in product.ingredients:
-            ingredient = self._ingredient_repo.get_by_id(pi.ingredient_id)
+            ingredient = ingredients_by_id.get(pi.ingredient_id)
 
-            # --- Blocking: ingredient not found ---
+            # --- Rule 1: ingredient_unknown ---
             if ingredient is None:
-                blocking_reasons.append(
+                blocking.append(
                     BlockingReason(
                         ingredient_id=pi.ingredient_id,
-                        ingredient_name=pi.ingredient_id,
-                        reason="lookup_not_attempted",
+                        ingredient_name="<unknown>",
+                        reason="ingredient_unknown",
                     )
                 )
                 continue
 
-            # --- Blocking: ingredient is a stub ---
-            if ingredient.is_stub:
-                blocking_reasons.append(
+            # --- Rule 2: no_research_imported ---
+            if not ingredient.coverage_scope:
+                blocking.append(
                     BlockingReason(
                         ingredient_id=ingredient.id,
                         ingredient_name=str(ingredient.inci_name),
-                        reason="lookup_not_completed",
+                        reason="no_research_imported",
                     )
                 )
                 continue
 
-            # --- Warnings for existing, non-stub ingredients ---
-            has_warning = False
+            # --- Rule 3: coverage_incomplete ---
+            covered = set(ingredient.coverage_scope)
+            missing = required_scope - covered
+            if missing:
+                missing_names = sorted(s.value for s in missing)
+                blocking.append(
+                    BlockingReason(
+                        ingredient_id=ingredient.id,
+                        ingredient_name=str(ingredient.inci_name),
+                        reason=f"coverage_incomplete: missing {missing_names}",
+                    )
+                )
+                continue
 
+            # --- Rule 4: research_stale (warning) ---
+            if (
+                ingredient.last_researched_at is not None
+                and now - ingredient.last_researched_at > stale_threshold
+            ):
+                warnings.append(
+                    WarningReason(
+                        ingredient_id=ingredient.id,
+                        ingredient_name=str(ingredient.inci_name),
+                        reason="research_stale",
+                    )
+                )
+
+            # --- Rule 5: no_regulatory_data (defensive warning) ---
             if not ingredient.regulatory_entries:
-                warning_reasons.append(
+                warnings.append(
                     WarningReason(
                         ingredient_id=ingredient.id,
                         ingredient_name=str(ingredient.inci_name),
                         reason="no_regulatory_data",
                     )
                 )
-                has_warning = True
 
-            if ingredient.get_threshold_for(product.product_type) is None:
-                warning_reasons.append(
-                    WarningReason(
-                        ingredient_id=ingredient.id,
-                        ingredient_name=str(ingredient.inci_name),
-                        reason="no_threshold",
-                    )
-                )
-                has_warning = True
+        ready = len(blocking) == 0
 
-            if ingredient.evidence_quality in (EvidenceQuality.none, EvidenceQuality.limited):
-                warning_reasons.append(
-                    WarningReason(
-                        ingredient_id=ingredient.id,
-                        ingredient_name=str(ingredient.inci_name),
-                        reason="limited_evidence",
-                    )
-                )
-                has_warning = True
-
-            if has_warning:
-                ingredients_with_warnings += 1
-
-        ready = len(blocking_reasons) == 0
-
-        # Estimate outcome
+        # Estimated outcome: a human-readable hint, not rule-matrix-critical.
+        # When many ingredients have warnings, hint at likely INSUFFICIENT_DATA.
         estimated_outcome: str | None = None
+        total_ingredients = len(product.ingredients)
         if ready and total_ingredients > 0:
-            warning_ratio = ingredients_with_warnings / total_ingredients
+            warning_ingredient_ids = {w.ingredient_id for w in warnings}
+            warning_ratio = len(warning_ingredient_ids) / total_ingredients
             if warning_ratio > 0.3:
                 estimated_outcome = "likely INSUFFICIENT_DATA"
 
-        # Build human-readable message
         message = _build_readiness_message(
             ready=ready,
-            blocking_reasons=blocking_reasons,
-            warning_reasons=warning_reasons,
+            blocking_reasons=blocking,
+            warning_reasons=warnings,
             estimated_outcome=estimated_outcome,
             total_ingredients=total_ingredients,
         )
 
         return ReadinessReport(
+            product_id=product.id,
             ready=ready,
-            blocking_reasons=blocking_reasons,
-            warning_reasons=warning_reasons,
+            blocking_reasons=blocking,
+            warning_reasons=warnings,
             estimated_outcome=estimated_outcome,
             message=message,
         )
@@ -182,28 +252,46 @@ class AssessProductUseCase:
         """Run full safety assessment on a product.
 
         1. Loads the product and all its ingredients.
-        2. Delegates scoring to the domain engine.
-        3. Resolves authoritative_source_count from source_repo.
-        4. Saves and returns the assessment.
+        2. Enforces the readiness gate -- raises NotReadyError if blocked.
+        3. Delegates scoring to the domain engine.
+        4. Resolves authoritative_source_count from source_repo.
+        5. Saves and returns the assessment.
         """
         product = self._product_repo.get_by_id(product_id)
         if product is None:
             raise ValueError(f"Product '{product_id}' not found")
 
-        # Load all ingredients
+        # Load all ingredients once, into a dict keyed by id. This dict
+        # is reused by both the readiness gate and the scoring call.
+        ingredients_by_id: dict[str, Ingredient | None] = {
+            pi.ingredient_id: self._ingredient_repo.get_by_id(pi.ingredient_id)
+            for pi in product.ingredients
+        }
+
+        # --- Enforcement: refuse to assess if blocking readiness issues exist.
+        # This closes the "CLI bypasses the readiness gate" integrity hole.
+        readiness_report = self._evaluate_readiness(
+            product=product,
+            ingredients_by_id=ingredients_by_id,
+            required_scope=DEFAULT_REQUIRED_SCOPE,
+            stale_threshold=STALE_THRESHOLD,
+        )
+        if not readiness_report.ready:
+            raise NotReadyError(product_id, readiness_report)
+
+        # At this point, every ingredient in the product is known to be
+        # present in the repo (rule 1 passed) -- so the dict values are
+        # non-None. Extract into the list form the scoring engine expects.
         ingredients: list[Ingredient] = []
         for pi in product.ingredients:
-            ingredient = self._ingredient_repo.get_by_id(pi.ingredient_id)
-            if ingredient is None:
-                raise ValueError(
-                    f"Ingredient '{pi.ingredient_id}' not found in repository"
-                )
+            ingredient = ingredients_by_id[pi.ingredient_id]
+            assert ingredient is not None  # enforced by rule 1
             ingredients.append(ingredient)
 
-        # Run domain scoring engine
+        # Run domain scoring engine (preserved verbatim).
         assessment = assess_product(product=product, ingredients=ingredients)
 
-        # Resolve authoritative_source_count
+        # Resolve authoritative_source_count (preserved verbatim).
         authoritative_count = 0
         for source_id in assessment.source_ids:
             source = self._source_repo.get_by_id(source_id)
@@ -214,7 +302,7 @@ class AssessProductUseCase:
                 authoritative_count += 1
         assessment.trust_metadata.authoritative_source_count = authoritative_count
 
-        # Persist
+        # Persist (preserved verbatim).
         self._assessment_repo.save(assessment)
 
         return assessment
