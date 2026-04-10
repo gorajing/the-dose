@@ -82,7 +82,7 @@ class ResearchMetadataModel(BaseModel):
 class SourceModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    id: str  # packet-local ID
+    id: str = Field(min_length=1)  # packet-local ID, must be non-empty
     source_type: SourceType
     title: str
     url: str
@@ -100,7 +100,7 @@ class RegulatoryEntryModel(BaseModel):
     max_concentration: float | None = None
     conditions: str | None = None
     assessment_date: date | None = None
-    source_id: str
+    source_id: str = Field(min_length=1)
 
 
 class SafetyThresholdModel(BaseModel):
@@ -110,7 +110,7 @@ class SafetyThresholdModel(BaseModel):
     safe_concentration: float
     threshold_source: str
     threshold_date: date | None = None
-    source_id: str
+    source_id: str = Field(min_length=1)
 
 
 class ByproductModel(BaseModel):
@@ -122,7 +122,7 @@ class ByproductModel(BaseModel):
     typical_contamination_level: str | None = None
     safety_threshold: float | None = None
     detectable_on_label: bool
-    source_id: str
+    source_id: str = Field(min_length=1)
 
 
 class EvidenceModel(BaseModel):
@@ -185,14 +185,15 @@ class IngredientResearchPacketModel(BaseModel):
     @model_validator(mode="after")
     def _validate_pubmed_requires_evidence(self) -> "IngredientResearchPacketModel":
         if ResearchScope.pubmed in self.coverage_scope:
-            has_evidence = (
-                bool(self.evidence.pubmed_pmids)
-                or self.evidence.evidence_summary is not None
+            has_pmids = bool(self.evidence.pubmed_pmids)
+            has_summary = bool(
+                self.evidence.evidence_summary
+                and self.evidence.evidence_summary.strip()
             )
-            if not has_evidence:
+            if not (has_pmids or has_summary):
                 raise ValueError(
                     "pubmed in coverage_scope requires evidence "
-                    "(non-empty pubmed_pmids or non-null evidence_summary)"
+                    "(non-empty pubmed_pmids or non-empty evidence_summary)"
                 )
         return self
 

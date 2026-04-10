@@ -106,6 +106,50 @@ class TestValidPacket:
         assert len(dto.sources) == 2
         assert len(dto.regulatory_entries) == 2
 
+    def test_to_dto_preserves_enum_coercion_and_nullables(self) -> None:
+        """Verify that .to_dto() correctly produces all expected shapes:
+        - String values coerced to domain enum instances
+        - Nullable fields preserve None
+        - Nested sub-DTOs are constructed
+        - Lists are copied (not aliased) so DTO mutation doesn't affect model
+        """
+        from datetime import date
+
+        from thedose.domain.ingredients.entities import EvidenceQuality
+        from thedose.domain.ingredients.value_objects import (
+            IngredientClass,
+            ResearchScope,
+        )
+        from thedose.domain.sources.entities import AuthorityLevel, SourceType
+
+        model = IngredientResearchPacketModel.model_validate(_valid_packet_dict())
+        dto = model.to_dto()
+
+        # Enum instances, not raw strings
+        assert dto.ingredient.ingredient_class is IngredientClass.humectant
+        assert dto.coverage_scope == [
+            ResearchScope.cosing,
+            ResearchScope.cir,
+            ResearchScope.pubmed,
+        ]
+        assert dto.evidence.evidence_quality is EvidenceQuality.extensive
+        assert dto.sources[0].source_type is SourceType.cosing_entry
+        assert dto.sources[0].authority_level is AuthorityLevel.regulatory
+
+        # Date handling (nullable -> date object)
+        assert dto.sources[0].publication_date == date(2024, 1, 15)
+
+        # Nested sub-DTO construction
+        assert (
+            dto.research_metadata.claude_run.prompt_version
+            == "research-ingredient/1.0"
+        )
+        assert dto.research_metadata.claude_run.session_id is None
+
+        # List isolation: mutating the DTO list must not touch the model
+        dto.coverage_scope.append(ResearchScope.fda)
+        assert len(model.coverage_scope) == 3  # model unchanged
+
 
 class TestSchemaVersion:
     def test_rejects_v0_9(self) -> None:
@@ -166,6 +210,20 @@ class TestSourceIds:
         with pytest.raises(ValidationError, match="source_id.*ghost"):
             IngredientResearchPacketModel.model_validate(raw)
 
+    def test_rejects_empty_source_id(self) -> None:
+        raw = _valid_packet_dict()
+        raw["sources"][0]["id"] = ""
+
+        with pytest.raises(ValidationError):
+            IngredientResearchPacketModel.model_validate(raw)
+
+    def test_rejects_empty_source_id_reference(self) -> None:
+        raw = _valid_packet_dict()
+        raw["regulatory_entries"][0]["source_id"] = ""
+
+        with pytest.raises(ValidationError):
+            IngredientResearchPacketModel.model_validate(raw)
+
 
 class TestPubmedEvidenceRequirement:
     def test_pubmed_in_scope_requires_evidence(self) -> None:
@@ -185,6 +243,24 @@ class TestPubmedEvidenceRequirement:
 
         # Should not raise
         IngredientResearchPacketModel.model_validate(raw)
+
+    def test_empty_string_summary_is_not_evidence(self) -> None:
+        raw = _valid_packet_dict()
+        raw["coverage_scope"] = ["cosing", "cir", "pubmed"]
+        raw["evidence"]["pubmed_pmids"] = []
+        raw["evidence"]["evidence_summary"] = ""
+
+        with pytest.raises(ValidationError, match="pubmed.*evidence"):
+            IngredientResearchPacketModel.model_validate(raw)
+
+    def test_whitespace_only_summary_is_not_evidence(self) -> None:
+        raw = _valid_packet_dict()
+        raw["coverage_scope"] = ["cosing", "cir", "pubmed"]
+        raw["evidence"]["pubmed_pmids"] = []
+        raw["evidence"]["evidence_summary"] = "   "
+
+        with pytest.raises(ValidationError, match="pubmed.*evidence"):
+            IngredientResearchPacketModel.model_validate(raw)
 
 
 class TestJurisdictionRegulatoryEntry:
@@ -216,6 +292,43 @@ class TestJurisdictionRegulatoryEntry:
         raw["regulatory_entries"][1]["status"] = "not_assessed"
 
         IngredientResearchPacketModel.model_validate(raw)
+
+    @pytest.mark.parametrize(
+        ("scope_value", "jurisdiction_value"),
+        [
+            ("sccs", "sccs"),
+            ("fda", "fda"),
+            ("prop65", "prop65"),
+        ],
+    )
+    def test_other_jurisdictions_require_matching_regulatory_entry(
+        self, scope_value: str, jurisdiction_value: str
+    ) -> None:
+        """Extended rule 6+7: any jurisdictional scope must have a matching
+        regulatory_entry. The rule applies to sccs, fda, and prop65 in
+        addition to the cosing/cir cases covered above."""
+        raw = _valid_packet_dict()
+        # Add the scope to coverage_scope and a matching source
+        raw["coverage_scope"] = ["cosing", "cir", scope_value]
+        raw["sources"].append(
+            {
+                "id": "src-extra",
+                "source_type": "cosing_entry",  # type doesn't matter here
+                "title": f"{scope_value} test source",
+                "url": "https://example.com",
+                "publication_date": None,
+                "retrieved_at": "2026-04-08T14:32:00Z",
+                "authority_level": "regulatory",
+                "retrieval_method": "web_search",
+            }
+        )
+        # Do NOT add a matching regulatory_entry -- that's what we're testing
+
+        with pytest.raises(
+            ValidationError,
+            match=f"{scope_value}.*regulatory_entry",
+        ):
+            IngredientResearchPacketModel.model_validate(raw)
 
 
 class TestCasValidation:
