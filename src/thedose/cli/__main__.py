@@ -1,29 +1,208 @@
 """TheDose CLI entry point.
 
-This module is referenced by the ``thedose`` console script in
-``pyproject.toml``. It currently exposes an empty click group -- Task 16
-of the Phase 1 implementation plan will fill in the actual subcommands
-(``ingest``, ``assess``, ``readiness``, ``approve``, ``status``).
+Four user-facing commands:
+- intake-product <file>: create a product record from a packet
+- import-research <file>: import an ingredient research packet
+- readiness <product-id>: check whether a product is ready for assessment
+- assess <product-id>: run a safety assessment (refuses if not ready)
 
-This stub exists so that:
-
-1. The console script declared in ``pyproject.toml`` resolves to a real
-   importable module, instead of crashing at runtime with
-   ``ModuleNotFoundError``.
-2. A smoke test can lock down "the CLI imports and ``--help`` works",
-   catching any future regression where someone deletes or breaks the
-   module before Task 16 lands.
+The composition root wires repos and use cases against a session
+opened via session_scope(), which is the single transaction boundary.
 """
 
 from __future__ import annotations
 
+import json
+import sys
+from pathlib import Path
+
 import click
+from pydantic import ValidationError
+
+from thedose.application.assess_product import (
+    AssessProductUseCase,
+    NotReadyError,
+)
+from thedose.application.import_ingredient_research import (
+    IdentityConflictError,
+    ImportIngredientResearchUseCase,
+)
+from thedose.application.intake_product import IntakeProductUseCase
+from thedose.cli.output import (
+    format_assessment_summary,
+    format_import_report,
+    format_readiness_report,
+    format_validation_errors,
+)
+from thedose.infrastructure.persistence.database import session_scope
+from thedose.infrastructure.persistence.repositories.assessment_repo import (
+    SQLAlchemyAssessmentRepository,
+)
+from thedose.infrastructure.persistence.repositories.brand_repo import (
+    SQLAlchemyBrandRepository,
+)
+from thedose.infrastructure.persistence.repositories.ingredient_repo import (
+    SQLAlchemyIngredientRepository,
+)
+from thedose.infrastructure.persistence.repositories.product_repo import (
+    SQLAlchemyProductRepository,
+)
+from thedose.infrastructure.persistence.repositories.source_repo import (
+    SQLAlchemySourceRepository,
+)
+from thedose.infrastructure.validation.ingredient_research_packet import (
+    IngredientResearchPacketModel,
+)
+from thedose.infrastructure.validation.product_intake_packet import (
+    ProductIntakePacketModel,
+)
 
 
 @click.group()
 @click.version_option(package_name="thedose")
 def cli() -> None:
     """TheDose -- dose-contextualized consumer product safety CLI."""
+
+
+# --------------------------------------------------------------------------- #
+# intake-product
+# --------------------------------------------------------------------------- #
+@cli.command("intake-product")
+@click.argument(
+    "file",
+    type=click.Path(exists=True, path_type=Path, dir_okay=False),
+)
+def intake_product(file: Path) -> None:
+    """Intake a product from a JSON packet file.
+
+    Validates the packet, wires the IntakeProductUseCase, and creates
+    a product record. Prints the resulting product id on success.
+    """
+    try:
+        raw = json.loads(file.read_text())
+        packet = ProductIntakePacketModel.model_validate(raw)
+    except json.JSONDecodeError as exc:
+        click.echo(f"[X] Cannot parse JSON: {exc}", err=True)
+        sys.exit(1)
+    except ValidationError as exc:
+        click.echo(format_validation_errors(exc), err=True)
+        sys.exit(1)
+
+    kwargs = packet.to_dto()
+
+    with session_scope() as session:
+        use_case = IntakeProductUseCase(
+            product_repo=SQLAlchemyProductRepository(session),
+            ingredient_repo=SQLAlchemyIngredientRepository(session),
+            brand_repo=SQLAlchemyBrandRepository(session),
+        )
+        try:
+            report = use_case.execute(**kwargs)
+        except ValueError as exc:
+            click.echo(f"[X] {exc}", err=True)
+            sys.exit(1)
+
+    product = report.product
+    click.echo(
+        f"[OK] Product intake complete: {product.id} ({product.product_name})"
+    )
+    if report.stubs_needing_lookup:
+        click.echo(
+            f"  {len(report.stubs_needing_lookup)} ingredient(s) need research:"
+        )
+        for name in report.stubs_needing_lookup:
+            click.echo(f"    - {name}")
+
+
+# --------------------------------------------------------------------------- #
+# import-research
+# --------------------------------------------------------------------------- #
+@cli.command("import-research")
+@click.argument(
+    "file",
+    type=click.Path(exists=True, path_type=Path, dir_okay=False),
+)
+def import_research(file: Path) -> None:
+    """Import an ingredient research packet produced by Claude Code."""
+    try:
+        raw = json.loads(file.read_text())
+        packet = IngredientResearchPacketModel.model_validate(raw)
+    except json.JSONDecodeError as exc:
+        click.echo(f"[X] Cannot parse JSON: {exc}", err=True)
+        sys.exit(1)
+    except ValidationError as exc:
+        click.echo(format_validation_errors(exc), err=True)
+        sys.exit(1)
+
+    dto = packet.to_dto()
+
+    with session_scope() as session:
+        use_case = ImportIngredientResearchUseCase(
+            ingredient_repo=SQLAlchemyIngredientRepository(session),
+            source_repo=SQLAlchemySourceRepository(session),
+        )
+        try:
+            report = use_case.execute(dto)
+        except IdentityConflictError as exc:
+            click.echo(f"[X] Identity conflict: {exc}", err=True)
+            sys.exit(3)
+
+    click.echo(format_import_report(report))
+
+
+# --------------------------------------------------------------------------- #
+# readiness
+# --------------------------------------------------------------------------- #
+@cli.command()
+@click.argument("product_id")
+def readiness(product_id: str) -> None:
+    """Check whether a product is ready for assessment."""
+    with session_scope() as session:
+        use_case = AssessProductUseCase(
+            product_repo=SQLAlchemyProductRepository(session),
+            ingredient_repo=SQLAlchemyIngredientRepository(session),
+            assessment_repo=SQLAlchemyAssessmentRepository(session),
+            source_repo=SQLAlchemySourceRepository(session),
+        )
+        try:
+            report = use_case.check_readiness(product_id)
+        except ValueError as exc:
+            click.echo(f"[X] {exc}", err=True)
+            sys.exit(1)
+
+    click.echo(format_readiness_report(report))
+    sys.exit(0 if report.ready else 2)
+
+
+# --------------------------------------------------------------------------- #
+# assess
+# --------------------------------------------------------------------------- #
+@cli.command()
+@click.argument("product_id")
+def assess(product_id: str) -> None:
+    """Run a safety assessment for a product. Refuses if readiness is blocked."""
+    with session_scope() as session:
+        use_case = AssessProductUseCase(
+            product_repo=SQLAlchemyProductRepository(session),
+            ingredient_repo=SQLAlchemyIngredientRepository(session),
+            assessment_repo=SQLAlchemyAssessmentRepository(session),
+            source_repo=SQLAlchemySourceRepository(session),
+        )
+        try:
+            assessment = use_case.execute(product_id)
+        except NotReadyError as exc:
+            click.echo(format_readiness_report(exc.report), err=True)
+            click.echo(
+                f"\n[X] Refusing to assess: "
+                f"{len(exc.report.blocking_reasons)} blocking issues",
+                err=True,
+            )
+            sys.exit(2)
+        except ValueError as exc:
+            click.echo(f"[X] {exc}", err=True)
+            sys.exit(1)
+
+    click.echo(format_assessment_summary(assessment))
 
 
 if __name__ == "__main__":
