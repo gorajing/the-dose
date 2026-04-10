@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "ingredient": {
+    "inci_name": "DANGLING",
+    "cas_number": "56-81-5",
+    "common_names": [],
+    "chemical_formula": null,
+    "ingredient_class": null
+  },
+  "coverage_scope": ["cosing"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-09T14:32:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-1",
+      "source_type": "cosing_entry",
+      "title": "x",
+      "url": "https://example.com",
+      "publication_date": null,
+      "retrieved_at": "2026-04-09T14:32:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_search"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cosing",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-ghost"
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": null,
+    "evidence_quality": "none",
+    "known_concerns": [],
+    "known_benefits": []
+  }
+}

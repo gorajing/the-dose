@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "ingredient": {
+    "inci_name": "NIACINAMIDE",
+    "cas_number": "98-92-0",
+    "common_names": ["Nicotinamide", "Vitamin B3"],
+    "chemical_formula": "C6H6N2O",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cosing"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-09T14:32:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-1",
+      "source_type": "cosing_entry",
+      "title": "CosIng entry: NIACINAMIDE",
+      "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/example-niacinamide",
+      "publication_date": "2024-01-15",
+      "retrieved_at": "2026-04-09T14:32:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_search"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cosing",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-1"
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": null,
+    "evidence_quality": "none",
+    "known_concerns": [],
+    "known_benefits": []
+  }
+}
