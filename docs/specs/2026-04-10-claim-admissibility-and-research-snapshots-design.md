@@ -654,15 +654,25 @@ Tranche 1:
 4. **Importer rewrite** to snapshot-first + admissibility + atomic promotion via the shared promote routine. Includes the `packet_hash` short-circuit (§8 step 3), the updated `ImportReport` contract (§8.2), the fully-inadmissible path (§8.3), and the updated CLI output.
 5. **Backfill** existing ingredients via synthetic snapshots + the shared promote path (the same routine the live importer calls). This is the first production-level exercise of the promote routine — backfill is deliberately ordered after the routine exists so it can call the canonical path instead of reinventing direct inserts.
 
-Tranche 2:
+Tranche 2 (concrete sequence, post-Tranche-1 review):
 
-1. `research_queue` table and population from importer rejection paths
-2. FTS over ingredients, sources, queue blockers
-3. runtime human override support
-4. explicit pure projection function + rebuild CLI
-5. projection invariant checks
+1. **Assessment-version backfill** -- close the one deliberate Tranche 1 gap. Backfill `safety_assessments.ingredient_research_versions` via an infrastructure-layer migration or a dedicated `AssessmentRepository` port method. Deferred from Tranche 1 because direct ORM imports in the application layer violated clean-architecture rules (see `DEFERRED FROM SPEC` comment in `application/backfill.py`). Currently zero assessments exist, so the gap has no practical impact, but it should be closed before new assessments are created.
 
-Note: packet schema 2.0 (Pydantic validators, DTO updates, new fixture, dual-validator selection) lands in Tranche 1 step 3, before the Tranche 1 importer rewrite in step 4, so the rewrite can actually exercise the admissibility rules on 2.0 packets. Tranche 2 does not re-touch schema 2.0.
+2. **`research_queue` table + repo/port** -- schema, ORM model, repository with basic CRUD. Populate from: (a) fully-rejected imports (§8.3 path), (b) ingredients with missing required scopes, (c) stale ingredients (later). Goal is operational visibility, not workflow automation. Fields per spec §5.8: `ingredient_id`, `required_scopes`, `missing_scopes`, `priority`, `status`, `blocked_on`, `suggested_retrieval_method`, `failure_reason`, `attempt_count`, `last_attempted_at`, `product_frequency_score`, `upstream_version_at_research_time`.
+
+3. **Queue population from importer** -- thread queue writes into the importer's rejected path and missing-scope detection. Add typed `blocked_on` / `failure_reason` handling so the queue doubles as an infrastructure-fix roadmap (e.g., `blocked_on=cosing_js_spa` surfaces which platform fix unblocks many ingredients at once).
+
+4. **FTS over ingredients, sources, and queue blockers** -- SQLite FTS5, ~100 lines, pure operational leverage. Answers: "which ingredients are missing CIR?", "which packets are stale?", "what's the highest-frequency uncovered ingredient?", "which blocked_on reason appears most?"
+
+5. **Runtime human override** -- make the override fields operational. Add a narrow CLI or application-layer path for explicit override application with audit (reason code, approved_by, approved_at). Keep overrides rare and typed.
+
+6. **Extract pure projection function** -- move from implicit projection in `promote_accepted_state` to explicit `project_accepted_from_snapshot(ingredient_id)`. Add `thedose rebuild-accepted <ingredient-id>` CLI command. Projection must be idempotent (spec §9). This is the biggest architectural payoff in Tranche 2.
+
+7. **Projection invariant checks** -- test and optionally a debug command that reprojects a sample of ingredients and verifies the result matches stored accepted truth. Catches drift between the ledger and the projection over time.
+
+If only two items are done next, do 1 and 2 -- they close the deferred audit gap and provide the next highest operational leverage.
+
+Note: packet schema 2.0 (Pydantic validators, DTO updates, new fixture, dual-validator selection) landed in Tranche 1. Tranche 2 does not re-touch schema 2.0.
 
 Tranche 3:
 
