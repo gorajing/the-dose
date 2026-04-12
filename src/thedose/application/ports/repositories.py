@@ -143,6 +143,11 @@ class ResearchSnapshotRepository(ABC):
     def mark_superseded(self, snapshot_id: str) -> None: ...
 
     @abstractmethod
+    def set_status(self, snapshot_id: str, status: str) -> None:
+        """Set a snapshot's status. Used by override lifecycle transitions."""
+        ...
+
+    @abstractmethod
     def find_claim_by_id(self, claim_id: str) -> tuple[str, str, dict] | None:
         """Find a snapshot claim by ID across all claim tables.
 

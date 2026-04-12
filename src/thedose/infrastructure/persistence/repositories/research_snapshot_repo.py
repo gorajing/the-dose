@@ -114,6 +114,14 @@ class SQLAlchemyResearchSnapshotRepository(ResearchSnapshotRepository):
             )
         model.status = SNAPSHOT_STATUS_SUPERSEDED
 
+    def set_status(self, snapshot_id: str, status: str) -> None:
+        model = self._session.get(ResearchSnapshotModel, snapshot_id)
+        if model is None:
+            raise ValueError(
+                f"set_status: snapshot '{snapshot_id}' does not exist"
+            )
+        model.status = status
+
     # ------------------------------------------------------------------ #
     # Claim-level operations (Tranche 2 item 5: runtime override)
     # ------------------------------------------------------------------ #

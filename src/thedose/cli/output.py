@@ -222,10 +222,13 @@ def format_override_result(result: "OverrideResult") -> str:
     else:
         lines.append(f"  Admissibility: {after} (unchanged)")
 
+    if result.snapshot_status_changed:
+        lines.append(f"  Snapshot status: {result.snapshot_status_changed}")
+
     if result.repromoted:
-        lines.append("  Accepted truth re-promoted from active snapshot.")
+        lines.append("  Accepted truth re-promoted.")
     else:
-        lines.append("  Snapshot is not active; accepted truth unchanged.")
+        lines.append("  Snapshot is superseded; accepted truth unchanged.")
 
     return "\n".join(lines)
 

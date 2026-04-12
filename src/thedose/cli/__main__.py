@@ -255,6 +255,7 @@ def override_claim(
         use_case = OverrideClaimUseCase(
             research_snapshot_repo=SQLAlchemyResearchSnapshotRepository(session),
             ingredient_repo=SQLAlchemyIngredientRepository(session),
+            research_queue_repo=SQLAlchemyResearchQueueRepository(session),
         )
         try:
             result = use_case.execute(

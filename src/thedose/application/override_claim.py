@@ -1,9 +1,20 @@
 """OverrideClaimUseCase -- apply a human override to a snapshot claim.
 
 One explicit write path for overrides. The override changes a claim's
-admissibility on its snapshot row, then re-promotes accepted truth from
-the active snapshot. The override is auditable (reason_code, approved_by,
-approved_at) and the spec's reserved reason codes are rejected at runtime.
+admissibility on its snapshot row, then manages the full lifecycle
+consequences: snapshot status transitions, accepted-truth re-promotion,
+and research queue updates.
+
+Lifecycle semantics:
+- Override admits claim on rejected snapshot → snapshot becomes active
+  (any prior active snapshot is superseded), accepted truth promoted,
+  queue updated.
+- Override rejects last claim on active snapshot → snapshot becomes
+  rejected, accepted truth cleared, queue updated.
+- Override on active snapshot with remaining claims → accepted truth
+  re-promoted, queue updated.
+- Override on superseded snapshot → claim row updated for audit only,
+  no accepted-truth or status change.
 
 Per spec §5.4: ``migration_backfill`` and ``test_fixture`` are reserved
 and must be rejected during normal runtime imports/overrides.
@@ -11,6 +22,7 @@ and must be rejected during normal runtime imports/overrides.
 
 from __future__ import annotations
 
+import uuid
 from dataclasses import dataclass
 from datetime import UTC, datetime
 
@@ -20,6 +32,7 @@ from thedose.application.admissibility import (
 )
 from thedose.application.ports.repositories import (
     IngredientRepository,
+    ResearchQueueRepository,
     ResearchSnapshotRepository,
 )
 from thedose.domain.ingredients.entities import (
@@ -34,6 +47,7 @@ from thedose.domain.ingredients.value_objects import (
 )
 from thedose.domain.products.value_objects import ProductType
 from thedose.domain.research.admissibility import HumanOverride
+from thedose.domain.research.entities import ResearchQueueEntry
 
 
 # --------------------------------------------------------------------------- #
@@ -62,6 +76,7 @@ class OverrideResult:
     reason_code: str
     approved_by: str
     repromoted: bool
+    snapshot_status_changed: str | None  # e.g. "rejected -> active"
 
 
 # --------------------------------------------------------------------------- #
@@ -83,15 +98,17 @@ class InvalidReasonCodeError(Exception):
 # Use case
 # --------------------------------------------------------------------------- #
 class OverrideClaimUseCase:
-    """Apply a human override to a snapshot claim and re-promote."""
+    """Apply a human override to a snapshot claim and manage consequences."""
 
     def __init__(
         self,
         research_snapshot_repo: ResearchSnapshotRepository,
         ingredient_repo: IngredientRepository,
+        research_queue_repo: ResearchQueueRepository | None = None,
     ) -> None:
         self._snapshot_repo = research_snapshot_repo
         self._ingredient_repo = ingredient_repo
+        self._queue_repo = research_queue_repo
 
     def execute(
         self,
@@ -155,12 +172,58 @@ class OverrideClaimUseCase:
             },
         )
 
-        # --- Re-promote from the active snapshot ---
-        # The override might have changed which claims are admissible,
-        # so we re-derive accepted truth from the snapshot.
-        repromoted = self._repromote_from_snapshot(
-            snapshot_id, ingredient_id
-        )
+        # --- Manage lifecycle consequences ---
+        snapshot = self._snapshot_repo.get_by_id(snapshot_id)
+        status_changed = None
+        repromoted = False
+
+        if snapshot is not None and snapshot.status != "superseded":
+            admissible_count = self._count_admissible(snapshot)
+
+            if snapshot.status == "rejected" and admissible_count > 0:
+                # Override rescued a rejected snapshot → activate it.
+                # Supersede any existing active snapshot first.
+                active = self._snapshot_repo.find_active_by_ingredient(
+                    ingredient_id
+                )
+                if active is not None:
+                    self._snapshot_repo.mark_superseded(active.id)
+                # Activate and re-read so re-promotion sees the new status.
+                self._snapshot_repo.apply_override(
+                    claim_id=claim_id,
+                    claim_type=claim_type,
+                    override_fields={},  # no-op; we just need the flush
+                )
+                # Set status directly via the repo's internal model access.
+                self._set_snapshot_status(snapshot_id, "active")
+                status_changed = "rejected -> active"
+                repromoted = self._repromote(snapshot_id, ingredient_id, now)
+
+            elif snapshot.status == "active" and admissible_count == 0:
+                # Override rejected the last claim → snapshot becomes rejected.
+                self._set_snapshot_status(snapshot_id, "rejected")
+                status_changed = "active -> rejected"
+                # Clear accepted truth: promote with empty lists.
+                ingredient = self._ingredient_repo.get_by_id(ingredient_id)
+                if ingredient is not None:
+                    promote_accepted_state(
+                        ingredient_repo=self._ingredient_repo,
+                        ingredient=ingredient,
+                        research_snapshot_id=snapshot_id,
+                        accepted_coverage_scope=[],
+                        accepted_regulatory_entries=[],
+                        accepted_safety_thresholds=[],
+                        accepted_byproducts=[],
+                    )
+                repromoted = True
+
+            elif snapshot.status == "active":
+                # Active with remaining claims → re-promote.
+                repromoted = self._repromote(snapshot_id, ingredient_id, now)
+
+            # --- Update research queue ---
+            if repromoted:
+                self._update_queue(snapshot_id, ingredient_id, now)
 
         return OverrideResult(
             claim_id=claim_id,
@@ -172,25 +235,43 @@ class OverrideClaimUseCase:
             reason_code=reason_code,
             approved_by=approved_by,
             repromoted=repromoted,
+            snapshot_status_changed=status_changed,
         )
 
-    def _repromote_from_snapshot(
-        self, snapshot_id: str, ingredient_id: str
-    ) -> bool:
-        """Re-derive accepted truth from the snapshot's admissible claims.
+    # ------------------------------------------------------------------ #
+    # Helpers
+    # ------------------------------------------------------------------ #
+    def _count_admissible(self, snapshot) -> int:
+        count = sum(
+            1 for r in snapshot.snapshot_regulatory_entries
+            if r.admissible_for_scoring
+        )
+        count += sum(
+            1 for t in snapshot.snapshot_safety_thresholds
+            if t.admissible_for_scoring
+        )
+        count += sum(
+            1 for b in snapshot.snapshot_byproducts
+            if b.admissible_for_scoring
+        )
+        return count
 
-        Only re-promotes if the snapshot is active. Rejected or
-        superseded snapshots don't own the ingredient's accepted truth.
-        """
+    def _set_snapshot_status(self, snapshot_id: str, status: str) -> None:
+        """Change snapshot status via the port's set_status method."""
+        self._snapshot_repo.set_status(snapshot_id, status)
+
+    def _repromote(
+        self, snapshot_id: str, ingredient_id: str, now: datetime
+    ) -> bool:
+        """Re-derive accepted truth from the snapshot's admissible claims."""
         snapshot = self._snapshot_repo.get_by_id(snapshot_id)
-        if snapshot is None or snapshot.status != "active":
+        if snapshot is None:
             return False
 
         ingredient = self._ingredient_repo.get_by_id(ingredient_id)
         if ingredient is None:
             return False
 
-        # Filter to admissible claims (the override may have changed one).
         admissible_reg = [
             r for r in snapshot.snapshot_regulatory_entries
             if r.admissible_for_scoring
@@ -204,7 +285,6 @@ class OverrideClaimUseCase:
             if b.admissible_for_scoring
         ]
 
-        # Build accepted-truth entities from admissible snapshot claims.
         accepted_reg = [
             RegulatoryEntry(
                 ingredient_id=ingredient_id,
@@ -242,15 +322,12 @@ class OverrideClaimUseCase:
             for b in admissible_byp
         ]
 
-        # Derive accepted coverage scope from admissible regulatory claims.
         accepted_jurisdictions = {r.jurisdiction for r in admissible_reg}
         declared_scope = snapshot.declared_coverage_scope
         accepted_scope = [
             ResearchScope(s) for s in declared_scope
             if s in accepted_jurisdictions or s == "pubmed"
         ]
-        # Fallback: if non-regulatory claims are the only admissible
-        # signals, accept all declared scopes (same policy as importer).
         if not accepted_scope and (admissible_thresh or admissible_byp):
             accepted_scope = [ResearchScope(s) for s in declared_scope]
 
@@ -264,3 +341,79 @@ class OverrideClaimUseCase:
             accepted_byproducts=accepted_byp,
         )
         return True
+
+    def _update_queue(
+        self, snapshot_id: str, ingredient_id: str, now: datetime
+    ) -> None:
+        """Update research queue to reflect post-override accepted truth."""
+        if self._queue_repo is None:
+            return
+
+        snapshot = self._snapshot_repo.get_by_id(snapshot_id)
+        if snapshot is None:
+            return
+
+        # Recompute missing scopes from the ingredient's current state.
+        ingredient = self._ingredient_repo.get_by_id(ingredient_id)
+        if ingredient is None:
+            return
+
+        declared_set = set(snapshot.declared_coverage_scope)
+        accepted_set = {s.value for s in ingredient.coverage_scope}
+        missing = sorted(declared_set - accepted_set)
+
+        existing = self._queue_repo.find_by_ingredient(ingredient_id)
+
+        if not missing and not ingredient.coverage_scope:
+            # Fully rejected — no accepted truth at all.
+            if existing is not None:
+                existing.status = "pending"
+                existing.missing_scopes = sorted(declared_set)
+                existing.last_attempted_at = now
+                self._queue_repo.save(existing)
+            else:
+                entry = ResearchQueueEntry(
+                    id=str(uuid.uuid4()),
+                    ingredient_id=ingredient_id,
+                    required_scopes=sorted(declared_set),
+                    missing_scopes=sorted(declared_set),
+                    priority=0,
+                    status="pending",
+                    blocked_on=None,
+                    suggested_retrieval_method=None,
+                    failure_reason=None,
+                    attempt_count=0,
+                    last_attempted_at=now,
+                    product_frequency_score=0,
+                    upstream_version_at_research_time=None,
+                )
+                self._queue_repo.save(entry)
+        elif missing:
+            if existing is not None:
+                existing.missing_scopes = missing
+                if existing.status == "completed":
+                    existing.status = "pending"
+                self._queue_repo.save(existing)
+            else:
+                entry = ResearchQueueEntry(
+                    id=str(uuid.uuid4()),
+                    ingredient_id=ingredient_id,
+                    required_scopes=sorted(declared_set),
+                    missing_scopes=missing,
+                    priority=0,
+                    status="pending",
+                    blocked_on=None,
+                    suggested_retrieval_method=None,
+                    failure_reason=None,
+                    attempt_count=0,
+                    last_attempted_at=now,
+                    product_frequency_score=0,
+                    upstream_version_at_research_time=None,
+                )
+                self._queue_repo.save(entry)
+        else:
+            # All scopes covered → complete the queue entry.
+            if existing is not None and existing.status != "completed":
+                existing.status = "completed"
+                existing.missing_scopes = []
+                self._queue_repo.save(existing)
