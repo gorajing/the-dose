@@ -336,6 +336,83 @@ def rebuild_accepted(ingredient_id: str) -> None:
 
 
 # --------------------------------------------------------------------------- #
+# verify-projection
+# --------------------------------------------------------------------------- #
+@cli.command("verify-projection")
+@click.option(
+    "--sample-size", default=0,
+    help="Check a random sample of N ingredients (0 = all).",
+)
+def verify_projection(sample_size: int) -> None:
+    """Verify that stored accepted truth matches re-projected truth."""
+    import random
+
+    from thedose.application.verify_projection import (
+        VerificationReport,
+        verify_ingredient_projection,
+    )
+
+    with session_scope() as session:
+        ingredient_repo = SQLAlchemyIngredientRepository(session)
+        snapshot_repo = SQLAlchemyResearchSnapshotRepository(session)
+
+        # Load all ingredient stubs (lightweight — no child collections
+        # until we call get_by_id in the verification function).
+        from thedose.infrastructure.persistence.models.ingredient import (
+            IngredientModel,
+        )
+
+        all_ids = [
+            row.id for row in session.query(IngredientModel.id).all()
+        ]
+
+        if sample_size > 0 and sample_size < len(all_ids):
+            check_ids = random.sample(all_ids, sample_size)
+        else:
+            check_ids = all_ids
+
+        results = []
+        for ing_id in check_ids:
+            ingredient = ingredient_repo.get_by_id(ing_id)
+            if ingredient is None:
+                continue
+            result = verify_ingredient_projection(ingredient, snapshot_repo)
+            results.append(result)
+
+    consistent = sum(1 for r in results if r.consistent)
+    drifted = sum(
+        1 for r in results if r.has_active_snapshot and not r.consistent
+    )
+    skipped = sum(1 for r in results if not r.has_active_snapshot)
+
+    report = VerificationReport(
+        total_checked=len(results),
+        consistent_count=consistent,
+        drifted_count=drifted,
+        skipped_count=skipped,
+        results=results,
+    )
+
+    click.echo(
+        f"Projection verification: {report.total_checked} checked, "
+        f"{report.consistent_count} consistent, "
+        f"{report.drifted_count} drifted, "
+        f"{report.skipped_count} skipped (no snapshot)"
+    )
+
+    if report.drifted_count > 0:
+        click.echo("")
+        for r in results:
+            if not r.consistent and r.has_active_snapshot:
+                click.echo(f"  [DRIFT] {r.ingredient_id}:")
+                for d in r.drifts:
+                    click.echo(f"    {d.field}:")
+                    click.echo(f"      stored:    {d.stored}")
+                    click.echo(f"      projected: {d.projected}")
+        sys.exit(1)
+
+
+# --------------------------------------------------------------------------- #
 # search
 # --------------------------------------------------------------------------- #
 @cli.command()
