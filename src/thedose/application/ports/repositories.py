@@ -142,6 +142,33 @@ class ResearchSnapshotRepository(ABC):
     @abstractmethod
     def mark_superseded(self, snapshot_id: str) -> None: ...
 
+    @abstractmethod
+    def find_claim_by_id(self, claim_id: str) -> tuple[str, str, dict] | None:
+        """Find a snapshot claim by ID across all claim tables.
+
+        Returns ``(claim_type, snapshot_id, claim_fields)`` or None.
+        ``claim_type`` is one of ``"regulatory"``, ``"threshold"``,
+        ``"byproduct"``. ``claim_fields`` contains the mutable override
+        fields and the support metadata needed for re-evaluation.
+        """
+        ...
+
+    @abstractmethod
+    def apply_override(
+        self,
+        claim_id: str,
+        claim_type: str,
+        override_fields: dict,
+    ) -> None:
+        """Write override fields onto a snapshot claim row.
+
+        ``override_fields`` must contain: ``human_override_admitted``,
+        ``human_override_reason_code``, ``human_override_reason_notes``,
+        ``human_override_approved_by``, ``human_override_approved_at``,
+        ``admissible_for_scoring``, ``rejection_reason``.
+        """
+        ...
+
 
 # --------------------------------------------------------------------------- #
 # AssessmentRepository

@@ -201,6 +201,35 @@ def format_search_results(results: "SearchResults") -> str:
     return "\n".join(lines)
 
 
+def format_override_result(result: "OverrideResult") -> str:
+    """Format an override result showing before/after admissibility."""
+    from thedose.application.override_claim import OverrideResult
+
+    before = "admissible" if result.was_admissible else "inadmissible"
+    after = "admissible" if result.now_admissible else "inadmissible"
+    changed = before != after
+
+    lines: list[str] = [
+        f"[OK] Override applied to {result.claim_type} claim {result.claim_id}"
+    ]
+    lines.append(f"  Ingredient: {result.ingredient_id}")
+    lines.append(f"  Snapshot:   {result.snapshot_id}")
+    lines.append(f"  Reason:     {result.reason_code}")
+    lines.append(f"  Approved by: {result.approved_by}")
+
+    if changed:
+        lines.append(f"  Admissibility: {before} -> {after}")
+    else:
+        lines.append(f"  Admissibility: {after} (unchanged)")
+
+    if result.repromoted:
+        lines.append("  Accepted truth re-promoted from active snapshot.")
+    else:
+        lines.append("  Snapshot is not active; accepted truth unchanged.")
+
+    return "\n".join(lines)
+
+
 def format_validation_errors(error: ValidationError) -> str:
     """Format a Pydantic ValidationError as a multi-line error message."""
     lines: list[str] = ["[X] Invalid packet:"]

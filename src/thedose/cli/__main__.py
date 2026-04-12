@@ -31,6 +31,7 @@ from thedose.application.intake_product import IntakeProductUseCase
 from thedose.cli.output import (
     format_assessment_summary,
     format_import_report,
+    format_override_result,
     format_readiness_report,
     format_search_results,
     format_validation_errors,
@@ -216,6 +217,61 @@ def assess(product_id: str) -> None:
             sys.exit(1)
 
     click.echo(format_assessment_summary(assessment))
+
+
+# --------------------------------------------------------------------------- #
+# override-claim
+# --------------------------------------------------------------------------- #
+@cli.command("override-claim")
+@click.argument("claim_id")
+@click.option(
+    "--reason-code",
+    required=True,
+    help="Override reason code (e.g. domain_expert_judgment).",
+)
+@click.option(
+    "--approved-by",
+    required=True,
+    help="Name of the person approving the override.",
+)
+@click.option("--admit/--reject", default=True, help="Admit or reject the claim.")
+@click.option("--notes", default=None, help="Optional free-text reason notes.")
+def override_claim(
+    claim_id: str,
+    reason_code: str,
+    approved_by: str,
+    admit: bool,
+    notes: str | None,
+) -> None:
+    """Apply a human override to a snapshot claim's admissibility."""
+    from thedose.application.override_claim import (
+        ClaimNotFoundError,
+        InvalidReasonCodeError,
+        OverrideClaimUseCase,
+        ReservedReasonCodeError,
+    )
+
+    with session_scope() as session:
+        use_case = OverrideClaimUseCase(
+            research_snapshot_repo=SQLAlchemyResearchSnapshotRepository(session),
+            ingredient_repo=SQLAlchemyIngredientRepository(session),
+        )
+        try:
+            result = use_case.execute(
+                claim_id,
+                admit=admit,
+                reason_code=reason_code,
+                approved_by=approved_by,
+                reason_notes=notes,
+            )
+        except ClaimNotFoundError as exc:
+            click.echo(f"[X] {exc}", err=True)
+            sys.exit(1)
+        except (ReservedReasonCodeError, InvalidReasonCodeError) as exc:
+            click.echo(f"[X] {exc}", err=True)
+            sys.exit(1)
+
+    click.echo(format_override_result(result))
 
 
 # --------------------------------------------------------------------------- #

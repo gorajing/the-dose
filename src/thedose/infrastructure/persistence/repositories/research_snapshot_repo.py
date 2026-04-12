@@ -22,6 +22,9 @@ from thedose.domain.research.entities import ResearchSnapshot
 from thedose.infrastructure.persistence.mappers import research_snapshot_mapper
 from thedose.infrastructure.persistence.models.research_snapshot import (
     ResearchSnapshotModel,
+    SnapshotByproductModel,
+    SnapshotRegulatoryEntryModel,
+    SnapshotSafetyThresholdModel,
 )
 
 
@@ -110,3 +113,46 @@ class SQLAlchemyResearchSnapshotRepository(ResearchSnapshotRepository):
                 f"mark_superseded: snapshot '{snapshot_id}' does not exist"
             )
         model.status = SNAPSHOT_STATUS_SUPERSEDED
+
+    # ------------------------------------------------------------------ #
+    # Claim-level operations (Tranche 2 item 5: runtime override)
+    # ------------------------------------------------------------------ #
+    _CLAIM_TABLE_MAP: dict[str, type] = {
+        "regulatory": SnapshotRegulatoryEntryModel,
+        "threshold": SnapshotSafetyThresholdModel,
+        "byproduct": SnapshotByproductModel,
+    }
+
+    def find_claim_by_id(self, claim_id: str) -> tuple[str, str, dict] | None:
+        for claim_type, model_cls in self._CLAIM_TABLE_MAP.items():
+            row = self._session.get(model_cls, claim_id)
+            if row is not None:
+                return (
+                    claim_type,
+                    row.snapshot_id,
+                    {
+                        "ingredient_id": row.ingredient_id,
+                        "support_origin": row.support_origin,
+                        "support_specificity": row.support_specificity,
+                        "admissible_for_scoring": row.admissible_for_scoring,
+                        "rejection_reason": row.rejection_reason,
+                        "human_override_admitted": row.human_override_admitted,
+                        "human_override_reason_code": row.human_override_reason_code,
+                    },
+                )
+        return None
+
+    def apply_override(
+        self,
+        claim_id: str,
+        claim_type: str,
+        override_fields: dict,
+    ) -> None:
+        model_cls = self._CLAIM_TABLE_MAP[claim_type]
+        row = self._session.get(model_cls, claim_id)
+        if row is None:
+            raise ValueError(
+                f"apply_override: {claim_type} claim '{claim_id}' not found"
+            )
+        for field, value in override_fields.items():
+            setattr(row, field, value)
