@@ -134,9 +134,11 @@ class TestPromoteAcceptedState:
         repo = SQLAlchemyIngredientRepository(session)
 
         entry = _regulatory_entry(ingredient_id, source_id)
+        ingredient = repo.get_by_id(ingredient_id)
+        assert ingredient is not None
         result = promote_accepted_state(
             ingredient_repo=repo,
-            ingredient_id=ingredient_id,
+            ingredient=ingredient,
             research_snapshot_id=snapshot_id,
             accepted_coverage_scope=[ResearchScope.cir],
             accepted_regulatory_entries=[entry],
@@ -168,7 +170,7 @@ class TestPromoteAcceptedState:
         # First promote: one CIR entry.
         promote_accepted_state(
             ingredient_repo=repo,
-            ingredient_id=ingredient_id,
+            ingredient=repo.get_by_id(ingredient_id),
             research_snapshot_id=snapshot_id,
             accepted_coverage_scope=[ResearchScope.cir],
             accepted_regulatory_entries=[
@@ -184,7 +186,7 @@ class TestPromoteAcceptedState:
         # transaction -- no stale CIR entry should remain.
         promote_accepted_state(
             ingredient_repo=repo,
-            ingredient_id=ingredient_id,
+            ingredient=repo.get_by_id(ingredient_id),
             research_snapshot_id=snapshot_id,
             accepted_coverage_scope=[ResearchScope.sccs],
             accepted_regulatory_entries=[
@@ -225,7 +227,7 @@ class TestPromoteAcceptedState:
 
         promote_accepted_state(
             ingredient_repo=repo,
-            ingredient_id=ingredient_id,
+            ingredient=repo.get_by_id(ingredient_id),
             research_snapshot_id=snapshot_id,
             accepted_coverage_scope=[ResearchScope.cir],
             accepted_regulatory_entries=[entry],
@@ -267,7 +269,7 @@ class TestPromoteAcceptedState:
 
         promote_accepted_state(
             ingredient_repo=repo,
-            ingredient_id=ingredient_id,
+            ingredient=repo.get_by_id(ingredient_id),
             research_snapshot_id=snapshot_id,
             accepted_coverage_scope=[ResearchScope.cir],
             accepted_regulatory_entries=[reg],
@@ -302,7 +304,7 @@ class TestPromoteAcceptedState:
         # Seed prior state.
         promote_accepted_state(
             ingredient_repo=repo,
-            ingredient_id=ingredient_id,
+            ingredient=repo.get_by_id(ingredient_id),
             research_snapshot_id=snapshot_id,
             accepted_coverage_scope=[ResearchScope.cir],
             accepted_regulatory_entries=[
@@ -316,7 +318,7 @@ class TestPromoteAcceptedState:
         # Then clear.
         promote_accepted_state(
             ingredient_repo=repo,
-            ingredient_id=ingredient_id,
+            ingredient=repo.get_by_id(ingredient_id),
             research_snapshot_id=snapshot_id,
             accepted_coverage_scope=[],
             accepted_regulatory_entries=[],
@@ -330,17 +332,16 @@ class TestPromoteAcceptedState:
         assert loaded.coverage_scope == []
         assert loaded.regulatory_entries == []
 
-    def test_raises_value_error_for_missing_ingredient(
+    def test_caller_is_responsible_for_fetching_the_ingredient(
         self, session: Session
     ) -> None:
+        """Promote takes a pre-loaded Ingredient, not an id.
+
+        The caller is responsible for handling the None case from
+        ``repo.get_by_id``. This pattern lets the importer mutate the
+        same Ingredient instance (evidence fields, timestamps) before
+        calling promote so everything lands in one save.
+        """
         repo = SQLAlchemyIngredientRepository(session)
-        with pytest.raises(ValueError, match="not found"):
-            promote_accepted_state(
-                ingredient_repo=repo,
-                ingredient_id="nonexistent-ingredient",
-                research_snapshot_id="snap-x",
-                accepted_coverage_scope=[],
-                accepted_regulatory_entries=[],
-                accepted_safety_thresholds=[],
-                accepted_byproducts=[],
-            )
+        missing = repo.get_by_id("nonexistent-ingredient")
+        assert missing is None  # caller would branch here, not call promote

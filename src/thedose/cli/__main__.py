@@ -47,11 +47,14 @@ from thedose.infrastructure.persistence.repositories.ingredient_repo import (
 from thedose.infrastructure.persistence.repositories.product_repo import (
     SQLAlchemyProductRepository,
 )
+from thedose.infrastructure.persistence.repositories.research_snapshot_repo import (
+    SQLAlchemyResearchSnapshotRepository,
+)
 from thedose.infrastructure.persistence.repositories.source_repo import (
     SQLAlchemySourceRepository,
 )
 from thedose.infrastructure.validation.ingredient_research_packet import (
-    IngredientResearchPacketModel,
+    validate_packet,
 )
 from thedose.infrastructure.validation.product_intake_packet import (
     ProductIntakePacketModel,
@@ -126,23 +129,26 @@ def import_research(file: Path) -> None:
     """Import an ingredient research packet produced by Claude Code."""
     try:
         raw = json.loads(file.read_text())
-        packet = IngredientResearchPacketModel.model_validate(raw)
+        validated = validate_packet(raw)
     except json.JSONDecodeError as exc:
         click.echo(f"[X] Cannot parse JSON: {exc}", err=True)
         sys.exit(1)
     except ValidationError as exc:
         click.echo(format_validation_errors(exc), err=True)
         sys.exit(1)
-
-    dto = packet.to_dto()
+    except ValueError as exc:
+        # Unknown schema_version from validate_packet dispatch
+        click.echo(f"[X] {exc}", err=True)
+        sys.exit(1)
 
     with session_scope() as session:
         use_case = ImportIngredientResearchUseCase(
             ingredient_repo=SQLAlchemyIngredientRepository(session),
             source_repo=SQLAlchemySourceRepository(session),
+            research_snapshot_repo=SQLAlchemyResearchSnapshotRepository(session),
         )
         try:
-            report = use_case.execute(dto)
+            report = use_case.execute(validated)
         except IdentityConflictError as exc:
             click.echo(f"[X] Identity conflict: {exc}", err=True)
             sys.exit(3)

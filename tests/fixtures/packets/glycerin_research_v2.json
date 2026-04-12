@@ -1,0 +1,88 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "GLYCERIN",
+    "cas_number": "56-81-5",
+    "common_names": ["Glycerin", "Glycerol", "1,2,3-Propanetriol"],
+    "chemical_formula": "C3H8O3",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cosing", "cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-11T14:32:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-1",
+      "source_type": "cosing_entry",
+      "title": "CosIng entry: GLYCERIN (INCI)",
+      "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/34669",
+      "publication_date": "2024-01-15",
+      "retrieved_at": "2026-04-11T14:32:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_search",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-2",
+      "source_type": "cir_report",
+      "title": "CIR Safety Assessment: Glycerin (2019 re-review)",
+      "url": "https://online.personalcarecouncil.org/ctfa-static/online/lists/cir-pdfs/FR659.pdf",
+      "publication_date": "2019-05-01",
+      "retrieved_at": "2026-04-11T14:32:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cosing",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-1",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Glycerin is listed in the CosIng general ingredient inventory with no Annex restrictions.",
+        "page_reference": "details/34669",
+        "extraction_method": "web_text",
+        "excerpt_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "Safe as used in cosmetics",
+      "assessment_date": "2019-05-01",
+      "source_id": "src-2",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The CIR Expert Panel concluded glycerin is safe as used.",
+        "page_reference": "FR659.pdf, p. 1",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["12345678", "87654321"],
+    "evidence_summary": "Extensively studied; well-established humectant with no chronic toxicity concerns at cosmetic-use concentrations.",
+    "evidence_quality": "extensive",
+    "known_concerns": [],
+    "known_benefits": ["skin hydration", "emollient"]
+  }
+}

@@ -25,54 +25,93 @@ from thedose.cli.output import (
 from thedose.domain.ingredients.value_objects import ResearchScope
 
 
+def _make_report(
+    *,
+    was_new: bool = True,
+    replaced: bool = False,
+    snapshot_status: str = "active",
+    declared: list[ResearchScope] | None = None,
+    accepted: list[ResearchScope] | None = None,
+    previous: list[ResearchScope] | None = None,
+    previous_last_researched_at: datetime | None = None,
+    rejected_count: int = 0,
+    no_op: bool = False,
+) -> ImportReport:
+    # Use "is not None" guards so an explicit empty list is preserved
+    # rather than collapsing to the default via Python's truthiness rules.
+    default_scope = [ResearchScope.cosing, ResearchScope.cir]
+    declared_scope = default_scope if declared is None else declared
+    accepted_scope = default_scope if accepted is None else accepted
+    return ImportReport(
+        ingredient_id="ing-abc",
+        inci_name="GLYCERIN",
+        was_new=was_new,
+        snapshot_id="snap-001",
+        snapshot_status=snapshot_status,
+        declared_coverage_scope=declared_scope,
+        accepted_coverage_scope=accepted_scope,
+        rejected_claims_count=rejected_count,
+        admissibility_rules_version="1.0",
+        replaced=replaced,
+        previous_coverage_scope=previous,
+        sources_written=2,
+        regulatory_entries_written=2,
+        safety_thresholds_written=0,
+        byproducts_written=0,
+        last_researched_at=datetime(2026, 4, 9, 14, 32, tzinfo=UTC),
+        previous_last_researched_at=previous_last_researched_at,
+        imported_at=datetime(2026, 4, 9, 14, 33, tzinfo=UTC),
+        no_op=no_op,
+    )
+
+
 class TestFormatImportReport:
     def test_new_ingredient_report(self) -> None:
-        report = ImportReport(
-            ingredient_id="ing-abc",
-            inci_name="GLYCERIN",
-            was_new=True,
-            replaced=False,
-            new_coverage_scope=[ResearchScope.cosing, ResearchScope.cir],
-            previous_coverage_scope=None,
-            sources_written=2,
-            regulatory_entries_written=2,
-            safety_thresholds_written=0,
-            byproducts_written=0,
-            last_researched_at=datetime(2026, 4, 9, 14, 32, tzinfo=UTC),
-            previous_last_researched_at=None,
-            imported_at=datetime(2026, 4, 9, 14, 33, tzinfo=UTC),
-        )
-
+        report = _make_report(was_new=True, replaced=False)
         output = format_import_report(report)
 
         assert "GLYCERIN" in output
         assert "new" in output.lower()
         assert "cosing" in output
         assert "cir" in output
-        assert "2" in output  # sources_written
+        assert "snap-001" in output
 
     def test_replaced_ingredient_shows_previous_state(self) -> None:
-        report = ImportReport(
-            ingredient_id="ing-abc",
-            inci_name="GLYCERIN",
+        report = _make_report(
             was_new=False,
             replaced=True,
-            new_coverage_scope=[ResearchScope.cosing, ResearchScope.cir],
-            previous_coverage_scope=[ResearchScope.cosing],
-            sources_written=2,
-            regulatory_entries_written=2,
-            safety_thresholds_written=0,
-            byproducts_written=0,
-            last_researched_at=datetime(2026, 4, 9, 14, 32, tzinfo=UTC),
+            previous=[ResearchScope.cosing],
             previous_last_researched_at=datetime(2026, 1, 15, tzinfo=UTC),
-            imported_at=datetime(2026, 4, 9, 14, 33, tzinfo=UTC),
         )
-
         output = format_import_report(report)
 
         assert "replaced" in output.lower()
         assert "2026-01-15" in output
         assert "previously" in output.lower()
+
+    def test_rejected_snapshot_shows_rejection_summary(self) -> None:
+        """§8.3 fully inadmissible path: CLI must surface the rejection."""
+        report = _make_report(
+            was_new=True,
+            snapshot_status="rejected",
+            declared=[ResearchScope.cosing],
+            accepted=[],
+            rejected_count=1,
+        )
+        output = format_import_report(report)
+
+        assert "rejected" in output.lower()
+        assert "declared=[cosing]" in output
+        assert "accepted=[(none)]" in output
+        assert "Rejected claims: 1" in output
+
+    def test_no_op_short_circuit_is_explicit(self) -> None:
+        """§8 step 3 short-circuit: CLI says no-op, skips counters."""
+        report = _make_report(no_op=True, snapshot_status="active")
+        output = format_import_report(report)
+
+        assert "no-op" in output.lower()
+        assert "snap-001" in output
 
 
 class TestFormatReadinessReport:

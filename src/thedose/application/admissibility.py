@@ -197,7 +197,7 @@ def evaluate_claim(
 def promote_accepted_state(
     *,
     ingredient_repo: IngredientRepository,
-    ingredient_id: str,
+    ingredient: Ingredient,
     research_snapshot_id: str,
     accepted_coverage_scope: list[ResearchScope],
     accepted_regulatory_entries: list[RegulatoryEntry],
@@ -212,6 +212,11 @@ def promote_accepted_state(
 
     **Contract:**
 
+    - The caller has already loaded the target ``ingredient`` (via
+      ``ingredient_repo.get_by_id`` or equivalent). Passing the entity
+      directly lets the caller apply non-claim mutations (evidence
+      fields, timestamps, identity updates) on the same instance so
+      they all persist atomically in the single save below.
     - The caller has already persisted the ``research_snapshot`` row
       whose id is passed as ``research_snapshot_id``. This routine does
       NOT create snapshot rows and does NOT reach into the snapshot
@@ -225,8 +230,6 @@ def promote_accepted_state(
 
     **Behavior:**
 
-    - Loads the target ingredient via the repo (raising ``ValueError``
-      if it doesn't exist)
     - Stamps every passed accepted claim with ``research_snapshot_id``
       for audit lineage, regardless of what the caller may have set
       previously
@@ -234,17 +237,13 @@ def promote_accepted_state(
       ``cascade="all, delete-orphan"`` relationship on ``IngredientModel``
       (spec §8 step 9 implementation note)
     - Replaces ``coverage_scope`` with ``accepted_coverage_scope``
-    - Saves the updated ingredient via the repo
+    - Saves the updated ingredient via the repo in one merge call,
+      picking up any additional mutations the caller applied to the
+      same ingredient instance
 
     Returns the updated ingredient so callers (and tests) can assert on
     its final state without reloading.
     """
-    ingredient = ingredient_repo.get_by_id(ingredient_id)
-    if ingredient is None:
-        raise ValueError(
-            f"promote_accepted_state: ingredient '{ingredient_id}' not found"
-        )
-
     # Stamp every accepted claim with the source snapshot for audit lineage.
     # This is done here (not at the caller) so the promote routine is
     # authoritative about the ledger -> projection relationship.

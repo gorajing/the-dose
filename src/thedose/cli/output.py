@@ -19,25 +19,68 @@ from thedose.domain.assessments.entities import SafetyAssessment
 
 
 def format_import_report(report: ImportReport) -> str:
-    """Format an ImportReport as a multi-line confirmation message."""
+    """Format an ImportReport as a multi-line confirmation message.
+
+    Surfaces declared vs accepted coverage scope so the admissibility
+    layer is visible at import time (spec §8.2). Handles three cases:
+    the §8 step 3 no-op short-circuit, the §8.3 fully inadmissible
+    rejected path, and the normal success path.
+    """
     lines: list[str] = []
 
-    status = "New ingredient" if report.was_new else "Replaced research"
+    # Header line varies by outcome: no-op / rejected / new / replaced.
+    if report.no_op:
+        status = "No-op (packet identical to existing snapshot)"
+    elif report.snapshot_status == "rejected":
+        status = "Rejected (all claims inadmissible)"
+    elif report.was_new:
+        status = "New ingredient"
+    else:
+        status = "Replaced research"
     lines.append(f"[OK] {status}: {report.inci_name} ({report.ingredient_id})")
 
-    new_scope = ", ".join(s.value for s in report.new_coverage_scope)
+    # Always show declared vs accepted scope so admissibility outcomes
+    # are explicit in the output (not inferred from other fields).
+    declared_scope = ", ".join(
+        s.value for s in report.declared_coverage_scope
+    ) or "(none)"
+    accepted_scope = ", ".join(
+        s.value for s in report.accepted_coverage_scope
+    ) or "(none)"
+
     if report.replaced and report.previous_coverage_scope is not None:
-        prev_scope = ", ".join(s.value for s in report.previous_coverage_scope)
-        lines.append(f"  Coverage: {new_scope}  (previously: {prev_scope})")
+        prev_scope = ", ".join(
+            s.value for s in report.previous_coverage_scope
+        ) or "(none)"
+        lines.append(
+            f"  Coverage: declared=[{declared_scope}]  "
+            f"accepted=[{accepted_scope}]  (previously: {prev_scope})"
+        )
     else:
-        lines.append(f"  Coverage: {new_scope}")
+        lines.append(
+            f"  Coverage: declared=[{declared_scope}]  "
+            f"accepted=[{accepted_scope}]"
+        )
+
+    lines.append(f"  Snapshot: {report.snapshot_id} ({report.snapshot_status})")
+
+    if report.no_op:
+        # Short-circuit path: no writes happened; skip the sources/claims
+        # counters because they're all zero.
+        return "\n".join(lines)
 
     lines.append(
-        f"  Sources: {report.sources_written} new  |  "
+        f"  Sources: {report.sources_written}  |  "
         f"Regulatory entries: {report.regulatory_entries_written}  |  "
         f"Thresholds: {report.safety_thresholds_written}  |  "
         f"Byproducts: {report.byproducts_written}"
     )
+
+    if report.rejected_claims_count > 0:
+        lines.append(
+            f"  Rejected claims: {report.rejected_claims_count}  "
+            f"(admissibility rules {report.admissibility_rules_version})"
+        )
 
     lines.append(f"  Last researched: {report.last_researched_at.isoformat()}")
 

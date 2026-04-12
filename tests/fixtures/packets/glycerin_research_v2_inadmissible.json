@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "GLYCERIN",
+    "cas_number": "56-81-5",
+    "common_names": ["Glycerin"],
+    "chemical_formula": "C3H8O3",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cosing"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-11T14:32:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-1",
+      "source_type": "cosing_entry",
+      "title": "Generic CosIng overview page (not an ingredient-specific document)",
+      "url": "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database_en",
+      "publication_date": null,
+      "retrieved_at": "2026-04-11T14:32:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "general_reference"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cosing",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-1",
+      "support_origin": "general_knowledge",
+      "support_specificity": "general_reference",
+      "support_excerpt": null
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": null,
+    "evidence_quality": "none",
+    "known_concerns": [],
+    "known_benefits": []
+  }
+}

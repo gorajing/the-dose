@@ -148,9 +148,15 @@ class TestEndToEndCli:
             f"stdout: {result.stdout}\nstderr: {result.stderr}"
         )
         assert "GLYCERIN" in result.stdout
+        # Under the snapshot-first importer, a 1.0 packet routes through
+        # the §8.3 fully-inadmissible path (conservative support-metadata
+        # defaults reject every claim). The CLI still exits 0 because the
+        # snapshot was persisted for audit; the header just reflects the
+        # rejection outcome instead of "New ingredient".
         assert (
             "New ingredient" in result.stdout
             or "Replaced research" in result.stdout
+            or "Rejected" in result.stdout
         )
 
         # Step 3: readiness — blocked because Water and Cetearyl Alcohol

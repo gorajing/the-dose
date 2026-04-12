@@ -26,11 +26,14 @@ from thedose.infrastructure.persistence.models.source import SourceModel
 from thedose.infrastructure.persistence.repositories.ingredient_repo import (
     SQLAlchemyIngredientRepository,
 )
+from thedose.infrastructure.persistence.repositories.research_snapshot_repo import (
+    SQLAlchemyResearchSnapshotRepository,
+)
 from thedose.infrastructure.persistence.repositories.source_repo import (
     SQLAlchemySourceRepository,
 )
 from thedose.infrastructure.validation.ingredient_research_packet import (
-    IngredientResearchPacketModel,
+    validate_packet,
 )
 
 
@@ -54,21 +57,22 @@ def test_failed_import_leaves_no_partial_writes(factory) -> None:
     the ingredient's save() completes. The session_scope's except
     branch should rollback, discarding all staged source writes.
     """
-    packet = IngredientResearchPacketModel.model_validate(
-        json.loads((FIXTURES / "glycerin_research.json").read_text())
+    validated = validate_packet(
+        json.loads((FIXTURES / "glycerin_research_v2.json").read_text())
     )
-    dto = packet.to_dto()
 
     # Attempt the import inside a session_scope that should rollback.
     with pytest.raises(RuntimeError, match="injected failure"):
         with session_scope(factory=factory) as session:
             source_repo = SQLAlchemySourceRepository(session)
             ingredient_repo = SQLAlchemyIngredientRepository(session)
+            snapshot_repo = SQLAlchemyResearchSnapshotRepository(session)
 
-            # Patch the ingredient mapper's to_model to raise immediately.
-            # This fires AFTER _write_sources has staged 2 source rows in
-            # the session, so we're testing that rollback discards those
-            # staged sources.
+            # Patch ingredient_mapper.to_model to raise. Under the
+            # snapshot-first importer this fires when the new ingredient
+            # stub is persisted (the first write in the flow). If the
+            # session's rollback discipline holds, no rows of any kind
+            # land in the DB despite the error propagating from mapper.
             import thedose.infrastructure.persistence.mappers.ingredient_mapper as mapper
 
             def flaky_to_model(entity):
@@ -78,8 +82,9 @@ def test_failed_import_leaves_no_partial_writes(factory) -> None:
                 use_case = ImportIngredientResearchUseCase(
                     ingredient_repo=ingredient_repo,
                     source_repo=source_repo,
+                    research_snapshot_repo=snapshot_repo,
                 )
-                use_case.execute(dto)
+                use_case.execute(validated)
 
     # Verify zero rows in a fresh session.
     with factory() as verify:

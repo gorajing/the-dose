@@ -30,11 +30,14 @@ from thedose.infrastructure.persistence.repositories.ingredient_repo import (
 from thedose.infrastructure.persistence.repositories.product_repo import (
     SQLAlchemyProductRepository,
 )
+from thedose.infrastructure.persistence.repositories.research_snapshot_repo import (
+    SQLAlchemyResearchSnapshotRepository,
+)
 from thedose.infrastructure.persistence.repositories.source_repo import (
     SQLAlchemySourceRepository,
 )
 from thedose.infrastructure.validation.ingredient_research_packet import (
-    IngredientResearchPacketModel,
+    validate_packet,
 )
 
 
@@ -55,14 +58,13 @@ def _load_fixture(name: str) -> dict:
 
 
 def _import(session: Session, fixture_name: str) -> None:
-    packet = IngredientResearchPacketModel.model_validate(
-        _load_fixture(fixture_name)
-    )
+    validated = validate_packet(_load_fixture(fixture_name))
     use_case = ImportIngredientResearchUseCase(
         ingredient_repo=SQLAlchemyIngredientRepository(session),
         source_repo=SQLAlchemySourceRepository(session),
+        research_snapshot_repo=SQLAlchemyResearchSnapshotRepository(session),
     )
-    use_case.execute(packet.to_dto())
+    use_case.execute(validated)
     session.commit()
 
 
@@ -75,7 +77,8 @@ class TestFullFlow:
     def test_import_creates_ingredient_with_full_payload(
         self, session: Session
     ) -> None:
-        _import(session, "glycerin_research.json")
+        """Green-path v2 import populates accepted truth via admissibility."""
+        _import(session, "glycerin_research_v2.json")
 
         ing_repo = SQLAlchemyIngredientRepository(session)
         ingredient = ing_repo.find_by_inci_name(_make_inci_name("GLYCERIN"))
@@ -83,6 +86,9 @@ class TestFullFlow:
         assert ingredient is not None
         assert str(ingredient.inci_name) == "GLYCERIN"
         assert ingredient.coverage_scope != []
+        # Both regulatory entries in the v2 fixture use
+        # directly_stated + ingredient_specific, so both survive
+        # admissibility and land in accepted truth.
         assert len(ingredient.regulatory_entries) == 2
         assert ingredient.last_researched_at is not None
         assert ingredient.imported_at is not None
@@ -90,33 +96,43 @@ class TestFullFlow:
 
 class TestReplaceCycle:
     def test_reimport_replaces_research_payload(self, session: Session) -> None:
-        """Import glycerin twice with different content, verify REPLACE."""
-        _import(session, "glycerin_research.json")
+        """Import glycerin twice with different v2 content, verify REPLACE.
+
+        Under the snapshot-first model, "replace" means: new active
+        snapshot supersedes the prior one, and accepted truth is
+        projected from the new snapshot only (prior accepted claims
+        are deleted via cascade).
+        """
+        _import(session, "glycerin_research_v2.json")
 
         ing_repo = SQLAlchemyIngredientRepository(session)
         first = ing_repo.find_by_inci_name(_make_inci_name("GLYCERIN"))
         assert first is not None
         original_id = first.id
 
-        # Import again with partial coverage -- will reset payload to cosing only
-        # and keep the id. The partial fixture has a different CAS (niacinamide's
-        # 98-92-0), so we override both cas_number and inci_name to match the
-        # first import exactly -- simulating "same ingredient, less research".
-        packet_dict = _load_fixture("partial_coverage_research.json")
+        # Import again with a partial-coverage v2 packet, overriding
+        # identity fields to match the existing glycerin row so the
+        # second import resolves to the same ingredient ("same
+        # ingredient, less research"). This exercises the supersede
+        # lifecycle plus cascade replace of accepted truth.
+        packet_dict = _load_fixture("partial_coverage_research_v2.json")
         packet_dict["ingredient"]["inci_name"] = "GLYCERIN"
         packet_dict["ingredient"]["cas_number"] = "56-81-5"
-        packet = IngredientResearchPacketModel.model_validate(packet_dict)
+        validated = validate_packet(packet_dict)
 
         use_case = ImportIngredientResearchUseCase(
             ingredient_repo=SQLAlchemyIngredientRepository(session),
             source_repo=SQLAlchemySourceRepository(session),
+            research_snapshot_repo=SQLAlchemyResearchSnapshotRepository(session),
         )
-        report = use_case.execute(packet.to_dto())
+        report = use_case.execute(validated)
         session.commit()
 
         assert report.was_new is False
         assert report.replaced is True
         assert report.ingredient_id == original_id
+        assert report.snapshot_status == "active"
+        assert report.no_op is False
 
         reloaded = ing_repo.get_by_id(original_id)
         assert reloaded is not None
