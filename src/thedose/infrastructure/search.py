@@ -63,11 +63,11 @@ class SearchResults:
 def _fts5_available(session: Session) -> bool:
     """Check whether FTS5 tables exist (migration may not have run)."""
     try:
-        session.execute(text(
+        row = session.execute(text(
             "SELECT 1 FROM sqlite_master "
             "WHERE type='table' AND name='ingredients_fts'"
         )).fetchone()
-        return True
+        return row is not None
     except Exception:
         return False
 
