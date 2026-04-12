@@ -427,8 +427,13 @@ class ImportIngredientResearchUseCase:
         if is_fully_inadmissible:
             # --- §8.3 fully inadmissible path ---
             # Snapshot persists as status=rejected. Accepted truth is
-            # NOT promoted. Prior active snapshot is NOT superseded.
-            # Identity updates on the ingredient are still saved.
+            # NOT promoted — including evidence fields (pubmed_pmids,
+            # evidence_summary, etc.), which are part of accepted truth.
+            # A fully-inadmissible packet contributes nothing to the
+            # ingredient's accepted state; only the snapshot is
+            # preserved for audit. Prior active snapshot is NOT
+            # superseded. Identity updates on the ingredient are still
+            # saved because identity is orthogonal to admissibility.
             self._ingredient_repo.save(ingredient)
             return ImportReport(
                 ingredient_id=ingredient_id,

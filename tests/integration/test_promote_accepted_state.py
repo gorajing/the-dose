@@ -293,10 +293,12 @@ class TestPromoteAcceptedState:
     ) -> None:
         """Promoting empty lists clears any prior accepted state.
 
-        This is the path the importer uses when a fully inadmissible
-        snapshot is processed -- it still runs promote with empty
-        claim lists so the ingredient's prior state is wiped to match
-        the (empty) admissible set.
+        Note: the live importer's §8.3 fully-inadmissible path does
+        NOT call promote_accepted_state at all (it returns early,
+        leaving prior accepted state untouched). This test exercises
+        a different valid scenario: a caller that explicitly promotes
+        an empty claim set to clear accepted truth, which is useful
+        for administrative resets or rollback tooling.
         """
         ingredient_id, source_id, snapshot_id = seeded
         repo = SQLAlchemyIngredientRepository(session)

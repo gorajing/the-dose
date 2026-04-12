@@ -43,14 +43,8 @@ from thedose.domain.research.entities import (
     SnapshotSafetyThreshold,
     SnapshotSource,
 )
-from thedose.infrastructure.persistence.models.assessment import (
-    SafetyAssessmentModel,
-)
 from thedose.infrastructure.persistence.models.ingredient import (
     IngredientModel,
-)
-from thedose.infrastructure.persistence.models.product import (
-    ProductIngredientModel,
 )
 from thedose.infrastructure.persistence.repositories.ingredient_repo import (
     SQLAlchemyIngredientRepository,
@@ -334,21 +328,11 @@ def backfill_legacy_ingredients(session: Session) -> dict[str, str]:
                 accepted_byproducts=accepted_byp,
             )
 
-    # Backfill assessment ingredient_research_versions.
-    for assessment in session.query(SafetyAssessmentModel).all():
-        if assessment.ingredient_research_versions is not None:
-            continue
-        pi_rows = (
-            session.query(ProductIngredientModel)
-            .filter(ProductIngredientModel.product_id == assessment.product_id)
-            .all()
-        )
-        versions_map = {}
-        for pi in pi_rows:
-            snap_id = ingredient_snapshot_map.get(pi.ingredient_id)
-            if snap_id is not None:
-                versions_map[pi.ingredient_id] = snap_id
-        assessment.ingredient_research_versions = versions_map
+    # Assessment ingredient_research_versions backfill is deferred to
+    # Tranche 2. It requires direct ORM model access
+    # (SafetyAssessmentModel, ProductIngredientModel) which would
+    # violate the clean-architecture rule that application/ imports
+    # only from domain/. Since 0 assessments exist at this point in
+    # the project lifecycle, the deferral has no practical impact.
 
-    session.flush()
     return ingredient_snapshot_map
