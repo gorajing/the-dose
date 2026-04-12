@@ -99,7 +99,7 @@ class TestQueuePopulationRejectedPath:
 
         entry = _queue_entry(session, report.ingredient_id)
         assert entry is not None
-        assert entry.status == "pending"
+        assert entry.status in ("pending", "blocked")
         assert entry.attempt_count == 1
         assert entry.failure_reason is not None
         assert entry.last_attempted_at is not None

@@ -343,7 +343,8 @@ def rebuild_accepted(ingredient_id: str) -> None:
     "--sample-size", default=0,
     help="Check a random sample of N ingredients (0 = all).",
 )
-def verify_projection(sample_size: int) -> None:
+@click.option("--json-output", "json_mode", is_flag=True, help="Output as JSON.")
+def verify_projection(sample_size: int, json_mode: bool = False) -> None:
     """Verify that stored accepted truth matches re-projected truth."""
     import random
 
@@ -392,6 +393,25 @@ def verify_projection(sample_size: int) -> None:
         skipped_count=skipped,
         results=results,
     )
+
+    if json_mode:
+        click.echo(json.dumps({
+            "total_checked": report.total_checked,
+            "consistent": report.consistent_count,
+            "drifted": report.drifted_count,
+            "skipped": report.skipped_count,
+            "drifted_ingredients": [
+                {
+                    "ingredient_id": r.ingredient_id,
+                    "drifts": [
+                        {"field": d.field, "stored": d.stored, "projected": d.projected}
+                        for d in r.drifts
+                    ],
+                }
+                for r in results if not r.consistent and r.has_active_snapshot
+            ],
+        }))
+        sys.exit(1 if report.drifted_count > 0 else 0)
 
     click.echo(
         f"Projection verification: {report.total_checked} checked, "
@@ -538,11 +558,16 @@ def queue_priority(limit: int) -> None:
 
 
 @queue.command("blockers")
-def queue_blockers() -> None:
+@click.option("--json-output", "json_mode", is_flag=True, help="Output as JSON.")
+def queue_blockers(json_mode: bool = False) -> None:
     """Show blocked_on reason counts (infrastructure roadmap)."""
     with session_scope() as session:
         repo = SQLAlchemyResearchQueueRepository(session)
         counts = repo.count_by_blocked_on()
+
+    if json_mode:
+        click.echo(json.dumps(counts))
+        return
 
     if not counts:
         click.echo("No blocked queue entries.")
@@ -554,7 +579,8 @@ def queue_blockers() -> None:
 
 
 @queue.command("stats")
-def queue_stats() -> None:
+@click.option("--json-output", "json_mode", is_flag=True, help="Output as JSON.")
+def queue_stats(json_mode: bool = False) -> None:
     """Show queue summary statistics."""
     with session_scope() as session:
         repo = SQLAlchemyResearchQueueRepository(session)
@@ -563,15 +589,67 @@ def queue_stats() -> None:
         completed = repo.list_by_status("completed", limit=10000)
         in_progress = repo.list_by_status("in_progress", limit=10000)
 
+    stats = {
+        "pending": len(pending),
+        "blocked": len(blocked),
+        "in_progress": len(in_progress),
+        "completed": len(completed),
+        "total": len(pending) + len(blocked) + len(in_progress) + len(completed),
+    }
+
+    if json_mode:
+        click.echo(json.dumps(stats))
+        return
+
     click.echo("Research queue stats:")
-    click.echo(f"  Pending:     {len(pending)}")
-    click.echo(f"  Blocked:     {len(blocked)}")
-    click.echo(f"  In progress: {len(in_progress)}")
-    click.echo(f"  Completed:   {len(completed)}")
-    click.echo(f"  Total:       {len(pending) + len(blocked) + len(in_progress) + len(completed)}")
+    for key, val in stats.items():
+        click.echo(f"  {key:<14} {val}")
 
 
-@queue.command("reprioritize")
+@queue.command("run")
+@click.option("--limit", default=10, help="Max entries to process.")
+@click.option("--mark-in-progress/--dry-run", default=False,
+              help="Mark entries as in_progress (default: dry run).")
+def queue_run(limit: int, mark_in_progress: bool) -> None:
+    """Show (or claim) the next N items to research.
+
+    By default, dry-run mode: shows what would be processed without
+    changing queue state. With --mark-in-progress, transitions entries
+    to in_progress so other operators know they're claimed.
+    """
+    from datetime import UTC, datetime
+
+    with session_scope() as session:
+        repo = SQLAlchemyResearchQueueRepository(session)
+        entries = repo.list_by_priority(limit)
+
+        if not entries:
+            click.echo("Queue is empty (no pending/blocked entries).")
+            return
+
+        mode = "CLAIMING" if mark_in_progress else "DRY RUN"
+        click.echo(f"Queue run ({mode}): {len(entries)} entries\n")
+
+        for e in entries:
+            blocked = f"  blocked_on={e.blocked_on}" if e.blocked_on else ""
+            missing = f"  missing=[{', '.join(e.missing_scopes)}]" if e.missing_scopes else ""
+            reason = f"\n    reason: {e.failure_reason[:80]}" if e.failure_reason else ""
+            click.echo(
+                f"  [{e.priority:3d}] {e.ingredient_id} ({e.status})"
+                f"  attempts={e.attempt_count}{blocked}{missing}{reason}"
+            )
+
+            if mark_in_progress and e.status == "pending":
+                e.status = "in_progress"
+                e.last_attempted_at = datetime.now(UTC)
+                repo.save(e)
+
+    if mark_in_progress:
+        claimed = sum(1 for e in entries if e.status == "pending")
+        click.echo(f"\n{claimed} entries marked as in_progress.")
+
+
+
 def queue_reprioritize() -> None:
     """Recalculate priority for all queue entries based on product frequency."""
     from thedose.application.queue_policy import populate_product_frequency_scores
@@ -690,15 +768,149 @@ def search(query: str, search_type: str, limit: int) -> None:
 
 
 # --------------------------------------------------------------------------- #
+# generate-test-corpus
+# --------------------------------------------------------------------------- #
+@cli.command("generate-test-corpus")
+@click.argument(
+    "directory",
+    type=click.Path(path_type=Path),
+)
+@click.option("--count", default=100, help="Number of packets to generate.")
+def generate_test_corpus(directory: Path, count: int) -> None:
+    """Generate synthetic research packets for benchmarking."""
+    from thedose.application.benchmark import generate_corpus
+
+    written = generate_corpus(directory, count)
+    click.echo(f"[OK] Generated {written} packets in {directory}")
+
+
+# --------------------------------------------------------------------------- #
+# benchmark
+# --------------------------------------------------------------------------- #
+@cli.command()
+@click.option("--corpus-size", default=100, help="Number of synthetic ingredients.")
+def benchmark(corpus_size: int) -> None:
+    """Run performance benchmark with synthetic corpus."""
+    import tempfile
+    import time
+
+    from thedose.application.benchmark import (
+        BenchmarkReport,
+        BenchmarkResult,
+        generate_corpus,
+    )
+
+    report = BenchmarkReport(corpus_size=corpus_size)
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        corpus_dir = Path(tmpdir) / "corpus"
+
+        # 1. Generate corpus.
+        click.echo(f"Generating {corpus_size} synthetic packets...")
+        t0 = time.monotonic()
+        generate_corpus(corpus_dir, corpus_size)
+        gen_time = time.monotonic() - t0
+        report.results.append(BenchmarkResult("generate_corpus", gen_time, corpus_size))
+        click.echo(f"  Generated in {gen_time:.2f}s")
+
+        # 2. Batch import.
+        click.echo("Batch importing...")
+        t0 = time.monotonic()
+        files = sorted(corpus_dir.glob("*.json"))
+        imported = 0
+        with session_scope() as session:
+            for f in files:
+                raw = json.loads(f.read_text())
+                validated = validate_packet(raw)
+                uc = ImportIngredientResearchUseCase(
+                    ingredient_repo=SQLAlchemyIngredientRepository(session),
+                    source_repo=SQLAlchemySourceRepository(session),
+                    research_snapshot_repo=SQLAlchemyResearchSnapshotRepository(session),
+                    research_queue_repo=SQLAlchemyResearchQueueRepository(session),
+                )
+                uc.execute(validated)
+                imported += 1
+        import_time = time.monotonic() - t0
+        report.results.append(BenchmarkResult("batch_import", import_time, imported))
+        click.echo(f"  Imported {imported} in {import_time:.2f}s ({import_time/imported*1000:.1f}ms/item)")
+
+        # 3. Verify projection.
+        click.echo("Verifying projections...")
+        from thedose.application.verify_projection import verify_ingredient_projection
+
+        t0 = time.monotonic()
+        verified = 0
+        with session_scope() as session:
+            ing_repo = SQLAlchemyIngredientRepository(session)
+            snap_repo = SQLAlchemyResearchSnapshotRepository(session)
+            from thedose.infrastructure.persistence.models.ingredient import IngredientModel
+            for row in session.query(IngredientModel.id).all():
+                ing = ing_repo.get_by_id(row.id)
+                if ing:
+                    verify_ingredient_projection(ing, snap_repo)
+                    verified += 1
+        verify_time = time.monotonic() - t0
+        report.results.append(BenchmarkResult("verify_projection", verify_time, verified))
+        click.echo(f"  Verified {verified} in {verify_time:.2f}s ({verify_time/max(verified,1)*1000:.1f}ms/item)")
+
+        # 4. Queue reprioritize.
+        click.echo("Reprioritizing queue...")
+        from thedose.application.queue_policy import populate_product_frequency_scores
+
+        t0 = time.monotonic()
+        with session_scope() as session:
+            reprioritized = populate_product_frequency_scores(session)
+        repri_time = time.monotonic() - t0
+        report.results.append(BenchmarkResult("queue_reprioritize", repri_time, reprioritized))
+        click.echo(f"  Reprioritized {reprioritized} in {repri_time:.2f}s")
+
+        # 5. Search.
+        click.echo("Running search...")
+        from thedose.infrastructure.search import _fts5_available, search_all
+
+        t0 = time.monotonic()
+        with session_scope() as session:
+            if _fts5_available(session):
+                search_all(session, "SYNTHETIC")
+        search_time = time.monotonic() - t0
+        report.results.append(BenchmarkResult("search", search_time, 1))
+        click.echo(f"  Search in {search_time:.2f}s")
+
+    # Summary.
+    report.total_seconds = sum(r.elapsed_seconds for r in report.results)
+    click.echo(f"\nBenchmark complete ({corpus_size} ingredients):")
+    click.echo(f"  {'Operation':<25} {'Time':>8} {'Per-item':>10}")
+    click.echo(f"  {'-'*25} {'-'*8} {'-'*10}")
+    for r in report.results:
+        click.echo(
+            f"  {r.operation:<25} {r.elapsed_seconds:>7.2f}s "
+            f"{r.per_item_ms:>8.1f}ms"
+        )
+    click.echo(f"  {'TOTAL':<25} {report.total_seconds:>7.2f}s")
+
+
+# --------------------------------------------------------------------------- #
 # audit
 # --------------------------------------------------------------------------- #
 @cli.command()
-def audit() -> None:
+@click.option("--json-output", "json_mode", is_flag=True, help="Output as JSON.")
+def audit(json_mode: bool = False) -> None:
     """Run corpus quality audit checks."""
     from thedose.application.corpus_audit import run_corpus_audit
 
     with session_scope() as session:
         report = run_corpus_audit(session)
+
+    if json_mode:
+        click.echo(json.dumps({
+            "errors": report.error_count,
+            "warnings": report.warning_count,
+            "findings": [
+                {"category": f.category, "severity": f.severity, "detail": f.detail}
+                for f in report.findings
+            ],
+        }))
+        sys.exit(1 if report.error_count > 0 else 0)
 
     click.echo(
         f"Corpus audit: {report.error_count} errors, "

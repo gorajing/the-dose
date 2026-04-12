@@ -793,6 +793,31 @@ class ImportIngredientResearchUseCase:
     # ------------------------------------------------------------------ #
     # Helpers -- research queue integration (Tranche 2 item 3)
     # ------------------------------------------------------------------ #
+    @staticmethod
+    def _infer_blocker(failure_reason: str | None) -> str | None:
+        """Infer a typed blocker from the failure_reason text.
+
+        Maps known rejection reason patterns to BlockerReason constants.
+        Returns None if no pattern matches (generic failure).
+        """
+        if not failure_reason:
+            return None
+
+        from thedose.application.queue_policy import BlockerReason
+
+        reason_lower = failure_reason.lower()
+        if "general-reference" in reason_lower or "general_reference" in reason_lower:
+            return BlockerReason.MISSING_INGREDIENT_SPECIFIC
+        if "general knowledge" in reason_lower:
+            return BlockerReason.MISSING_INGREDIENT_SPECIFIC
+        if "class-specific" in reason_lower or "class_specific" in reason_lower:
+            return BlockerReason.MISSING_INGREDIENT_SPECIFIC
+        if "secondary reference" in reason_lower:
+            return BlockerReason.MISSING_INGREDIENT_SPECIFIC
+        if "unknown support" in reason_lower:
+            return BlockerReason.AMBIGUOUS_SOURCE
+        return None
+
     def _collect_rejection_reasons(
         self,
         regulatory: list[SnapshotRegulatoryEntry],
@@ -825,6 +850,8 @@ class ImportIngredientResearchUseCase:
         if self._research_queue_repo is None:
             return
 
+        blocker = self._infer_blocker(failure_reason)
+
         existing = self._research_queue_repo.find_by_ingredient(ingredient_id)
         if existing is not None:
             existing.missing_scopes = missing_scopes
@@ -832,6 +859,8 @@ class ImportIngredientResearchUseCase:
             existing.last_attempted_at = now
             if failure_reason is not None:
                 existing.failure_reason = failure_reason
+            if blocker is not None:
+                existing.blocked_on = blocker
             if existing.status == "completed":
                 existing.status = "pending"
             self._research_queue_repo.save(existing)
@@ -842,8 +871,8 @@ class ImportIngredientResearchUseCase:
                 required_scopes=[s.value for s in declared_scope],
                 missing_scopes=missing_scopes,
                 priority=0,
-                status="pending",
-                blocked_on=None,
+                status="blocked" if blocker else "pending",
+                blocked_on=blocker,
                 suggested_retrieval_method=None,
                 failure_reason=failure_reason,
                 attempt_count=1,
