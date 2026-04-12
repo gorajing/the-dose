@@ -47,6 +47,9 @@ from thedose.infrastructure.persistence.repositories.ingredient_repo import (
 from thedose.infrastructure.persistence.repositories.product_repo import (
     SQLAlchemyProductRepository,
 )
+from thedose.infrastructure.persistence.repositories.research_queue_repo import (
+    SQLAlchemyResearchQueueRepository,
+)
 from thedose.infrastructure.persistence.repositories.research_snapshot_repo import (
     SQLAlchemyResearchSnapshotRepository,
 )
@@ -146,6 +149,7 @@ def import_research(file: Path) -> None:
             ingredient_repo=SQLAlchemyIngredientRepository(session),
             source_repo=SQLAlchemySourceRepository(session),
             research_snapshot_repo=SQLAlchemyResearchSnapshotRepository(session),
+            research_queue_repo=SQLAlchemyResearchQueueRepository(session),
         )
         try:
             report = use_case.execute(validated)

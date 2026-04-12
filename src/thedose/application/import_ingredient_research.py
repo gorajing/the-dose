@@ -41,6 +41,7 @@ from thedose.application.admissibility import (
 )
 from thedose.application.ports.repositories import (
     IngredientRepository,
+    ResearchQueueRepository,
     ResearchSnapshotRepository,
     SourceRepository,
 )
@@ -61,6 +62,7 @@ from thedose.domain.ingredients.value_objects import (
 )
 from thedose.domain.products.value_objects import ProductType
 from thedose.domain.research.entities import (
+    ResearchQueueEntry,
     ResearchSnapshot,
     SnapshotByproduct,
     SnapshotRegulatoryEntry,
@@ -262,10 +264,12 @@ class ImportIngredientResearchUseCase:
         ingredient_repo: IngredientRepository,
         source_repo: SourceRepository,
         research_snapshot_repo: ResearchSnapshotRepository,
+        research_queue_repo: ResearchQueueRepository | None = None,
     ) -> None:
         self._ingredient_repo = ingredient_repo
         self._source_repo = source_repo
         self._research_snapshot_repo = research_snapshot_repo
+        self._research_queue_repo = research_queue_repo
 
     # ------------------------------------------------------------------ #
     # Public entry point
@@ -439,6 +443,21 @@ class ImportIngredientResearchUseCase:
             # superseded. Identity updates on the ingredient are still
             # saved because identity is orthogonal to admissibility.
             self._ingredient_repo.save(ingredient)
+
+            # Queue: all claims rejected → ingredient needs re-research.
+            rejection_reasons = self._collect_rejection_reasons(
+                snapshot_regulatory_entries,
+                snapshot_safety_thresholds,
+                snapshot_byproducts,
+            )
+            self._upsert_research_queue(
+                ingredient_id=ingredient_id,
+                declared_scope=declared_scope,
+                missing_scopes=[s.value for s in declared_scope],
+                failure_reason="; ".join(rejection_reasons) or None,
+                now=now,
+            )
+
             return ImportReport(
                 ingredient_id=ingredient_id,
                 inci_name=str(ingredient.inci_name),
@@ -503,6 +522,22 @@ class ImportIngredientResearchUseCase:
         # new snapshot that was just saved.
         if active_snapshot is not None:
             self._research_snapshot_repo.mark_superseded(active_snapshot.id)
+
+        # Queue: check for missing scopes. If accepted covers all
+        # declared scopes, mark any existing entry completed.
+        declared_set = {s.value for s in declared_scope}
+        accepted_set = {s.value for s in accepted_coverage_scope}
+        missing = sorted(declared_set - accepted_set)
+        if missing:
+            self._upsert_research_queue(
+                ingredient_id=ingredient_id,
+                declared_scope=declared_scope,
+                missing_scopes=missing,
+                failure_reason=None,
+                now=now,
+            )
+        else:
+            self._complete_research_queue(ingredient_id)
 
         return ImportReport(
             ingredient_id=ingredient_id,
@@ -847,3 +882,77 @@ class ImportIngredientResearchUseCase:
             imported_at=now,
             no_op=True,
         )
+
+    # ------------------------------------------------------------------ #
+    # Helpers -- research queue integration (Tranche 2 item 3)
+    # ------------------------------------------------------------------ #
+    def _collect_rejection_reasons(
+        self,
+        regulatory: list[SnapshotRegulatoryEntry],
+        thresholds: list[SnapshotSafetyThreshold],
+        byproducts: list[SnapshotByproduct],
+    ) -> list[str]:
+        """Gather distinct rejection reasons from all snapshot claims."""
+        reasons: set[str] = set()
+        for claim in [*regulatory, *thresholds, *byproducts]:
+            if claim.rejection_reason:
+                reasons.add(claim.rejection_reason)
+        return sorted(reasons)
+
+    def _upsert_research_queue(
+        self,
+        *,
+        ingredient_id: str,
+        declared_scope: list[ResearchScope],
+        missing_scopes: list[str],
+        failure_reason: str | None,
+        now: datetime,
+    ) -> None:
+        """Create or update a research queue entry for the ingredient.
+
+        Increments ``attempt_count`` and updates ``last_attempted_at``
+        on every call. ``failure_reason`` is overwritten with the latest
+        rejection info (previous reasons are preserved in the snapshot
+        ledger, not in the queue).
+        """
+        if self._research_queue_repo is None:
+            return
+
+        existing = self._research_queue_repo.find_by_ingredient(ingredient_id)
+        if existing is not None:
+            existing.missing_scopes = missing_scopes
+            existing.attempt_count += 1
+            existing.last_attempted_at = now
+            if failure_reason is not None:
+                existing.failure_reason = failure_reason
+            if existing.status == "completed":
+                existing.status = "pending"
+            self._research_queue_repo.save(existing)
+        else:
+            entry = ResearchQueueEntry(
+                id=str(uuid.uuid4()),
+                ingredient_id=ingredient_id,
+                required_scopes=[s.value for s in declared_scope],
+                missing_scopes=missing_scopes,
+                priority=0,
+                status="pending",
+                blocked_on=None,
+                suggested_retrieval_method=None,
+                failure_reason=failure_reason,
+                attempt_count=1,
+                last_attempted_at=now,
+                product_frequency_score=0,
+                upstream_version_at_research_time=None,
+            )
+            self._research_queue_repo.save(entry)
+
+    def _complete_research_queue(self, ingredient_id: str) -> None:
+        """Mark a queue entry as completed when all declared scopes are covered."""
+        if self._research_queue_repo is None:
+            return
+
+        existing = self._research_queue_repo.find_by_ingredient(ingredient_id)
+        if existing is not None and existing.status != "completed":
+            existing.status = "completed"
+            existing.missing_scopes = []
+            self._research_queue_repo.save(existing)
