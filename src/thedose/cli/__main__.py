@@ -276,6 +276,66 @@ def override_claim(
 
 
 # --------------------------------------------------------------------------- #
+# rebuild-accepted
+# --------------------------------------------------------------------------- #
+@cli.command("rebuild-accepted")
+@click.argument("ingredient_id")
+def rebuild_accepted(ingredient_id: str) -> None:
+    """Re-project accepted truth from the active snapshot for an ingredient.
+
+    Useful for debugging drift: re-runs the pure projection function and
+    replaces accepted truth with the result. If accepted truth already
+    matches, this is a no-op in practice (the promote overwrites with
+    identical data).
+    """
+    from thedose.application.admissibility import (
+        project_accepted_from_snapshot,
+        promote_accepted_state,
+    )
+
+    with session_scope() as session:
+        snapshot_repo = SQLAlchemyResearchSnapshotRepository(session)
+        ingredient_repo = SQLAlchemyIngredientRepository(session)
+
+        snapshot = snapshot_repo.find_active_by_ingredient(ingredient_id)
+        if snapshot is None:
+            click.echo(
+                f"[X] No active snapshot for ingredient '{ingredient_id}'.",
+                err=True,
+            )
+            sys.exit(1)
+
+        ingredient = ingredient_repo.get_by_id(ingredient_id)
+        if ingredient is None:
+            click.echo(
+                f"[X] Ingredient '{ingredient_id}' not found.", err=True,
+            )
+            sys.exit(1)
+
+        projection = project_accepted_from_snapshot(snapshot, ingredient_id)
+
+        promote_accepted_state(
+            ingredient_repo=ingredient_repo,
+            ingredient=ingredient,
+            research_snapshot_id=snapshot.id,
+            accepted_coverage_scope=projection.coverage_scope,
+            accepted_regulatory_entries=projection.regulatory_entries,
+            accepted_safety_thresholds=projection.safety_thresholds,
+            accepted_byproducts=projection.byproducts,
+        )
+
+    scope_str = ", ".join(s.value for s in projection.coverage_scope) or "(none)"
+    click.echo(
+        f"[OK] Rebuilt accepted truth for {ingredient_id}\n"
+        f"  Snapshot: {snapshot.id}\n"
+        f"  Regulatory entries: {len(projection.regulatory_entries)}\n"
+        f"  Safety thresholds: {len(projection.safety_thresholds)}\n"
+        f"  Byproducts: {len(projection.byproducts)}\n"
+        f"  Coverage scope: [{scope_str}]"
+    )
+
+
+# --------------------------------------------------------------------------- #
 # search
 # --------------------------------------------------------------------------- #
 @cli.command()

@@ -28,6 +28,7 @@ from datetime import UTC, datetime
 
 from thedose.application.admissibility import (
     evaluate_claim,
+    project_accepted_from_snapshot,
     promote_accepted_state,
 )
 from thedose.application.ports.repositories import (
@@ -35,17 +36,7 @@ from thedose.application.ports.repositories import (
     ResearchQueueRepository,
     ResearchSnapshotRepository,
 )
-from thedose.domain.ingredients.entities import (
-    Byproduct,
-    RegulatoryEntry,
-    RegulatoryStatus,
-    SafetyThreshold,
-)
-from thedose.domain.ingredients.value_objects import (
-    Jurisdiction,
-    ResearchScope,
-)
-from thedose.domain.products.value_objects import ProductType
+from thedose.domain.ingredients.value_objects import ResearchScope
 from thedose.domain.research.admissibility import HumanOverride
 from thedose.domain.research.entities import ResearchQueueEntry
 
@@ -263,7 +254,7 @@ class OverrideClaimUseCase:
     def _repromote(
         self, snapshot_id: str, ingredient_id: str, now: datetime
     ) -> bool:
-        """Re-derive accepted truth from the snapshot's admissible claims."""
+        """Re-derive accepted truth via the shared projection function."""
         snapshot = self._snapshot_repo.get_by_id(snapshot_id)
         if snapshot is None:
             return False
@@ -272,73 +263,16 @@ class OverrideClaimUseCase:
         if ingredient is None:
             return False
 
-        admissible_reg = [
-            r for r in snapshot.snapshot_regulatory_entries
-            if r.admissible_for_scoring
-        ]
-        admissible_thresh = [
-            t for t in snapshot.snapshot_safety_thresholds
-            if t.admissible_for_scoring
-        ]
-        admissible_byp = [
-            b for b in snapshot.snapshot_byproducts
-            if b.admissible_for_scoring
-        ]
-
-        accepted_reg = [
-            RegulatoryEntry(
-                ingredient_id=ingredient_id,
-                jurisdiction=Jurisdiction(r.jurisdiction),
-                status=RegulatoryStatus(r.status),
-                max_concentration=r.max_concentration,
-                conditions=r.restriction_text,
-                assessment_date=r.assessment_date,
-                source_id=r.source_id,
-            )
-            for r in admissible_reg
-        ]
-        accepted_thresh = [
-            SafetyThreshold(
-                ingredient_id=ingredient_id,
-                product_type=ProductType(t.product_type),
-                safe_concentration=t.safe_concentration,
-                threshold_source=t.threshold_source,
-                threshold_date=t.threshold_date,
-                source_id=t.source_id,
-            )
-            for t in admissible_thresh
-        ]
-        accepted_byp = [
-            Byproduct(
-                ingredient_id=ingredient_id,
-                byproduct_name=b.byproduct_name,
-                byproduct_cas=b.byproduct_cas,
-                formation_process=b.formation_process,
-                typical_contamination_level=b.typical_contamination_level,
-                safety_threshold=b.safety_threshold,
-                detectable_on_label=b.detectable_on_label,
-                source_id=b.source_id,
-            )
-            for b in admissible_byp
-        ]
-
-        accepted_jurisdictions = {r.jurisdiction for r in admissible_reg}
-        declared_scope = snapshot.declared_coverage_scope
-        accepted_scope = [
-            ResearchScope(s) for s in declared_scope
-            if s in accepted_jurisdictions or s == "pubmed"
-        ]
-        if not accepted_scope and (admissible_thresh or admissible_byp):
-            accepted_scope = [ResearchScope(s) for s in declared_scope]
+        projection = project_accepted_from_snapshot(snapshot, ingredient_id)
 
         promote_accepted_state(
             ingredient_repo=self._ingredient_repo,
             ingredient=ingredient,
             research_snapshot_id=snapshot_id,
-            accepted_coverage_scope=accepted_scope,
-            accepted_regulatory_entries=accepted_reg,
-            accepted_safety_thresholds=accepted_thresh,
-            accepted_byproducts=accepted_byp,
+            accepted_coverage_scope=projection.coverage_scope,
+            accepted_regulatory_entries=projection.regulatory_entries,
+            accepted_safety_thresholds=projection.safety_thresholds,
+            accepted_byproducts=projection.byproducts,
         )
         return True
 

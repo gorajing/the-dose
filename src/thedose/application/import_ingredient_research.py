@@ -37,6 +37,7 @@ from typing import Any
 from thedose.application.admissibility import (
     ADMISSIBILITY_RULES_VERSION,
     evaluate_claim,
+    project_accepted_from_snapshot,
     promote_accepted_state,
 )
 from thedose.application.ports.repositories import (
@@ -379,22 +380,7 @@ class ImportIngredientResearchUseCase:
         # claim, and every one of those claims was rejected.
         is_fully_inadmissible = total_claims > 0 and total_admissible == 0
 
-        # Derive accepted_coverage_scope. Regulatory scopes (cosing, cir,
-        # sccs, fda, prop65) are accepted when at least one admissible
-        # regulatory entry matches that jurisdiction. Pubmed rides along
-        # the success path as an evidence scope. If non-regulatory claims
-        # (thresholds/byproducts) are admitted but zero regulatory entries
-        # match any scope, all declared scopes are accepted as a fallback
-        # to avoid the semantic mismatch of active accepted truth with
-        # empty coverage_scope.
-        accepted_jurisdictions = {r.jurisdiction for r in admissible_regulatory}
         declared_scope = list(dto.coverage_scope)
-        accepted_coverage_scope: list[ResearchScope] = (
-            [] if is_fully_inadmissible
-            else self._compute_accepted_coverage_scope(
-                declared_scope, accepted_jurisdictions, total_admissible
-            )
-        )
 
         snapshot_status = "rejected" if is_fully_inadmissible else "active"
 
@@ -409,7 +395,8 @@ class ImportIngredientResearchUseCase:
         ingredient.chemical_formula = dto.ingredient.chemical_formula
         ingredient.ingredient_class = dto.ingredient.ingredient_class
 
-        # --- Build the ResearchSnapshot aggregate and persist it ---
+        # --- Build the ResearchSnapshot aggregate ---
+        # accepted_coverage_scope starts empty; set from projection below.
         snapshot = ResearchSnapshot(
             id=snapshot_id,
             ingredient_id=ingredient_id,
@@ -418,7 +405,7 @@ class ImportIngredientResearchUseCase:
             packet_hash=packet.packet_hash,
             raw_packet_json=packet.raw_packet_json,
             declared_coverage_scope=[s.value for s in declared_scope],
-            accepted_coverage_scope=[s.value for s in accepted_coverage_scope],
+            accepted_coverage_scope=[],
             last_researched_at=dto.research_metadata.last_researched_at,
             imported_at=now,
             claude_model=dto.research_metadata.claude_run.model,
@@ -430,6 +417,17 @@ class ImportIngredientResearchUseCase:
             snapshot_safety_thresholds=snapshot_safety_thresholds,
             snapshot_byproducts=snapshot_byproducts,
         )
+
+        # Derive accepted_coverage_scope from the projection for active
+        # snapshots. Rejected snapshots keep [].
+        if not is_fully_inadmissible:
+            pre_projection = project_accepted_from_snapshot(
+                snapshot, ingredient_id
+            )
+            snapshot.accepted_coverage_scope = [
+                s.value for s in pre_projection.coverage_scope
+            ]
+
         self._research_snapshot_repo.save_snapshot(snapshot)
 
         if is_fully_inadmissible:
@@ -481,18 +479,10 @@ class ImportIngredientResearchUseCase:
             )
 
         # --- Step 9: promote admissible claims into accepted truth ---
-        accepted_regulatory = [
-            self._snapshot_to_accepted_regulatory(r, ingredient_id)
-            for r in admissible_regulatory
-        ]
-        accepted_thresholds = [
-            self._snapshot_to_accepted_threshold(t, ingredient_id)
-            for t in admissible_thresholds
-        ]
-        accepted_byproducts = [
-            self._snapshot_to_accepted_byproduct(b, ingredient_id)
-            for b in admissible_byproducts
-        ]
+        # Use the shared pure projection function (spec §9) instead of
+        # inline conversion. The snapshot aggregate was already persisted
+        # above, so we project from the in-memory domain entity.
+        projection = project_accepted_from_snapshot(snapshot, ingredient_id)
 
         # Update evidence fields and timestamps on the success path.
         # Evidence doesn't pass through admissibility -- it's a soft
@@ -509,10 +499,10 @@ class ImportIngredientResearchUseCase:
             ingredient_repo=self._ingredient_repo,
             ingredient=ingredient,
             research_snapshot_id=snapshot_id,
-            accepted_coverage_scope=accepted_coverage_scope,
-            accepted_regulatory_entries=accepted_regulatory,
-            accepted_safety_thresholds=accepted_thresholds,
-            accepted_byproducts=accepted_byproducts,
+            accepted_coverage_scope=projection.coverage_scope,
+            accepted_regulatory_entries=projection.regulatory_entries,
+            accepted_safety_thresholds=projection.safety_thresholds,
+            accepted_byproducts=projection.byproducts,
         )
 
         # --- Step 10: supersede prior active snapshot ---
@@ -526,7 +516,7 @@ class ImportIngredientResearchUseCase:
         # Queue: check for missing scopes. If accepted covers all
         # declared scopes, mark any existing entry completed.
         declared_set = {s.value for s in declared_scope}
-        accepted_set = {s.value for s in accepted_coverage_scope}
+        accepted_set = {s.value for s in projection.coverage_scope}
         missing = sorted(declared_set - accepted_set)
         if missing:
             self._upsert_research_queue(
@@ -546,7 +536,7 @@ class ImportIngredientResearchUseCase:
             snapshot_id=snapshot_id,
             snapshot_status="active",
             declared_coverage_scope=declared_scope,
-            accepted_coverage_scope=accepted_coverage_scope,
+            accepted_coverage_scope=projection.coverage_scope,
             rejected_claims_count=total_rejected,
             admissibility_rules_version=ADMISSIBILITY_RULES_VERSION,
             replaced=not was_new,
@@ -742,89 +732,6 @@ class ImportIngredientResearchUseCase:
                 )
             )
         return result
-
-    # ------------------------------------------------------------------ #
-    # Helpers -- admissibility outcome -> accepted truth
-    # ------------------------------------------------------------------ #
-    def _compute_accepted_coverage_scope(
-        self,
-        declared_scope: list[ResearchScope],
-        accepted_jurisdictions: set[str],
-        total_admissible: int,
-    ) -> list[ResearchScope]:
-        """A scope is accepted if it has at least one admissible signal.
-
-        Regulatory scopes (cosing, cir, sccs, fda, prop65) are accepted
-        when at least one admissible regulatory entry matches their
-        jurisdiction. Pubmed is an evidence scope that rides along the
-        success path without going through the rule matrix.
-
-        Fallback: if non-regulatory claims (thresholds/byproducts) are
-        the only admissible signals and no regulatory entries match any
-        scope, all declared scopes are accepted. This is a POLICY
-        TRADEOFF, not a strict derivation: it weakens the meaning of
-        "accepted scope" slightly (scope acceptance no longer guarantees
-        a matching regulatory entry), but prevents the semantic mismatch
-        of active accepted truth with empty coverage_scope. If this
-        tradeoff needs tightening later, a stricter rule (e.g., require
-        at least one admissible regulatory entry per accepted scope)
-        would move the fallback ingredients to the §8.3 rejected path
-        instead. Tranche 2 coverage-tier policy may revisit this.
-        """
-        accepted: list[ResearchScope] = []
-        for scope in declared_scope:
-            if scope == ResearchScope.pubmed:
-                accepted.append(scope)
-            elif scope.value in accepted_jurisdictions:
-                accepted.append(scope)
-        if not accepted and total_admissible > 0:
-            accepted = list(declared_scope)
-        return accepted
-
-    def _snapshot_to_accepted_regulatory(
-        self, snap: SnapshotRegulatoryEntry, ingredient_id: str
-    ) -> RegulatoryEntry:
-        """Convert an admissible snapshot regulatory entry to accepted truth.
-
-        ``restriction_text`` on the snapshot maps to ``conditions`` on
-        the accepted-truth row -- they carry the same semantics at
-        different layers (§5.4 conditions-field rename).
-        """
-        return RegulatoryEntry(
-            ingredient_id=ingredient_id,
-            jurisdiction=Jurisdiction(snap.jurisdiction),
-            status=RegulatoryStatus(snap.status),
-            max_concentration=snap.max_concentration,
-            conditions=snap.restriction_text,
-            assessment_date=snap.assessment_date,
-            source_id=snap.source_id,
-        )
-
-    def _snapshot_to_accepted_threshold(
-        self, snap: SnapshotSafetyThreshold, ingredient_id: str
-    ) -> SafetyThreshold:
-        return SafetyThreshold(
-            ingredient_id=ingredient_id,
-            product_type=ProductType(snap.product_type),
-            safe_concentration=snap.safe_concentration,
-            threshold_source=snap.threshold_source,
-            threshold_date=snap.threshold_date,
-            source_id=snap.source_id,
-        )
-
-    def _snapshot_to_accepted_byproduct(
-        self, snap: SnapshotByproduct, ingredient_id: str
-    ) -> Byproduct:
-        return Byproduct(
-            ingredient_id=ingredient_id,
-            byproduct_name=snap.byproduct_name,
-            byproduct_cas=snap.byproduct_cas,
-            formation_process=snap.formation_process,
-            typical_contamination_level=snap.typical_contamination_level,
-            safety_threshold=snap.safety_threshold,
-            detectable_on_label=snap.detectable_on_label,
-            source_id=snap.source_id,
-        )
 
     def _byproduct_natural_key(
         self, ingredient_id: str, cas: str | None, name: str

@@ -31,17 +31,30 @@ building blocks.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 from thedose.application.ports.repositories import IngredientRepository
 from thedose.domain.ingredients.entities import (
     Byproduct,
     Ingredient,
     RegulatoryEntry,
+    RegulatoryStatus,
     SafetyThreshold,
 )
-from thedose.domain.ingredients.value_objects import ResearchScope
+from thedose.domain.ingredients.value_objects import (
+    Jurisdiction,
+    ResearchScope,
+)
+from thedose.domain.products.value_objects import ProductType
 from thedose.domain.research.admissibility import (
     AdmissibilityResult,
     HumanOverride,
+)
+from thedose.domain.research.entities import (
+    ResearchSnapshot,
+    SnapshotByproduct,
+    SnapshotRegulatoryEntry,
+    SnapshotSafetyThreshold,
 )
 
 
@@ -188,6 +201,119 @@ def evaluate_claim(
         admissible_for_scoring=False,
         rejection_reason=f"Rejected by human override ({human_override.reason_code}).",
         inferred_authoritative=automated.inferred_authoritative,
+    )
+
+
+# --------------------------------------------------------------------------- #
+# AcceptedProjection -- output of the pure projection function
+# --------------------------------------------------------------------------- #
+@dataclass(frozen=True)
+class AcceptedProjection:
+    """The computed accepted truth derived from a snapshot's admissible claims.
+
+    Pure data — no I/O, no side effects. Passed to
+    ``promote_accepted_state`` which persists it.
+    """
+
+    regulatory_entries: list[RegulatoryEntry]
+    safety_thresholds: list[SafetyThreshold]
+    byproducts: list[Byproduct]
+    coverage_scope: list[ResearchScope]
+
+
+# --------------------------------------------------------------------------- #
+# project_accepted_from_snapshot -- pure projection (spec §9)
+# --------------------------------------------------------------------------- #
+def project_accepted_from_snapshot(
+    snapshot: ResearchSnapshot,
+    ingredient_id: str,
+) -> AcceptedProjection:
+    """Derive accepted truth from a snapshot's admissible claims.
+
+    Pure function — no repos, no session, no side effects. Takes a
+    snapshot (with its child claim collections loaded) and returns
+    the four collections ``promote_accepted_state`` needs.
+
+    This is the single source of truth for the ledger → projection
+    derivation. Both the importer and the override use case call this
+    instead of carrying their own inline conversion logic.
+
+    The ``ingredient_id`` parameter exists because snapshot claims
+    carry their own ``ingredient_id`` field, but accepted-truth
+    entities need it stamped explicitly.
+    """
+    # Filter to admissible claims.
+    admissible_reg = [
+        r for r in snapshot.snapshot_regulatory_entries
+        if r.admissible_for_scoring
+    ]
+    admissible_thresh = [
+        t for t in snapshot.snapshot_safety_thresholds
+        if t.admissible_for_scoring
+    ]
+    admissible_byp = [
+        b for b in snapshot.snapshot_byproducts
+        if b.admissible_for_scoring
+    ]
+
+    # Convert snapshot claims → accepted-truth domain entities.
+    accepted_reg = [
+        RegulatoryEntry(
+            ingredient_id=ingredient_id,
+            jurisdiction=Jurisdiction(r.jurisdiction),
+            status=RegulatoryStatus(r.status),
+            max_concentration=r.max_concentration,
+            conditions=r.restriction_text,
+            assessment_date=r.assessment_date,
+            source_id=r.source_id,
+        )
+        for r in admissible_reg
+    ]
+    accepted_thresh = [
+        SafetyThreshold(
+            ingredient_id=ingredient_id,
+            product_type=ProductType(t.product_type),
+            safe_concentration=t.safe_concentration,
+            threshold_source=t.threshold_source,
+            threshold_date=t.threshold_date,
+            source_id=t.source_id,
+        )
+        for t in admissible_thresh
+    ]
+    accepted_byp = [
+        Byproduct(
+            ingredient_id=ingredient_id,
+            byproduct_name=b.byproduct_name,
+            byproduct_cas=b.byproduct_cas,
+            formation_process=b.formation_process,
+            typical_contamination_level=b.typical_contamination_level,
+            safety_threshold=b.safety_threshold,
+            detectable_on_label=b.detectable_on_label,
+            source_id=b.source_id,
+        )
+        for b in admissible_byp
+    ]
+
+    # Compute accepted coverage scope.
+    accepted_jurisdictions = {r.jurisdiction for r in admissible_reg}
+    accepted_scope: list[ResearchScope] = []
+    for s in snapshot.declared_coverage_scope:
+        if s == "pubmed" or s in accepted_jurisdictions:
+            accepted_scope.append(ResearchScope(s))
+
+    # Fallback: if non-regulatory claims are the only admissible
+    # signals, accept all declared scopes to avoid the semantic
+    # mismatch of active accepted truth with empty coverage_scope.
+    if not accepted_scope and (admissible_thresh or admissible_byp):
+        accepted_scope = [
+            ResearchScope(s) for s in snapshot.declared_coverage_scope
+        ]
+
+    return AcceptedProjection(
+        regulatory_entries=accepted_reg,
+        safety_thresholds=accepted_thresh,
+        byproducts=accepted_byp,
+        coverage_scope=accepted_scope,
     )
 
 
