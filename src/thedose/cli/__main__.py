@@ -413,6 +413,165 @@ def verify_projection(sample_size: int) -> None:
 
 
 # --------------------------------------------------------------------------- #
+# batch-import-research
+# --------------------------------------------------------------------------- #
+@cli.command("batch-import-research")
+@click.argument(
+    "directory",
+    type=click.Path(exists=True, path_type=Path, file_okay=False),
+)
+def batch_import_research(directory: Path) -> None:
+    """Import all .json research packets in a directory.
+
+    Each packet is processed independently with its own transaction.
+    Failures in one packet do not abort the batch. Prints a summary
+    at the end.
+    """
+    files = sorted(directory.glob("*.json"))
+    if not files:
+        click.echo(f"[X] No .json files found in {directory}", err=True)
+        sys.exit(1)
+
+    imported = 0
+    no_op = 0
+    rejected = 0
+    failed = 0
+    errors: list[tuple[str, str]] = []
+
+    for f in files:
+        try:
+            raw = json.loads(f.read_text())
+            validated = validate_packet(raw)
+        except (json.JSONDecodeError, ValidationError, ValueError) as exc:
+            failed += 1
+            errors.append((f.name, str(exc)[:120]))
+            click.echo(f"  [X] {f.name}: validation failed")
+            continue
+
+        try:
+            with session_scope() as session:
+                use_case = ImportIngredientResearchUseCase(
+                    ingredient_repo=SQLAlchemyIngredientRepository(session),
+                    source_repo=SQLAlchemySourceRepository(session),
+                    research_snapshot_repo=SQLAlchemyResearchSnapshotRepository(session),
+                    research_queue_repo=SQLAlchemyResearchQueueRepository(session),
+                )
+                report = use_case.execute(validated)
+
+            if report.no_op:
+                no_op += 1
+                click.echo(f"  [=] {f.name}: no-op ({report.inci_name})")
+            elif report.snapshot_status == "rejected":
+                rejected += 1
+                click.echo(f"  [!] {f.name}: rejected ({report.inci_name})")
+            else:
+                imported += 1
+                click.echo(f"  [+] {f.name}: imported ({report.inci_name})")
+        except Exception as exc:
+            failed += 1
+            errors.append((f.name, str(exc)[:120]))
+            click.echo(f"  [X] {f.name}: {exc}")
+
+    click.echo(
+        f"\nBatch complete: {len(files)} files, "
+        f"{imported} imported, {no_op} no-op, "
+        f"{rejected} rejected, {failed} failed"
+    )
+    if errors:
+        click.echo("\nErrors:")
+        for name, msg in errors:
+            click.echo(f"  {name}: {msg}")
+    sys.exit(1 if failed > 0 else 0)
+
+
+# --------------------------------------------------------------------------- #
+# queue
+# --------------------------------------------------------------------------- #
+@cli.group()
+def queue() -> None:
+    """Research queue operations."""
+
+
+@queue.command("list")
+@click.option("--status", default="pending", help="Filter by status.")
+@click.option("--limit", default=50, help="Max entries to show.")
+def queue_list(status: str, limit: int) -> None:
+    """List research queue entries by status."""
+    with session_scope() as session:
+        repo = SQLAlchemyResearchQueueRepository(session)
+        entries = repo.list_by_status(status, limit)
+
+    if not entries:
+        click.echo(f"No queue entries with status '{status}'.")
+        return
+
+    click.echo(f"Queue entries ({status}): {len(entries)}")
+    for e in entries:
+        blocked = f"  blocked_on={e.blocked_on}" if e.blocked_on else ""
+        missing = f"  missing=[{', '.join(e.missing_scopes)}]" if e.missing_scopes else ""
+        click.echo(
+            f"  [{e.priority:3d}] {e.ingredient_id}"
+            f"  attempts={e.attempt_count}{blocked}{missing}"
+        )
+
+
+@queue.command("priority")
+@click.option("--limit", default=20, help="Max entries to show.")
+def queue_priority(limit: int) -> None:
+    """Show top-priority pending/blocked queue entries."""
+    with session_scope() as session:
+        repo = SQLAlchemyResearchQueueRepository(session)
+        entries = repo.list_by_priority(limit)
+
+    if not entries:
+        click.echo("No pending/blocked queue entries.")
+        return
+
+    click.echo(f"Top {len(entries)} queue entries by priority:")
+    for e in entries:
+        blocked = f"  blocked_on={e.blocked_on}" if e.blocked_on else ""
+        missing = f"  missing=[{', '.join(e.missing_scopes)}]" if e.missing_scopes else ""
+        click.echo(
+            f"  [{e.priority:3d}] {e.ingredient_id} ({e.status})"
+            f"  attempts={e.attempt_count}{blocked}{missing}"
+        )
+
+
+@queue.command("blockers")
+def queue_blockers() -> None:
+    """Show blocked_on reason counts (infrastructure roadmap)."""
+    with session_scope() as session:
+        repo = SQLAlchemyResearchQueueRepository(session)
+        counts = repo.count_by_blocked_on()
+
+    if not counts:
+        click.echo("No blocked queue entries.")
+        return
+
+    click.echo("Queue blocker counts:")
+    for reason, count in sorted(counts.items(), key=lambda x: -x[1]):
+        click.echo(f"  {count:4d}  {reason}")
+
+
+@queue.command("stats")
+def queue_stats() -> None:
+    """Show queue summary statistics."""
+    with session_scope() as session:
+        repo = SQLAlchemyResearchQueueRepository(session)
+        pending = repo.list_by_status("pending", limit=10000)
+        blocked = repo.list_by_status("blocked", limit=10000)
+        completed = repo.list_by_status("completed", limit=10000)
+        in_progress = repo.list_by_status("in_progress", limit=10000)
+
+    click.echo("Research queue stats:")
+    click.echo(f"  Pending:     {len(pending)}")
+    click.echo(f"  Blocked:     {len(blocked)}")
+    click.echo(f"  In progress: {len(in_progress)}")
+    click.echo(f"  Completed:   {len(completed)}")
+    click.echo(f"  Total:       {len(pending) + len(blocked) + len(in_progress) + len(completed)}")
+
+
+# --------------------------------------------------------------------------- #
 # search
 # --------------------------------------------------------------------------- #
 @cli.command()
