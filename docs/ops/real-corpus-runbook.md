@@ -104,20 +104,28 @@ anything to the DB:
 uv run thedose packet-info research/cetearyl-alcohol.json
 ```
 
-Expected output:
+Expected output (for the committed cetearyl-alcohol packet, which
+dropped `cosing` from coverage_scope per the CosIng drop-scope rule):
 ```
 Packet: cetearyl-alcohol.json
   Schema:    2.0
   Ingredient: CETEARYL ALCOHOL (8005-44-5)
-  Declared scope: cosing, cir
+  Declared scope: cir, pubmed
   Sources: 5
-  Regulatory claims: 2 (2 admissible)
+  Regulatory claims: 1 (1 admissible)
   Predicted outcome: ACTIVE
 
   Per-claim predictions:
-    [+] cosing (approved) — directly_stated/ingredient_specific
     [+] cir (approved) — directly_stated/ingredient_specific
 ```
+
+Note that `cosing` is absent from declared scope — this is correct.
+Per the coverage-scope integrity rule, scopes are only claimed when
+the source was directly verified. CosIng's JS-SPA front-end makes
+that impossible for non-Annex ingredients, so the packet drops the
+scope rather than faking it. `packet-info` will still show
+`Predicted outcome: ACTIVE` as long as at least one regulatory claim
+survives admissibility.
 
 If the predicted outcome is `REJECTED`, the per-claim breakdown shows
 exactly which claims need better source metadata. Common fixes:
