@@ -84,13 +84,19 @@ def verify_ingredient_projection(
             projected=str(projected_scope),
         ))
 
-    # Compare regulatory entry count and jurisdictions.
+    # Compare regulatory entries — full tuple, not just key fields.
     stored_reg = sorted(
-        (e.jurisdiction.value, e.status.value)
+        (
+            e.jurisdiction.value, e.status.value, e.max_concentration,
+            e.conditions, str(e.assessment_date), e.source_id,
+        )
         for e in ingredient.regulatory_entries
     )
     projected_reg = sorted(
-        (e.jurisdiction.value, e.status.value)
+        (
+            e.jurisdiction.value, e.status.value, e.max_concentration,
+            e.conditions, str(e.assessment_date), e.source_id,
+        )
         for e in projection.regulatory_entries
     )
     if stored_reg != projected_reg:
@@ -100,13 +106,19 @@ def verify_ingredient_projection(
             projected=str(projected_reg),
         ))
 
-    # Compare threshold count and keys.
+    # Compare safety thresholds — full tuple.
     stored_thresh = sorted(
-        (t.product_type.value, t.safe_concentration)
+        (
+            t.product_type.value, t.safe_concentration,
+            t.threshold_source, str(t.threshold_date), t.source_id,
+        )
         for t in ingredient.safety_thresholds
     )
     projected_thresh = sorted(
-        (t.product_type.value, t.safe_concentration)
+        (
+            t.product_type.value, t.safe_concentration,
+            t.threshold_source, str(t.threshold_date), t.source_id,
+        )
         for t in projection.safety_thresholds
     )
     if stored_thresh != projected_thresh:
@@ -116,9 +128,23 @@ def verify_ingredient_projection(
             projected=str(projected_thresh),
         ))
 
-    # Compare byproduct count and keys.
-    stored_byp = sorted(b.byproduct_name for b in ingredient.byproducts)
-    projected_byp = sorted(b.byproduct_name for b in projection.byproducts)
+    # Compare byproducts — full tuple.
+    stored_byp = sorted(
+        (
+            b.byproduct_name, b.byproduct_cas, b.formation_process,
+            b.typical_contamination_level, b.safety_threshold,
+            b.detectable_on_label, b.source_id,
+        )
+        for b in ingredient.byproducts
+    )
+    projected_byp = sorted(
+        (
+            b.byproduct_name, b.byproduct_cas, b.formation_process,
+            b.typical_contamination_level, b.safety_threshold,
+            b.detectable_on_label, b.source_id,
+        )
+        for b in projection.byproducts
+    )
     if stored_byp != projected_byp:
         drifts.append(DriftDetail(
             field="byproducts",
