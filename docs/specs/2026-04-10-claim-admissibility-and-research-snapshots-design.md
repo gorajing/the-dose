@@ -656,11 +656,11 @@ Tranche 1:
 
 Tranche 2 (concrete sequence, post-Tranche-1 review):
 
-1. **Assessment-version backfill** -- close the one deliberate Tranche 1 gap. Backfill `safety_assessments.ingredient_research_versions` via an infrastructure-layer migration or a dedicated `AssessmentRepository` port method. Deferred from Tranche 1 because direct ORM imports in the application layer violated clean-architecture rules (see `DEFERRED FROM SPEC` comment in `application/backfill.py`). Currently zero assessments exist, so the gap has no practical impact, but it should be closed before new assessments are created.
+1. **Assessment-version backfill** ✓ `8ffab1d` -- closed via `AssessmentRepository.backfill_research_versions()` port method. Also wired `AssessProductUseCase.execute()` to pin `ingredient_research_versions` from active snapshots at assessment creation time.
 
-2. **`research_queue` table + repo/port** -- schema, ORM model, repository with basic CRUD. Populate from: (a) fully-rejected imports (§8.3 path), (b) ingredients with missing required scopes, (c) stale ingredients (later). Goal is operational visibility, not workflow automation. Fields per spec §5.8: `ingredient_id`, `required_scopes`, `missing_scopes`, `priority`, `status`, `blocked_on`, `suggested_retrieval_method`, `failure_reason`, `attempt_count`, `last_attempted_at`, `product_frequency_score`, `upstream_version_at_research_time`.
+2. **`research_queue` table + repo/port** ✓ `8ffab1d` -- schema with all §5.8 fields, unique constraint on `ingredient_id`, `ResearchQueueRepository` port with CRUD + `list_by_status`, `list_by_priority`, `count_by_blocked_on`. Migration `b5c8d2e4f6a1`.
 
-3. **Queue population from importer** -- thread queue writes into the importer's rejected path and missing-scope detection. Add typed `blocked_on` / `failure_reason` handling so the queue doubles as an infrastructure-fix roadmap (e.g., `blocked_on=cosing_js_spa` surfaces which platform fix unblocks many ingredients at once).
+3. **Queue population from importer** ✓ `430f1d4` -- importer upserts queue entries on: §8.3 fully-inadmissible path (with `failure_reason` from rejection reasons), success with missing scopes (with `missing_scopes` delta), full success (marks existing entry `completed`). No-op short-circuit does not touch queue. `blocked_on` defaults to null; populated from researcher feedback once retrieval workflow surfaces specific infrastructure blockers.
 
 4. **FTS over ingredients, sources, and queue blockers** -- SQLite FTS5, ~100 lines, pure operational leverage. Answers: "which ingredients are missing CIR?", "which packets are stale?", "what's the highest-frequency uncovered ingredient?", "which blocked_on reason appears most?"
 
