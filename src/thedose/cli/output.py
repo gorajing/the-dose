@@ -166,6 +166,41 @@ def format_assessment_summary(assessment: SafetyAssessment) -> str:
     return "\n".join(lines)
 
 
+def format_search_results(results: "SearchResults") -> str:
+    """Format FTS5 search results grouped by entity type."""
+    from thedose.infrastructure.search import SearchResults
+
+    lines: list[str] = [f'Search: "{results.query}" ({results.total} results)']
+
+    if results.ingredients:
+        lines.append("")
+        lines.append(f"  Ingredients ({len(results.ingredients)}):")
+        for r in results.ingredients:
+            cas = f" [{r.cas_number}]" if r.cas_number else ""
+            lines.append(f"    {r.inci_name}{cas}  ({r.ingredient_id})")
+
+    if results.sources:
+        lines.append("")
+        lines.append(f"  Sources ({len(results.sources)}):")
+        for r in results.sources:
+            lines.append(f"    {r.title}")
+            lines.append(f"      {r.url}")
+
+    if results.queue_entries:
+        lines.append("")
+        lines.append(f"  Queue entries ({len(results.queue_entries)}):")
+        for r in results.queue_entries:
+            blocked = f"blocked_on={r.blocked_on}" if r.blocked_on else ""
+            reason = r.failure_reason[:80] if r.failure_reason else ""
+            detail = blocked or reason or "(no detail)"
+            lines.append(f"    ingredient={r.ingredient_id}  {detail}")
+
+    if results.total == 0:
+        lines.append("  No results.")
+
+    return "\n".join(lines)
+
+
 def format_validation_errors(error: ValidationError) -> str:
     """Format a Pydantic ValidationError as a multi-line error message."""
     lines: list[str] = ["[X] Invalid packet:"]

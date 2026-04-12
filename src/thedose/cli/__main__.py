@@ -32,6 +32,7 @@ from thedose.cli.output import (
     format_assessment_summary,
     format_import_report,
     format_readiness_report,
+    format_search_results,
     format_validation_errors,
 )
 from thedose.infrastructure.persistence.database import session_scope
@@ -215,6 +216,57 @@ def assess(product_id: str) -> None:
             sys.exit(1)
 
     click.echo(format_assessment_summary(assessment))
+
+
+# --------------------------------------------------------------------------- #
+# search
+# --------------------------------------------------------------------------- #
+@cli.command()
+@click.argument("query")
+@click.option(
+    "--type",
+    "search_type",
+    type=click.Choice(["all", "ingredients", "sources", "queue"]),
+    default="all",
+    help="Limit search to a specific entity type.",
+)
+@click.option("--limit", default=20, help="Max results per entity type.")
+def search(query: str, search_type: str, limit: int) -> None:
+    """Full-text search over ingredients, sources, and the research queue."""
+    from thedose.infrastructure.search import (
+        SearchResults,
+        search_all,
+        search_ingredients,
+        search_queue,
+        search_sources,
+    )
+
+    with session_scope() as session:
+        if search_type == "all":
+            results = search_all(session, query, limit)
+        elif search_type == "ingredients":
+            results = SearchResults(
+                query=query,
+                ingredients=search_ingredients(session, query, limit),
+                sources=[],
+                queue_entries=[],
+            )
+        elif search_type == "sources":
+            results = SearchResults(
+                query=query,
+                ingredients=[],
+                sources=search_sources(session, query, limit),
+                queue_entries=[],
+            )
+        else:
+            results = SearchResults(
+                query=query,
+                ingredients=[],
+                sources=[],
+                queue_entries=search_queue(session, query, limit),
+            )
+
+    click.echo(format_search_results(results))
 
 
 if __name__ == "__main__":
