@@ -41,6 +41,7 @@ from thedose.domain.products.value_objects import (
     ProductFormat,
     ProductType,
 )
+from thedose.domain.research.entities import ResearchSnapshot
 from thedose.domain.sources.entities import AuthorityLevel, Source, SourceType
 
 
@@ -394,3 +395,129 @@ class TestAssessProductCheckReadiness:
 
         with pytest.raises(ValueError, match="not found"):
             uc.check_readiness("prod-missing")
+
+
+class TestAssessProductResearchVersionPinning:
+    """Tests for spec §5.7 per-ingredient version pinning."""
+
+    def test_execute_pins_ingredient_research_versions(self) -> None:
+        """Assessment records the active snapshot for each ingredient."""
+        from thedose.application.assess_product import AssessProductUseCase
+
+        product_repo, ingredient_repo, assessment_repo, source_repo = _build_mock_repos()
+        snapshot_repo = MagicMock()
+
+        ingredient = _make_ingredient(
+            id="ing-001",
+            regulatory_entries=[
+                RegulatoryEntry(
+                    ingredient_id="ing-001",
+                    jurisdiction=Jurisdiction.cosing,
+                    status=RegulatoryStatus.approved,
+                    max_concentration=None,
+                    conditions=None,
+                    assessment_date=date(2023, 6, 1),
+                    source_id="src-cosing",
+                ),
+                RegulatoryEntry(
+                    ingredient_id="ing-001",
+                    jurisdiction=Jurisdiction.cir,
+                    status=RegulatoryStatus.approved,
+                    max_concentration=None,
+                    conditions=None,
+                    assessment_date=date(2024, 1, 1),
+                    source_id="src-cir",
+                ),
+            ],
+            safety_thresholds=[
+                SafetyThreshold(
+                    ingredient_id="ing-001",
+                    product_type=ProductType.leave_on,
+                    safe_concentration=10.0,
+                    threshold_source="CIR",
+                    threshold_date=None,
+                    source_id="src-thresh",
+                ),
+            ],
+            last_researched_at=datetime.now(UTC),
+        )
+        product = _make_product(
+            ingredients=[_product_ingredient(ingredient_id="ing-001")],
+        )
+
+        product_repo.get_by_id.return_value = product
+        ingredient_repo.get_by_id.return_value = ingredient
+        source_repo.get_by_id.return_value = _make_source()
+
+        mock_snapshot = MagicMock()
+        mock_snapshot.id = "snap-001"
+        snapshot_repo.find_active_by_ingredient.return_value = mock_snapshot
+
+        uc = AssessProductUseCase(
+            product_repo=product_repo,
+            ingredient_repo=ingredient_repo,
+            assessment_repo=assessment_repo,
+            source_repo=source_repo,
+            research_snapshot_repo=snapshot_repo,
+        )
+        result = uc.execute("prod-001")
+
+        assert result.ingredient_research_versions == {"ing-001": "snap-001"}
+
+    def test_execute_without_snapshot_repo_leaves_versions_none(self) -> None:
+        """Backwards compat: no snapshot repo means no version pinning."""
+        from thedose.application.assess_product import AssessProductUseCase
+
+        product_repo, ingredient_repo, assessment_repo, source_repo = _build_mock_repos()
+
+        ingredient = _make_ingredient(
+            id="ing-001",
+            regulatory_entries=[
+                RegulatoryEntry(
+                    ingredient_id="ing-001",
+                    jurisdiction=Jurisdiction.cosing,
+                    status=RegulatoryStatus.approved,
+                    max_concentration=None,
+                    conditions=None,
+                    assessment_date=date(2023, 6, 1),
+                    source_id="src-cosing",
+                ),
+                RegulatoryEntry(
+                    ingredient_id="ing-001",
+                    jurisdiction=Jurisdiction.cir,
+                    status=RegulatoryStatus.approved,
+                    max_concentration=None,
+                    conditions=None,
+                    assessment_date=date(2024, 1, 1),
+                    source_id="src-cir",
+                ),
+            ],
+            safety_thresholds=[
+                SafetyThreshold(
+                    ingredient_id="ing-001",
+                    product_type=ProductType.leave_on,
+                    safe_concentration=10.0,
+                    threshold_source="CIR",
+                    threshold_date=None,
+                    source_id="src-thresh",
+                ),
+            ],
+            last_researched_at=datetime.now(UTC),
+        )
+        product = _make_product(
+            ingredients=[_product_ingredient(ingredient_id="ing-001")],
+        )
+
+        product_repo.get_by_id.return_value = product
+        ingredient_repo.get_by_id.return_value = ingredient
+        source_repo.get_by_id.return_value = _make_source()
+
+        uc = AssessProductUseCase(
+            product_repo=product_repo,
+            ingredient_repo=ingredient_repo,
+            assessment_repo=assessment_repo,
+            source_repo=source_repo,
+        )
+        result = uc.execute("prod-001")
+
+        assert result.ingredient_research_versions is None

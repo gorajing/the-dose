@@ -12,6 +12,7 @@ from thedose.application.ports.repositories import (
     AssessmentRepository,
     IngredientRepository,
     ProductRepository,
+    ResearchSnapshotRepository,
     SourceRepository,
 )
 from thedose.application.readiness import (
@@ -91,11 +92,13 @@ class AssessProductUseCase:
         ingredient_repo: IngredientRepository,
         assessment_repo: AssessmentRepository,
         source_repo: SourceRepository,
+        research_snapshot_repo: ResearchSnapshotRepository | None = None,
     ) -> None:
         self._product_repo = product_repo
         self._ingredient_repo = ingredient_repo
         self._assessment_repo = assessment_repo
         self._source_repo = source_repo
+        self._research_snapshot_repo = research_snapshot_repo
 
     # ------------------------------------------------------------------ #
     # check_readiness
@@ -298,6 +301,18 @@ class AssessProductUseCase:
 
         # Run domain scoring engine (preserved verbatim).
         assessment = assess_product(product=product, ingredients=ingredients)
+
+        # Pin per-ingredient research versions (spec §5.7).
+        if self._research_snapshot_repo is not None:
+            versions: dict[str, str] = {}
+            for ing in ingredients:
+                snap = self._research_snapshot_repo.find_active_by_ingredient(
+                    ing.id
+                )
+                if snap is not None:
+                    versions[ing.id] = snap.id
+            if versions:
+                assessment.ingredient_research_versions = versions
 
         # Resolve authoritative_source_count (preserved verbatim).
         authoritative_count = 0

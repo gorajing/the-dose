@@ -14,7 +14,7 @@ from thedose.domain.ingredients.entities import Ingredient
 from thedose.domain.ingredients.value_objects import CASNumber, INCIName
 from thedose.domain.products.entities import Product
 from thedose.domain.products.value_objects import ProductComparisonKey, ProductType
-from thedose.domain.research.entities import ResearchSnapshot
+from thedose.domain.research.entities import ResearchQueueEntry, ResearchSnapshot
 from thedose.domain.sources.entities import Source
 
 
@@ -170,3 +170,57 @@ class AssessmentRepository(ABC):
 
     @abstractmethod
     def save(self, assessment: SafetyAssessment) -> None: ...
+
+    @abstractmethod
+    def backfill_research_versions(
+        self, ingredient_snapshot_map: dict[str, str]
+    ) -> int:
+        """Backfill ingredient_research_versions on existing assessments.
+
+        For each assessment lacking version pinning, resolves the
+        product's ingredients and builds a ``{ingredient_id: snapshot_id}``
+        map from ``ingredient_snapshot_map``. Returns the number of
+        assessments updated. Idempotent: assessments that already have
+        a non-null ``ingredient_research_versions`` are skipped.
+        """
+        ...
+
+
+# --------------------------------------------------------------------------- #
+# ResearchQueueRepository
+# --------------------------------------------------------------------------- #
+class ResearchQueueRepository(ABC):
+    """Persistence port for research queue entries (spec §5.8).
+
+    Provides CRUD plus operational queries for research planning:
+    what needs researching, what's blocked, and what would unblock
+    the most ingredients.
+    """
+
+    @abstractmethod
+    def get_by_id(self, entry_id: str) -> ResearchQueueEntry | None: ...
+
+    @abstractmethod
+    def find_by_ingredient(
+        self, ingredient_id: str
+    ) -> ResearchQueueEntry | None:
+        """Find the queue entry for an ingredient (at most one active entry)."""
+        ...
+
+    @abstractmethod
+    def save(self, entry: ResearchQueueEntry) -> None: ...
+
+    @abstractmethod
+    def list_by_status(
+        self, status: str, limit: int = 50
+    ) -> list[ResearchQueueEntry]: ...
+
+    @abstractmethod
+    def list_by_priority(self, limit: int = 50) -> list[ResearchQueueEntry]:
+        """Return pending/blocked entries ordered by priority descending."""
+        ...
+
+    @abstractmethod
+    def count_by_blocked_on(self) -> dict[str, int]:
+        """Return {blocked_on_reason: count} for infrastructure roadmap."""
+        ...

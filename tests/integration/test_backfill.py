@@ -30,6 +30,13 @@ from thedose.infrastructure.persistence.models.research_snapshot import (
     SnapshotRegulatoryEntryModel,
     SnapshotSourceModel,
 )
+from thedose.infrastructure.persistence.models.assessment import (
+    SafetyAssessmentModel,
+)
+from thedose.infrastructure.persistence.models.product import (
+    ProductIngredientModel,
+    ProductModel,
+)
 from thedose.infrastructure.persistence.models.source import SourceModel
 
 
@@ -212,3 +219,122 @@ class TestBackfillLegacyIngredients:
         # No claim rows for a stub.
         claims = session.query(SnapshotRegulatoryEntryModel).count()
         assert claims == 0
+
+    def test_backfill_populates_assessment_ingredient_research_versions(
+        self, session: Session
+    ) -> None:
+        """Spec §10 step 6: existing assessments gain ingredient_research_versions."""
+        _seed_ingredient_with_research(session)
+        # Create a product that uses the ingredient.
+        session.add(
+            ProductModel(
+                id="prod-001",
+                brand_id=None,
+                product_name="Test Product",
+                category="moisturizer",
+                product_type="leave_on",
+                formulation_version=1,
+                purchase_urls=[],
+                brand_claims=[],
+            )
+        )
+        session.flush()
+        session.add(
+            ProductIngredientModel(
+                product_id="prod-001",
+                ingredient_id="ing-001",
+                inci_position=1,
+                estimated_concentration_min=0.1,
+                estimated_concentration_max=0.5,
+                concentration_estimation_method="inci_position",
+                exceeds_threshold=False,
+            )
+        )
+        # Create an assessment for the product (no versions yet).
+        session.add(
+            SafetyAssessmentModel(
+                id="assess-001",
+                product_id="prod-001",
+                assessment_date=datetime.now(UTC),
+                algorithm_version="1.0",
+                composite_tier="generally_safe",
+                confidence_level="moderate",
+                data_coverage_percent=80.0,
+                jurisdictions_checked=1,
+                jurisdictions_total=5,
+                source_count=1,
+                freshness_status="current",
+                ingredient_flags=[],
+                product_flags=[],
+                source_ids=[],
+                ingredient_research_versions=None,
+            )
+        )
+        session.commit()
+
+        result = backfill_legacy_ingredients(session)
+        session.commit()
+
+        assessment = session.get(SafetyAssessmentModel, "assess-001")
+        assert assessment is not None
+        assert assessment.ingredient_research_versions is not None
+        assert assessment.ingredient_research_versions["ing-001"] == result["ing-001"]
+
+    def test_backfill_skips_assessments_with_existing_versions(
+        self, session: Session
+    ) -> None:
+        """Idempotency: assessments that already have versions are not overwritten."""
+        _seed_ingredient_with_research(session)
+        session.add(
+            ProductModel(
+                id="prod-001",
+                brand_id=None,
+                product_name="Test Product",
+                category="moisturizer",
+                product_type="leave_on",
+                formulation_version=1,
+                purchase_urls=[],
+                brand_claims=[],
+            )
+        )
+        session.flush()
+        session.add(
+            ProductIngredientModel(
+                product_id="prod-001",
+                ingredient_id="ing-001",
+                inci_position=1,
+                estimated_concentration_min=0.1,
+                estimated_concentration_max=0.5,
+                concentration_estimation_method="inci_position",
+                exceeds_threshold=False,
+            )
+        )
+        existing_versions = {"ing-001": "old-snapshot-id"}
+        session.add(
+            SafetyAssessmentModel(
+                id="assess-001",
+                product_id="prod-001",
+                assessment_date=datetime.now(UTC),
+                algorithm_version="1.0",
+                composite_tier="generally_safe",
+                confidence_level="moderate",
+                data_coverage_percent=80.0,
+                jurisdictions_checked=1,
+                jurisdictions_total=5,
+                source_count=1,
+                freshness_status="current",
+                ingredient_flags=[],
+                product_flags=[],
+                source_ids=[],
+                ingredient_research_versions=existing_versions,
+            )
+        )
+        session.commit()
+
+        backfill_legacy_ingredients(session)
+        session.commit()
+
+        assessment = session.get(SafetyAssessmentModel, "assess-001")
+        assert assessment is not None
+        # Should still have the old value, not overwritten.
+        assert assessment.ingredient_research_versions == existing_versions

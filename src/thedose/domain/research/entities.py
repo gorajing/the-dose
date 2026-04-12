@@ -122,6 +122,34 @@ class SnapshotByproduct:
 
 
 # --------------------------------------------------------------------------- #
+# ResearchQueueEntry -- explicit research operations state (spec §5.8)
+# --------------------------------------------------------------------------- #
+@dataclass
+class ResearchQueueEntry:
+    """Makes research operations explicit system state.
+
+    Answers: what should be researched next, why it's blocked, and which
+    platform fix would unblock the most ingredients at once.
+    """
+
+    id: str
+    ingredient_id: str
+    required_scopes: list[str]
+    missing_scopes: list[str]
+    priority: int
+    status: str  # pending | in_progress | blocked | completed
+    blocked_on: str | None
+    suggested_retrieval_method: str | None
+    failure_reason: str | None
+    attempt_count: int
+    last_attempted_at: datetime | None
+    product_frequency_score: int
+    upstream_version_at_research_time: str | None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
+
+
+# --------------------------------------------------------------------------- #
 # ResearchSnapshot -- ledger root
 # --------------------------------------------------------------------------- #
 @dataclass

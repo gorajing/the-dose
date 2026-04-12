@@ -98,6 +98,9 @@ def to_domain(model: SafetyAssessmentModel) -> SafetyAssessment:
         editorial_notes=model.editorial_notes,
         status=AssessmentStatus(model.status),
         source_ids=list(model.source_ids or []),
+        ingredient_research_versions=dict(model.ingredient_research_versions)
+        if model.ingredient_research_versions
+        else None,
     )
 
 
@@ -127,4 +130,5 @@ def to_model(entity: SafetyAssessment) -> SafetyAssessmentModel:
         editorial_notes=entity.editorial_notes,
         status=entity.status.value,
         source_ids=entity.source_ids,
+        ingredient_research_versions=entity.ingredient_research_versions,
     )

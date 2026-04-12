@@ -20,6 +20,9 @@ from thedose.infrastructure.persistence.models.product import (
     ProductIngredientModel,
     ProductModel,
 )
+from thedose.infrastructure.persistence.models.research_queue import (
+    ResearchQueueModel,
+)
 from thedose.infrastructure.persistence.models.research_snapshot import (
     ResearchSnapshotModel,
     SnapshotByproductModel,
@@ -48,4 +51,5 @@ __all__ = [
     "SnapshotRegulatoryEntryModel",
     "SnapshotSafetyThresholdModel",
     "SnapshotByproductModel",
+    "ResearchQueueModel",
 ]

@@ -46,6 +46,9 @@ from thedose.domain.research.entities import (
 from thedose.infrastructure.persistence.models.ingredient import (
     IngredientModel,
 )
+from thedose.infrastructure.persistence.repositories.assessment_repo import (
+    SQLAlchemyAssessmentRepository,
+)
 from thedose.infrastructure.persistence.repositories.ingredient_repo import (
     SQLAlchemyIngredientRepository,
 )
@@ -339,14 +342,13 @@ def backfill_legacy_ingredients(session: Session) -> dict[str, str]:
                 accepted_byproducts=accepted_byp,
             )
 
-    # DEFERRED FROM SPEC: assessment ingredient_research_versions backfill.
-    # Spec §10 step 6 calls for backfilling safety_assessments with a
-    # {ingredient_id: snapshot_id} map. This was removed from Tranche 1
-    # because (a) it requires direct ORM model access to
-    # SafetyAssessmentModel and ProductIngredientModel, violating
-    # clean-architecture rules, and (b) 0 assessments exist at this
-    # point in the project lifecycle. Tranche 2 should address this
-    # via an infrastructure-layer migration or a dedicated port method
-    # on AssessmentRepository.
+    # Spec §10 step 6: backfill safety_assessments with per-ingredient
+    # version pinning. Deferred from Tranche 1 because direct ORM access
+    # from the application layer violated clean-architecture rules. Now
+    # resolved via AssessmentRepository.backfill_research_versions() —
+    # the port method encapsulates the ORM join at the infrastructure
+    # boundary.
+    assessment_repo = SQLAlchemyAssessmentRepository(session)
+    assessment_repo.backfill_research_versions(ingredient_snapshot_map)
 
     return ingredient_snapshot_map

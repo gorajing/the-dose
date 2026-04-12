@@ -169,6 +169,7 @@ def readiness(product_id: str) -> None:
             ingredient_repo=SQLAlchemyIngredientRepository(session),
             assessment_repo=SQLAlchemyAssessmentRepository(session),
             source_repo=SQLAlchemySourceRepository(session),
+            research_snapshot_repo=SQLAlchemyResearchSnapshotRepository(session),
         )
         try:
             report = use_case.check_readiness(product_id)
@@ -193,6 +194,7 @@ def assess(product_id: str) -> None:
             ingredient_repo=SQLAlchemyIngredientRepository(session),
             assessment_repo=SQLAlchemyAssessmentRepository(session),
             source_repo=SQLAlchemySourceRepository(session),
+            research_snapshot_repo=SQLAlchemyResearchSnapshotRepository(session),
         )
         try:
             assessment = use_case.execute(product_id)

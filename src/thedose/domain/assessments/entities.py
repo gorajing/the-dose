@@ -136,3 +136,7 @@ class SafetyAssessment:
     editorial_notes: str | None = None
     status: AssessmentStatus = AssessmentStatus.draft
     source_ids: list[str] = field(default_factory=list)
+    # Per-ingredient research-version pinning (spec §5.7).
+    # Maps ingredient_id -> snapshot_id so assessments remain
+    # reproducible even after ingredients are re-researched.
+    ingredient_research_versions: dict[str, str] | None = None

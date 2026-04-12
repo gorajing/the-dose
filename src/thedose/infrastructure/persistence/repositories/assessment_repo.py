@@ -106,3 +106,43 @@ class SQLAlchemyAssessmentRepository(AssessmentRepository):
     def save(self, assessment: SafetyAssessment) -> None:
         model = assessment_mapper.to_model(assessment)
         self._session.merge(model)
+
+    def backfill_research_versions(
+        self, ingredient_snapshot_map: dict[str, str]
+    ) -> int:
+        """Backfill ingredient_research_versions on assessments missing it.
+
+        Joins through product_ingredients to resolve which ingredients
+        belong to each assessment's product, then builds the version map
+        from the provided ingredient_snapshot_map.
+        """
+        # Flush pending ORM state so the query sees the latest data,
+        # then filter in Python to avoid SQLite JSON NULL ambiguity.
+        self._session.flush()
+        all_assessments = self._session.query(SafetyAssessmentModel).all()
+        assessments = [
+            a for a in all_assessments
+            if a.ingredient_research_versions is None
+        ]
+
+        updated = 0
+        for assessment in assessments:
+            product_ingredients = (
+                self._session.query(ProductModel)
+                .filter(ProductModel.id == assessment.product_id)
+                .first()
+            )
+            if product_ingredients is None:
+                continue
+
+            versions: dict[str, str] = {}
+            for pi in product_ingredients.ingredients:
+                snapshot_id = ingredient_snapshot_map.get(pi.ingredient_id)
+                if snapshot_id is not None:
+                    versions[pi.ingredient_id] = snapshot_id
+
+            if versions:
+                assessment.ingredient_research_versions = versions
+                updated += 1
+
+        return updated
