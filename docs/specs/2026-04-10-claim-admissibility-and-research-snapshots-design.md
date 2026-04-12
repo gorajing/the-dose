@@ -662,15 +662,15 @@ Tranche 2 (concrete sequence, post-Tranche-1 review):
 
 3. **Queue population from importer** ✓ `430f1d4` -- importer upserts queue entries on: §8.3 fully-inadmissible path (with `failure_reason` from rejection reasons), success with missing scopes (with `missing_scopes` delta), full success (marks existing entry `completed`). No-op short-circuit does not touch queue. `blocked_on` defaults to null; populated from researcher feedback once retrieval workflow surfaces specific infrastructure blockers.
 
-4. **FTS over ingredients, sources, and queue blockers** -- SQLite FTS5, ~100 lines, pure operational leverage. Answers: "which ingredients are missing CIR?", "which packets are stale?", "what's the highest-frequency uncovered ingredient?", "which blocked_on reason appears most?"
+4. **FTS over ingredients, sources, and queue blockers** ✓ `2cd1b97` -- SQLite FTS5 virtual tables with INSERT/UPDATE/DELETE triggers. Three indexes: `ingredients_fts` (inci_name, cas_number, common_names), `sources_fts` (title, url), `research_queue_fts` (blocked_on, failure_reason). CLI: `thedose search <query> [--type ingredients|sources|queue]`.
 
-5. **Runtime human override** -- make the override fields operational. Add a narrow CLI or application-layer path for explicit override application with audit (reason code, approved_by, approved_at). Keep overrides rare and typed.
+5. **Runtime human override** ✓ `68cbe17` + `1bf1339` -- `OverrideClaimUseCase` with full lifecycle: override on rejected snapshot → activates it; override rejects last claim → snapshot becomes rejected; queue updated alongside. CLI: `thedose override-claim <id> --reason-code <code> --approved-by <name>`. Reserved codes (`migration_backfill`, `test_fixture`) rejected at runtime.
 
-6. **Extract pure projection function** -- move from implicit projection in `promote_accepted_state` to explicit `project_accepted_from_snapshot(ingredient_id)`. Add `thedose rebuild-accepted <ingredient-id>` CLI command. Projection must be idempotent (spec §9). This is the biggest architectural payoff in Tranche 2.
+6. **Extract pure projection function** ✓ `1ef2057` -- `project_accepted_from_snapshot()` pure function in `application/admissibility.py`. Both importer and override now call compute→persist as two steps. Removed 4 duplicated private helpers from importer. CLI: `thedose rebuild-accepted <ingredient-id>`.
 
-7. **Projection invariant checks** -- test and optionally a debug command that reprojects a sample of ingredients and verifies the result matches stored accepted truth. Catches drift between the ledger and the projection over time.
+7. **Projection invariant checks** ✓ `e750a7b` -- `verify_ingredient_projection()` compares stored accepted truth against re-projected truth. CLI: `thedose verify-projection [--sample-size N]` exits non-zero on drift.
 
-If only two items are done next, do 1 and 2 -- they close the deferred audit gap and provide the next highest operational leverage.
+Tranche 2 is complete.
 
 Note: packet schema 2.0 (Pydantic validators, DTO updates, new fixture, dual-validator selection) landed in Tranche 1. Tranche 2 does not re-touch schema 2.0.
 
