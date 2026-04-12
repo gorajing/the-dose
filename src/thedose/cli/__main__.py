@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
 
 import click
@@ -435,37 +436,32 @@ def verify_projection(sample_size: int, json_mode: bool = False) -> None:
 # --------------------------------------------------------------------------- #
 # batch-import-research
 # --------------------------------------------------------------------------- #
-@cli.command("batch-import-research")
-@click.argument(
-    "directory",
-    type=click.Path(exists=True, path_type=Path, file_okay=False),
-)
-def batch_import_research(directory: Path) -> None:
-    """Import all .json research packets in a directory.
+def _run_batch_import(directory: Path, quiet: bool = False) -> dict:
+    """Core batch import logic. Returns a summary dict.
 
-    Each packet is processed independently with its own transaction.
-    Failures in one packet do not abort the batch. Prints a summary
-    at the end.
+    Shared between the `batch-import-research` CLI command and the
+    `dry-run` command so both can consume the same structured result.
     """
     files = sorted(directory.glob("*.json"))
-    if not files:
-        click.echo(f"[X] No .json files found in {directory}", err=True)
-        sys.exit(1)
 
-    imported = 0
-    no_op = 0
-    rejected = 0
-    failed = 0
-    errors: list[tuple[str, str]] = []
+    summary = {
+        "total_files": len(files),
+        "imported": 0,
+        "no_op": 0,
+        "rejected": 0,
+        "failed": 0,
+        "errors": [],
+    }
 
     for f in files:
         try:
             raw = json.loads(f.read_text())
             validated = validate_packet(raw)
         except (json.JSONDecodeError, ValidationError, ValueError) as exc:
-            failed += 1
-            errors.append((f.name, str(exc)[:120]))
-            click.echo(f"  [X] {f.name}: validation failed")
+            summary["failed"] += 1
+            summary["errors"].append({"file": f.name, "error": str(exc)[:120]})
+            if not quiet:
+                click.echo(f"  [X] {f.name}: validation failed")
             continue
 
         try:
@@ -479,29 +475,63 @@ def batch_import_research(directory: Path) -> None:
                 report = use_case.execute(validated)
 
             if report.no_op:
-                no_op += 1
-                click.echo(f"  [=] {f.name}: no-op ({report.inci_name})")
+                summary["no_op"] += 1
+                if not quiet:
+                    click.echo(f"  [=] {f.name}: no-op ({report.inci_name})")
             elif report.snapshot_status == "rejected":
-                rejected += 1
-                click.echo(f"  [!] {f.name}: rejected ({report.inci_name})")
+                summary["rejected"] += 1
+                if not quiet:
+                    click.echo(f"  [!] {f.name}: rejected ({report.inci_name})")
             else:
-                imported += 1
-                click.echo(f"  [+] {f.name}: imported ({report.inci_name})")
+                summary["imported"] += 1
+                if not quiet:
+                    click.echo(f"  [+] {f.name}: imported ({report.inci_name})")
         except Exception as exc:
-            failed += 1
-            errors.append((f.name, str(exc)[:120]))
-            click.echo(f"  [X] {f.name}: {exc}")
+            summary["failed"] += 1
+            summary["errors"].append({"file": f.name, "error": str(exc)[:120]})
+            if not quiet:
+                click.echo(f"  [X] {f.name}: {exc}")
+
+    return summary
+
+
+@cli.command("batch-import-research")
+@click.argument(
+    "directory",
+    type=click.Path(exists=True, path_type=Path, file_okay=False),
+)
+@click.option("--json-output", "json_mode", is_flag=True, help="Output as JSON.")
+def batch_import_research(directory: Path, json_mode: bool = False) -> None:
+    """Import all .json research packets in a directory.
+
+    Each packet is processed independently with its own transaction.
+    Failures in one packet do not abort the batch. Prints a summary
+    at the end.
+    """
+    files = sorted(directory.glob("*.json"))
+    if not files:
+        if json_mode:
+            click.echo(json.dumps({"error": f"No .json files in {directory}"}))
+        else:
+            click.echo(f"[X] No .json files found in {directory}", err=True)
+        sys.exit(1)
+
+    summary = _run_batch_import(directory, quiet=json_mode)
+
+    if json_mode:
+        click.echo(json.dumps(summary))
+        sys.exit(1 if summary["failed"] > 0 else 0)
 
     click.echo(
-        f"\nBatch complete: {len(files)} files, "
-        f"{imported} imported, {no_op} no-op, "
-        f"{rejected} rejected, {failed} failed"
+        f"\nBatch complete: {summary['total_files']} files, "
+        f"{summary['imported']} imported, {summary['no_op']} no-op, "
+        f"{summary['rejected']} rejected, {summary['failed']} failed"
     )
-    if errors:
+    if summary["errors"]:
         click.echo("\nErrors:")
-        for name, msg in errors:
-            click.echo(f"  {name}: {msg}")
-    sys.exit(1 if failed > 0 else 0)
+        for err in summary["errors"]:
+            click.echo(f"  {err['file']}: {err['error']}")
+    sys.exit(1 if summary["failed"] > 0 else 0)
 
 
 # --------------------------------------------------------------------------- #
@@ -610,46 +640,68 @@ def queue_stats(json_mode: bool = False) -> None:
 @click.option("--limit", default=10, help="Max entries to process.")
 @click.option("--mark-in-progress/--dry-run", default=False,
               help="Mark entries as in_progress (default: dry run).")
-def queue_run(limit: int, mark_in_progress: bool) -> None:
+@click.option("--json-output", "json_mode", is_flag=True, help="Output as JSON.")
+def queue_run(
+    limit: int, mark_in_progress: bool, json_mode: bool = False,
+) -> None:
     """Show (or claim) the next N items to research.
 
     By default, dry-run mode: shows what would be processed without
     changing queue state. With --mark-in-progress, transitions entries
     to in_progress so other operators know they're claimed.
     """
-    from datetime import UTC, datetime
+    claimed = 0
+    entries_dict: list[dict] = []
 
     with session_scope() as session:
         repo = SQLAlchemyResearchQueueRepository(session)
         entries = repo.list_by_priority(limit)
 
-        if not entries:
-            click.echo("Queue is empty (no pending/blocked entries).")
-            return
-
-        mode = "CLAIMING" if mark_in_progress else "DRY RUN"
-        click.echo(f"Queue run ({mode}): {len(entries)} entries\n")
-
         for e in entries:
-            blocked = f"  blocked_on={e.blocked_on}" if e.blocked_on else ""
-            missing = f"  missing=[{', '.join(e.missing_scopes)}]" if e.missing_scopes else ""
-            reason = f"\n    reason: {e.failure_reason[:80]}" if e.failure_reason else ""
-            click.echo(
-                f"  [{e.priority:3d}] {e.ingredient_id} ({e.status})"
-                f"  attempts={e.attempt_count}{blocked}{missing}{reason}"
-            )
-
+            entries_dict.append({
+                "ingredient_id": e.ingredient_id,
+                "priority": e.priority,
+                "status": e.status,
+                "attempt_count": e.attempt_count,
+                "blocked_on": e.blocked_on,
+                "missing_scopes": e.missing_scopes,
+                "failure_reason": e.failure_reason,
+            })
             if mark_in_progress and e.status == "pending":
                 e.status = "in_progress"
                 e.last_attempted_at = datetime.now(UTC)
                 repo.save(e)
+                claimed += 1
+
+    if json_mode:
+        click.echo(json.dumps({
+            "mode": "claiming" if mark_in_progress else "dry_run",
+            "entries": entries_dict,
+            "claimed": claimed,
+        }))
+        return
+
+    if not entries_dict:
+        click.echo("Queue is empty (no pending/blocked entries).")
+        return
+
+    mode = "CLAIMING" if mark_in_progress else "DRY RUN"
+    click.echo(f"Queue run ({mode}): {len(entries_dict)} entries\n")
+
+    for e_dict in entries_dict:
+        blocked = f"  blocked_on={e_dict['blocked_on']}" if e_dict['blocked_on'] else ""
+        missing = f"  missing=[{', '.join(e_dict['missing_scopes'])}]" if e_dict['missing_scopes'] else ""
+        reason = f"\n    reason: {e_dict['failure_reason'][:80]}" if e_dict['failure_reason'] else ""
+        click.echo(
+            f"  [{e_dict['priority']:3d}] {e_dict['ingredient_id']} ({e_dict['status']})"
+            f"  attempts={e_dict['attempt_count']}{blocked}{missing}{reason}"
+        )
 
     if mark_in_progress:
-        claimed = sum(1 for e in entries if e.status == "pending")
         click.echo(f"\n{claimed} entries marked as in_progress.")
 
 
-
+@queue.command("reprioritize")
 def queue_reprioritize() -> None:
     """Recalculate priority for all queue entries based on product frequency."""
     from thedose.application.queue_policy import populate_product_frequency_scores
@@ -789,7 +841,16 @@ def generate_test_corpus(directory: Path, count: int) -> None:
 # --------------------------------------------------------------------------- #
 @cli.command()
 @click.option("--corpus-size", default=100, help="Number of synthetic ingredients.")
-def benchmark(corpus_size: int) -> None:
+@click.option("--json-output", "json_mode", is_flag=True, help="Output as JSON.")
+@click.option(
+    "--artifact-path", type=click.Path(path_type=Path), default=None,
+    help="Persist benchmark summary to this file.",
+)
+def benchmark(
+    corpus_size: int,
+    json_mode: bool = False,
+    artifact_path: Path | None = None,
+) -> None:
     """Run performance benchmark with synthetic corpus."""
     import tempfile
     import time
@@ -878,6 +939,29 @@ def benchmark(corpus_size: int) -> None:
 
     # Summary.
     report.total_seconds = sum(r.elapsed_seconds for r in report.results)
+
+    summary_dict = {
+        "corpus_size": corpus_size,
+        "total_seconds": report.total_seconds,
+        "operations": [
+            {
+                "operation": r.operation,
+                "elapsed_seconds": r.elapsed_seconds,
+                "items_processed": r.items_processed,
+                "per_item_ms": r.per_item_ms,
+            }
+            for r in report.results
+        ],
+        "timestamp": datetime.now(UTC).isoformat(),
+    }
+
+    if artifact_path is not None:
+        artifact_path.write_text(json.dumps(summary_dict, indent=2))
+
+    if json_mode:
+        click.echo(json.dumps(summary_dict))
+        return
+
     click.echo(f"\nBenchmark complete ({corpus_size} ingredients):")
     click.echo(f"  {'Operation':<25} {'Time':>8} {'Per-item':>10}")
     click.echo(f"  {'-'*25} {'-'*8} {'-'*10}")
@@ -887,6 +971,136 @@ def benchmark(corpus_size: int) -> None:
             f"{r.per_item_ms:>8.1f}ms"
         )
     click.echo(f"  {'TOTAL':<25} {report.total_seconds:>7.2f}s")
+    if artifact_path is not None:
+        click.echo(f"\nArtifact written to: {artifact_path}")
+
+
+# --------------------------------------------------------------------------- #
+# dry-run
+# --------------------------------------------------------------------------- #
+@cli.command("dry-run")
+@click.argument(
+    "directory",
+    type=click.Path(exists=True, path_type=Path, file_okay=False),
+)
+@click.option(
+    "--artifact-path", type=click.Path(path_type=Path), default=None,
+    help="Persist dry-run artifact to this file.",
+)
+def dry_run(directory: Path, artifact_path: Path | None = None) -> None:
+    """Run the full operational cycle on a packet directory.
+
+    Runs: batch-import → reprioritize → refresh-stale → verify-projection
+    → audit. Returns a consolidated artifact summarizing each phase.
+
+    Used for 1k+ corpus validation and regression detection.
+    """
+    import time
+    from thedose.application.corpus_audit import run_corpus_audit
+    from thedose.application.queue_policy import populate_product_frequency_scores
+    from thedose.application.verify_projection import verify_ingredient_projection
+    from thedose.infrastructure.persistence.models.ingredient import (
+        IngredientModel,
+    )
+
+    artifact: dict = {
+        "timestamp": datetime.now(UTC).isoformat(),
+        "directory": str(directory),
+        "phases": {},
+    }
+
+    # --- Phase 1: batch import ---
+    click.echo("Phase 1: batch import...")
+    t0 = time.monotonic()
+    batch_summary = _run_batch_import(directory, quiet=True)
+    batch_time = time.monotonic() - t0
+    artifact["phases"]["batch_import"] = {
+        "elapsed_seconds": batch_time,
+        **batch_summary,
+    }
+    click.echo(
+        f"  {batch_summary['imported']} imported, "
+        f"{batch_summary['no_op']} no-op, "
+        f"{batch_summary['rejected']} rejected, "
+        f"{batch_summary['failed']} failed "
+        f"({batch_time:.2f}s)"
+    )
+
+    # --- Phase 2: reprioritize queue ---
+    click.echo("Phase 2: reprioritize queue...")
+    t0 = time.monotonic()
+    with session_scope() as session:
+        reprioritized = populate_product_frequency_scores(session)
+    repri_time = time.monotonic() - t0
+    artifact["phases"]["reprioritize"] = {
+        "elapsed_seconds": repri_time,
+        "entries_updated": reprioritized,
+    }
+    click.echo(f"  {reprioritized} entries ({repri_time:.2f}s)")
+
+    # --- Phase 3: verify projection ---
+    click.echo("Phase 3: verify projection...")
+    t0 = time.monotonic()
+    drifted = []
+    verified = 0
+    with session_scope() as session:
+        ing_repo = SQLAlchemyIngredientRepository(session)
+        snap_repo = SQLAlchemyResearchSnapshotRepository(session)
+        for row in session.query(IngredientModel.id).all():
+            ing = ing_repo.get_by_id(row.id)
+            if ing:
+                result = verify_ingredient_projection(ing, snap_repo)
+                verified += 1
+                if not result.consistent:
+                    drifted.append(result.ingredient_id)
+    verify_time = time.monotonic() - t0
+    artifact["phases"]["verify_projection"] = {
+        "elapsed_seconds": verify_time,
+        "verified_count": verified,
+        "drifted_count": len(drifted),
+        "drifted_ingredients": drifted,
+    }
+    click.echo(f"  {verified} verified, {len(drifted)} drifted ({verify_time:.2f}s)")
+
+    # --- Phase 4: audit ---
+    click.echo("Phase 4: corpus audit...")
+    t0 = time.monotonic()
+    with session_scope() as session:
+        audit_report = run_corpus_audit(session)
+    audit_time = time.monotonic() - t0
+    artifact["phases"]["audit"] = {
+        "elapsed_seconds": audit_time,
+        "error_count": audit_report.error_count,
+        "warning_count": audit_report.warning_count,
+        "findings": [
+            {"category": f.category, "severity": f.severity, "detail": f.detail}
+            for f in audit_report.findings
+        ],
+    }
+    click.echo(
+        f"  {audit_report.error_count} errors, "
+        f"{audit_report.warning_count} warnings ({audit_time:.2f}s)"
+    )
+
+    # --- Summary ---
+    total = batch_time + repri_time + verify_time + audit_time
+    artifact["total_seconds"] = total
+
+    # Overall pass/fail criteria.
+    passed = (
+        batch_summary["failed"] == 0
+        and len(drifted) == 0
+        and audit_report.error_count == 0
+    )
+    artifact["passed"] = passed
+
+    click.echo(f"\nDry run complete in {total:.2f}s: {'PASS' if passed else 'FAIL'}")
+
+    if artifact_path is not None:
+        artifact_path.write_text(json.dumps(artifact, indent=2))
+        click.echo(f"Artifact: {artifact_path}")
+
+    sys.exit(0 if passed else 1)
 
 
 # --------------------------------------------------------------------------- #

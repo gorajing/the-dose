@@ -1,14 +1,19 @@
-"""Research queue policy: blocker taxonomy and priority calculation.
+"""Research queue policy: blocker taxonomy, classification, and priority.
 
-Typed blocker reasons and a deterministic priority function so
-the queue can answer "what should I research next?" rather than
-just "what failed?"
+Typed blocker reasons, an explicit classifier at failure origin, and
+a deterministic priority function so the queue can answer "what should
+I research next?" rather than just "what failed?"
 """
 
 from __future__ import annotations
 
 from sqlalchemy.orm import Session
 
+from thedose.domain.research.entities import (
+    SnapshotByproduct,
+    SnapshotRegulatoryEntry,
+    SnapshotSafetyThreshold,
+)
 from thedose.infrastructure.persistence.models.product import (
     ProductIngredientModel,
 )
@@ -42,6 +47,64 @@ class BlockerReason:
         PDF_DOWNLOAD_TIMEOUT,
         RATE_LIMITED,
     })
+
+
+# --------------------------------------------------------------------------- #
+# Blocker classification (explicit, not heuristic text-matching)
+# --------------------------------------------------------------------------- #
+def classify_admissibility_rejection(
+    support_origin: str,
+    support_specificity: str,
+) -> str | None:
+    """Return the blocker reason for an inadmissible claim.
+
+    Direct mapping from the admissibility rule matrix — no text
+    parsing. Returns None if the claim was admissible or the
+    combination doesn't map to a known blocker.
+    """
+    # Rule matrix from admissibility.py §7:
+    #   directly_stated + ingredient_specific → ADMISSIBLE
+    #   regulatory_inference + ingredient_specific → ADMISSIBLE_INFERRED
+    #   * + general_reference → MISSING_INGREDIENT_SPECIFIC
+    #   * + class_specific → MISSING_INGREDIENT_SPECIFIC
+    #   secondary_reference + * → MISSING_INGREDIENT_SPECIFIC
+    #   general_knowledge + * → MISSING_INGREDIENT_SPECIFIC
+    if support_origin in ("directly_stated", "regulatory_inference"):
+        if support_specificity == "ingredient_specific":
+            return None  # admissible
+        return BlockerReason.MISSING_INGREDIENT_SPECIFIC
+    if support_origin == "secondary_reference":
+        return BlockerReason.MISSING_INGREDIENT_SPECIFIC
+    if support_origin == "general_knowledge":
+        return BlockerReason.MISSING_INGREDIENT_SPECIFIC
+    return BlockerReason.AMBIGUOUS_SOURCE
+
+
+def classify_batch_blocker(
+    regulatory: list[SnapshotRegulatoryEntry],
+    thresholds: list[SnapshotSafetyThreshold],
+    byproducts: list[SnapshotByproduct],
+) -> str | None:
+    """Return the dominant blocker for a batch of inadmissible claims.
+
+    If all claims share the same blocker reason, return it. Otherwise
+    return AMBIGUOUS_SOURCE to indicate mixed failure modes.
+    """
+    blockers: set[str] = set()
+    for claim in [*regulatory, *thresholds, *byproducts]:
+        if claim.admissible_for_scoring:
+            continue
+        b = classify_admissibility_rejection(
+            claim.support_origin, claim.support_specificity,
+        )
+        if b:
+            blockers.add(b)
+
+    if not blockers:
+        return None
+    if len(blockers) == 1:
+        return next(iter(blockers))
+    return BlockerReason.AMBIGUOUS_SOURCE
 
 
 # --------------------------------------------------------------------------- #

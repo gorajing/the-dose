@@ -443,7 +443,14 @@ class ImportIngredientResearchUseCase:
             self._ingredient_repo.save(ingredient)
 
             # Queue: all claims rejected → ingredient needs re-research.
+            from thedose.application.queue_policy import classify_batch_blocker
+
             rejection_reasons = self._collect_rejection_reasons(
+                snapshot_regulatory_entries,
+                snapshot_safety_thresholds,
+                snapshot_byproducts,
+            )
+            blocker = classify_batch_blocker(
                 snapshot_regulatory_entries,
                 snapshot_safety_thresholds,
                 snapshot_byproducts,
@@ -453,6 +460,7 @@ class ImportIngredientResearchUseCase:
                 declared_scope=declared_scope,
                 missing_scopes=[s.value for s in declared_scope],
                 failure_reason="; ".join(rejection_reasons) or None,
+                blocker=blocker,
                 now=now,
             )
 
@@ -524,6 +532,7 @@ class ImportIngredientResearchUseCase:
                 declared_scope=declared_scope,
                 missing_scopes=missing,
                 failure_reason=None,
+                blocker=None,
                 now=now,
             )
         else:
@@ -793,31 +802,6 @@ class ImportIngredientResearchUseCase:
     # ------------------------------------------------------------------ #
     # Helpers -- research queue integration (Tranche 2 item 3)
     # ------------------------------------------------------------------ #
-    @staticmethod
-    def _infer_blocker(failure_reason: str | None) -> str | None:
-        """Infer a typed blocker from the failure_reason text.
-
-        Maps known rejection reason patterns to BlockerReason constants.
-        Returns None if no pattern matches (generic failure).
-        """
-        if not failure_reason:
-            return None
-
-        from thedose.application.queue_policy import BlockerReason
-
-        reason_lower = failure_reason.lower()
-        if "general-reference" in reason_lower or "general_reference" in reason_lower:
-            return BlockerReason.MISSING_INGREDIENT_SPECIFIC
-        if "general knowledge" in reason_lower:
-            return BlockerReason.MISSING_INGREDIENT_SPECIFIC
-        if "class-specific" in reason_lower or "class_specific" in reason_lower:
-            return BlockerReason.MISSING_INGREDIENT_SPECIFIC
-        if "secondary reference" in reason_lower:
-            return BlockerReason.MISSING_INGREDIENT_SPECIFIC
-        if "unknown support" in reason_lower:
-            return BlockerReason.AMBIGUOUS_SOURCE
-        return None
-
     def _collect_rejection_reasons(
         self,
         regulatory: list[SnapshotRegulatoryEntry],
@@ -838,6 +822,7 @@ class ImportIngredientResearchUseCase:
         declared_scope: list[ResearchScope],
         missing_scopes: list[str],
         failure_reason: str | None,
+        blocker: str | None,
         now: datetime,
     ) -> None:
         """Create or update a research queue entry for the ingredient.
@@ -845,12 +830,11 @@ class ImportIngredientResearchUseCase:
         Increments ``attempt_count`` and updates ``last_attempted_at``
         on every call. ``failure_reason`` is overwritten with the latest
         rejection info (previous reasons are preserved in the snapshot
-        ledger, not in the queue).
+        ledger, not in the queue). ``blocker`` is an explicit
+        classification from the caller — no text parsing.
         """
         if self._research_queue_repo is None:
             return
-
-        blocker = self._infer_blocker(failure_reason)
 
         existing = self._research_queue_repo.find_by_ingredient(ingredient_id)
         if existing is not None:

@@ -17,15 +17,36 @@ from pathlib import Path
 # --------------------------------------------------------------------------- #
 # Synthetic packet generation
 # --------------------------------------------------------------------------- #
+def _compute_cas_check_digit(body: str) -> int:
+    """Compute the Luhn-variant check digit for a CAS number body.
+
+    The check digit is (sum of each digit * its 1-based position
+    from the right, excluding the check digit itself) mod 10.
+    ``body`` is the digit string without separators or check digit.
+    """
+    total = 0
+    position = 1
+    for ch in reversed(body):
+        total += int(ch) * position
+        position += 1
+    return total % 10
+
+
 def generate_synthetic_packet(index: int) -> dict:
     """Generate a valid v2 research packet for a synthetic ingredient.
 
-    Each call produces a unique INCI name and CAS number so batch
-    import creates distinct ingredients without collisions.
+    Each call produces a unique INCI name and a CAS number with a
+    proper Luhn-variant checksum so it passes Pydantic validation.
     """
     inci_name = f"SYNTHETIC_INGREDIENT_{index:05d}"
-    # CAS-like format: AAA-BB-C where each segment varies with index.
-    cas_number = f"{1000 + index}-{(index % 99):02d}-{(index % 10)}"
+    # Build a valid CAS number: NNNN-NN + computed check digit.
+    # index=0 → body "100001" → valid CAS "10000-1-C" where C is computed.
+    first = 1_000_000 + index  # 7-digit body
+    # Format as AAAAA-BB (5 digits, dash, 2 digits).
+    body = f"{first:07d}"
+    body_digits = body  # 7 digits
+    check = _compute_cas_check_digit(body_digits)
+    cas_number = f"{body_digits[:-2]}-{body_digits[-2:]}-{check}"
 
     return {
         "schema_version": "2.0",
