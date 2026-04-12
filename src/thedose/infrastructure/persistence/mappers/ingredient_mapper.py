@@ -42,6 +42,7 @@ def _regulatory_entry_to_domain(model: RegulatoryEntryModel) -> RegulatoryEntry:
         conditions=model.conditions,
         assessment_date=model.assessment_date,
         source_id=model.source_id,
+        research_snapshot_id=model.research_snapshot_id,
     )
 
 
@@ -54,6 +55,7 @@ def _regulatory_entry_to_model(entity: RegulatoryEntry) -> RegulatoryEntryModel:
         conditions=entity.conditions,
         assessment_date=entity.assessment_date,
         source_id=entity.source_id,
+        research_snapshot_id=entity.research_snapshot_id,
     )
 
 
@@ -68,6 +70,7 @@ def _safety_threshold_to_domain(model: SafetyThresholdModel) -> SafetyThreshold:
         threshold_source=model.threshold_source,
         threshold_date=model.threshold_date,
         source_id=model.source_id,
+        research_snapshot_id=model.research_snapshot_id,
     )
 
 
@@ -79,6 +82,7 @@ def _safety_threshold_to_model(entity: SafetyThreshold) -> SafetyThresholdModel:
         threshold_source=entity.threshold_source,
         threshold_date=entity.threshold_date,
         source_id=entity.source_id,
+        research_snapshot_id=entity.research_snapshot_id,
     )
 
 
@@ -95,6 +99,7 @@ def _byproduct_to_domain(model: ByproductModel) -> Byproduct:
         safety_threshold=model.safety_threshold,
         detectable_on_label=model.detectable_on_label,
         source_id=model.source_id,
+        research_snapshot_id=model.research_snapshot_id,
     )
 
 
@@ -108,6 +113,7 @@ def _byproduct_to_model(entity: Byproduct) -> ByproductModel:
         safety_threshold=entity.safety_threshold,
         detectable_on_label=entity.detectable_on_label,
         source_id=entity.source_id,
+        research_snapshot_id=entity.research_snapshot_id,
     )
 
 

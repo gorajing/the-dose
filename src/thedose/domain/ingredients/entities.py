@@ -48,7 +48,14 @@ class EvidenceQuality(Enum):
 # --------------------------------------------------------------------------- #
 @dataclass
 class RegulatoryEntry:
-    """A single regulatory record for an ingredient in a jurisdiction."""
+    """A single regulatory record for an ingredient in a jurisdiction.
+
+    ``research_snapshot_id`` traces this accepted claim back to the
+    research snapshot whose admissibility evaluation produced it. It
+    is populated by the promote routine in ``application/admissibility.py``;
+    defaults to None for entries constructed outside that path (pre-PR 4
+    importer, test fixtures, etc.).
+    """
 
     ingredient_id: str
     jurisdiction: Jurisdiction
@@ -57,6 +64,7 @@ class RegulatoryEntry:
     conditions: str | None
     assessment_date: date | None
     source_id: str
+    research_snapshot_id: str | None = None
 
 
 # --------------------------------------------------------------------------- #
@@ -72,6 +80,7 @@ class SafetyThreshold:
     threshold_source: str
     threshold_date: date | None
     source_id: str
+    research_snapshot_id: str | None = None
 
 
 # --------------------------------------------------------------------------- #
@@ -89,6 +98,7 @@ class Byproduct:
     safety_threshold: float | None
     detectable_on_label: bool
     source_id: str
+    research_snapshot_id: str | None = None
 
 
 # --------------------------------------------------------------------------- #
