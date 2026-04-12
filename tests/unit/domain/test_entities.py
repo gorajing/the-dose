@@ -6,7 +6,7 @@ expected behaviour before implementation.
 
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 
 import pytest
 
@@ -113,14 +113,15 @@ class TestSource:
     """Source entity creation."""
 
     def test_creation(self) -> None:
-        now = datetime(2025, 1, 15, 12, 0, 0)
+        now = datetime(2025, 1, 15, 12, 0, 0, tzinfo=UTC)
+        verified_at = datetime(2025, 1, 10, 14, 30, 0, tzinfo=UTC)
         src = Source(
             id="src-001",
             source_type=SourceType.pubmed_study,
             title="Safety of Glycerin",
             url="https://pubmed.example.com/123",
             publication_date=date(2024, 6, 1),
-            last_verified_date=date(2025, 1, 10),
+            last_verified_at=verified_at,
             authority_level=AuthorityLevel.peer_reviewed,
             retrieval_method="api",
             date_retrieved=now,
@@ -130,7 +131,7 @@ class TestSource:
         assert src.title == "Safety of Glycerin"
         assert src.url == "https://pubmed.example.com/123"
         assert src.publication_date == date(2024, 6, 1)
-        assert src.last_verified_date == date(2025, 1, 10)
+        assert src.last_verified_at == verified_at
         assert src.authority_level is AuthorityLevel.peer_reviewed
         assert src.retrieval_method == "api"
         assert src.date_retrieved == now
@@ -142,13 +143,13 @@ class TestSource:
             title="EWG Page",
             url="https://ewg.example.com",
             publication_date=None,
-            last_verified_date=None,
+            last_verified_at=None,
             authority_level=AuthorityLevel.industry,
             retrieval_method="scrape",
-            date_retrieved=datetime(2025, 3, 1),
+            date_retrieved=datetime(2025, 3, 1, tzinfo=UTC),
         )
         assert src.publication_date is None
-        assert src.last_verified_date is None
+        assert src.last_verified_at is None
 
 
 # =========================================================================== #

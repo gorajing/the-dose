@@ -14,6 +14,7 @@ from thedose.domain.ingredients.entities import Ingredient
 from thedose.domain.ingredients.value_objects import CASNumber, INCIName
 from thedose.domain.products.entities import Product
 from thedose.domain.products.value_objects import ProductComparisonKey, ProductType
+from thedose.domain.research.entities import ResearchSnapshot
 from thedose.domain.sources.entities import Source
 
 
@@ -96,6 +97,50 @@ class SourceRepository(ABC):
 
     @abstractmethod
     def save(self, source: Source) -> None: ...
+
+    # ------------------------------------------------------------------ #
+    # Canonical source catalog (added in claim-admissibility tranche 1).
+    # These are not wired into the importer yet; PR 4's importer rewrite
+    # will call ``resolve_or_create_canonical_source`` instead of
+    # ``save`` to dedupe sources across snapshots.
+    # ------------------------------------------------------------------ #
+    @abstractmethod
+    def find_by_canonical_key(self, canonical_key: str) -> Source | None: ...
+
+    @abstractmethod
+    def resolve_or_create_canonical_source(self, candidate: Source) -> Source: ...
+
+
+# --------------------------------------------------------------------------- #
+# ResearchSnapshotRepository
+# --------------------------------------------------------------------------- #
+class ResearchSnapshotRepository(ABC):
+    """Persistence port for the research-snapshot ledger.
+
+    Added in claim-admissibility tranche 1, PR 2. Wired into the
+    importer in PR 4. ``mark_superseded`` and ``find_active_by_hash``
+    support the §8 importer algorithm's status lifecycle and
+    idempotency short-circuit respectively.
+    """
+
+    @abstractmethod
+    def save_snapshot(self, snapshot: ResearchSnapshot) -> None: ...
+
+    @abstractmethod
+    def get_by_id(self, snapshot_id: str) -> ResearchSnapshot | None: ...
+
+    @abstractmethod
+    def find_active_by_ingredient(
+        self, ingredient_id: str
+    ) -> ResearchSnapshot | None: ...
+
+    @abstractmethod
+    def find_active_by_hash(
+        self, ingredient_id: str, packet_hash: str
+    ) -> ResearchSnapshot | None: ...
+
+    @abstractmethod
+    def mark_superseded(self, snapshot_id: str) -> None: ...
 
 
 # --------------------------------------------------------------------------- #

@@ -291,7 +291,7 @@ class ImportIngredientResearchUseCase:
                 title=dto.title,
                 url=dto.url,
                 publication_date=dto.publication_date,
-                last_verified_date=None,
+                last_verified_at=None,
                 authority_level=dto.authority_level,
                 retrieval_method=dto.retrieval_method,
                 date_retrieved=dto.retrieved_at,

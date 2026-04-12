@@ -52,7 +52,7 @@ class Source:
     title: str
     url: str
     publication_date: date | None
-    last_verified_date: date | None
+    last_verified_at: datetime | None
     authority_level: AuthorityLevel
     retrieval_method: str
     date_retrieved: datetime

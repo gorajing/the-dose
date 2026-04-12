@@ -62,7 +62,7 @@ def _seed_source(session: Session) -> str:
         title="CosIng DB",
         url="https://ec.europa.eu/growth/tools-databases/cosing/",
         publication_date=None,
-        last_verified_date=None,
+        last_verified_at=None,
         authority_level="regulatory",
         retrieval_method="api",
         date_retrieved=datetime.now(timezone.utc),

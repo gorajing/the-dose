@@ -126,7 +126,7 @@ def _make_source(
         title="CosIng Entry",
         url="https://example.com",
         publication_date=date(2024, 1, 1),
-        last_verified_date=date(2024, 6, 1),
+        last_verified_at=datetime(2024, 6, 1, tzinfo=UTC),
         authority_level=authority,
         retrieval_method="api",
         date_retrieved=datetime(2024, 6, 1, tzinfo=UTC),

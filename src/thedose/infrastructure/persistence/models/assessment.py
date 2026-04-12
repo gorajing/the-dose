@@ -66,3 +66,11 @@ class SafetyAssessmentModel(Base, TimestampMixin):
     editorial_notes: Mapped[str | None] = mapped_column(String(5000), nullable=True)
     status: Mapped[str] = mapped_column(String(20), default="draft", nullable=False)
     source_ids: Mapped[list] = mapped_column(JSON, default=list, nullable=False)
+
+    # Per-ingredient research-version pinning (spec sec. 5.7). Maps
+    # ingredient_id -> snapshot_id so assessments remain reproducible
+    # even after ingredients are re-researched. Populated by PR 4
+    # importer rewrite; nullable in Tranche 1.
+    ingredient_research_versions: Mapped[dict | None] = mapped_column(
+        JSON, nullable=True
+    )

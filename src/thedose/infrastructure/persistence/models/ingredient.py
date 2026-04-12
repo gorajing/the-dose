@@ -103,6 +103,13 @@ class RegulatoryEntryModel(Base, TimestampMixin):
     source_id: Mapped[str] = mapped_column(
         String(36), ForeignKey("sources.id"), nullable=False
     )
+    # Traces every promoted fact back to the snapshot that admitted it.
+    # Nullable in Tranche 1 because the importer hasn't been rewritten
+    # yet to populate it (PR 4). Tightens to NOT NULL in a later tranche
+    # once backfill + importer rewrite have landed.
+    research_snapshot_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("research_snapshots.id"), nullable=True
+    )
 
     ingredient: Mapped[IngredientModel] = relationship(
         "IngredientModel", back_populates="regulatory_entries"
@@ -125,6 +132,9 @@ class SafetyThresholdModel(Base, TimestampMixin):
     threshold_date: Mapped[date | None] = mapped_column(Date, nullable=True)
     source_id: Mapped[str] = mapped_column(
         String(36), ForeignKey("sources.id"), nullable=False
+    )
+    research_snapshot_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("research_snapshots.id"), nullable=True
     )
 
     ingredient: Mapped[IngredientModel] = relationship(
@@ -154,6 +164,12 @@ class ByproductModel(Base, TimestampMixin):
     source_id: Mapped[str] = mapped_column(
         String(36), ForeignKey("sources.id"), nullable=False
     )
+    research_snapshot_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("research_snapshots.id"), nullable=True
+    )
+    # Cross-snapshot identity for byproducts (see spec sec. 5.4.1).
+    # Nullable and uniqueness deferred while the corpus is small.
+    natural_key: Mapped[str | None] = mapped_column(String(500), nullable=True)
 
     ingredient: Mapped[IngredientModel] = relationship(
         "IngredientModel", back_populates="byproducts"
