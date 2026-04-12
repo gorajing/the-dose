@@ -571,6 +571,73 @@ def queue_stats() -> None:
     click.echo(f"  Total:       {len(pending) + len(blocked) + len(in_progress) + len(completed)}")
 
 
+@queue.command("reprioritize")
+def queue_reprioritize() -> None:
+    """Recalculate priority for all queue entries based on product frequency."""
+    from thedose.application.queue_policy import populate_product_frequency_scores
+
+    with session_scope() as session:
+        updated = populate_product_frequency_scores(session)
+
+    click.echo(f"[OK] Reprioritized {updated} queue entries.")
+
+
+@queue.command("refresh-stale")
+@click.option("--threshold-days", default=540, help="Days before research is stale.")
+def queue_refresh_stale(threshold_days: int) -> None:
+    """Create/update queue entries for ingredients with stale research."""
+    import uuid
+    from datetime import UTC, datetime, timedelta
+
+    from thedose.domain.research.entities import ResearchQueueEntry
+    from thedose.infrastructure.persistence.models.ingredient import (
+        IngredientModel,
+    )
+
+    cutoff = datetime.now(UTC) - timedelta(days=threshold_days)
+    created = 0
+    updated = 0
+
+    with session_scope() as session:
+        repo = SQLAlchemyResearchQueueRepository(session)
+
+        stale = (
+            session.query(IngredientModel)
+            .filter(IngredientModel.last_researched_at < cutoff)
+            .all()
+        )
+
+        for ing in stale:
+            existing = repo.find_by_ingredient(ing.id)
+            if existing is not None:
+                if existing.status == "completed":
+                    existing.status = "pending"
+                    updated += 1
+            else:
+                entry = ResearchQueueEntry(
+                    id=str(uuid.uuid4()),
+                    ingredient_id=ing.id,
+                    required_scopes=list(ing.coverage_scope or []),
+                    missing_scopes=[],
+                    priority=0,
+                    status="pending",
+                    blocked_on=None,
+                    suggested_retrieval_method=None,
+                    failure_reason="stale research",
+                    attempt_count=0,
+                    last_attempted_at=None,
+                    product_frequency_score=0,
+                    upstream_version_at_research_time=None,
+                )
+                repo.save(entry)
+                created += 1
+
+    click.echo(
+        f"[OK] Stale refresh: {len(stale)} stale ingredients, "
+        f"{created} new queue entries, {updated} reopened."
+    )
+
+
 # --------------------------------------------------------------------------- #
 # search
 # --------------------------------------------------------------------------- #
@@ -620,6 +687,31 @@ def search(query: str, search_type: str, limit: int) -> None:
             )
 
     click.echo(format_search_results(results))
+
+
+# --------------------------------------------------------------------------- #
+# audit
+# --------------------------------------------------------------------------- #
+@cli.command()
+def audit() -> None:
+    """Run corpus quality audit checks."""
+    from thedose.application.corpus_audit import run_corpus_audit
+
+    with session_scope() as session:
+        report = run_corpus_audit(session)
+
+    click.echo(
+        f"Corpus audit: {report.error_count} errors, "
+        f"{report.warning_count} warnings"
+    )
+
+    if report.findings:
+        click.echo("")
+        for f in report.findings:
+            marker = "[X]" if f.severity == "error" else "[!]"
+            click.echo(f"  {marker} {f.category}: {f.detail}")
+
+    sys.exit(1 if report.error_count > 0 else 0)
 
 
 if __name__ == "__main__":
