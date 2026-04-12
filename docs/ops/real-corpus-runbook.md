@@ -4,12 +4,24 @@ This is the execution playbook for operating TheDose on real research
 packets. For the readiness thresholds and synthetic baseline, see
 [`1000-ingredient-readiness.md`](./1000-ingredient-readiness.md).
 
-## Producing packets with Claude Code (the engine is here)
+## Producing packets with the /research-ingredient command
 
-Research packets are produced by Claude Code using the
-`/research-ingredient` slash command. The command lives at
-`.claude/commands/research-ingredient.md` and runs under your Claude
-Code subscription — not API calls — so it's free to run at scale.
+Research packets are produced by running the `/research-ingredient`
+slash command from a Claude Code session in this repository. The
+command is tracked at `.claude/commands/research-ingredient.md` and
+is self-contained — every non-negotiable research rule is inlined
+in the command file itself.
+
+### Why this workflow exists
+
+Packet production currently runs through Claude Code rather than via
+direct Anthropic API calls. This is a deliberate cost-structure
+choice for the current phase: Claude Code matches the project's
+research labor budget, while API-scale automation would not be
+cost-effective at current packet volume. If packet throughput or
+operator latency later becomes the bottleneck, this decision can be
+revisited — the packet pipeline downstream of `research/` is
+transport-agnostic.
 
 ### Basic invocation
 
@@ -26,7 +38,8 @@ or
 The command will:
 1. Identify the canonical INCI name, CAS number, and ingredient class
 2. Fetch the CIR Quick Reference Table (not individual CIR reports —
-   those are SPA-blocked; see `~/.claude/projects/-Users-jinchoi-Code-TheDose/memory/reference_cir_quick_reference_table.md`)
+   those are SPA-blocked; the full reasoning is inlined in the
+   command file under "Non-negotiable research rules")
 3. Fetch the SCCS opinion if one exists for the ingredient
 4. Search PubMed for relevant safety studies
 5. Classify each source with the correct `support_origin` and
@@ -40,8 +53,8 @@ The command will:
 
 - **Fetch CosIng** — the EU database is JS-rendered SPA and unreachable
   via WebFetch. The command drops `cosing` from `coverage_scope`
-  rather than faking it with `not_assessed`. This is by design; see
-  `reference_cosing_js_spa_limitation.md`.
+  rather than faking it with `not_assessed`. This is by design and
+  documented in the command file.
 - **Invent CAS numbers** — it only uses CAS numbers it verified against
   an authoritative source.
 - **Claim evidence quality beyond what was found** — `limited`

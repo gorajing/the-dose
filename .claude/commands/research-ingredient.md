@@ -13,7 +13,7 @@ The packet will be consumed by TheDose's `batch-import-research` pipeline. The p
 
 ## Non-negotiable research rules
 
-These come from hard-won experience (see Jin's memory notes in `~/.claude/projects/-Users-jinchoi-Code-TheDose/memory/`). Violating them produces packets that silently degrade corpus quality.
+These rules come from hard-won experience on this corpus. They are inlined below (not referenced from external notes) so the command is self-contained and portable. Violating them produces packets that silently degrade corpus quality.
 
 ### 1. CIR source discipline — use the Quick Reference Table
 
