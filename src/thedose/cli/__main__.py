@@ -976,6 +976,192 @@ def benchmark(
 
 
 # --------------------------------------------------------------------------- #
+# compare-artifacts
+# --------------------------------------------------------------------------- #
+@cli.command("compare-artifacts")
+@click.argument(
+    "baseline",
+    type=click.Path(exists=True, path_type=Path, dir_okay=False),
+)
+@click.argument(
+    "current",
+    type=click.Path(exists=True, path_type=Path, dir_okay=False),
+)
+@click.option("--max-regression", default=0.20, type=float,
+              help="Max acceptable throughput regression (default 20%).")
+def compare_artifacts(
+    baseline: Path, current: Path, max_regression: float = 0.20,
+) -> None:
+    """Diff two dry-run artifacts and flag regressions.
+
+    Compares throughput, drift, audit errors, and blocker categories
+    between a baseline run and the current run. Exits non-zero if
+    throughput regresses beyond --max-regression or new errors appear.
+    """
+    base = json.loads(baseline.read_text())
+    curr = json.loads(current.read_text())
+
+    click.echo(f"Baseline: {baseline}")
+    click.echo(f"Current:  {current}")
+    click.echo()
+
+    # --- Throughput comparison ---
+    regressions: list[str] = []
+
+    base_total = base.get("total_seconds", 0.0)
+    curr_total = curr.get("total_seconds", 0.0)
+    if base_total > 0:
+        delta = (curr_total - base_total) / base_total
+        marker = "[+]" if delta <= max_regression else "[!]"
+        click.echo(f"  {marker} Total: {base_total:.2f}s → {curr_total:.2f}s ({delta:+.0%})")
+        if delta > max_regression:
+            regressions.append(f"total regressed by {delta:+.0%}")
+
+    # --- Phase-level comparison ---
+    base_phases = base.get("phases", {})
+    curr_phases = curr.get("phases", {})
+    for phase in ["batch_import", "verify_projection", "audit"]:
+        b = base_phases.get(phase, {}).get("elapsed_seconds", 0.0)
+        c = curr_phases.get(phase, {}).get("elapsed_seconds", 0.0)
+        if b > 0:
+            delta = (c - b) / b
+            marker = "[+]" if delta <= max_regression else "[!]"
+            click.echo(f"  {marker} {phase}: {b:.2f}s → {c:.2f}s ({delta:+.0%})")
+            if delta > max_regression:
+                regressions.append(f"{phase} regressed by {delta:+.0%}")
+
+    # --- Correctness comparison ---
+    base_drift = base_phases.get("verify_projection", {}).get("drifted_count", 0)
+    curr_drift = curr_phases.get("verify_projection", {}).get("drifted_count", 0)
+    if curr_drift > base_drift:
+        regressions.append(f"drift: {base_drift} → {curr_drift}")
+        click.echo(f"  [!] drift: {base_drift} → {curr_drift}")
+
+    base_audit_err = base_phases.get("audit", {}).get("error_count", 0)
+    curr_audit_err = curr_phases.get("audit", {}).get("error_count", 0)
+    if curr_audit_err > base_audit_err:
+        regressions.append(f"audit errors: {base_audit_err} → {curr_audit_err}")
+        click.echo(f"  [!] audit errors: {base_audit_err} → {curr_audit_err}")
+
+    # --- Rejection rate comparison ---
+    base_rej = base.get("rejection_rate", 0.0)
+    curr_rej = curr.get("rejection_rate", 0.0)
+    if curr_rej > base_rej + 0.01:  # 1% slop
+        regressions.append(f"rejection rate: {base_rej:.0%} → {curr_rej:.0%}")
+        click.echo(f"  [!] rejection rate: {base_rej:.0%} → {curr_rej:.0%}")
+
+    # --- Summary ---
+    click.echo()
+    if regressions:
+        click.echo(f"REGRESSIONS DETECTED ({len(regressions)}):")
+        for r in regressions:
+            click.echo(f"  - {r}")
+        sys.exit(1)
+    else:
+        click.echo("No regressions detected.")
+
+
+# --------------------------------------------------------------------------- #
+# packet-info
+# --------------------------------------------------------------------------- #
+@cli.command("packet-info")
+@click.argument(
+    "file",
+    type=click.Path(exists=True, path_type=Path, dir_okay=False),
+)
+@click.option("--json-output", "json_mode", is_flag=True, help="Output as JSON.")
+def packet_info(file: Path, json_mode: bool = False) -> None:
+    """Inspect a packet and predict import outcome without DB writes.
+
+    Shows schema version, declared scope, source count, and per-claim
+    admissibility predictions. Useful for staging real packets before
+    batch import to catch v1 packets or inadmissible claims early.
+    """
+    from thedose.application.admissibility import evaluate_claim
+
+    try:
+        raw = json.loads(file.read_text())
+    except json.JSONDecodeError as exc:
+        msg = f"Cannot parse JSON: {exc}"
+        if json_mode:
+            click.echo(json.dumps({"error": msg}))
+        else:
+            click.echo(f"[X] {msg}", err=True)
+        sys.exit(1)
+
+    schema_version = raw.get("schema_version", "unknown")
+    ingredient = raw.get("ingredient", {})
+    sources = raw.get("sources", [])
+    reg_entries = raw.get("regulatory_entries", [])
+
+    # Predict admissibility per claim.
+    claim_predictions = []
+    admissible_count = 0
+    for i, r in enumerate(reg_entries):
+        origin = r.get("support_origin", "general_knowledge")
+        specificity = r.get("support_specificity", "general_reference")
+        result = evaluate_claim(origin, specificity)
+        if result.admissible_for_scoring:
+            admissible_count += 1
+        claim_predictions.append({
+            "index": i,
+            "jurisdiction": r.get("jurisdiction"),
+            "status": r.get("status"),
+            "source_id": r.get("source_id"),
+            "support_origin": origin,
+            "support_specificity": specificity,
+            "admissible": result.admissible_for_scoring,
+            "rejection_reason": result.rejection_reason,
+            "inferred_authoritative": result.inferred_authoritative,
+        })
+
+    total_claims = len(reg_entries)
+    predicted_outcome = (
+        "rejected" if total_claims > 0 and admissible_count == 0
+        else "active" if admissible_count > 0
+        else "unknown"
+    )
+
+    info = {
+        "file": str(file),
+        "schema_version": schema_version,
+        "ingredient": {
+            "inci_name": ingredient.get("inci_name"),
+            "cas_number": ingredient.get("cas_number"),
+        },
+        "declared_scope": raw.get("coverage_scope", []),
+        "source_count": len(sources),
+        "regulatory_entry_count": total_claims,
+        "admissible_count": admissible_count,
+        "predicted_outcome": predicted_outcome,
+        "claim_predictions": claim_predictions,
+    }
+
+    if json_mode:
+        click.echo(json.dumps(info, indent=2))
+        return
+
+    click.echo(f"Packet: {file.name}")
+    click.echo(f"  Schema:    {schema_version}")
+    click.echo(f"  Ingredient: {ingredient.get('inci_name')} ({ingredient.get('cas_number')})")
+    click.echo(f"  Declared scope: {', '.join(info['declared_scope']) or '(none)'}")
+    click.echo(f"  Sources: {len(sources)}")
+    click.echo(f"  Regulatory claims: {total_claims} ({admissible_count} admissible)")
+    click.echo(f"  Predicted outcome: {predicted_outcome.upper()}")
+
+    if claim_predictions:
+        click.echo("\n  Per-claim predictions:")
+        for p in claim_predictions:
+            marker = "[+]" if p["admissible"] else "[X]"
+            click.echo(
+                f"    {marker} {p['jurisdiction']} ({p['status']}) "
+                f"— {p['support_origin']}/{p['support_specificity']}"
+            )
+            if not p["admissible"] and p["rejection_reason"]:
+                click.echo(f"        → {p['rejection_reason'][:80]}")
+
+
+# --------------------------------------------------------------------------- #
 # dry-run
 # --------------------------------------------------------------------------- #
 @cli.command("dry-run")
@@ -987,7 +1173,15 @@ def benchmark(
     "--artifact-path", type=click.Path(path_type=Path), default=None,
     help="Persist dry-run artifact to this file.",
 )
-def dry_run(directory: Path, artifact_path: Path | None = None) -> None:
+@click.option(
+    "--max-rejection-rate", default=0.05, type=float,
+    help="Fail if rejected/total exceeds this fraction (default 0.05).",
+)
+def dry_run(
+    directory: Path,
+    artifact_path: Path | None = None,
+    max_rejection_rate: float = 0.05,
+) -> None:
     """Run the full operational cycle on a packet directory.
 
     Runs: batch-import → reprioritize → refresh-stale → verify-projection
@@ -1086,13 +1280,28 @@ def dry_run(directory: Path, artifact_path: Path | None = None) -> None:
     total = batch_time + repri_time + verify_time + audit_time
     artifact["total_seconds"] = total
 
-    # Overall pass/fail criteria.
+    # Overall pass/fail criteria. Rejection rate is a real signal at
+    # 1000+ scale: 100% rejection means the corpus is structurally
+    # incompatible with the current admissibility rules (e.g., all v1
+    # packets) and should not silently pass.
+    total_processed = max(batch_summary["total_files"], 1)
+    rejection_rate = batch_summary["rejected"] / total_processed
+    artifact["rejection_rate"] = rejection_rate
+    artifact["max_rejection_rate"] = max_rejection_rate
+
     passed = (
         batch_summary["failed"] == 0
         and len(drifted) == 0
         and audit_report.error_count == 0
+        and rejection_rate <= max_rejection_rate
     )
     artifact["passed"] = passed
+
+    if rejection_rate > max_rejection_rate:
+        click.echo(
+            f"  [!] Rejection rate {rejection_rate:.0%} exceeds "
+            f"threshold {max_rejection_rate:.0%}"
+        )
 
     click.echo(f"\nDry run complete in {total:.2f}s: {'PASS' if passed else 'FAIL'}")
 
