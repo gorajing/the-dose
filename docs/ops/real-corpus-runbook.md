@@ -4,6 +4,68 @@ This is the execution playbook for operating TheDose on real research
 packets. For the readiness thresholds and synthetic baseline, see
 [`1000-ingredient-readiness.md`](./1000-ingredient-readiness.md).
 
+## Producing packets with Claude Code (the engine is here)
+
+Research packets are produced by Claude Code using the
+`/research-ingredient` slash command. The command lives at
+`.claude/commands/research-ingredient.md` and runs under your Claude
+Code subscription — not API calls — so it's free to run at scale.
+
+### Basic invocation
+
+```
+/research-ingredient glycerin
+```
+
+or
+
+```
+/research-ingredient cetearyl alcohol
+```
+
+The command will:
+1. Identify the canonical INCI name, CAS number, and ingredient class
+2. Fetch the CIR Quick Reference Table (not individual CIR reports —
+   those are SPA-blocked; see `~/.claude/projects/-Users-jinchoi-Code-TheDose/memory/reference_cir_quick_reference_table.md`)
+3. Fetch the SCCS opinion if one exists for the ingredient
+4. Search PubMed for relevant safety studies
+5. Classify each source with the correct `support_origin` and
+   `support_specificity` per the admissibility rule matrix
+6. Drop any scope it cannot directly verify (per the
+   coverage-scope integrity rule)
+7. Write the packet to `research/<slug>.json`
+8. Verify the packet passes `packet-info` with predicted outcome ACTIVE
+
+### What the command will NOT do
+
+- **Fetch CosIng** — the EU database is JS-rendered SPA and unreachable
+  via WebFetch. The command drops `cosing` from `coverage_scope`
+  rather than faking it with `not_assessed`. This is by design; see
+  `reference_cosing_js_spa_limitation.md`.
+- **Invent CAS numbers** — it only uses CAS numbers it verified against
+  an authoritative source.
+- **Claim evidence quality beyond what was found** — `limited`
+  or `moderate` is the default unless there's an extensive body of work.
+
+### Running at scale
+
+The command is one-at-a-time because research is thinking-dense. For
+batches, queue up ingredient names and work through them sequentially:
+
+```
+/research-ingredient aqua
+/research-ingredient glycerin
+/research-ingredient sodium-lauryl-sulfate
+...
+```
+
+After producing a batch of packets, run the full dry-run to import
+them all at once:
+
+```sh
+uv run thedose dry-run research/ --artifact-path /tmp/dryrun.json
+```
+
 ## Staging packets
 
 Real research packets live in the top-level `research/` directory
