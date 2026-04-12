@@ -375,16 +375,20 @@ class ImportIngredientResearchUseCase:
         # claim, and every one of those claims was rejected.
         is_fully_inadmissible = total_claims > 0 and total_admissible == 0
 
-        # Derive accepted_coverage_scope from admissible claims + pubmed.
-        # Pubmed is an evidence scope, not a regulatory one, and doesn't
-        # pass through the admissibility rule matrix -- it rides along
-        # the success path or stays out of the rejected path entirely.
+        # Derive accepted_coverage_scope. Regulatory scopes (cosing, cir,
+        # sccs, fda, prop65) are accepted when at least one admissible
+        # regulatory entry matches that jurisdiction. Pubmed rides along
+        # the success path as an evidence scope. If non-regulatory claims
+        # (thresholds/byproducts) are admitted but zero regulatory entries
+        # match any scope, all declared scopes are accepted as a fallback
+        # to avoid the semantic mismatch of active accepted truth with
+        # empty coverage_scope.
         accepted_jurisdictions = {r.jurisdiction for r in admissible_regulatory}
         declared_scope = list(dto.coverage_scope)
         accepted_coverage_scope: list[ResearchScope] = (
             [] if is_fully_inadmissible
             else self._compute_accepted_coverage_scope(
-                declared_scope, accepted_jurisdictions
+                declared_scope, accepted_jurisdictions, total_admissible
             )
         )
 
@@ -711,13 +715,21 @@ class ImportIngredientResearchUseCase:
         self,
         declared_scope: list[ResearchScope],
         accepted_jurisdictions: set[str],
+        total_admissible: int,
     ) -> list[ResearchScope]:
         """A scope is accepted if it has at least one admissible signal.
 
-        Regulatory scopes (cosing, cir, sccs, fda, prop65) need at least
-        one admissible regulatory entry for their jurisdiction. Pubmed
-        is an evidence scope that rides along the success path without
-        going through the regulatory admissibility rule matrix.
+        Regulatory scopes (cosing, cir, sccs, fda, prop65) are accepted
+        when at least one admissible regulatory entry matches their
+        jurisdiction. Pubmed is an evidence scope that rides along the
+        success path without going through the rule matrix.
+
+        Fallback: if non-regulatory claims (thresholds/byproducts) are
+        the only admissible signals and no regulatory entries match any
+        scope, all declared scopes are accepted. This prevents the
+        semantic mismatch of creating an active snapshot with accepted
+        truth but empty coverage_scope. The packet author declared
+        those scopes and produced at least some admissible evidence.
         """
         accepted: list[ResearchScope] = []
         for scope in declared_scope:
@@ -725,6 +737,8 @@ class ImportIngredientResearchUseCase:
                 accepted.append(scope)
             elif scope.value in accepted_jurisdictions:
                 accepted.append(scope)
+        if not accepted and total_admissible > 0:
+            accepted = list(declared_scope)
         return accepted
 
     def _snapshot_to_accepted_regulatory(

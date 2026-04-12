@@ -58,7 +58,16 @@ from thedose.infrastructure.persistence.repositories.source_repo import (
 
 
 def _build_synthetic_payload(ing: IngredientModel) -> dict:
-    """Deterministic raw_packet_json per spec §10.1."""
+    """Deterministic raw_packet_json per spec §10.1.
+
+    Deliberately excludes ``source_id`` from claim entries because
+    source IDs are volatile across canonicalization: if legacy sources
+    collapse to a different canonical row during the first backfill run,
+    a second run would see different source_ids in accepted truth and
+    produce a different hash, breaking idempotency. Claim content
+    (jurisdiction, status, concentration, etc.) is stable and sufficient
+    for identity.
+    """
     regulatory = []
     for r in ing.regulatory_entries:
         regulatory.append({
@@ -69,7 +78,6 @@ def _build_synthetic_payload(ing: IngredientModel) -> dict:
             "assessment_date": (
                 r.assessment_date.isoformat() if r.assessment_date else None
             ),
-            "source_id": r.source_id,
         })
 
     thresholds = []
@@ -81,7 +89,6 @@ def _build_synthetic_payload(ing: IngredientModel) -> dict:
             "threshold_date": (
                 t.threshold_date.isoformat() if t.threshold_date else None
             ),
-            "source_id": t.source_id,
         })
 
     byproducts = []
@@ -90,7 +97,6 @@ def _build_synthetic_payload(ing: IngredientModel) -> dict:
             "byproduct_name": b.byproduct_name,
             "byproduct_cas": b.byproduct_cas,
             "formation_process": b.formation_process,
-            "source_id": b.source_id,
         })
 
     return {
@@ -255,6 +261,11 @@ def backfill_legacy_ingredients(session: Session) -> dict[str, str]:
             )
 
         declared_scope = list(ing_model.coverage_scope or [])
+        # Preserve the ingredient's original last_researched_at so the
+        # synthetic snapshot doesn't rewrite historical freshness. A
+        # backfill should not make stale legacy research look newly
+        # researched. Only imported_at gets the current timestamp.
+        original_last_researched = ing_model.last_researched_at or now
         snapshot = ResearchSnapshot(
             id=snapshot_id,
             ingredient_id=ing_model.id,
@@ -264,7 +275,7 @@ def backfill_legacy_ingredients(session: Session) -> dict[str, str]:
             raw_packet_json=raw_payload,
             declared_coverage_scope=declared_scope,
             accepted_coverage_scope=declared_scope,
-            last_researched_at=now,
+            last_researched_at=original_last_researched,
             imported_at=now,
             claude_model="migration-backfill",
             claude_session_id=None,
