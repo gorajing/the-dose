@@ -436,11 +436,20 @@ def verify_projection(sample_size: int, json_mode: bool = False) -> None:
 # --------------------------------------------------------------------------- #
 # batch-import-research
 # --------------------------------------------------------------------------- #
-def _run_batch_import(directory: Path, quiet: bool = False) -> dict:
+def _run_batch_import(
+    directory: Path, quiet: bool = False, allow_v1: bool = False,
+) -> dict:
     """Core batch import logic. Returns a summary dict.
 
     Shared between the `batch-import-research` CLI command and the
     `dry-run` command so both can consume the same structured result.
+
+    When ``allow_v1`` is False (default), packets with schema_version
+    "1.0" are skipped before validation and counted under ``skipped_v1``
+    instead of being fed through the conservative-defaults rejection
+    path. This prevents obsolete packets from silently consuming
+    operator time while keeping the v1.0 code path available for
+    deliberate deprecation-window testing.
     """
     files = sorted(directory.glob("*.json"))
 
@@ -450,14 +459,34 @@ def _run_batch_import(directory: Path, quiet: bool = False) -> dict:
         "no_op": 0,
         "rejected": 0,
         "failed": 0,
+        "skipped_v1": 0,
         "errors": [],
     }
 
     for f in files:
         try:
             raw = json.loads(f.read_text())
+        except json.JSONDecodeError as exc:
+            summary["failed"] += 1
+            summary["errors"].append({"file": f.name, "error": str(exc)[:120]})
+            if not quiet:
+                click.echo(f"  [X] {f.name}: cannot parse JSON")
+            continue
+
+        # Fail-fast on v1.0 packets unless explicitly allowed. The
+        # check reads raw.schema_version, not the validated DTO, so
+        # this runs before Pydantic gets to complain about anything.
+        if not allow_v1 and raw.get("schema_version") == "1.0":
+            summary["skipped_v1"] += 1
+            if not quiet:
+                click.echo(
+                    f"  [-] {f.name}: skipped (schema 1.0, use --allow-v1)"
+                )
+            continue
+
+        try:
             validated = validate_packet(raw)
-        except (json.JSONDecodeError, ValidationError, ValueError) as exc:
+        except (ValidationError, ValueError) as exc:
             summary["failed"] += 1
             summary["errors"].append({"file": f.name, "error": str(exc)[:120]})
             if not quiet:
@@ -501,12 +530,23 @@ def _run_batch_import(directory: Path, quiet: bool = False) -> dict:
     type=click.Path(exists=True, path_type=Path, file_okay=False),
 )
 @click.option("--json-output", "json_mode", is_flag=True, help="Output as JSON.")
-def batch_import_research(directory: Path, json_mode: bool = False) -> None:
+@click.option(
+    "--allow-v1/--no-allow-v1", default=False,
+    help="Allow schema v1.0 packets (default: skip them).",
+)
+def batch_import_research(
+    directory: Path, json_mode: bool = False, allow_v1: bool = False,
+) -> None:
     """Import all .json research packets in a directory.
 
     Each packet is processed independently with its own transaction.
     Failures in one packet do not abort the batch. Prints a summary
     at the end.
+
+    By default, v1.0 packets are skipped with a notice (they route
+    through conservative defaults to the §8.3 rejected path under
+    current rules and are operationally dead weight). Pass
+    ``--allow-v1`` to opt into the v1.0 code path.
     """
     files = sorted(directory.glob("*.json"))
     if not files:
@@ -516,7 +556,7 @@ def batch_import_research(directory: Path, json_mode: bool = False) -> None:
             click.echo(f"[X] No .json files found in {directory}", err=True)
         sys.exit(1)
 
-    summary = _run_batch_import(directory, quiet=json_mode)
+    summary = _run_batch_import(directory, quiet=json_mode, allow_v1=allow_v1)
 
     if json_mode:
         click.echo(json.dumps(summary))
@@ -526,6 +566,7 @@ def batch_import_research(directory: Path, json_mode: bool = False) -> None:
         f"\nBatch complete: {summary['total_files']} files, "
         f"{summary['imported']} imported, {summary['no_op']} no-op, "
         f"{summary['rejected']} rejected, {summary['failed']} failed"
+        + (f", {summary['skipped_v1']} skipped_v1" if summary['skipped_v1'] else "")
     )
     if summary["errors"]:
         click.echo("\nErrors:")
@@ -1177,10 +1218,15 @@ def packet_info(file: Path, json_mode: bool = False) -> None:
     "--max-rejection-rate", default=0.05, type=float,
     help="Fail if rejected/total exceeds this fraction (default 0.05).",
 )
+@click.option(
+    "--allow-v1/--no-allow-v1", default=False,
+    help="Allow schema v1.0 packets (default: skip them).",
+)
 def dry_run(
     directory: Path,
     artifact_path: Path | None = None,
     max_rejection_rate: float = 0.05,
+    allow_v1: bool = False,
 ) -> None:
     """Run the full operational cycle on a packet directory.
 
@@ -1206,7 +1252,9 @@ def dry_run(
     # --- Phase 1: batch import ---
     click.echo("Phase 1: batch import...")
     t0 = time.monotonic()
-    batch_summary = _run_batch_import(directory, quiet=True)
+    batch_summary = _run_batch_import(
+        directory, quiet=True, allow_v1=allow_v1,
+    )
     batch_time = time.monotonic() - t0
     artifact["phases"]["batch_import"] = {
         "elapsed_seconds": batch_time,
@@ -1283,19 +1331,35 @@ def dry_run(
     # Overall pass/fail criteria. Rejection rate is a real signal at
     # 1000+ scale: 100% rejection means the corpus is structurally
     # incompatible with the current admissibility rules (e.g., all v1
-    # packets) and should not silently pass.
-    total_processed = max(batch_summary["total_files"], 1)
-    rejection_rate = batch_summary["rejected"] / total_processed
+    # packets) and should not silently pass. skipped_v1 packets are
+    # excluded from the denominator — they were deliberately skipped,
+    # not processed, so they shouldn't count toward rejection rate.
+    # They DO count as a fail signal if allow_v1 is False and the
+    # entire corpus is v1 (nothing processed at all).
+    processed = (
+        batch_summary["total_files"] - batch_summary["skipped_v1"]
+    )
+    rejection_rate = (
+        batch_summary["rejected"] / processed if processed > 0 else 1.0
+    )
     artifact["rejection_rate"] = rejection_rate
     artifact["max_rejection_rate"] = max_rejection_rate
+    artifact["processed_count"] = processed
 
     passed = (
         batch_summary["failed"] == 0
         and len(drifted) == 0
         and audit_report.error_count == 0
+        and processed > 0  # corpus wasn't entirely v1 skips
         and rejection_rate <= max_rejection_rate
     )
     artifact["passed"] = passed
+
+    if processed == 0:
+        click.echo(
+            f"  [!] 0 packets processed ({batch_summary['skipped_v1']} "
+            f"skipped v1, pass --allow-v1 to force)"
+        )
 
     if rejection_rate > max_rejection_rate:
         click.echo(
