@@ -117,18 +117,26 @@ class SQLAlchemySourceRepository(SourceRepository):
             candidate.url, candidate.publication_date, candidate.title
         )
 
-        existing = (
+        existing_by_key = (
             self._session.query(SourceModel)
             .filter(SourceModel.canonical_source_key == canonical_key)
             .first()
         )
-        if existing is not None:
-            return source_mapper.to_domain(existing)
+        if existing_by_key is not None:
+            return source_mapper.to_domain(existing_by_key)
 
-        # Build the model from the candidate entity, then attach the
-        # canonical catalog fields directly on the ORM instance. We use
-        # ``session.add`` (not merge) because by canonical-key lookup we
-        # have already established this is a new row.
+        # The backfill path passes existing source entities whose rows
+        # are already in the DB but have NULL canonical_source_key. A
+        # naive session.add would collide on the PK. Check for that case
+        # and update the existing row with canonical columns instead.
+        existing_by_id = self._session.get(SourceModel, candidate.id)
+        if existing_by_id is not None:
+            existing_by_id.canonical_source_key = canonical_key
+            existing_by_id.normalized_url = _normalize_url(candidate.url)
+            existing_by_id.title_fingerprint = _title_fingerprint(candidate.title)
+            return source_mapper.to_domain(existing_by_id)
+
+        # Truly new source: insert.
         model = source_mapper.to_model(candidate)
         model.canonical_source_key = canonical_key
         model.normalized_url = _normalize_url(candidate.url)
