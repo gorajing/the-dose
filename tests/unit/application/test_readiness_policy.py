@@ -137,7 +137,9 @@ class TestBlockingReasons:
         assert report.ready is False
         assert any("no_research_imported" in br.reason for br in report.blocking_reasons)
 
-    def test_coverage_incomplete_when_missing_required_scope(self) -> None:
+    def test_coverage_incomplete_is_warning_not_blocker(self) -> None:
+        """Tranche 3 coverage-tier policy: partial coverage is a warning,
+        not a blocker. Assessment proceeds with reduced confidence."""
         uc, prod, ing, _, _ = _build_use_case()
         prod.get_by_id.return_value = _make_product_with_one_ingredient()
         ing.get_by_id.return_value = _make_ingredient(
@@ -146,12 +148,11 @@ class TestBlockingReasons:
 
         report = uc.check_readiness("prod-001")
 
-        assert report.ready is False
+        assert report.ready is True  # No longer blocking
         incomplete = [
-            br for br in report.blocking_reasons if br.reason == "coverage_incomplete"
+            wr for wr in report.warning_reasons if wr.reason == "coverage_incomplete"
         ]
         assert len(incomplete) == 1
-        assert incomplete[0].missing_scopes == ["cir"]
 
 
 class TestWarningReasons:

@@ -65,6 +65,9 @@ class RegulatoryEntry:
     assessment_date: date | None
     source_id: str
     research_snapshot_id: str | None = None
+    # Tranche 3: marks claims admitted via regulatory_inference +
+    # ingredient_specific support. Affects confidence scoring.
+    inferred_authoritative: bool = False
 
 
 # --------------------------------------------------------------------------- #

@@ -10,7 +10,9 @@ from datetime import UTC, date, datetime
 
 from thedose.domain.assessments.entities import (
     AssessmentStatus,
+    FlagType,
     IngredientFlag,
+    ProductFlag,
     SafetyAssessment,
     TrustMetadata,
 )
@@ -81,6 +83,8 @@ def assess_product(
     all_jurisdiction_names: set[str] = set()
     all_concentration_methods: list[ConcentrationMethod] = []
     freshness_labels: list[str] = []
+    total_regulatory_claims = 0
+    inferred_regulatory_claims = 0
 
     # Track weight-based coverage
     total_weight = 0.0
@@ -98,6 +102,9 @@ def assess_product(
         for re_entry in ing.regulatory_entries:
             all_source_ids.add(re_entry.source_id)
             all_jurisdiction_names.add(re_entry.jurisdiction.value)
+            total_regulatory_claims += 1
+            if re_entry.inferred_authoritative:
+                inferred_regulatory_claims += 1
         for th in ing.safety_thresholds:
             all_source_ids.add(th.source_id)
         for bp in ing.byproducts:
@@ -132,6 +139,25 @@ def assess_product(
         freshness = _RECENCY_LABEL_TO_FRESHNESS.get(d5.label, "stale")
         freshness_labels.append(freshness)
 
+        # Tranche 3: snapshot-age staleness flag. If the research
+        # hasn't been refreshed in 18+ months, flag it separately
+        # from evidence_recency (which checks assessment_date).
+        if ing.last_researched_at is not None:
+            from datetime import timedelta, timezone
+            researched = ing.last_researched_at
+            if researched.tzinfo is None:
+                researched = researched.replace(tzinfo=timezone.utc)
+            research_age = datetime.now(UTC) - researched
+            if research_age > timedelta(days=540):
+                all_flags.append(IngredientFlag(
+                    ingredient_id=ing.id,
+                    flag_type=FlagType.stale_snapshot,
+                    explanation=(
+                        f"Research is {research_age.days} days old "
+                        f"(threshold: 540 days)."
+                    ),
+                ))
+
     # --- Aggregate metrics ---
     weight_coverage = adequate_weight / total_weight if total_weight > 0 else 0.0
     max_jurisdictions = len(all_jurisdiction_names)
@@ -148,7 +174,6 @@ def assess_product(
     # Per-ingredient check: VERIFIED_SAFE requires every ingredient to have
     # sufficient jurisdiction coverage, not just the aggregate product level.
     # This is derived from whether any ingredient produced a LIMITED_JURISDICTION_COVERAGE flag.
-    from thedose.domain.assessments.entities import FlagType
     has_limited_jurisdiction = any(
         f.flag_type == FlagType.limited_jurisdiction_coverage for f in all_flags
     )
@@ -159,10 +184,28 @@ def assess_product(
     )
 
     # --- Calculate confidence ---
+    inferred_ratio = (
+        inferred_regulatory_claims / total_regulatory_claims
+        if total_regulatory_claims > 0
+        else 0.0
+    )
     confidence = calculate_confidence(
         weight_with_adequate_data=weight_coverage,
         concentration_methods=all_concentration_methods,
+        inferred_authoritative_ratio=inferred_ratio,
     )
+
+    # --- Product-level flags (Tranche 3) ---
+    product_flags: list[ProductFlag] = []
+    if inferred_ratio > 0.5:
+        product_flags.append(ProductFlag(
+            flag_type=FlagType.high_inferred_ratio,
+            explanation=(
+                f"{inferred_regulatory_claims}/{total_regulatory_claims} "
+                f"regulatory claims are inferred-authoritative "
+                f"({inferred_ratio:.0%}). Confidence capped at MODERATE."
+            ),
+        ))
 
     # --- Assemble trust metadata ---
     jurisdiction_names_sorted = sorted(all_jurisdiction_names)
@@ -200,7 +243,7 @@ def assess_product(
         confidence_level=confidence,
         trust_metadata=trust_metadata,
         ingredient_flags=all_flags,
-        product_flags=[],
+        product_flags=product_flags,
         status=AssessmentStatus.draft,
         source_ids=sorted_source_ids,
     )

@@ -52,6 +52,8 @@ class FlagType(Enum):
     no_assessment = "no_assessment"
     wide_concentration_range = "wide_concentration_range"
     allergen_risk = "allergen_risk"
+    stale_snapshot = "stale_snapshot"
+    high_inferred_ratio = "high_inferred_ratio"
 
 
 # --------------------------------------------------------------------------- #

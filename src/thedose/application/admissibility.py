@@ -266,6 +266,10 @@ def project_accepted_from_snapshot(
             conditions=r.restriction_text,
             assessment_date=r.assessment_date,
             source_id=r.source_id,
+            inferred_authoritative=(
+                r.support_origin == "regulatory_inference"
+                and r.support_specificity == "ingredient_specific"
+            ),
         )
         for r in admissible_reg
     ]

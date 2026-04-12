@@ -110,6 +110,11 @@ class RegulatoryEntryModel(Base, TimestampMixin):
     research_snapshot_id: Mapped[str | None] = mapped_column(
         String(36), ForeignKey("research_snapshots.id"), nullable=True
     )
+    # Tranche 3: marks claims admitted via regulatory_inference +
+    # ingredient_specific. Affects confidence scoring.
+    inferred_authoritative: Mapped[bool] = mapped_column(
+        Boolean, default=False, nullable=False, server_default="0"
+    )
 
     ingredient: Mapped[IngredientModel] = relationship(
         "IngredientModel", back_populates="regulatory_entries"

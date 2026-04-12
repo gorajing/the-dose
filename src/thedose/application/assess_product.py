@@ -184,19 +184,22 @@ class AssessProductUseCase:
                 continue
 
             # --- Rule 3: coverage_incomplete ---
+            # Tranche 3 coverage-tier policy: partial coverage is a
+            # warning, not a blocker. At 1000+ ingredients, many will
+            # have only one of cosing/cir. Blocking on partial coverage
+            # would prevent assessment of entire products. Only
+            # no_research_imported (zero scopes) blocks.
             covered = set(ingredient.coverage_scope)
             missing = required_scope - covered
             if missing:
                 missing_names = sorted(s.value for s in missing)
-                blocking.append(
-                    BlockingReason(
+                warnings.append(
+                    WarningReason(
                         ingredient_id=ingredient.id,
                         ingredient_name=str(ingredient.inci_name),
                         reason="coverage_incomplete",
-                        missing_scopes=missing_names,
                     )
                 )
-                continue
 
             # --- Rule 4: research_stale (warning) ---
             if (

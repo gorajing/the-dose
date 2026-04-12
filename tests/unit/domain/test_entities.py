@@ -510,13 +510,15 @@ class TestFlagType:
         "no_assessment",
         "wide_concentration_range",
         "allergen_risk",
+        "stale_snapshot",
+        "high_inferred_ratio",
     }
 
     def test_all_flag_types_exist(self) -> None:
         assert {m.name for m in FlagType} == self.EXPECTED
 
     def test_count(self) -> None:
-        assert len(FlagType) == 13
+        assert len(FlagType) == 15
 
 
 class TestAssessmentStatus:

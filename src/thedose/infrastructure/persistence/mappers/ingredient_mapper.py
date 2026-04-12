@@ -43,6 +43,7 @@ def _regulatory_entry_to_domain(model: RegulatoryEntryModel) -> RegulatoryEntry:
         assessment_date=model.assessment_date,
         source_id=model.source_id,
         research_snapshot_id=model.research_snapshot_id,
+        inferred_authoritative=model.inferred_authoritative,
     )
 
 
@@ -56,6 +57,7 @@ def _regulatory_entry_to_model(entity: RegulatoryEntry) -> RegulatoryEntryModel:
         assessment_date=entity.assessment_date,
         source_id=entity.source_id,
         research_snapshot_id=entity.research_snapshot_id,
+        inferred_authoritative=entity.inferred_authoritative,
     )
 
 
