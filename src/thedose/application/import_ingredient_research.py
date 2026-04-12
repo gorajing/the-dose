@@ -726,10 +726,15 @@ class ImportIngredientResearchUseCase:
 
         Fallback: if non-regulatory claims (thresholds/byproducts) are
         the only admissible signals and no regulatory entries match any
-        scope, all declared scopes are accepted. This prevents the
-        semantic mismatch of creating an active snapshot with accepted
-        truth but empty coverage_scope. The packet author declared
-        those scopes and produced at least some admissible evidence.
+        scope, all declared scopes are accepted. This is a POLICY
+        TRADEOFF, not a strict derivation: it weakens the meaning of
+        "accepted scope" slightly (scope acceptance no longer guarantees
+        a matching regulatory entry), but prevents the semantic mismatch
+        of active accepted truth with empty coverage_scope. If this
+        tradeoff needs tightening later, a stricter rule (e.g., require
+        at least one admissible regulatory entry per accepted scope)
+        would move the fallback ingredients to the §8.3 rejected path
+        instead. Tranche 2 coverage-tier policy may revisit this.
         """
         accepted: list[ResearchScope] = []
         for scope in declared_scope:
@@ -811,7 +816,14 @@ class ImportIngredientResearchUseCase:
         previous_last_researched: datetime | None,
         now: datetime,
     ) -> ImportReport:
-        """Build an ImportReport for the §8 step 3 hash short-circuit path."""
+        """Build an ImportReport for the §8 step 3 hash short-circuit path.
+
+        ``rejected_claims_count`` is reported as 0 because the no-op
+        path skips claim loading entirely. This is a NON-AUTHORITATIVE
+        approximation: the original import's report carried the real
+        count. Tranche 2 may persist the count on the snapshot row so
+        the no-op path can echo it accurately.
+        """
         return ImportReport(
             ingredient_id=ingredient.id,
             inci_name=str(ingredient.inci_name),

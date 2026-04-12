@@ -339,11 +339,14 @@ def backfill_legacy_ingredients(session: Session) -> dict[str, str]:
                 accepted_byproducts=accepted_byp,
             )
 
-    # Assessment ingredient_research_versions backfill is deferred to
-    # Tranche 2. It requires direct ORM model access
-    # (SafetyAssessmentModel, ProductIngredientModel) which would
-    # violate the clean-architecture rule that application/ imports
-    # only from domain/. Since 0 assessments exist at this point in
-    # the project lifecycle, the deferral has no practical impact.
+    # DEFERRED FROM SPEC: assessment ingredient_research_versions backfill.
+    # Spec §10 step 6 calls for backfilling safety_assessments with a
+    # {ingredient_id: snapshot_id} map. This was removed from Tranche 1
+    # because (a) it requires direct ORM model access to
+    # SafetyAssessmentModel and ProductIngredientModel, violating
+    # clean-architecture rules, and (b) 0 assessments exist at this
+    # point in the project lifecycle. Tranche 2 should address this
+    # via an infrastructure-layer migration or a dedicated port method
+    # on AssessmentRepository.
 
     return ingredient_snapshot_map
