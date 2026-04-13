@@ -1,0 +1,289 @@
+rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivial,research_status
+1,Aqua,AQUA,22,CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion,solvent,no,pending
+2,Glycerin,GLYCERIN,18,CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion,humectant_solvent,yes,done
+3,Phenoxyethanol,PHENOXYETHANOL,14,CeraVe Moisturizing Cream; CeraVe PM Facial Moisturizing Lotion; The Ordinary Niacinamide 10% + Zinc 1%,preservative,yes,done
+4,Dimethicone,DIMETHICONE,11,CeraVe Moisturizing Cream; CeraVe PM Facial Moisturizing Lotion; La Roche-Posay Toleriane Double Repair Face Moisturizer,silicone,yes,done
+5,Sodium Hyaluronate,SODIUM HYALURONATE,11,CeraVe Moisturizing Cream; CeraVe PM Facial Moisturizing Lotion; The Ordinary Hyaluronic Acid 2% + B5,humectant_ha,yes,done
+6,Carbomer,CARBOMER,9,CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion,thickener_polymer,yes,done
+7,Disodium EDTA,DISODIUM EDTA,9,CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion,chelator,yes,done
+8,Xanthan Gum,XANTHAN GUM,9,CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion,thickener_polymer,yes,pending
+9,Sodium Hydroxide,SODIUM HYDROXIDE,9,La Roche-Posay Toleriane Double Repair Face Moisturizer; Neutrogena Hydro Boost Water Gel; Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant,ph_buffer,yes,pending
+10,Ethylhexylglycerin,ETHYLHEXYLGLYCERIN,8,CeraVe Moisturizing Cream; CeraVe PM Facial Moisturizing Lotion; The Ordinary Hyaluronic Acid 2% + B5,preservative,yes,pending
+11,Cetearyl Alcohol,CETEARYL ALCOHOL,7,CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion,fatty_alcohol,yes,done
+12,Caprylic/Capric Triglyceride,CAPRYLIC/CAPRIC TRIGLYCERIDE,7,CeraVe Moisturizing Cream; CeraVe PM Facial Moisturizing Lotion; Olay Regenerist Micro-Sculpting Cream,emollient_ester,yes,pending
+13,Cetyl Alcohol,CETYL ALCOHOL,7,CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; Cetaphil Moisturizing Cream,fatty_alcohol,yes,pending
+14,Citric Acid,CITRIC ACID,7,The Ordinary Hyaluronic Acid 2% + B5; Olay Regenerist Micro-Sculpting Cream; The Ordinary AHA 30% + BHA 2% Peeling Solution,ph_buffer,yes,pending
+15,Butylene Glycol,BUTYLENE GLYCOL,7,La Roche-Posay Cicaplast Baume B5; Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant; COSRX Advanced Snail 96 Mucin Power Essence,humectant_solvent,yes,pending
+16,Caprylyl Glycol,CAPRYLYL GLYCOL,6,CeraVe PM Facial Moisturizing Lotion; The Ordinary Hyaluronic Acid 2% + B5; La Roche-Posay Toleriane Double Repair Face Moisturizer,preservative,yes,pending
+17,Propanediol,PROPANEDIOL,6,The Ordinary Hyaluronic Acid 2% + B5; La Roche-Posay Cicaplast Baume B5; The Ordinary AHA 30% + BHA 2% Peeling Solution,humectant_solvent,yes,pending
+18,Panthenol,PANTHENOL,6,The Ordinary Hyaluronic Acid 2% + B5; La Roche-Posay Cicaplast Baume B5; COSRX Advanced Snail 96 Mucin Power Essence,provitamin_b5,yes,pending
+19,Tocopherol,TOCOPHEROL,5,CeraVe Moisturizing Cream; La Roche-Posay Toleriane Double Repair Face Moisturizer; The Ordinary Natural Moisturizing Factors + HA,vitamin_e,yes,pending
+20,Chlorphenesin,CHLORPHENESIN,5,The Ordinary Niacinamide 10% + Zinc 1%; Neutrogena Hydro Boost Water Gel; The Ordinary Natural Moisturizing Factors + HA,preservative,yes,pending
+21,"1,2-Hexanediol","1,2-HEXANEDIOL",5,The Ordinary Hyaluronic Acid 2% + B5; COSRX Advanced Snail 96 Mucin Power Essence; The Ordinary AHA 30% + BHA 2% Peeling Solution,humectant_solvent,yes,pending
+22,Stearic Acid,STEARIC ACID,5,La Roche-Posay Toleriane Double Repair Face Moisturizer; Olay Regenerist Micro-Sculpting Cream; The Ordinary Natural Moisturizing Factors + HA,fatty_acid,yes,pending
+23,Ceramide NP,CERAMIDE NP,4,CeraVe Moisturizing Cream; CeraVe PM Facial Moisturizing Lotion; La Roche-Posay Toleriane Double Repair Face Moisturizer,skin_lipid_ceramide,yes,pending
+24,Stearyl Alcohol,STEARYL ALCOHOL,4,CeraVe Foaming Facial Cleanser; Olay Regenerist Micro-Sculpting Cream; The Ordinary Natural Moisturizing Factors + HA,fatty_alcohol,yes,pending
+25,Polysorbate 20,POLYSORBATE 20,4,CeraVe Foaming Facial Cleanser; Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant; The Ordinary AHA 30% + BHA 2% Peeling Solution,nonionic_emulsifier,yes,pending
+26,Niacinamide,NIACINAMIDE,4,CeraVe PM Facial Moisturizing Lotion; The Ordinary Niacinamide 10% + Zinc 1%; La Roche-Posay Toleriane Double Repair Face Moisturizer,vitamin_b3,yes,pending
+27,Pentylene Glycol,PENTYLENE GLYCOL,4,The Ordinary Niacinamide 10% + Zinc 1%; The Ordinary Hyaluronic Acid 2% + B5; The Ordinary AHA 30% + BHA 2% Peeling Solution,humectant_solvent,yes,pending
+28,Trisodium Ethylenediamine Disuccinate,TRISODIUM ETHYLENEDIAMINE DISUCCINATE,4,The Ordinary Hyaluronic Acid 2% + B5; The Ordinary AHA 30% + BHA 2% Peeling Solution; The Ordinary Natural Moisturizing Factors + HA,chelator,yes,pending
+29,Sodium Benzoate,SODIUM BENZOATE,4,La Roche-Posay Cicaplast Baume B5; The Ordinary AHA 30% + BHA 2% Peeling Solution; Glossier Milky Jelly Cleanser,preservative,yes,pending
+30,Dimethiconol,DIMETHICONOL,4,Neutrogena Hydro Boost Water Gel; Cetaphil Moisturizing Cream; Olay Regenerist Micro-Sculpting Cream,silicone,yes,pending
+31,Allantoin,ALLANTOIN,4,COSRX Advanced Snail 96 Mucin Power Essence; Olay Regenerist Micro-Sculpting Cream; The Ordinary Natural Moisturizing Factors + HA,skin_active,yes,pending
+32,Squalane,SQUALANE,4,The Ordinary Retinol 0.5% in Squalane; Sunday Riley Good Genes All-In-One Lactic Acid Treatment; Tatcha The Dewy Skin Cream,plant_lipid,yes,pending
+33,Ceteareth-20,CETEARETH-20,3,CeraVe Moisturizing Cream; CeraVe PM Facial Moisturizing Lotion; Sunday Riley Good Genes All-In-One Lactic Acid Treatment,nonionic_emulsifier,yes,pending
+34,Potassium Phosphate,POTASSIUM PHOSPHATE,3,CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion,ph_buffer,yes,pending
+35,Behentrimonium Methosulfate,BEHENTRIMONIUM METHOSULFATE,3,CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion,cationic_conditioner,yes,pending
+36,Sodium Lauroyl Lactylate,SODIUM LAUROYL LACTYLATE,3,CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion,other,yes,pending
+37,Cholesterol,CHOLESTEROL,3,CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion,skin_lipid,yes,pending
+38,Dipotassium Phosphate,DIPOTASSIUM PHOSPHATE,3,CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion,ph_buffer,yes,pending
+39,Phytosphingosine,PHYTOSPHINGOSINE,3,CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion,skin_lipid,yes,pending
+40,Methylparaben,METHYLPARABEN,3,CeraVe Foaming Facial Cleanser; Olay Regenerist Micro-Sculpting Cream; Aveeno Daily Moisturizing Lotion SPF 15,preservative,yes,pending
+41,Myristyl Myristate,MYRISTYL MYRISTATE,3,La Roche-Posay Toleriane Double Repair Face Moisturizer; Tatcha The Dewy Skin Cream; Kiehl's Ultra Facial Cream,emollient_ester,yes,pending
+42,Palmitic Acid,PALMITIC ACID,3,La Roche-Posay Toleriane Double Repair Face Moisturizer; The Ordinary Natural Moisturizing Factors + HA; Kiehl's Ultra Facial Cream,fatty_acid,yes,pending
+43,Titanium Dioxide,TITANIUM DIOXIDE,3,La Roche-Posay Cicaplast Baume B5; Olay Regenerist Micro-Sculpting Cream; Tatcha The Dewy Skin Cream,mineral_pigment,yes,pending
+44,Salicylic Acid,SALICYLIC ACID,3,Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant; The Ordinary AHA 30% + BHA 2% Peeling Solution; Kiehl's Ultra Facial Cream,exfoliating_acid,yes,pending
+45,Arginine,ARGININE,3,COSRX Advanced Snail 96 Mucin Power Essence; The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream,skin_active,yes,pending
+46,Glyceryl Stearate,GLYCERYL STEARATE,3,Cetaphil Moisturizing Cream; Sunday Riley Good Genes All-In-One Lactic Acid Treatment; Kiehl's Ultra Facial Cream,emollient_ester,yes,pending
+47,Lactic Acid,LACTIC ACID,3,The Ordinary AHA 30% + BHA 2% Peeling Solution; Eucerin Advanced Repair Lotion; Sunday Riley Good Genes All-In-One Lactic Acid Treatment,exfoliating_acid,yes,pending
+48,Alanine,ALANINE,3,The Ordinary Natural Moisturizing Factors + HA; Eucerin Advanced Repair Lotion; Drunk Elephant Protini Polypeptide Cream,amino_acid,yes,pending
+49,Serine,SERINE,3,The Ordinary Natural Moisturizing Factors + HA; Eucerin Advanced Repair Lotion; Drunk Elephant Protini Polypeptide Cream,amino_acid,yes,pending
+50,Threonine,THREONINE,3,The Ordinary Natural Moisturizing Factors + HA; Eucerin Advanced Repair Lotion; Drunk Elephant Protini Polypeptide Cream,amino_acid,yes,pending
+51,Sodium PCA,SODIUM PCA,3,The Ordinary Natural Moisturizing Factors + HA; Eucerin Advanced Repair Lotion; Drunk Elephant Protini Polypeptide Cream,nmf_component,yes,pending
+52,Sodium Lactate,SODIUM LACTATE,3,The Ordinary Natural Moisturizing Factors + HA; Eucerin Advanced Repair Lotion; Drunk Elephant Protini Polypeptide Cream,nmf_component,yes,pending
+53,Petrolatum,PETROLATUM,2,CeraVe Moisturizing Cream; Cetaphil Moisturizing Cream,petroleum_emollient,yes,pending
+54,Ceramide AP,CERAMIDE AP,2,CeraVe Moisturizing Cream; CeraVe PM Facial Moisturizing Lotion,skin_lipid_ceramide,yes,pending
+55,Ceramide EOP,CERAMIDE EOP,2,CeraVe Moisturizing Cream; CeraVe PM Facial Moisturizing Lotion,skin_lipid_ceramide,yes,pending
+56,Propylparaben,PROPYLPARABEN,2,CeraVe Foaming Facial Cleanser; Olay Regenerist Micro-Sculpting Cream,preservative,yes,pending
+57,Ethoxydiglycol,ETHOXYDIGLYCOL,2,The Ordinary Niacinamide 10% + Zinc 1%; The Ordinary Hyaluronic Acid 2% + B5,humectant_solvent,yes,pending
+58,Sodium Hyaluronate Crosspolymer,SODIUM HYALURONATE CROSSPOLYMER,2,The Ordinary Hyaluronic Acid 2% + B5; The Ordinary AHA 30% + BHA 2% Peeling Solution,humectant_ha,yes,pending
+59,Isoceteth-20,ISOCETETH-20,2,The Ordinary Hyaluronic Acid 2% + B5; The Ordinary Natural Moisturizing Factors + HA,other,yes,pending
+60,Hydrogenated Polyisobutene,HYDROGENATED POLYISOBUTENE,2,La Roche-Posay Toleriane Double Repair Face Moisturizer; La Roche-Posay Cicaplast Baume B5,petroleum_emollient,yes,pending
+61,Ammonium Polyacryloyldimethyl Taurate,AMMONIUM POLYACRYLOYLDIMETHYL TAURATE,2,La Roche-Posay Toleriane Double Repair Face Moisturizer; Glossier Milky Jelly Cleanser,other,yes,pending
+62,Glyceryl Stearate SE,GLYCERYL STEARATE SE,2,La Roche-Posay Toleriane Double Repair Face Moisturizer; Eucerin Advanced Repair Lotion,emollient_ester,yes,pending
+63,Myristic Acid,MYRISTIC ACID,2,La Roche-Posay Toleriane Double Repair Face Moisturizer; Kiehl's Ultra Facial Cream,fatty_acid,yes,pending
+64,Butyrospermum Parkii Butter,BUTYROSPERMUM PARKII BUTTER,2,La Roche-Posay Cicaplast Baume B5; Eucerin Advanced Repair Lotion,plant_butter,yes,pending
+65,Aluminum Starch Octenylsuccinate,ALUMINUM STARCH OCTENYLSUCCINATE,2,La Roche-Posay Cicaplast Baume B5; Olay Regenerist Micro-Sculpting Cream,other,yes,pending
+66,Dimethicone/Vinyl Dimethicone Crosspolymer,DIMETHICONE/VINYL DIMETHICONE CROSSPOLYMER,2,Neutrogena Hydro Boost Water Gel; Tatcha The Dewy Skin Cream,silicone,yes,pending
+67,Cetearyl Olivate,CETEARYL OLIVATE,2,Neutrogena Hydro Boost Water Gel; Drunk Elephant Protini Polypeptide Cream,other,yes,pending
+68,Sorbitan Olivate,SORBITAN OLIVATE,2,Neutrogena Hydro Boost Water Gel; Drunk Elephant Protini Polypeptide Cream,other,yes,pending
+69,C13-14 Isoparaffin,C13-14 ISOPARAFFIN,2,Neutrogena Hydro Boost Water Gel; Olay Regenerist Micro-Sculpting Cream,other,yes,pending
+70,Laureth-7,LAURETH-7,2,Neutrogena Hydro Boost Water Gel; Olay Regenerist Micro-Sculpting Cream,nonionic_emulsifier,yes,pending
+71,Fragrance,FRAGRANCE,2,Neutrogena Hydro Boost Water Gel; Olay Regenerist Micro-Sculpting Cream,fragrance,no,pending
+72,Methylpropanediol,METHYLPROPANEDIOL,2,Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant; Eucerin Advanced Repair Lotion,humectant_solvent,yes,pending
+73,Betaine,BETAINE,2,COSRX Advanced Snail 96 Mucin Power Essence; Glossier Milky Jelly Cleanser,skin_active,yes,pending
+74,Dicaprylyl Ether,DICAPRYLYL ETHER,2,Cetaphil Moisturizing Cream; Eucerin Advanced Repair Lotion,other,yes,pending
+75,Prunus Amygdalus Dulcis Oil,PRUNUS AMYGDALUS DULCIS OIL,2,Cetaphil Moisturizing Cream; Kiehl's Ultra Facial Cream,plant_oil,yes,pending
+76,Tocopheryl Acetate,TOCOPHERYL ACETATE,2,Cetaphil Moisturizing Cream; Olay Regenerist Micro-Sculpting Cream,vitamin_e,yes,pending
+77,Acrylates/C10-30 Alkyl Acrylate Crosspolymer,ACRYLATES/C10-30 ALKYL ACRYLATE CROSSPOLYMER,2,Cetaphil Moisturizing Cream; Kiehl's Ultra Facial Cream,thickener_polymer,yes,pending
+78,Benzyl Alcohol,BENZYL ALCOHOL,2,Cetaphil Moisturizing Cream; Olay Regenerist Micro-Sculpting Cream,preservative,yes,pending
+79,Propylene Glycol,PROPYLENE GLYCOL,2,Cetaphil Moisturizing Cream; Bioderma Sensibio H2O Micellar Water,humectant_solvent,yes,pending
+80,Isohexadecane,ISOHEXADECANE,2,Olay Regenerist Micro-Sculpting Cream; Glossier Milky Jelly Cleanser,petroleum_emollient,yes,pending
+81,Behenyl Alcohol,BEHENYL ALCOHOL,2,Olay Regenerist Micro-Sculpting Cream; Tatcha The Dewy Skin Cream,fatty_alcohol,yes,pending
+82,Acrylamide/Sodium Acryloyldimethyltaurate Copolymer,ACRYLAMIDE/SODIUM ACRYLOYLDIMETHYLTAURATE COPOLYMER,2,Olay Regenerist Micro-Sculpting Cream; Glossier Milky Jelly Cleanser,thickener_polymer,yes,pending
+83,PEG-100 Stearate,PEG-100 STEARATE,2,Olay Regenerist Micro-Sculpting Cream; Sunday Riley Good Genes All-In-One Lactic Acid Treatment,emollient_ester,yes,pending
+84,Mica,MICA,2,Olay Regenerist Micro-Sculpting Cream; Tatcha The Dewy Skin Cream,mineral_pigment,yes,pending
+85,Potassium Sorbate,POTASSIUM SORBATE,2,The Ordinary AHA 30% + BHA 2% Peeling Solution; Glossier Milky Jelly Cleanser,preservative,yes,pending
+86,Aspartic Acid,ASPARTIC ACID,2,The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream,amino_acid,yes,pending
+87,Glycine,GLYCINE,2,The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream,amino_acid,yes,pending
+88,Valine,VALINE,2,The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream,amino_acid,yes,pending
+89,Isoleucine,ISOLEUCINE,2,The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream,amino_acid,yes,pending
+90,Proline,PROLINE,2,The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream,amino_acid,yes,pending
+91,Histidine,HISTIDINE,2,The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream,amino_acid,yes,pending
+92,Phenylalanine,PHENYLALANINE,2,The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream,amino_acid,yes,pending
+93,PCA,PCA,2,The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream,nmf_component,yes,pending
+94,Urea,UREA,2,The Ordinary Natural Moisturizing Factors + HA; Eucerin Advanced Repair Lotion,skin_active,yes,pending
+95,Linoleic Acid,LINOLEIC ACID,2,The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream,fatty_acid,yes,pending
+96,Lecithin,LECITHIN,2,The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream,phospholipid,yes,pending
+97,Polysorbate 60,POLYSORBATE 60,2,The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream,nonionic_emulsifier,yes,pending
+98,Triethanolamine,TRIETHANOLAMINE,2,The Ordinary Natural Moisturizing Factors + HA; Sunday Riley Good Genes All-In-One Lactic Acid Treatment,ph_buffer,yes,pending
+99,Cyclomethicone,CYCLOMETHICONE,2,Eucerin Advanced Repair Lotion; Sunday Riley Good Genes All-In-One Lactic Acid Treatment,silicone,yes,pending
+100,Mannitol,MANNITOL,2,Eucerin Advanced Repair Lotion; Bioderma Sensibio H2O Micellar Water,sugar_polyol,yes,pending
+101,Xylitol,XYLITOL,2,Bioderma Sensibio H2O Micellar Water; Glossier Milky Jelly Cleanser,sugar_polyol,yes,pending
+102,Sorbitan Isostearate,SORBITAN ISOSTEARATE,2,Drunk Elephant Protini Polypeptide Cream; Tatcha The Dewy Skin Cream,emollient_ester,yes,pending
+103,Ceramide 3,CERAMIDE 3,1,CeraVe Foaming Facial Cleanser,skin_lipid_ceramide,yes,pending
+104,Ceramide 6 II,CERAMIDE 6 II,1,CeraVe Foaming Facial Cleanser,skin_lipid_ceramide,yes,pending
+105,Ceramide 1,CERAMIDE 1,1,CeraVe Foaming Facial Cleanser,skin_lipid_ceramide,yes,pending
+106,Hyaluronic Acid,HYALURONIC ACID,1,CeraVe Foaming Facial Cleanser,humectant_ha,yes,pending
+107,Polyoxyl 40 Stearate,POLYOXYL 40 STEARATE,1,CeraVe Foaming Facial Cleanser,emollient_ester,yes,pending
+108,Glyceryl Monostearate,GLYCERYL MONOSTEARATE,1,CeraVe Foaming Facial Cleanser,emollient_ester,yes,pending
+109,Polyglyceryl-3 Diisostearate,POLYGLYCERYL-3 DIISOSTEARATE,1,CeraVe PM Facial Moisturizing Lotion,emollient_ester,yes,pending
+110,Zinc PCA,ZINC PCA,1,The Ordinary Niacinamide 10% + Zinc 1%,nmf_component,yes,pending
+111,Tamarindus Indica Seed Gum,TAMARINDUS INDICA SEED GUM,1,The Ordinary Niacinamide 10% + Zinc 1%,thickener_polymer,yes,pending
+112,Carrageenan,CARRAGEENAN,1,The Ordinary Niacinamide 10% + Zinc 1%,thickener_polymer,yes,pending
+113,Acacia Senegal Gum,ACACIA SENEGAL GUM,1,The Ordinary Niacinamide 10% + Zinc 1%,thickener_polymer,yes,pending
+114,Cocoyl Proline,COCOYL PROLINE,1,The Ordinary Niacinamide 10% + Zinc 1%,other,yes,pending
+115,Ahnfeltia Concinna Extract,AHNFELTIA CONCINNA EXTRACT,1,The Ordinary Hyaluronic Acid 2% + B5,botanical_extract,no,pending
+116,Hexylene Glycol,HEXYLENE GLYCOL,1,The Ordinary Hyaluronic Acid 2% + B5,humectant_solvent,yes,pending
+117,Potassium Cetyl Phosphate,POTASSIUM CETYL PHOSPHATE,1,La Roche-Posay Toleriane Double Repair Face Moisturizer,ph_buffer,yes,pending
+118,Isobutane,ISOBUTANE,1,La Roche-Posay Toleriane Double Repair Face Moisturizer,petroleum_emollient,yes,pending
+119,Capryloyl Glycine,CAPRYLOYL GLYCINE,1,La Roche-Posay Toleriane Double Repair Face Moisturizer,other,yes,pending
+120,T-Butyl Alcohol,T-BUTYL ALCOHOL,1,La Roche-Posay Toleriane Double Repair Face Moisturizer,other,yes,pending
+121,Acrylonitrile Methyl Methacrylate Vinylidene Chloride Copolymer,ACRYLONITRILE METHYL METHACRYLATE VINYLIDENE CHLORIDE COPOLYMER,1,La Roche-Posay Toleriane Double Repair Face Moisturizer,thickener_polymer,yes,pending
+122,Cetyl PEG/PPG-10/1 Dimethicone,CETYL PEG/PPG-10/1 DIMETHICONE,1,La Roche-Posay Cicaplast Baume B5,silicone,yes,pending
+123,Trihydroxystearin,TRIHYDROXYSTEARIN,1,La Roche-Posay Cicaplast Baume B5,other,yes,pending
+124,Zinc Gluconate,ZINC GLUCONATE,1,La Roche-Posay Cicaplast Baume B5,other,yes,pending
+125,Madecassoside,MADECASSOSIDE,1,La Roche-Posay Cicaplast Baume B5,skin_active,yes,pending
+126,Manganese Gluconate,MANGANESE GLUCONATE,1,La Roche-Posay Cicaplast Baume B5,other,yes,pending
+127,Magnesium Sulfate,MAGNESIUM SULFATE,1,La Roche-Posay Cicaplast Baume B5,ph_buffer,yes,pending
+128,Copper Gluconate,COPPER GLUCONATE,1,La Roche-Posay Cicaplast Baume B5,other,yes,pending
+129,Acetylated Glycol Stearate,ACETYLATED GLYCOL STEARATE,1,La Roche-Posay Cicaplast Baume B5,emollient_ester,yes,pending
+130,Polyglyceryl-4 Isostearate,POLYGLYCERYL-4 ISOSTEARATE,1,La Roche-Posay Cicaplast Baume B5,emollient_ester,yes,pending
+131,Chlorhexidine Digluconate,CHLORHEXIDINE DIGLUCONATE,1,La Roche-Posay Cicaplast Baume B5,preservative,yes,pending
+132,Polyacrylamide,POLYACRYLAMIDE,1,Neutrogena Hydro Boost Water Gel,thickener_polymer,yes,pending
+133,Dimethicone Crosspolymer,DIMETHICONE CROSSPOLYMER,1,Neutrogena Hydro Boost Water Gel,silicone,yes,pending
+134,C12-14 Pareth-12,C12-14 PARETH-12,1,Neutrogena Hydro Boost Water Gel,other,yes,pending
+135,Blue 1,BLUE 1,1,Neutrogena Hydro Boost Water Gel,colorant,no,pending
+136,Camellia Oleifera (Green Tea) Leaf Extract,CAMELLIA OLEIFERA (GREEN TEA) LEAF EXTRACT,1,Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant,botanical_extract,no,pending
+137,Tetrasodium EDTA,TETRASODIUM EDTA,1,Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant,chelator,yes,pending
+138,Snail Secretion Filtrate,SNAIL SECRETION FILTRATE,1,COSRX Advanced Snail 96 Mucin Power Essence,animal_derived,yes,pending
+139,Sodium Polyacrylate,SODIUM POLYACRYLATE,1,COSRX Advanced Snail 96 Mucin Power Essence,thickener_polymer,yes,pending
+140,Ethyl Hexanediol,ETHYL HEXANEDIOL,1,COSRX Advanced Snail 96 Mucin Power Essence,preservative,yes,pending
+141,PEG-30 Stearate,PEG-30 STEARATE,1,Cetaphil Moisturizing Cream,emollient_ester,yes,pending
+142,Glyceryl Acrylate/Acrylic Acid Copolymer,GLYCERYL ACRYLATE/ACRYLIC ACID COPOLYMER,1,Cetaphil Moisturizing Cream,thickener_polymer,yes,pending
+143,Isopropyl Isostearate,ISOPROPYL ISOSTEARATE,1,Olay Regenerist Micro-Sculpting Cream,emollient_ester,yes,pending
+144,Nylon-12,NYLON-12,1,Olay Regenerist Micro-Sculpting Cream,other,yes,pending
+145,Palmitoyl Pentapeptide-4,PALMITOYL PENTAPEPTIDE-4,1,Olay Regenerist Micro-Sculpting Cream,peptide,yes,pending
+146,Camellia Sinensis Leaf Extract,CAMELLIA SINENSIS LEAF EXTRACT,1,Olay Regenerist Micro-Sculpting Cream,botanical_extract,yes,pending
+147,Aloe Barbadensis Leaf Juice,ALOE BARBADENSIS LEAF JUICE,1,Olay Regenerist Micro-Sculpting Cream,botanical_extract,yes,pending
+148,Polyethylene,POLYETHYLENE,1,Olay Regenerist Micro-Sculpting Cream,other,yes,pending
+149,Sodium Acrylates Copolymer,SODIUM ACRYLATES COPOLYMER,1,Olay Regenerist Micro-Sculpting Cream,thickener_polymer,yes,pending
+150,Sodium PEG-7 Olive Oil Carboxylate,SODIUM PEG-7 OLIVE OIL CARBOXYLATE,1,Olay Regenerist Micro-Sculpting Cream,other,yes,pending
+151,Peucedanum Graveolens Extract,PEUCEDANUM GRAVEOLENS EXTRACT,1,Olay Regenerist Micro-Sculpting Cream,botanical_extract,no,pending
+152,Cetearyl Glucoside,CETEARYL GLUCOSIDE,1,Olay Regenerist Micro-Sculpting Cream,nonionic_emulsifier,yes,pending
+153,C12-13 Pareth-3,C12-13 PARETH-3,1,Olay Regenerist Micro-Sculpting Cream,other,yes,pending
+154,Ethylparaben,ETHYLPARABEN,1,Olay Regenerist Micro-Sculpting Cream,preservative,yes,pending
+155,Simmondsia Chinensis (Jojoba) Seed Oil,SIMMONDSIA CHINENSIS (JOJOBA) SEED OIL,1,The Ordinary Retinol 0.5% in Squalane,plant_oil,yes,pending
+156,Retinol,RETINOL,1,The Ordinary Retinol 0.5% in Squalane,vitamin_a,yes,pending
+157,Solanum Lycopersicum (Tomato) Fruit Extract,SOLANUM LYCOPERSICUM (TOMATO) FRUIT EXTRACT,1,The Ordinary Retinol 0.5% in Squalane,botanical_extract,no,pending
+158,Rosmarinus Officinalis (Rosemary) Leaf Extract,ROSMARINUS OFFICINALIS (ROSEMARY) LEAF EXTRACT,1,The Ordinary Retinol 0.5% in Squalane,botanical_extract,no,pending
+159,Hydroxymethoxyphenyl Decanone,HYDROXYMETHOXYPHENYL DECANONE,1,The Ordinary Retinol 0.5% in Squalane,other,yes,pending
+160,BHT,BHT,1,The Ordinary Retinol 0.5% in Squalane,other,yes,pending
+161,Glycolic Acid,GLYCOLIC ACID,1,The Ordinary AHA 30% + BHA 2% Peeling Solution,exfoliating_acid,yes,pending
+162,Aloe Barbadensis Leaf Water,ALOE BARBADENSIS LEAF WATER,1,The Ordinary AHA 30% + BHA 2% Peeling Solution,botanical_extract,no,pending
+163,Daucus Carota Sativa Extract,DAUCUS CAROTA SATIVA EXTRACT,1,The Ordinary AHA 30% + BHA 2% Peeling Solution,botanical_extract,no,pending
+164,Cocamidopropyl Dimethylamine,COCAMIDOPROPYL DIMETHYLAMINE,1,The Ordinary AHA 30% + BHA 2% Peeling Solution,other,yes,pending
+165,Tartaric Acid,TARTARIC ACID,1,The Ordinary AHA 30% + BHA 2% Peeling Solution,exfoliating_acid,yes,pending
+166,Tasmannia Lanceolata Fruit/Leaf Extract,TASMANNIA LANCEOLATA FRUIT/LEAF EXTRACT,1,The Ordinary AHA 30% + BHA 2% Peeling Solution,botanical_extract,no,pending
+167,Glucose,GLUCOSE,1,The Ordinary Natural Moisturizing Factors + HA,sugar_polyol,yes,pending
+168,Maltose,MALTOSE,1,The Ordinary Natural Moisturizing Factors + HA,sugar_polyol,yes,pending
+169,Fructose,FRUCTOSE,1,The Ordinary Natural Moisturizing Factors + HA,sugar_polyol,yes,pending
+170,Trehalose,TREHALOSE,1,The Ordinary Natural Moisturizing Factors + HA,sugar_polyol,yes,pending
+171,Oleic Acid,OLEIC ACID,1,The Ordinary Natural Moisturizing Factors + HA,fatty_acid,yes,pending
+172,Phytosteryl Canola Glycerides,PHYTOSTERYL CANOLA GLYCERIDES,1,The Ordinary Natural Moisturizing Factors + HA,emollient_ester,yes,pending
+173,Triolein,TRIOLEIN,1,The Ordinary Natural Moisturizing Factors + HA,other,yes,pending
+174,Sodium Chloride,SODIUM CHLORIDE,1,The Ordinary Natural Moisturizing Factors + HA,ph_buffer,yes,pending
+175,Octisalate,OCTISALATE,1,Aveeno Daily Moisturizing Lotion SPF 15,uv_filter,yes,pending
+176,Oxybenzone,OXYBENZONE,1,Aveeno Daily Moisturizing Lotion SPF 15,uv_filter,yes,pending
+177,Avobenzone,AVOBENZONE,1,Aveeno Daily Moisturizing Lotion SPF 15,uv_filter,yes,pending
+178,Octocrylene,OCTOCRYLENE,1,Aveeno Daily Moisturizing Lotion SPF 15,uv_filter,yes,pending
+179,Avena Sativa (Oat) Kernel Flour,AVENA SATIVA (OAT) KERNEL FLOUR,1,Aveeno Daily Moisturizing Lotion SPF 15,other,yes,pending
+180,Benzalkonium Chloride,BENZALKONIUM CHLORIDE,1,Aveeno Daily Moisturizing Lotion SPF 15,preservative,yes,pending
+181,C12-15 Alkyl Benzoate,C12-15 ALKYL BENZOATE,1,Aveeno Daily Moisturizing Lotion SPF 15,other,yes,pending
+182,"Diethylhexyl 2,6-Naphthalate","DIETHYLHEXYL 2,6-NAPHTHALATE",1,Aveeno Daily Moisturizing Lotion SPF 15,other,yes,pending
+183,Distearyldimonium Chloride,DISTEARYLDIMONIUM CHLORIDE,1,Aveeno Daily Moisturizing Lotion SPF 15,cationic_conditioner,yes,pending
+184,Steareth-21,STEARETH-21,1,Aveeno Daily Moisturizing Lotion SPF 15,nonionic_emulsifier,yes,pending
+185,Glyceryl Glucoside,GLYCERYL GLUCOSIDE,1,Eucerin Advanced Repair Lotion,nonionic_emulsifier,yes,pending
+186,Octyldodecanol,OCTYLDODECANOL,1,Eucerin Advanced Repair Lotion,fatty_alcohol,yes,pending
+187,Tapioca Starch,TAPIOCA STARCH,1,Eucerin Advanced Repair Lotion,other,yes,pending
+188,Hydrogenated Coco-Glycerides,HYDROGENATED COCO-GLYCERIDES,1,Eucerin Advanced Repair Lotion,emollient_ester,yes,pending
+189,Arginine HCl,ARGININE HCL,1,Eucerin Advanced Repair Lotion,other,yes,pending
+190,Chondrus Crispus,CHONDRUS CRISPUS,1,Eucerin Advanced Repair Lotion,other,yes,pending
+191,Carnitine,CARNITINE,1,Eucerin Advanced Repair Lotion,amino_acid,yes,pending
+192,Sucrose,SUCROSE,1,Eucerin Advanced Repair Lotion,sugar_polyol,yes,pending
+193,Citrulline,CITRULLINE,1,Eucerin Advanced Repair Lotion,amino_acid,yes,pending
+194,Glycogen,GLYCOGEN,1,Eucerin Advanced Repair Lotion,sugar_polyol,yes,pending
+195,Histidine HCl,HISTIDINE HCL,1,Eucerin Advanced Repair Lotion,other,yes,pending
+196,Glutamic Acid,GLUTAMIC ACID,1,Eucerin Advanced Repair Lotion,amino_acid,yes,pending
+197,Sodium Cetearyl Sulfate,SODIUM CETEARYL SULFATE,1,Eucerin Advanced Repair Lotion,other,yes,pending
+198,PEG-6 Caprylic/Capric Glycerides,PEG-6 CAPRYLIC/CAPRIC GLYCERIDES,1,Bioderma Sensibio H2O Micellar Water,emollient_ester,yes,pending
+199,Fructooligosaccharides,FRUCTOOLIGOSACCHARIDES,1,Bioderma Sensibio H2O Micellar Water,sugar_polyol,yes,pending
+200,Rhamnose,RHAMNOSE,1,Bioderma Sensibio H2O Micellar Water,sugar_polyol,yes,pending
+201,Cucumis Sativus (Cucumber) Fruit Extract,CUCUMIS SATIVUS (CUCUMBER) FRUIT EXTRACT,1,Bioderma Sensibio H2O Micellar Water,botanical_extract,no,pending
+202,Cetrimonium Bromide,CETRIMONIUM BROMIDE,1,Bioderma Sensibio H2O Micellar Water,cationic_conditioner,yes,pending
+203,PEG/PPG/Polybutylene Glycol-8/5/3 Glycerin,PEG/PPG/POLYBUTYLENE GLYCOL-8/5/3 GLYCERIN,1,Vichy Mineral 89,other,yes,pending
+204,Methyl Gluceth-20,METHYL GLUCETH-20,1,Vichy Mineral 89,other,yes,pending
+205,Biosaccharide Gum-1,BIOSACCHARIDE GUM-1,1,Vichy Mineral 89,thickener_polymer,yes,pending
+206,Rosa Damascena Flower Water,ROSA DAMASCENA FLOWER WATER,1,Glossier Milky Jelly Cleanser,botanical_extract,no,pending
+207,Symphytum Officinale Root Extract,SYMPHYTUM OFFICINALE ROOT EXTRACT,1,Glossier Milky Jelly Cleanser,botanical_extract,no,pending
+208,Xylitylglucoside,XYLITYLGLUCOSIDE,1,Glossier Milky Jelly Cleanser,nonionic_emulsifier,yes,pending
+209,Anhydroxylitol,ANHYDROXYLITOL,1,Glossier Milky Jelly Cleanser,sugar_polyol,yes,pending
+210,Polysorbate 80,POLYSORBATE 80,1,Glossier Milky Jelly Cleanser,nonionic_emulsifier,yes,pending
+211,Sorbitan Oleate,SORBITAN OLEATE,1,Glossier Milky Jelly Cleanser,emollient_ester,yes,pending
+212,Benzoic Acid,BENZOIC ACID,1,Glossier Milky Jelly Cleanser,preservative,yes,pending
+213,Geraniol,GERANIOL,1,Glossier Milky Jelly Cleanser,fragrance_allergen,no,pending
+214,Citronellol,CITRONELLOL,1,Glossier Milky Jelly Cleanser,fragrance_allergen,no,pending
+215,Dicaprylyl Carbonate,DICAPRYLYL CARBONATE,1,Drunk Elephant Protini Polypeptide Cream,other,yes,pending
+216,Sclerocarya Birrea Seed Oil,SCLEROCARYA BIRREA SEED OIL,1,Drunk Elephant Protini Polypeptide Cream,plant_oil,yes,pending
+217,Bacillus/Soybean/Folic Acid Ferment Extract,BACILLUS/SOYBEAN/FOLIC ACID FERMENT EXTRACT,1,Drunk Elephant Protini Polypeptide Cream,ferment,yes,pending
+218,Nymphaea Alba Root Extract,NYMPHAEA ALBA ROOT EXTRACT,1,Drunk Elephant Protini Polypeptide Cream,botanical_extract,no,pending
+219,SH-Oligopeptide-1,SH-OLIGOPEPTIDE-1,1,Drunk Elephant Protini Polypeptide Cream,peptide,yes,pending
+220,SH-Oligopeptide-2,SH-OLIGOPEPTIDE-2,1,Drunk Elephant Protini Polypeptide Cream,peptide,yes,pending
+221,SH-Polypeptide-1,SH-POLYPEPTIDE-1,1,Drunk Elephant Protini Polypeptide Cream,peptide,yes,pending
+222,SH-Polypeptide-9,SH-POLYPEPTIDE-9,1,Drunk Elephant Protini Polypeptide Cream,peptide,yes,pending
+223,SH-Polypeptide-11,SH-POLYPEPTIDE-11,1,Drunk Elephant Protini Polypeptide Cream,peptide,yes,pending
+224,Copper Palmitoyl Heptapeptide-14,COPPER PALMITOYL HEPTAPEPTIDE-14,1,Drunk Elephant Protini Polypeptide Cream,peptide,yes,pending
+225,Heptapeptide-15 Palmitate,HEPTAPEPTIDE-15 PALMITATE,1,Drunk Elephant Protini Polypeptide Cream,peptide,yes,pending
+226,Palmitoyl Tetrapeptide-7,PALMITOYL TETRAPEPTIDE-7,1,Drunk Elephant Protini Polypeptide Cream,peptide,yes,pending
+227,Palmitoyl Tripeptide-1,PALMITOYL TRIPEPTIDE-1,1,Drunk Elephant Protini Polypeptide Cream,peptide,yes,pending
+228,Acetyl Glutamine,ACETYL GLUTAMINE,1,Drunk Elephant Protini Polypeptide Cream,other,yes,pending
+229,Coconut Alkanes,COCONUT ALKANES,1,Drunk Elephant Protini Polypeptide Cream,other,yes,pending
+230,Coco-Caprylate/Caprate,COCO-CAPRYLATE/CAPRATE,1,Drunk Elephant Protini Polypeptide Cream,emollient_ester,yes,pending
+231,Linolenic Acid,LINOLENIC ACID,1,Drunk Elephant Protini Polypeptide Cream,fatty_acid,yes,pending
+232,Polyvinyl Alcohol,POLYVINYL ALCOHOL,1,Drunk Elephant Protini Polypeptide Cream,other,yes,pending
+233,Lactic Acid/Glycolic Acid Copolymer,LACTIC ACID/GLYCOLIC ACID COPOLYMER,1,Drunk Elephant Protini Polypeptide Cream,thickener_polymer,yes,pending
+234,Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer,HYDROXYETHYL ACRYLATE/SODIUM ACRYLOYLDIMETHYL TAURATE COPOLYMER,1,Drunk Elephant Protini Polypeptide Cream,thickener_polymer,yes,pending
+235,Isomalt,ISOMALT,1,Drunk Elephant Protini Polypeptide Cream,sugar_polyol,yes,pending
+236,Phenylpropanol,PHENYLPROPANOL,1,Drunk Elephant Protini Polypeptide Cream,preservative,yes,pending
+237,Glyceryl Caprylate,GLYCERYL CAPRYLATE,1,Drunk Elephant Protini Polypeptide Cream,preservative,yes,pending
+238,Symphytum Officinale Callus Culture Extract,SYMPHYTUM OFFICINALE CALLUS CULTURE EXTRACT,1,Drunk Elephant Protini Polypeptide Cream,botanical_extract,no,pending
+239,Opuntia Tuna Fruit (Prickly Pear) Extract,OPUNTIA TUNA FRUIT (PRICKLY PEAR) EXTRACT,1,Sunday Riley Good Genes All-In-One Lactic Acid Treatment,botanical_extract,no,pending
+240,Agave Tequilana Leaf (Blue Agave) Extract,AGAVE TEQUILANA LEAF (BLUE AGAVE) EXTRACT,1,Sunday Riley Good Genes All-In-One Lactic Acid Treatment,botanical_extract,no,pending
+241,Cypripedium Pubescens (Lady's Slipper Orchid) Extract,CYPRIPEDIUM PUBESCENS (LADY'S SLIPPER ORCHID) EXTRACT,1,Sunday Riley Good Genes All-In-One Lactic Acid Treatment,botanical_extract,no,pending
+242,Opuntia Vulgaris (Cactus) Extract,OPUNTIA VULGARIS (CACTUS) EXTRACT,1,Sunday Riley Good Genes All-In-One Lactic Acid Treatment,botanical_extract,no,pending
+243,Aloe Barbadensis Leaf Extract,ALOE BARBADENSIS LEAF EXTRACT,1,Sunday Riley Good Genes All-In-One Lactic Acid Treatment,botanical_extract,yes,pending
+244,Saccharomyces Cerevisiae (Yeast) Extract,SACCHAROMYCES CEREVISIAE (YEAST) EXTRACT,1,Sunday Riley Good Genes All-In-One Lactic Acid Treatment,botanical_extract,no,pending
+245,PPG-12/SMDI Copolymer,PPG-12/SMDI COPOLYMER,1,Sunday Riley Good Genes All-In-One Lactic Acid Treatment,thickener_polymer,yes,pending
+246,Arnica Montana (Flower) Extract,ARNICA MONTANA (FLOWER) EXTRACT,1,Sunday Riley Good Genes All-In-One Lactic Acid Treatment,botanical_extract,no,pending
+247,PEG-75 Meadowfoam Oil,PEG-75 MEADOWFOAM OIL,1,Sunday Riley Good Genes All-In-One Lactic Acid Treatment,plant_oil,yes,pending
+248,Glycyrrhiza Glabra (Licorice) Root Extract,GLYCYRRHIZA GLABRA (LICORICE) ROOT EXTRACT,1,Sunday Riley Good Genes All-In-One Lactic Acid Treatment,botanical_extract,no,pending
+249,Cymbopogon Schoenanthus (Lemongrass) Oil,CYMBOPOGON SCHOENANTHUS (LEMONGRASS) OIL,1,Sunday Riley Good Genes All-In-One Lactic Acid Treatment,plant_oil,yes,pending
+250,Steareth-20,STEARETH-20,1,Sunday Riley Good Genes All-In-One Lactic Acid Treatment,nonionic_emulsifier,yes,pending
+251,DMDM Hydantoin,DMDM HYDANTOIN,1,Sunday Riley Good Genes All-In-One Lactic Acid Treatment,preservative,yes,pending
+252,Saccharomyces/Camellia Sinensis Leaf/Cladosiphon Okamuranus/Rice Ferment Filtrate,SACCHAROMYCES/CAMELLIA SINENSIS LEAF/CLADOSIPHON OKAMURANUS/RICE FERMENT FILTRATE,1,Tatcha The Dewy Skin Cream,ferment,yes,pending
+253,Diisostearyl Malate,DIISOSTEARYL MALATE,1,Tatcha The Dewy Skin Cream,other,yes,pending
+254,Dipentaerythrityl Hexahydroxystearate,DIPENTAERYTHRITYL HEXAHYDROXYSTEARATE,1,Tatcha The Dewy Skin Cream,emollient_ester,yes,pending
+255,Bis-Diglyceryl Polyacyladipate-2,BIS-DIGLYCERYL POLYACYLADIPATE-2,1,Tatcha The Dewy Skin Cream,other,yes,pending
+256,Tridecyl Trimellitate,TRIDECYL TRIMELLITATE,1,Tatcha The Dewy Skin Cream,other,yes,pending
+257,Chondrus Crispus Extract,CHONDRUS CRISPUS EXTRACT,1,Tatcha The Dewy Skin Cream,botanical_extract,no,pending
+258,Betaphycus Gelatinum Extract,BETAPHYCUS GELATINUM EXTRACT,1,Tatcha The Dewy Skin Cream,botanical_extract,no,pending
+259,Eisenia Arborea Extract,EISENIA ARBOREA EXTRACT,1,Tatcha The Dewy Skin Cream,botanical_extract,no,pending
+260,Oryza Sativa (Rice) Bran Extract,ORYZA SATIVA (RICE) BRAN EXTRACT,1,Tatcha The Dewy Skin Cream,botanical_extract,no,pending
+261,Panax Ginseng Root Extract,PANAX GINSENG ROOT EXTRACT,1,Tatcha The Dewy Skin Cream,botanical_extract,yes,pending
+262,Origanum Majorana Leaf Extract,ORIGANUM MAJORANA LEAF EXTRACT,1,Tatcha The Dewy Skin Cream,botanical_extract,no,pending
+263,Thymus Serpyllum Extract,THYMUS SERPYLLUM EXTRACT,1,Tatcha The Dewy Skin Cream,botanical_extract,no,pending
+264,Malva Sylvestris (Mallow) Flower Extract,MALVA SYLVESTRIS (MALLOW) FLOWER EXTRACT,1,Tatcha The Dewy Skin Cream,botanical_extract,no,pending
+265,Inositol,INOSITOL,1,Tatcha The Dewy Skin Cream,sugar_polyol,yes,pending
+266,Gold,GOLD,1,Tatcha The Dewy Skin Cream,specialty_active,yes,pending
+267,Sericin,SERICIN,1,Tatcha The Dewy Skin Cream,specialty_active,yes,pending
+268,Phytosteryl Macadamiate,PHYTOSTERYL MACADAMIATE,1,Tatcha The Dewy Skin Cream,other,yes,pending
+269,Beheneth-20,BEHENETH-20,1,Tatcha The Dewy Skin Cream,nonionic_emulsifier,yes,pending
+270,Sorbitan Tristearate,SORBITAN TRISTEARATE,1,Tatcha The Dewy Skin Cream,emollient_ester,yes,pending
+271,Sodium Acrylate/Acryloyldimethyltaurate/Dimethylacrylamide Crosspolymer,SODIUM ACRYLATE/ACRYLOYLDIMETHYLTAURATE/DIMETHYLACRYLAMIDE CROSSPOLYMER,1,Tatcha The Dewy Skin Cream,thickener_polymer,yes,pending
+272,Caprylyl/Capryl Glucoside,CAPRYLYL/CAPRYL GLUCOSIDE,1,Tatcha The Dewy Skin Cream,nonionic_emulsifier,yes,pending
+273,Parfum/Fragrance,PARFUM/FRAGRANCE,1,Tatcha The Dewy Skin Cream,fragrance,no,pending
+274,Alcohol,ALCOHOL,1,Tatcha The Dewy Skin Cream,solvent_alcohol,no,pending
+275,Tin Oxide,TIN OXIDE,1,Tatcha The Dewy Skin Cream,mineral_pigment,yes,pending
+276,Violet 2,VIOLET 2,1,Tatcha The Dewy Skin Cream,colorant,no,pending
+277,Bis-PEG-18 Methyl Ether Dimethyl Silane,BIS-PEG-18 METHYL ETHER DIMETHYL SILANE,1,Kiehl's Ultra Facial Cream,silicone,yes,pending
+278,Sucrose Stearate,SUCROSE STEARATE,1,Kiehl's Ultra Facial Cream,emollient_ester,yes,pending
+279,PEG-8 Stearate,PEG-8 STEARATE,1,Kiehl's Ultra Facial Cream,emollient_ester,yes,pending
+280,Prunus Armeniaca Kernel Oil,PRUNUS ARMENIACA KERNEL OIL,1,Kiehl's Ultra Facial Cream,plant_oil,yes,pending
+281,Persea Gratissima Oil,PERSEA GRATISSIMA OIL,1,Kiehl's Ultra Facial Cream,plant_oil,yes,pending
+282,Oryza Sativa Bran Oil,ORYZA SATIVA BRAN OIL,1,Kiehl's Ultra Facial Cream,plant_oil,yes,pending
+283,Olea Europaea Fruit Oil,OLEA EUROPAEA FRUIT OIL,1,Kiehl's Ultra Facial Cream,plant_oil,yes,pending
+284,Glycine Soja Oil,GLYCINE SOJA OIL,1,Kiehl's Ultra Facial Cream,plant_oil,yes,pending
+285,Pseudoalteromonas Ferment Extract,PSEUDOALTEROMONAS FERMENT EXTRACT,1,Kiehl's Ultra Facial Cream,ferment,yes,pending
+286,Hydroxypalmitoyl Sphinganine,HYDROXYPALMITOYL SPHINGANINE,1,Kiehl's Ultra Facial Cream,skin_lipid,yes,pending
+287,Helianthus Annuus Seed Oil,HELIANTHUS ANNUUS SEED OIL,1,Kiehl's Ultra Facial Cream,plant_oil,yes,pending
+288,Rosmarinus Officinalis Leaf Extract,ROSMARINUS OFFICINALIS LEAF EXTRACT,1,Kiehl's Ultra Facial Cream,botanical_extract,yes,pending

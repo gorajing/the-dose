@@ -79,6 +79,34 @@ them all at once:
 uv run thedose dry-run research/ --artifact-path /tmp/dryrun.json
 ```
 
+### Picking what to research next
+
+`docs/ops/ingredient-queue.csv` is a data-derived, frequency-ranked
+queue built from real product ingredient decks — not from model recall.
+Use the top `non_trivial=yes` rows with `research_status=pending` as
+the next tranche.
+
+The queue is reproducible from tracked code:
+[`docs/ops/scripts/build_queue.py`](./scripts/build_queue.py) embeds the
+parsed decks, normalizes name variants, counts frequencies, and emits
+the CSV. Re-run after each research batch — the `done` column is
+auto-detected from `research/*.json` so completed ingredients advance
+the queue without manual bookkeeping:
+
+```sh
+uv run python docs/ops/scripts/build_queue.py
+```
+
+Current state: **288 unique ingredients ranked across 24 bestseller
+decks** (CeraVe, The Ordinary, La Roche-Posay, Neutrogena, Paula's
+Choice, COSRX, Cetaphil, Olay, Aveeno, Eucerin, Bioderma, Vichy,
+Glossier, Drunk Elephant, Sunday Riley, Tatcha, Kiehl's). This is an
+initial tranche-1 corpus, not a complete ~1000-ingredient survey. The
+top 20 ranks are stable at this sample size; the long tail grows
+linearly as more decks are added. To extend: add more
+`(brand, product, [ingredients])` tuples to the `PRODUCTS` list in
+`build_queue.py` and re-run.
+
 ## Staging packets
 
 Real research packets live in the top-level `research/` directory
@@ -132,6 +160,40 @@ exactly which claims need better source metadata. Common fixes:
 - Source is a general inventory listing → upgrade to a specific entry
 - `support_origin=general_knowledge` → the researcher cited no source
 - `support_origin=secondary_reference` → find the primary source
+
+### Fresh-DB dry-run path (known issue)
+
+If your `data/thedose.db` was created before the
+`a3e7f9c2d4b6_backfill_legacy_snapshots` migration landed and still
+has ingredient data, `alembic upgrade head` may fail with
+`no such column: ingredient_regulatory_entries.inferred_authoritative`.
+The backfill migration queries existing ingredients via a
+SQLAlchemy ORM model, and the model reflects HEAD schema (including
+the `inferred_authoritative` column added later in
+`d8e0f4a6b9c3_tranche3_policy_columns`), so the SELECT refers to a
+column the backfill's own schema hasn't added yet. Fresh empty DBs
+are not affected because the backfill loop iterates zero rows.
+
+**Operational workaround — run dry-run against a fresh DB:**
+
+```sh
+mkdir -p /tmp/thedose-fresh && rm -f /tmp/thedose-fresh/test.db
+DATABASE_URL=sqlite:////tmp/thedose-fresh/test.db uv run alembic upgrade head
+DATABASE_URL=sqlite:////tmp/thedose-fresh/test.db \
+  uv run thedose dry-run research/ --artifact-path /tmp/dryrun.json
+```
+
+This imports every packet in `research/` into a clean DB, runs
+verify-projection, and runs the audit — the same four phases as the
+default path, just decoupled from the legacy `data/thedose.db`. On the
+current 7-packet corpus this completes in under a second and produces
+`passed=True`.
+
+**Proper fix (not yet applied):** the backfill migration should define
+its own point-in-time model (inside the migration file) instead of
+importing `IngredientRegulatoryEntryModel` from the application. That
+makes the migration idempotent against schema drift. Tracked as a
+known issue, not a blocker for the fresh-DB operational path.
 
 ### Checking a whole corpus directory
 
