@@ -161,39 +161,33 @@ exactly which claims need better source metadata. Common fixes:
 - `support_origin=general_knowledge` → the researcher cited no source
 - `support_origin=secondary_reference` → find the primary source
 
-### Fresh-DB dry-run path (known issue)
+### Backfill migration — ORM drift (fixed 2026-04-13)
 
-If your `data/thedose.db` was created before the
-`a3e7f9c2d4b6_backfill_legacy_snapshots` migration landed and still
-has ingredient data, `alembic upgrade head` may fail with
+Historical note for operators who hit this before 2026-04-13: on a
+populated legacy DB, `alembic upgrade head` used to fail crossing
+`a3e7f9c2d4b6_backfill_legacy_snapshots` with
 `no such column: ingredient_regulatory_entries.inferred_authoritative`.
-The backfill migration queries existing ingredients via a
-SQLAlchemy ORM model, and the model reflects HEAD schema (including
-the `inferred_authoritative` column added later in
-`d8e0f4a6b9c3_tranche3_policy_columns`), so the SELECT refers to a
-column the backfill's own schema hasn't added yet. Fresh empty DBs
-are not affected because the backfill loop iterates zero rows.
+The backfill queried existing ingredients through the application's
+SQLAlchemy ORM model (`IngredientModel`), and the model reflected
+HEAD schema — so SELECT statements referenced the
+`inferred_authoritative` column which `d8e0f4a6b9c3_tranche3_policy_columns`
+hadn't added yet at that point in the chain. Fresh empty DBs weren't
+affected because the backfill loop iterated zero rows.
 
-**Operational workaround — run dry-run against a fresh DB:**
+The fix inlines point-in-time `sa.Table()` definitions inside the
+migration and uses `op.get_bind().execute(...)` for all reads and
+writes — no imports from `thedose.*`. The migration is now idempotent
+against future schema drift by construction: later column additions
+are invisible to its schema view. The application helper
+`backfill_legacy_ingredients` in `src/thedose/application/backfill.py`
+is unchanged and still exercised by integration tests for the
+forward-looking code path; the migration simply no longer depends on
+it. **On both fresh and populated DBs, the default path now works:**
 
 ```sh
-mkdir -p /tmp/thedose-fresh && rm -f /tmp/thedose-fresh/test.db
-DATABASE_URL=sqlite:////tmp/thedose-fresh/test.db uv run alembic upgrade head
-DATABASE_URL=sqlite:////tmp/thedose-fresh/test.db \
-  uv run thedose dry-run research/ --artifact-path /tmp/dryrun.json
+uv run alembic upgrade head
+uv run thedose dry-run research/ --artifact-path /tmp/dryrun.json
 ```
-
-This imports every packet in `research/` into a clean DB, runs
-verify-projection, and runs the audit — the same four phases as the
-default path, just decoupled from the legacy `data/thedose.db`. On the
-current 7-packet corpus this completes in under a second and produces
-`passed=True`.
-
-**Proper fix (not yet applied):** the backfill migration should define
-its own point-in-time model (inside the migration file) instead of
-importing `IngredientRegulatoryEntryModel` from the application. That
-makes the migration idempotent against schema drift. Tracked as a
-known issue, not a blocker for the fresh-DB operational path.
 
 ### Checking a whole corpus directory
 
