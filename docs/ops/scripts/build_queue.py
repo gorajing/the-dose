@@ -22,6 +22,7 @@ advance the queue automatically without manual bookkeeping.
 from __future__ import annotations
 
 import csv
+import json
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -1980,12 +1981,20 @@ def main() -> None:
                 display_map[key] = display
             examples[key].append(label)
 
-    # Already-researched ingredients — auto-detected from research/ dir.
-    # Slug format is lowercase INCI with spaces -> hyphens, so invert it.
-    done = {
-        f.stem.replace("-", " ")
-        for f in RESEARCH_DIR.glob("*.json")
-    }
+    # Already-researched ingredients — auto-detected by reading each packet's
+    # ingredient.inci_name field directly. More robust than inverting the
+    # filename slug, which drops the distinction between comma-with-digits
+    # (e.g. "1,2-Hexanediol") and hyphen-with-words (e.g. "Cetearyl Alcohol")
+    # once both get collapsed into hyphens in the slug.
+    done: set[str] = set()
+    for f in RESEARCH_DIR.glob("*.json"):
+        try:
+            data = json.loads(f.read_text())
+        except (json.JSONDecodeError, OSError):
+            continue
+        inci = data.get("ingredient", {}).get("inci_name", "")
+        if inci:
+            done.add(inci.lower().strip())
 
     ranked = counts.most_common()
 
