@@ -28,11 +28,11 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 27,Glyceryl Stearate,GLYCERYL STEARATE,18,Cetaphil Moisturizing Cream; Sunday Riley Good Genes All-In-One Lactic Acid Treatment; Kiehl's Ultra Facial Cream,emollient_ester,yes,done
 28,Tocopheryl Acetate,TOCOPHERYL ACETATE,18,Cetaphil Moisturizing Cream; Olay Regenerist Micro-Sculpting Cream; EltaMD UV Clear Broad-Spectrum SPF 46,vitamin_e,yes,done
 29,Propylene Glycol,PROPYLENE GLYCOL,17,Cetaphil Moisturizing Cream; Bioderma Sensibio H2O Micellar Water; La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60,humectant_solvent,yes,done
-30,Polysorbate 20,POLYSORBATE 20,16,CeraVe Foaming Facial Cleanser; Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant; The Ordinary AHA 30% + BHA 2% Peeling Solution,nonionic_emulsifier,yes,pending
-31,Sodium Benzoate,SODIUM BENZOATE,16,La Roche-Posay Cicaplast Baume B5; The Ordinary AHA 30% + BHA 2% Peeling Solution; Glossier Milky Jelly Cleanser,preservative,yes,pending
-32,Lecithin,LECITHIN,16,The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream; Supergoop! Unseen Sunscreen SPF 40,phospholipid,yes,pending
-33,Stearic Acid,STEARIC ACID,15,La Roche-Posay Toleriane Double Repair Face Moisturizer; Olay Regenerist Micro-Sculpting Cream; The Ordinary Natural Moisturizing Factors + HA,fatty_acid,yes,pending
-34,Acrylates/C10-30 Alkyl Acrylate Crosspolymer,ACRYLATES/C10-30 ALKYL ACRYLATE CROSSPOLYMER,15,Cetaphil Moisturizing Cream; Kiehl's Ultra Facial Cream; La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60,thickener_polymer,yes,pending
+30,Polysorbate 20,POLYSORBATE 20,16,CeraVe Foaming Facial Cleanser; Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant; The Ordinary AHA 30% + BHA 2% Peeling Solution,nonionic_emulsifier,yes,done
+31,Sodium Benzoate,SODIUM BENZOATE,16,La Roche-Posay Cicaplast Baume B5; The Ordinary AHA 30% + BHA 2% Peeling Solution; Glossier Milky Jelly Cleanser,preservative,yes,done
+32,Lecithin,LECITHIN,16,The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream; Supergoop! Unseen Sunscreen SPF 40,phospholipid,yes,done
+33,Stearic Acid,STEARIC ACID,15,La Roche-Posay Toleriane Double Repair Face Moisturizer; Olay Regenerist Micro-Sculpting Cream; The Ordinary Natural Moisturizing Factors + HA,fatty_acid,yes,done
+34,Acrylates/C10-30 Alkyl Acrylate Crosspolymer,ACRYLATES/C10-30 ALKYL ACRYLATE CROSSPOLYMER,15,Cetaphil Moisturizing Cream; Kiehl's Ultra Facial Cream; La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60,thickener_polymer,yes,done
 35,Potassium Sorbate,POTASSIUM SORBATE,14,The Ordinary AHA 30% + BHA 2% Peeling Solution; Glossier Milky Jelly Cleanser; FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30,preservative,yes,pending
 36,Sodium Hyaluronate Crosspolymer,SODIUM HYALURONATE CROSSPOLYMER,13,The Ordinary Hyaluronic Acid 2% + B5; The Ordinary AHA 30% + BHA 2% Peeling Solution; Drunk Elephant C-Firma Day Serum,humectant_ha,yes,pending
 37,Cetyl Alcohol,CETYL ALCOHOL,12,CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; Cetaphil Moisturizing Cream,fatty_alcohol,yes,pending
