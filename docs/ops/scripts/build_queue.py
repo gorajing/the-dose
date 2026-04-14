@@ -1209,7 +1209,7 @@ PRODUCTS = [
         "Trisodium Ethylenediamine Disuccinate", "Tocopherol",
         "Sodium Lauroyl Lactylate", "Sodium Hydroxide", "Citric Acid",
         "Carbomer", "Xanthan Gum", "Caprylyl Glycol", "Chlorphenesin",
-        "Phenoxyethanol",
+        "Phenoxyethanol", "Ethylhexylglycerin",
     ]),
     ("Dove", "Deep Moisture Body Wash", [
         "Aqua", "Cocamidopropyl Betaine",

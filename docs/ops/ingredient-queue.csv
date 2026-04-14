@@ -5,7 +5,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 4,Sodium Hyaluronate,SODIUM HYALURONATE,58,CeraVe Moisturizing Cream; CeraVe PM Facial Moisturizing Lotion; The Ordinary Hyaluronic Acid 2% + B5,humectant_ha,yes,done
 5,Xanthan Gum,XANTHAN GUM,53,CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion,thickener_polymer,yes,done
 6,Butylene Glycol,BUTYLENE GLYCOL,53,La Roche-Posay Cicaplast Baume B5; Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant; COSRX Advanced Snail 96 Mucin Power Essence,humectant_solvent,yes,done
-7,Ethylhexylglycerin,ETHYLHEXYLGLYCERIN,46,CeraVe Moisturizing Cream; CeraVe PM Facial Moisturizing Lotion; The Ordinary Hyaluronic Acid 2% + B5,preservative,yes,done
+7,Ethylhexylglycerin,ETHYLHEXYLGLYCERIN,47,CeraVe Moisturizing Cream; CeraVe PM Facial Moisturizing Lotion; The Ordinary Hyaluronic Acid 2% + B5,preservative,yes,done
 8,Disodium EDTA,DISODIUM EDTA,43,CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion,chelator,yes,done
 9,Caprylyl Glycol,CAPRYLYL GLYCOL,40,CeraVe PM Facial Moisturizing Lotion; The Ordinary Hyaluronic Acid 2% + B5; La Roche-Posay Toleriane Double Repair Face Moisturizer,preservative,yes,done
 10,Dimethicone,DIMETHICONE,38,CeraVe Moisturizing Cream; CeraVe PM Facial Moisturizing Lotion; La Roche-Posay Toleriane Double Repair Face Moisturizer,silicone,yes,done
