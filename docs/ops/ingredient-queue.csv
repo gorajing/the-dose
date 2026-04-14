@@ -10,12 +10,12 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 9,Caprylyl Glycol,CAPRYLYL GLYCOL,40,CeraVe PM Facial Moisturizing Lotion; The Ordinary Hyaluronic Acid 2% + B5; La Roche-Posay Toleriane Double Repair Face Moisturizer,preservative,yes,done
 10,Dimethicone,DIMETHICONE,38,CeraVe Moisturizing Cream; CeraVe PM Facial Moisturizing Lotion; La Roche-Posay Toleriane Double Repair Face Moisturizer,silicone,yes,done
 11,"1,2-Hexanediol","1,2-HEXANEDIOL",36,The Ordinary Hyaluronic Acid 2% + B5; COSRX Advanced Snail 96 Mucin Power Essence; The Ordinary AHA 30% + BHA 2% Peeling Solution,humectant_solvent,yes,done
-12,Tocopherol,TOCOPHEROL,34,CeraVe Moisturizing Cream; La Roche-Posay Toleriane Double Repair Face Moisturizer; The Ordinary Natural Moisturizing Factors + HA,vitamin_e,yes,pending
-13,Propanediol,PROPANEDIOL,34,The Ordinary Hyaluronic Acid 2% + B5; La Roche-Posay Cicaplast Baume B5; The Ordinary AHA 30% + BHA 2% Peeling Solution,humectant_solvent,yes,pending
+12,Tocopherol,TOCOPHEROL,34,CeraVe Moisturizing Cream; La Roche-Posay Toleriane Double Repair Face Moisturizer; The Ordinary Natural Moisturizing Factors + HA,vitamin_e,yes,done
+13,Propanediol,PROPANEDIOL,34,The Ordinary Hyaluronic Acid 2% + B5; La Roche-Posay Cicaplast Baume B5; The Ordinary AHA 30% + BHA 2% Peeling Solution,humectant_solvent,yes,done
 14,Carbomer,CARBOMER,33,CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion,thickener_polymer,yes,done
-15,Citric Acid,CITRIC ACID,31,The Ordinary Hyaluronic Acid 2% + B5; Olay Regenerist Micro-Sculpting Cream; The Ordinary AHA 30% + BHA 2% Peeling Solution,ph_buffer,yes,pending
-16,Caprylic/Capric Triglyceride,CAPRYLIC/CAPRIC TRIGLYCERIDE,30,CeraVe Moisturizing Cream; CeraVe PM Facial Moisturizing Lotion; Olay Regenerist Micro-Sculpting Cream,emollient_ester,yes,pending
-17,Panthenol,PANTHENOL,30,The Ordinary Hyaluronic Acid 2% + B5; La Roche-Posay Cicaplast Baume B5; COSRX Advanced Snail 96 Mucin Power Essence,provitamin_b5,yes,pending
+15,Citric Acid,CITRIC ACID,31,The Ordinary Hyaluronic Acid 2% + B5; Olay Regenerist Micro-Sculpting Cream; The Ordinary AHA 30% + BHA 2% Peeling Solution,ph_buffer,yes,done
+16,Caprylic/Capric Triglyceride,CAPRYLIC/CAPRIC TRIGLYCERIDE,30,CeraVe Moisturizing Cream; CeraVe PM Facial Moisturizing Lotion; Olay Regenerist Micro-Sculpting Cream,emollient_ester,yes,done
+17,Panthenol,PANTHENOL,30,The Ordinary Hyaluronic Acid 2% + B5; La Roche-Posay Cicaplast Baume B5; COSRX Advanced Snail 96 Mucin Power Essence,provitamin_b5,yes,done
 18,Sodium Hydroxide,SODIUM HYDROXIDE,30,La Roche-Posay Toleriane Double Repair Face Moisturizer; Neutrogena Hydro Boost Water Gel; Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant,ph_buffer,yes,pending
 19,Pentylene Glycol,PENTYLENE GLYCOL,28,The Ordinary Niacinamide 10% + Zinc 1%; The Ordinary Hyaluronic Acid 2% + B5; The Ordinary AHA 30% + BHA 2% Peeling Solution,humectant_solvent,yes,pending
 20,Cetearyl Alcohol,CETEARYL ALCOHOL,26,CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion,fatty_alcohol,yes,done
