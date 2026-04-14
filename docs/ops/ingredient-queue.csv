@@ -22,12 +22,12 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 21,Niacinamide,NIACINAMIDE,23,CeraVe PM Facial Moisturizing Lotion; The Ordinary Niacinamide 10% + Zinc 1%; La Roche-Posay Toleriane Double Repair Face Moisturizer,vitamin_b3,yes,done
 22,Chlorphenesin,CHLORPHENESIN,23,The Ordinary Niacinamide 10% + Zinc 1%; Neutrogena Hydro Boost Water Gel; The Ordinary Natural Moisturizing Factors + HA,preservative,yes,done
 23,Squalane,SQUALANE,21,The Ordinary Retinol 0.5% in Squalane; Sunday Riley Good Genes All-In-One Lactic Acid Treatment; Tatcha The Dewy Skin Cream,plant_lipid,yes,done
-24,Trisodium Ethylenediamine Disuccinate,TRISODIUM ETHYLENEDIAMINE DISUCCINATE,20,The Ordinary Hyaluronic Acid 2% + B5; The Ordinary AHA 30% + BHA 2% Peeling Solution; The Ordinary Natural Moisturizing Factors + HA,chelator,yes,pending
+24,Trisodium Ethylenediamine Disuccinate,TRISODIUM ETHYLENEDIAMINE DISUCCINATE,20,The Ordinary Hyaluronic Acid 2% + B5; The Ordinary AHA 30% + BHA 2% Peeling Solution; The Ordinary Natural Moisturizing Factors + HA,chelator,yes,done
 25,Fragrance,FRAGRANCE,20,Neutrogena Hydro Boost Water Gel; Olay Regenerist Micro-Sculpting Cream; Neutrogena Ultra Sheer Dry-Touch Sunscreen Broad Spectrum SPF 55,fragrance,no,pending
-26,Allantoin,ALLANTOIN,19,COSRX Advanced Snail 96 Mucin Power Essence; Olay Regenerist Micro-Sculpting Cream; The Ordinary Natural Moisturizing Factors + HA,skin_active,yes,pending
-27,Glyceryl Stearate,GLYCERYL STEARATE,18,Cetaphil Moisturizing Cream; Sunday Riley Good Genes All-In-One Lactic Acid Treatment; Kiehl's Ultra Facial Cream,emollient_ester,yes,pending
-28,Tocopheryl Acetate,TOCOPHERYL ACETATE,18,Cetaphil Moisturizing Cream; Olay Regenerist Micro-Sculpting Cream; EltaMD UV Clear Broad-Spectrum SPF 46,vitamin_e,yes,pending
-29,Propylene Glycol,PROPYLENE GLYCOL,17,Cetaphil Moisturizing Cream; Bioderma Sensibio H2O Micellar Water; La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60,humectant_solvent,yes,pending
+26,Allantoin,ALLANTOIN,19,COSRX Advanced Snail 96 Mucin Power Essence; Olay Regenerist Micro-Sculpting Cream; The Ordinary Natural Moisturizing Factors + HA,skin_active,yes,done
+27,Glyceryl Stearate,GLYCERYL STEARATE,18,Cetaphil Moisturizing Cream; Sunday Riley Good Genes All-In-One Lactic Acid Treatment; Kiehl's Ultra Facial Cream,emollient_ester,yes,done
+28,Tocopheryl Acetate,TOCOPHERYL ACETATE,18,Cetaphil Moisturizing Cream; Olay Regenerist Micro-Sculpting Cream; EltaMD UV Clear Broad-Spectrum SPF 46,vitamin_e,yes,done
+29,Propylene Glycol,PROPYLENE GLYCOL,17,Cetaphil Moisturizing Cream; Bioderma Sensibio H2O Micellar Water; La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60,humectant_solvent,yes,done
 30,Polysorbate 20,POLYSORBATE 20,16,CeraVe Foaming Facial Cleanser; Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant; The Ordinary AHA 30% + BHA 2% Peeling Solution,nonionic_emulsifier,yes,pending
 31,Sodium Benzoate,SODIUM BENZOATE,16,La Roche-Posay Cicaplast Baume B5; The Ordinary AHA 30% + BHA 2% Peeling Solution; Glossier Milky Jelly Cleanser,preservative,yes,pending
 32,Lecithin,LECITHIN,16,The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream; Supergoop! Unseen Sunscreen SPF 40,phospholipid,yes,pending
