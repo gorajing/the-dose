@@ -16,12 +16,12 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 15,Citric Acid,CITRIC ACID,31,The Ordinary Hyaluronic Acid 2% + B5; Olay Regenerist Micro-Sculpting Cream; The Ordinary AHA 30% + BHA 2% Peeling Solution,ph_buffer,yes,done
 16,Caprylic/Capric Triglyceride,CAPRYLIC/CAPRIC TRIGLYCERIDE,30,CeraVe Moisturizing Cream; CeraVe PM Facial Moisturizing Lotion; Olay Regenerist Micro-Sculpting Cream,emollient_ester,yes,done
 17,Panthenol,PANTHENOL,30,The Ordinary Hyaluronic Acid 2% + B5; La Roche-Posay Cicaplast Baume B5; COSRX Advanced Snail 96 Mucin Power Essence,provitamin_b5,yes,done
-18,Sodium Hydroxide,SODIUM HYDROXIDE,30,La Roche-Posay Toleriane Double Repair Face Moisturizer; Neutrogena Hydro Boost Water Gel; Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant,ph_buffer,yes,pending
-19,Pentylene Glycol,PENTYLENE GLYCOL,28,The Ordinary Niacinamide 10% + Zinc 1%; The Ordinary Hyaluronic Acid 2% + B5; The Ordinary AHA 30% + BHA 2% Peeling Solution,humectant_solvent,yes,pending
+18,Sodium Hydroxide,SODIUM HYDROXIDE,30,La Roche-Posay Toleriane Double Repair Face Moisturizer; Neutrogena Hydro Boost Water Gel; Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant,ph_buffer,yes,done
+19,Pentylene Glycol,PENTYLENE GLYCOL,28,The Ordinary Niacinamide 10% + Zinc 1%; The Ordinary Hyaluronic Acid 2% + B5; The Ordinary AHA 30% + BHA 2% Peeling Solution,humectant_solvent,yes,done
 20,Cetearyl Alcohol,CETEARYL ALCOHOL,26,CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion,fatty_alcohol,yes,done
-21,Niacinamide,NIACINAMIDE,23,CeraVe PM Facial Moisturizing Lotion; The Ordinary Niacinamide 10% + Zinc 1%; La Roche-Posay Toleriane Double Repair Face Moisturizer,vitamin_b3,yes,pending
-22,Chlorphenesin,CHLORPHENESIN,23,The Ordinary Niacinamide 10% + Zinc 1%; Neutrogena Hydro Boost Water Gel; The Ordinary Natural Moisturizing Factors + HA,preservative,yes,pending
-23,Squalane,SQUALANE,21,The Ordinary Retinol 0.5% in Squalane; Sunday Riley Good Genes All-In-One Lactic Acid Treatment; Tatcha The Dewy Skin Cream,plant_lipid,yes,pending
+21,Niacinamide,NIACINAMIDE,23,CeraVe PM Facial Moisturizing Lotion; The Ordinary Niacinamide 10% + Zinc 1%; La Roche-Posay Toleriane Double Repair Face Moisturizer,vitamin_b3,yes,done
+22,Chlorphenesin,CHLORPHENESIN,23,The Ordinary Niacinamide 10% + Zinc 1%; Neutrogena Hydro Boost Water Gel; The Ordinary Natural Moisturizing Factors + HA,preservative,yes,done
+23,Squalane,SQUALANE,21,The Ordinary Retinol 0.5% in Squalane; Sunday Riley Good Genes All-In-One Lactic Acid Treatment; Tatcha The Dewy Skin Cream,plant_lipid,yes,done
 24,Trisodium Ethylenediamine Disuccinate,TRISODIUM ETHYLENEDIAMINE DISUCCINATE,20,The Ordinary Hyaluronic Acid 2% + B5; The Ordinary AHA 30% + BHA 2% Peeling Solution; The Ordinary Natural Moisturizing Factors + HA,chelator,yes,pending
 25,Fragrance,FRAGRANCE,20,Neutrogena Hydro Boost Water Gel; Olay Regenerist Micro-Sculpting Cream; Neutrogena Ultra Sheer Dry-Touch Sunscreen Broad Spectrum SPF 55,fragrance,no,pending
 26,Allantoin,ALLANTOIN,19,COSRX Advanced Snail 96 Mucin Power Essence; Olay Regenerist Micro-Sculpting Cream; The Ordinary Natural Moisturizing Factors + HA,skin_active,yes,pending
