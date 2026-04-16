@@ -1,0 +1,1414 @@
+{
+  "verified_at": "2026-04-16T03:27:39.259985+00:00",
+  "packets": {
+    "1-2-hexanediol": {
+      "ingredient": "1,2-HEXANEDIOL",
+      "file": "1-2-hexanediol.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-johnson-2012": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23064773/",
+          "source_type": "pubmed_study",
+          "sha256": "a8d368f14118487608f56d1d1263e556b96cb2c16eacaf594c00533043b0e6b1",
+          "size_bytes": 181589,
+          "fetch_status": "ok",
+          "archive": "a8d368f141184876.html"
+        },
+        "src-cir-12glc-final": {
+          "url": "https://www.cir-safety.org/sites/default/files/119_final_12glc.pdf",
+          "source_type": "cir_report",
+          "sha256": "a019426091871ef05d0d89a12afb9baaece48e510ea67bcc2a2e2585009b27b6",
+          "size_bytes": 2720836,
+          "fetch_status": "ok",
+          "archive": "a019426091871ef0.pdf"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "1,2-Hexanediol | S | [no detail column entry] | IJT 31(S2):147-168, 2012",
+          "page_reference": "QRT-122017revised072018.pdf, p. 1",
+          "old_hash": "qrtp1hexaned12g",
+          "content_hash": "855eeeccc5cca62c",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    },
+    "acrylates-c10-30-alkyl-acrylate-crosspolymer": {
+      "ingredient": "ACRYLATES/C10-30 ALKYL ACRYLATE CROSSPOLYMER",
+      "file": "acrylates-c10-30-alkyl-acrylate-crosspolymer.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-fiume-2017": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29025328/",
+          "source_type": "pubmed_study",
+          "sha256": "97eef76b77d08debbe70065ced7aa67f992c976e1a8d0a9825fc65a3faf50105",
+          "size_bytes": 143840,
+          "fetch_status": "ok",
+          "archive": "97eef76b77d08deb.html"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Acrylates/C10-30 Alkyl Acrylate Crosspolymer | SQ/UNS | safe in the present practices of use and con\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 3",
+          "old_hash": "qrtp3ac1030sqns17",
+          "content_hash": "de24194bdf2f0059",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": false,
+            "status": "mismatch"
+          }
+        }
+      ],
+      "status": "mismatch"
+    },
+    "allantoin": {
+      "ingredient": "ALLANTOIN",
+      "file": "allantoin.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-becker-2010": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20448269/",
+          "source_type": "pubmed_study",
+          "sha256": "412109c125c97d3098618f835510038a1f4af0d3f03fffef3d04fa6358947637",
+          "size_bytes": 136051,
+          "fetch_status": "ok",
+          "archive": "412109c125c97d30.html"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Allantoin | S | [no detail column entry] | IJT 29(Suppl. 2): 84-97, 2010",
+          "page_reference": "QRT-122017revised072018.pdf, p. 4",
+          "old_hash": "qrtp4allantoin10",
+          "content_hash": "fb62ee4656592aaf",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    },
+    "butylene-glycol": {
+      "ingredient": "BUTYLENE GLYCOL",
+      "file": "butylene-glycol.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-cir-1985": {
+          "url": "https://journals.sagepub.com/doi/10.3109/10915818509078692",
+          "source_type": "cir_report",
+          "fetch_status": "error",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Butylene Glycol | S | [no detail column entry] | JACT 4(5):223-48, 1985 confirmed 02/04 IJT 25(S2):1\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 15",
+          "old_hash": "qrtp15butgly1003",
+          "content_hash": "df055792e0ab7b70",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": false,
+            "status": "mismatch"
+          }
+        }
+      ],
+      "status": "fetch_error"
+    },
+    "caprylic-capric-triglyceride": {
+      "ingredient": "CAPRYLIC/CAPRIC TRIGLYCERIDE",
+      "file": "caprylic-capric-triglyceride.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-cir-2017-triglycerides": {
+          "url": "https://www.cir-safety.org/sites/default/files/trygly122017FAR.pdf",
+          "source_type": "cir_report",
+          "sha256": "fb3ec0e190a28b17238a48fa70b204cd51a7851cf2601be59ce716ce67726fc5",
+          "size_bytes": 1155820,
+          "fetch_status": "ok",
+          "archive": "fb3ec0e190a28b17.pdf"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Caprylic/Capric Triglyceride | S | [no detail column entry] | JEPT 4(4):105-20, 1980 confirmed 06/01\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 20",
+          "old_hash": "qrtp20cctrigly17",
+          "content_hash": "4c7da0945483e5e8",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    },
+    "caprylyl-glycol": {
+      "ingredient": "CAPRYLYL GLYCOL",
+      "file": "caprylyl-glycol.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-johnson-2012": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23064773/",
+          "source_type": "pubmed_study",
+          "sha256": "a8d368f14118487608f56d1d1263e556b96cb2c16eacaf594c00533043b0e6b1",
+          "size_bytes": 181589,
+          "fetch_status": "ok",
+          "archive": "a8d368f141184876.html"
+        },
+        "src-cir-12glc-final": {
+          "url": "https://www.cir-safety.org/sites/default/files/119_final_12glc.pdf",
+          "source_type": "cir_report",
+          "sha256": "a019426091871ef05d0d89a12afb9baaece48e510ea67bcc2a2e2585009b27b6",
+          "size_bytes": 2720836,
+          "fetch_status": "ok",
+          "archive": "a019426091871ef0.pdf"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Caprylyl Glycol | S | [no detail column entry] | IJT 31 (S2): 147-168, 2012",
+          "page_reference": "QRT-122017revised072018.pdf, p. 21",
+          "old_hash": "qrtp21capglyc12",
+          "content_hash": "4c8e7be555108e7d",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    },
+    "carbomer": {
+      "ingredient": "CARBOMER",
+      "file": "carbomer.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Carbomer-934, -934P, -940, -941 | S | [no detail column entry] | JACT 1(2):109-41, 1982 confirmed 11\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 21",
+          "old_hash": "qrtp21carbomers",
+          "content_hash": "b70ad84cb8e3137d",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    },
+    "cetearyl-alcohol": {
+      "ingredient": "CETEARYL ALCOHOL",
+      "file": "cetearyl-alcohol.json",
+      "sources": {
+        "src-cir-1988": {
+          "url": "https://www.cir-safety.org/sites/default/files/115_buff3a_suppl.pdf",
+          "source_type": "cir_report",
+          "sha256": "436f6db9ed3b01c3629731bb01a8b311fac01691d9605065b88acb1695710c29",
+          "size_bytes": 4084177,
+          "fetch_status": "ok",
+          "archive": "436f6db9ed3b01c3.pdf"
+        },
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-hannuksela-1988": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19456905/",
+          "source_type": "pubmed_study",
+          "sha256": "b4825f7c2cafc47a21409691710b00f18d1c90b1390ab94e7d8face5354e2b9d",
+          "size_bytes": 96118,
+          "fetch_status": "ok",
+          "archive": "b4825f7c2cafc47a.html"
+        },
+        "src-rademaker-1997": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9431722/",
+          "source_type": "pubmed_study",
+          "sha256": "a73a4568ad0c5192fd950c1a95b7e7acf4840670217fb4225e897a7b18446bf6",
+          "size_bytes": 131628,
+          "fetch_status": "ok",
+          "archive": "a73a4568ad0c5192.html"
+        },
+        "src-nishioka-2022": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35174533/",
+          "source_type": "pubmed_study",
+          "sha256": "db54d8f6a2323ccc15ac70fd5e63e14dae202c76d6f6aa0b5ff1402f6ed55fdb",
+          "size_bytes": 134699,
+          "fetch_status": "ok",
+          "archive": "db54d8f6a2323ccc.html"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-1988",
+          "excerpt_text": "Safe as cosmetic ingredients in the present practices of use (CIR Expert Panel, 1988; reaffirmed 12/\u2026",
+          "page_reference": "J Am Coll Toxicol 7(3):359-413, 1988",
+          "old_hash": "circeteacira1988",
+          "content_hash": "9216b4ae3c322c40",
+          "verification": {
+            "status": "skipped",
+            "reason": "non-PDF source or no page reference"
+          }
+        }
+      ],
+      "status": "unverifiable"
+    },
+    "chlorphenesin": {
+      "ingredient": "CHLORPHENESIN",
+      "file": "chlorphenesin.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-cir-chlorphenesin-2012": {
+          "url": "https://www.cir-safety.org/sites/default/files/Chlorp092012rep.pdf",
+          "source_type": "cir_report",
+          "sha256": "900cf4fe95df7df2ef45231387f7aaae4db87cbf8d847f81d79afd6d41303daf",
+          "size_bytes": 210227,
+          "fetch_status": "ok",
+          "archive": "900cf4fe95df7df2.pdf"
+        },
+        "src-johnson-2014": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24861369/",
+          "source_type": "pubmed_study",
+          "sha256": "00a90c5c72f28b4ff2f9ba2190df81f83fc267b607076d40f9b4ed5beafdd9bd",
+          "size_bytes": 110385,
+          "fetch_status": "ok",
+          "archive": "00a90c5c72f28b4f.html"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Chlorphenesin | S | [no detail column entry] | IJT 33(2):5-15, 2014",
+          "page_reference": "QRT-122017revised072018.pdf, p. 26",
+          "old_hash": "qrtp26chlorphen14",
+          "content_hash": "80f118803044ed0e",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": false,
+            "status": "mismatch"
+          }
+        }
+      ],
+      "status": "mismatch"
+    },
+    "citric-acid": {
+      "ingredient": "CITRIC ACID",
+      "file": "citric-acid.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-cir-2012-fr": {
+          "url": "https://www.cir-safety.org/sites/default/files/citric032012FR.pdf",
+          "source_type": "cir_report",
+          "sha256": "1849557800648adba1c189aadcb9bb9c3ef781d165b4e576a2dd61e470fd23c0",
+          "size_bytes": 350149,
+          "fetch_status": "ok",
+          "archive": "1849557800648adb.pdf"
+        },
+        "src-fiume-2014": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24861367/",
+          "source_type": "pubmed_study",
+          "sha256": "24da37c1b4aafeca45cd96584074cf5823238eba66ad348a64391d081d1e421b",
+          "size_bytes": 113589,
+          "fetch_status": "ok",
+          "archive": "24da37c1b4aafeca.html"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Citric Acid | S | [no detail column entry] | IJT 33 (S2): 16-46, 2014",
+          "page_reference": "QRT-122017revised072018.pdf, p. 26",
+          "old_hash": "qrtp26citrica2014",
+          "content_hash": "db22c07349ad4731",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    },
+    "dimethicone": {
+      "ingredient": "DIMETHICONE",
+      "file": "dimethicone.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Dimethicone | S | [no detail column entry] | IJT 22(S2):11-35, 2003",
+          "page_reference": "QRT-122017revised072018.pdf, p. 44",
+          "old_hash": "qrtp44dimethicones",
+          "content_hash": "347e09fa009abc02",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    },
+    "disodium-edta": {
+      "ingredient": "DISODIUM EDTA",
+      "file": "disodium-edta.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Disodium EDTA | S | [no detail column entry] | IJT 21(S2):95-142, 2002",
+          "page_reference": "QRT-122017revised072018.pdf, p. 47",
+          "old_hash": "qrtp47disodedtas",
+          "content_hash": "9de93621b977923d",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    },
+    "ethylhexylglycerin": {
+      "ingredient": "ETHYLHEXYLGLYCERIN",
+      "file": "ethylhexylglycerin.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-cir-2011-final": {
+          "url": "https://www.cir-safety.org/sites/default/files/ethylh122011finalx.pdf",
+          "source_type": "cir_report",
+          "sha256": "f859c08c4a226c84b5a68afa8805715a221762fd9801c12fac12609120dc69ea",
+          "size_bytes": 209659,
+          "fetch_status": "ok",
+          "archive": "f859c08c4a226c84.pdf"
+        },
+        "src-cir-alkyl-glyceryl-2013": {
+          "url": "https://journals.sagepub.com/doi/pdf/10.1177/1091581813497766",
+          "source_type": "cir_report",
+          "fetch_status": "error",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        "src-linsen-2016": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26876063/",
+          "source_type": "pubmed_study",
+          "sha256": "c46b1139ce1467d18db4a2b481c809ede668a09ebf1294b669a42933bc98bc51",
+          "size_bytes": 137387,
+          "fetch_status": "ok",
+          "archive": "c46b1139ce1467d1.html"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Ethylhexylglycerin | S | [no detail column entry] | IJT 32(S3):5-21, 2013",
+          "page_reference": "QRT-122017revised072018.pdf, p. 50",
+          "old_hash": "qrtp50ethylhxgly",
+          "content_hash": "e1559bc360a80f5e",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": false,
+            "status": "mismatch"
+          }
+        }
+      ],
+      "status": "fetch_error"
+    },
+    "glycerin": {
+      "ingredient": "GLYCERIN",
+      "file": "glycerin.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-cir-2014-fr": {
+          "url": "https://www.cir-safety.org/sites/default/files/glycer_122014_FR.pdf",
+          "source_type": "cir_report",
+          "sha256": "feda10277fd8965be0d7a420452c25ff6f3777bde7203965e6f268712536de60",
+          "size_bytes": 438592,
+          "fetch_status": "ok",
+          "archive": "feda10277fd8965b.pdf"
+        },
+        "src-becker-2019": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31840548/",
+          "source_type": "pubmed_study",
+          "sha256": "6f67fc7b33a02d27fc01deb7926811bfb0d2a17e8ed63b89130e21832a954d76",
+          "size_bytes": 139763,
+          "fetch_status": "ok",
+          "archive": "6f67fc7b33a02d27.html"
+        },
+        "src-loden-2001": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18498456/",
+          "source_type": "pubmed_study",
+          "sha256": "837354ad9b899e3349d6ff37662d551c3e23dbefefa960d1e106bb55e92ad910",
+          "size_bytes": 98521,
+          "fetch_status": "ok",
+          "archive": "837354ad9b899e33.html"
+        },
+        "src-fluhr-2008": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18510666/",
+          "source_type": "pubmed_study",
+          "sha256": "a91691f3f334d1f6d77579da8665846cd695c5dcdafb8f5037a304f49be22521",
+          "size_bytes": 147595,
+          "fetch_status": "ok",
+          "archive": "a91691f3f334d1f6.html"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Glycerin | S | [no detail column entry] | Final report 12/2014 available from CIR",
+          "page_reference": "QRT-122017revised072018.pdf, p. 51",
+          "old_hash": "qrtp51glycerins",
+          "content_hash": "21e161dd7b8e6ecd",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    },
+    "glyceryl-stearate": {
+      "ingredient": "GLYCERYL STEARATE",
+      "file": "glyceryl-stearate.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-cir-monoglyceryl-2015": {
+          "url": "https://www.cir-safety.org/sites/default/files/glyest122015FAR.pdf",
+          "source_type": "cir_report",
+          "sha256": "c773dfbc54e35ab08720fb6f88ac12353f988178aac059bd09c65b3d6b67c469",
+          "size_bytes": 3661242,
+          "fetch_status": "ok",
+          "archive": "c773dfbc54e35ab0.pdf"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Glyceryl Stearate | S | [no detail column entry] | JACT 1(4):169-92, 1982; Final report 12/2015 avai\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 53",
+          "old_hash": "qrtp53glysteara",
+          "content_hash": "44ea970d0be85893",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    },
+    "lecithin": {
+      "ingredient": "LECITHIN",
+      "file": "lecithin.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-cir-phosphoglycerides-2015": {
+          "url": "https://www.cir-safety.org/sites/default/files/lecith032015rep.pdf",
+          "source_type": "cir_report",
+          "sha256": "f4eff3da6c313b97f4922dee7a10962a85410d292ddc9ccd450e5863119e77aa",
+          "size_bytes": 991925,
+          "fetch_status": "ok",
+          "archive": "f4eff3da6c313b97.pdf"
+        },
+        "src-johnson-2020": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32975152/",
+          "source_type": "pubmed_study",
+          "sha256": "2b4d1fb93830f6b03dddb6282aaf3359af0dbf3916bcb7c3a81d27e30605e481",
+          "size_bytes": 142436,
+          "fetch_status": "ok",
+          "archive": "2b4d1fb93830f6b0.html"
+        },
+        "src-cir-2001-original": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11358109/",
+          "source_type": "pubmed_study",
+          "sha256": "5ad723f80c50fe80a2bb952614c93b5ecaf426c54c774858138a2d8307a3dcfa",
+          "size_bytes": 148765,
+          "fetch_status": "ok",
+          "archive": "5ad723f80c50fe80.html"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Lecithin | S | [no detail column entry] | IJT 20(S1):21-45, 2001; Final report 03/2015 available fro\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 70",
+          "old_hash": "qrtp70lecithin15",
+          "content_hash": "ac83fbfd2100b80f",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    },
+    "niacinamide": {
+      "ingredient": "NIACINAMIDE",
+      "file": "niacinamide.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-andersen-2005": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16596767/",
+          "source_type": "pubmed_study",
+          "sha256": "b72d24c269723243a1b7b9958cc5a708f168314f502b7b93cdfb60a26bf31bf1",
+          "size_bytes": 142255,
+          "fetch_status": "ok",
+          "archive": "b72d24c269723243.html"
+        },
+        "src-hakozaki-2002": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12100180/",
+          "source_type": "pubmed_study",
+          "sha256": "b930082148d3f542561ea49608f9392d2ac67d16c3e976f3dbb1d6dfb0a7da76",
+          "size_bytes": 158880,
+          "fetch_status": "ok",
+          "archive": "b930082148d3f542.html"
+        },
+        "src-tanno-2000": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10971324/",
+          "source_type": "pubmed_study",
+          "sha256": "a5891e3110da331f4e752898d34475ffed01ec4aee3da7dcf715473a7e404c6b",
+          "size_bytes": 158386,
+          "fetch_status": "ok",
+          "archive": "a5891e3110da331f.html"
+        },
+        "src-bissett-2005": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18492135/",
+          "source_type": "pubmed_study",
+          "sha256": "48279aa5fbf84f7a1d307ce3fec20bd3f181a9dcafb1d952a0dc9f54be23932b",
+          "size_bytes": 100470,
+          "fetch_status": "ok",
+          "archive": "48279aa5fbf84f7a.html"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Niacinamide | S | [no detail column entry] | IJT 24(S5):1-31, 2005",
+          "page_reference": "QRT-122017revised072018.pdf, p. 78",
+          "old_hash": "qrtp78niacin2005",
+          "content_hash": "f15cd69d202186a0",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    },
+    "panthenol": {
+      "ingredient": "PANTHENOL",
+      "file": "panthenol.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-cir-panthenol-2017": {
+          "url": "https://www.cir-safety.org/sites/default/files/panthenol_0.pdf",
+          "source_type": "cir_report",
+          "sha256": "dcb160a2cb1894885bf929c219daa8ce0ac141e44bd7c7536c9542116ce29c9d",
+          "size_bytes": 6195852,
+          "fetch_status": "ok",
+          "archive": "dcb160a2cb189488.pdf"
+        },
+        "src-scott-2022": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36177798/",
+          "source_type": "pubmed_study",
+          "sha256": "1b0b5666b6dfacdc69e78796342d90ac7b919ed0d0f4d9c19b0c265885debaeb",
+          "size_bytes": 140753,
+          "fetch_status": "ok",
+          "archive": "1b0b5666b6dfacdc.html"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Panthenol | S | [no detail column entry] | JACT 6(1):139-62, 1987 confirmed 12/04 IJT 25(S2), 2006; \u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 99",
+          "old_hash": "qrtp99panthen17",
+          "content_hash": "688dc8e8f9a1c95a",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    },
+    "pentylene-glycol": {
+      "ingredient": "PENTYLENE GLYCOL",
+      "file": "pentylene-glycol.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-johnson-2012": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23064773/",
+          "source_type": "pubmed_study",
+          "sha256": "a8d368f14118487608f56d1d1263e556b96cb2c16eacaf594c00533043b0e6b1",
+          "size_bytes": 181589,
+          "fetch_status": "ok",
+          "archive": "a8d368f141184876.html"
+        },
+        "src-cir-12glc-final": {
+          "url": "https://www.cir-safety.org/sites/default/files/119_final_12glc.pdf",
+          "source_type": "cir_report",
+          "sha256": "a019426091871ef05d0d89a12afb9baaece48e510ea67bcc2a2e2585009b27b6",
+          "size_bytes": 2720836,
+          "fetch_status": "ok",
+          "archive": "a019426091871ef0.pdf"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Pentylene Glycol | S | [no detail column entry] | IJT 31(S2):147-168, 2012",
+          "page_reference": "QRT-122017revised072018.pdf, p. 100",
+          "old_hash": "qrtp100penglyc",
+          "content_hash": "73a35b277e47d084",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": false,
+            "status": "mismatch"
+          }
+        }
+      ],
+      "status": "mismatch"
+    },
+    "phenoxyethanol": {
+      "ingredient": "PHENOXYETHANOL",
+      "file": "phenoxyethanol.json",
+      "sources": {
+        "src-sccs": {
+          "url": "https://health.ec.europa.eu/publications/phenoxyethanol_en",
+          "source_type": "sccs_opinion",
+          "sha256": "cbbfe62d111306af4547a7a5fe8cbc7271130d092cf54bb77f7eca7d2a3f786c",
+          "size_bytes": 65089,
+          "fetch_status": "ok",
+          "archive": "cbbfe62d111306af.html"
+        },
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-dreno-2019": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31588615/",
+          "source_type": "pubmed_study",
+          "sha256": "6bbcd28d681bb2fd77e7c9b6b283d8e5951481146cb612f2cbe80e7143c6932a",
+          "size_bytes": 168250,
+          "fetch_status": "ok",
+          "archive": "6bbcd28d681bb2fd.html"
+        },
+        "src-sccs-pubmed": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27825833/",
+          "source_type": "pubmed_study",
+          "sha256": "2e6f24928126c273f1c1ff614382af8d1a61413173303b20cb2a95d2d6b8ee72",
+          "size_bytes": 137093,
+          "fetch_status": "ok",
+          "archive": "2e6f24928126c273.html"
+        },
+        "src-kolodziej-2022": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34921565/",
+          "source_type": "pubmed_study",
+          "sha256": "21caab9da4ed8cc86d240802ca1f9e48254d1041170c4b372a2555e6a3ac6949",
+          "size_bytes": 131977,
+          "fetch_status": "ok",
+          "archive": "21caab9da4ed8cc8.html"
+        },
+        "src-lujan-2009": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19804693/",
+          "source_type": "pubmed_study",
+          "sha256": "079341a148ab99ea0400d9431eda79b53d2e264d2cdf2df0529ea09cee4e4e4b",
+          "size_bytes": 128501,
+          "fetch_status": "ok",
+          "archive": "079341a148ab99ea.html"
+        },
+        "src-beene-2017": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28098722/",
+          "source_type": "pubmed_study",
+          "sha256": "61dbbcc51654acb6d4da7e7c5c46f970b8f1fb15046a309cef22e51e8c9417e3",
+          "size_bytes": 142775,
+          "fetch_status": "ok",
+          "archive": "61dbbcc51654acb6.html"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-sccs",
+          "excerpt_text": "2-phenoxyethanol is safe for use as a preservative with a maximum concentration of 1.0% (SCCS/1575/1\u2026",
+          "page_reference": "SCCS/1575/16, conclusions section",
+          "old_hash": "sccs1575phenox",
+          "content_hash": "efec6f3ffd17d288",
+          "verification": {
+            "status": "skipped",
+            "reason": "non-PDF source or no page reference"
+          }
+        },
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Phenoxyethanol - Finding: S (Safe as used, unqualified). Citation: J Am Coll Toxicol 9(2):259-277, 1\u2026",
+          "page_reference": "CIR Quick Reference Table 12/2017 revised 07/2018, phenoxyethanol row",
+          "old_hash": "cirqrtphenox1990",
+          "content_hash": "da166fb5b878a85e",
+          "verification": {
+            "status": "skipped",
+            "reason": "non-PDF source or no page reference"
+          }
+        }
+      ],
+      "status": "unverifiable"
+    },
+    "polysorbate-20": {
+      "ingredient": "POLYSORBATE 20",
+      "file": "polysorbate-20.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-cir-polysorbates-2015": {
+          "url": "https://www.cir-safety.org/sites/default/files/PSorba_062015_FR_0.pdf",
+          "source_type": "cir_report",
+          "sha256": "da74d2f5e8ce8ea4a9f338206b96f7aeb16196628c1088a8cd4232136e06a24b",
+          "size_bytes": 1869010,
+          "fetch_status": "ok",
+          "archive": "da74d2f5e8ce8ea4.pdf"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Polysorbate 20 | SQ | safe as used when formulated to be non-irritating | JACT 3(5):1-82, 1984; Fina\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 108",
+          "old_hash": "qrtp108ps20sq15",
+          "content_hash": "04b8225f0a858321",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    },
+    "propanediol": {
+      "ingredient": "PROPANEDIOL",
+      "file": "propanediol.json",
+      "sources": {
+        "src-cir-alkane-diols-2018": {
+          "url": "https://www.cir-safety.org/sites/default/files/aldiol032018FR.pdf",
+          "source_type": "cir_report",
+          "sha256": "82049f3865b358becd3f98dcf380da39abe704a124f47c8d7ce04073d953e311",
+          "size_bytes": 1132632,
+          "fetch_status": "ok",
+          "archive": "82049f3865b358be.pdf"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-alkane-diols-2018",
+          "excerpt_text": "The Cosmetic Ingredient Review (CIR) Expert Panel assessed the safety of 10 alkane diol ingredients \u2026",
+          "page_reference": "aldiol032018FR.pdf, Abstract (p. 2)",
+          "old_hash": "aldiol2018abs12",
+          "content_hash": "73820539b684c3b7",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    },
+    "propylene-glycol": {
+      "ingredient": "PROPYLENE GLYCOL",
+      "file": "propylene-glycol.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-fiume-2012": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23064775/",
+          "source_type": "pubmed_study",
+          "sha256": "3fb8b9ac6d8a2a6888a808404527f40c037ad52558450eb2e69057fe97c0e6d8",
+          "size_bytes": 189809,
+          "fetch_status": "ok",
+          "archive": "3fb8b9ac6d8a2a68.html"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Propylene Glycol | SQ | 50% | JACT 13(6):437-91, 1994; IJT 31(2) 245-260, 2012",
+          "page_reference": "QRT-122017revised072018.pdf, p. 112",
+          "old_hash": "qrtp112propgly50",
+          "content_hash": "f3afd9d82e2946a7",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    },
+    "sodium-benzoate": {
+      "ingredient": "SODIUM BENZOATE",
+      "file": "sodium-benzoate.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-johnson-2017": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29243541/",
+          "source_type": "pubmed_study",
+          "sha256": "868ef7a02efd7de673d70d6c455259656a2d05b93589815c1eb9c0bcc4ba3e6d",
+          "size_bytes": 150139,
+          "fetch_status": "ok",
+          "archive": "868ef7a02efd7de6.html"
+        },
+        "src-cir-2001": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11766131/",
+          "source_type": "pubmed_study",
+          "sha256": "eaae0fd50fc3c98c16cb41c8507ac2c16b293bee1f00b50b2afcb07a277102ad",
+          "size_bytes": 169855,
+          "fetch_status": "ok",
+          "archive": "eaae0fd50fc3c98c.html"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Sodium Benzoate | S | [no detail column entry] | IJT 36(Suppl. 3):5-30, 2017; IJT 20(S3):23-50, 2001",
+          "page_reference": "QRT-122017revised072018.pdf, p. 118",
+          "old_hash": "qrtp118nabz17",
+          "content_hash": "70a57c9f164097d4",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    },
+    "sodium-hyaluronate": {
+      "ingredient": "SODIUM HYALURONATE",
+      "file": "sodium-hyaluronate.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Sodium Hyaluronate | S | [no detail column entry] | IJT 28(1):5-67, 2009",
+          "page_reference": "QRT-122017revised072018.pdf, p. 120",
+          "old_hash": "qrtp120sodhyalurs",
+          "content_hash": "32a119738e8dbc23",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": false,
+            "status": "mismatch"
+          }
+        }
+      ],
+      "status": "mismatch"
+    },
+    "sodium-hydroxide": {
+      "ingredient": "SODIUM HYDROXIDE",
+      "file": "sodium-hydroxide.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-cir-inorganic-hydroxides-2015": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-burnett-2021": {
+          "url": "https://journals.sagepub.com/doi/full/10.1177/10915818211018381",
+          "source_type": "pubmed_study",
+          "fetch_status": "error",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Sodium Hydroxide | SQ | safe in hair straighteners and depilatories under conditions of recommended \u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 120",
+          "old_hash": "qrtp120nahsq2015",
+          "content_hash": "1f8852e7b349000f",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "fetch_error"
+    },
+    "squalane": {
+      "ingredient": "SQUALANE",
+      "file": "squalane.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-cir-2019-rereview": {
+          "url": "https://www.cir-safety.org/sites/default/files/squal062019RRsum.pdf",
+          "source_type": "cir_report",
+          "sha256": "425dd4b7525fcf254ac866cc723eb0cf6bfb9daa1d6dd7c2d70f71a063c92240",
+          "size_bytes": 191933,
+          "fetch_status": "ok",
+          "archive": "425dd4b7525fcf25.pdf"
+        },
+        "src-cir-squalane-2023": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37752766/",
+          "source_type": "pubmed_study",
+          "sha256": "d0e0b1b1fba36754ed645e097be14dccd023eecf70be4506288c46c1e398c36b",
+          "size_bytes": 128516,
+          "fetch_status": "ok",
+          "archive": "d0e0b1b1fba36754.html"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Squalane | S | [no detail column entry] | JACT 1(2):37-56, 1982 confirmed 09/01 IJT 22(S1):1-35, 200\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 125",
+          "old_hash": "qrtp125squalan82",
+          "content_hash": "56abcb0db4e9f861",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    },
+    "stearic-acid": {
+      "ingredient": "STEARIC ACID",
+      "file": "stearic-acid.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-cir-1987": {
+          "url": "https://www.cir-safety.org/sites/default/files/115_draft_steary_suppl3.pdf",
+          "source_type": "cir_report",
+          "sha256": "62d016b7a55da4e2f62d0c0cb9adecde8562b0b4d6b75ac516e7aaffc7c0d659",
+          "size_bytes": 5873813,
+          "fetch_status": "ok",
+          "archive": "62d016b7a55da4e2.pdf"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Stearic Acid | S | [no detail column entry] | JACT 6(3):321-401, 1987 confirmed 06/05 IJT 25(S2), 20\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 127",
+          "old_hash": "qrtp127stear06",
+          "content_hash": "a5fddff3abec9e5e",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    },
+    "tocopherol": {
+      "ingredient": "TOCOPHEROL",
+      "file": "tocopherol.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-cir-2014-fr": {
+          "url": "https://www.cir-safety.org/sites/default/files/tocoph032014FR.pdf",
+          "source_type": "cir_report",
+          "sha256": "656e7ded9a2f3be9b4e2f5e65c0a251afa14eef5ecef19607582b31ca8981447",
+          "size_bytes": 652029,
+          "fetch_status": "ok",
+          "archive": "656e7ded9a2f3be9.pdf"
+        },
+        "src-fiume-2018": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30235959/",
+          "source_type": "pubmed_study",
+          "sha256": "3d26c66bafcfa761cf30db4375f8f912ba730567432d7f7b80e7a370a6ff7a9b",
+          "size_bytes": 152345,
+          "fetch_status": "ok",
+          "archive": "3d26c66bafcfa761.html"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Tocopherol | S | [no detail column entry] | IJT 21 (S3):51-116, 2002; Final report 03/2014 available\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 133",
+          "old_hash": "qrtp133tocophers",
+          "content_hash": "856b1e61a4fc7e5b",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    },
+    "tocopheryl-acetate": {
+      "ingredient": "TOCOPHERYL ACETATE",
+      "file": "tocopheryl-acetate.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-cir-2014-fr": {
+          "url": "https://www.cir-safety.org/sites/default/files/tocoph032014FR.pdf",
+          "source_type": "cir_report",
+          "sha256": "656e7ded9a2f3be9b4e2f5e65c0a251afa14eef5ecef19607582b31ca8981447",
+          "size_bytes": 652029,
+          "fetch_status": "ok",
+          "archive": "656e7ded9a2f3be9.pdf"
+        },
+        "src-fiume-2018": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30235959/",
+          "source_type": "pubmed_study",
+          "sha256": "3d26c66bafcfa761cf30db4375f8f912ba730567432d7f7b80e7a370a6ff7a9b",
+          "size_bytes": 152345,
+          "fetch_status": "ok",
+          "archive": "3d26c66bafcfa761.html"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Tocopheryl Acetate | S | [no detail column entry] | IJT 21(S3):51-116, 2002; Final report 03/2014 av\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 133",
+          "old_hash": "qrtp133tocoacet",
+          "content_hash": "6242e8055600cae9",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    },
+    "trisodium-ethylenediamine-disuccinate": {
+      "ingredient": "TRISODIUM ETHYLENEDIAMINE DISUCCINATE",
+      "file": "trisodium-ethylenediamine-disuccinate.json",
+      "sources": {
+        "src-cir-eds-2023": {
+          "url": "https://www.cir-safety.org/sites/default/files/FR_TrisodiumEthylenediamineDisuccinate_032023.pdf",
+          "source_type": "cir_report",
+          "sha256": "9c18c3c1625b22ef27b414c05536017bbbfcad00aca8b8d1f871b235308b57cb",
+          "size_bytes": 476576,
+          "fetch_status": "ok",
+          "archive": "9c18c3c1625b22ef.pdf"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-eds-2023",
+          "excerpt_text": "The Expert Panel for Cosmetic Ingredient Safety (Panel) assessed the safety of Trisodium Ethylenedia\u2026",
+          "page_reference": "FR_TrisodiumEthylenediamineDisuccinate_032023.pdf, Abstract (p. 3)",
+          "old_hash": "eds2023abstract3",
+          "content_hash": "8de854dcdcba71e0",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    },
+    "xanthan-gum": {
+      "ingredient": "XANTHAN GUM",
+      "file": "xanthan-gum.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "size_bytes": 545461,
+          "fetch_status": "ok",
+          "archive": "95653d5e52b34e1b.pdf"
+        },
+        "src-cir-microbial-gums-2012": {
+          "url": "https://www.cir-safety.org/sites/default/files/microb092012rep.pdf",
+          "source_type": "cir_report",
+          "sha256": "37130dc13d291a296cda2149ea71b51f42a4e076d4a188ae100a30e2f193dfeb",
+          "size_bytes": 679086,
+          "fetch_status": "ok",
+          "archive": "37130dc13d291a29.pdf"
+        },
+        "src-fiume-2016": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27383198/",
+          "source_type": "pubmed_study",
+          "sha256": "d46271dfe37037e6444d5b088b8970343b394d18c40b0c9a156e3a4f2311fcc8",
+          "size_bytes": 156101,
+          "fetch_status": "ok",
+          "archive": "d46271dfe37037e6.html"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Xanthan Gum | S | [no detail column entry] | IJT 35(Suppl. 1):5-49, 2016",
+          "page_reference": "QRT-122017revised072018.pdf, p. 139",
+          "old_hash": "qrtp139xanthangums",
+          "content_hash": "7b222c69cd281a34",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified"
+          }
+        }
+      ],
+      "status": "verified"
+    }
+  }
+}

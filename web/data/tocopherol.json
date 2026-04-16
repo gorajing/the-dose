@@ -72,9 +72,9 @@
       "support_specificity": "ingredient_specific",
       "support_excerpt": {
         "excerpt_text": "Tocopherol | S | [no detail column entry] | IJT 21 (S3):51-116, 2002; Final report 03/2014 available from CIR",
-        "page_reference": "QRT-122017revised072018.pdf, p. 135",
+        "page_reference": "QRT-122017revised072018.pdf, p. 133",
         "extraction_method": "pdf_text",
-        "excerpt_hash": "qrtp135tocophers"
+        "excerpt_hash": "qrtp133tocophers"
       }
     }
   ],

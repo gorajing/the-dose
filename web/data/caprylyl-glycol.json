@@ -25,7 +25,7 @@
     {
       "id": "src-cir-qrt",
       "source_type": "cir_report",
-      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Caprylyl Glycol row: Finding 'S' (Safe), Citation 'IJT 31(S4):147-168, 2012'",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Caprylyl Glycol row: Finding 'S' (Safe), Citation 'IJT 31(S2):147-168, 2012'",
       "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
       "publication_date": "2018-07-01",
       "retrieved_at": "2026-04-13T02:45:00Z",
@@ -70,7 +70,7 @@
       "support_origin": "directly_stated",
       "support_specificity": "ingredient_specific",
       "support_excerpt": {
-        "excerpt_text": "Caprylyl Glycol | S | [no detail column entry] | IJT 31 (S4): 147-168, 2012",
+        "excerpt_text": "Caprylyl Glycol | S | [no detail column entry] | IJT 31 (S2): 147-168, 2012",
         "page_reference": "QRT-122017revised072018.pdf, p. 21",
         "extraction_method": "pdf_text",
         "excerpt_hash": "qrtp21capglyc12"
