@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ETHYLHEXYLGLYCERIN",
+    "cas_number": "70445-33-9",
+    "common_names": [
+      "2-Ethylhexyl glyceryl ether",
+      "3-[(2-Ethylhexyl)oxy]-1,2-propanediol",
+      "Octoxyglycerin",
+      "Sensiva SC 50"
+    ],
+    "chemical_formula": "C11H24O3",
+    "ingredient_class": "preservative"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-13T02:30:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Ethylhexylglycerin row: Finding 'S' (Safe), Citation 'IJT 32(S3):5-21, 2013'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-13T02:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2011-final",
+      "source_type": "cir_report",
+      "title": "CIR Final Safety Assessment on Ethylhexylglycerin (Final Report, December 2011)",
+      "url": "https://www.cir-safety.org/sites/default/files/ethylh122011finalx.pdf",
+      "publication_date": "2011-12-01",
+      "retrieved_at": "2026-04-13T02:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-alkyl-glyceryl-2013",
+      "source_type": "cir_report",
+      "title": "Safety Assessment of Alkyl Glyceryl Ethers as Used in Cosmetics (Int J Toxicol 32(3 Suppl):5S-21S, 2013)",
+      "url": "https://journals.sagepub.com/doi/pdf/10.1177/1091581813497766",
+      "publication_date": "2013-05-01",
+      "retrieved_at": "2026-04-13T02:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-linsen-2016",
+      "source_type": "pubmed_study",
+      "title": "Ethylhexylglycerin: a low-risk, but highly relevant, sensitizer in 'hypo-allergenic' cosmetics (Linsen and Goossens, 2016)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26876063/",
+      "publication_date": "2016-02-01",
+      "retrieved_at": "2026-04-13T02:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2013-05-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Ethylhexylglycerin | S | [no detail column entry] | IJT 32(S3):5-21, 2013",
+        "page_reference": "QRT-122017revised072018.pdf, p. 50",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp50ethylhxgly"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "26876063"
+    ],
+    "evidence_summary": "Ethylhexylglycerin (2-ethylhexyl glyceryl ether; CAS 70445-33-9; C11H24O3) is a synthetic alkyl glyceryl ether used as a preservative booster and skin conditioning agent, typically at 0.3-1.0% in cosmetic formulations. It is commonly co-formulated with phenoxyethanol and other preservatives to enhance antimicrobial efficacy and allow lower preservative concentrations. The CIR Expert Panel issued a final safety assessment in December 2011 (republished as part of 'Safety Assessment of Alkyl Glyceryl Ethers as Used in Cosmetics,' Int J Toxicol 32(3 Suppl):5S-21S, 2013) and concluded that ethylhexylglycerin, chimyl alcohol, batyl alcohol, glyceryl lauryl ether, and isostearyl glyceryl ether are safe as used in cosmetic products. Supporting data included absence of genotoxicity, absence of reproductive/developmental toxicity in oral studies, negative skin irritation and sensitization data in patch tests, and negative phototoxicity/photoallergenicity. However, post-market surveillance has identified ethylhexylglycerin as a documented contact allergen in a small but non-trivial subset of patients presenting to patch-test clinics: Linsen and Goossens (Contact Dermatitis 2016, PMID 26876063) describe it as 'a low-risk, but highly relevant, sensitizer in hypo-allergenic cosmetics,' meaning the prevalence of sensitization in the general population is low but affected individuals often encounter it in products marketed as gentle or fragrance-free, making avoidance difficult. The CIR safety conclusion and the contact allergy literature are not contradictory — the CIR assessment concerns the ingredient's toxicological safety for use, while the dermatitis surveillance tracks individual allergic reactions.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Documented contact allergen with 'low-risk but highly relevant' sensitization profile — positive patch-test reactions clustered in patients with multiple cosmetic allergies, often to products marketed as hypo-allergenic (Linsen and Goossens, Contact Dermatitis 2016, PMID 26876063)",
+      "Sensitized individuals may have difficulty avoiding ethylhexylglycerin because it is frequently paired with 'gentle' preservative systems and appears in products positioned as fragrance-free or sensitive-skin formulations"
+    ],
+    "known_benefits": [
+      "Preservative booster that enhances the antimicrobial efficacy of phenoxyethanol and other preservatives, allowing lower total preservative concentrations",
+      "Skin conditioning agent with a mild emollient effect; does not leave a greasy residue",
+      "CIR Expert Panel concluded safe as used in cosmetics (IJT 32(3 Suppl):5S-21S, 2013)",
+      "Negative genotoxicity, phototoxicity, photoallergenicity, and reproductive/developmental toxicity in CIR-reviewed studies"
+    ]
+  }
+}

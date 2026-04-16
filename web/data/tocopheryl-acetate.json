@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "TOCOPHERYL ACETATE",
+    "cas_number": "7695-91-2",
+    "common_names": [
+      "Vitamin E acetate",
+      "alpha-Tocopheryl acetate",
+      "dl-alpha-Tocopheryl acetate",
+      "(+/-)-alpha-Tocopherol acetate"
+    ],
+    "chemical_formula": "C31H52O3",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-13T07:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Tocopheryl Acetate row: Finding 'S' (Safe), Citation 'IJT 21(S3):51-116, 2002; Final report 03/2014 available from CIR'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-13T07:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2014-fr",
+      "source_type": "cir_report",
+      "title": "CIR Final Report on the Safety Assessment of Tocopherols and Tocotrienols as Used in Cosmetics (March 2014). Scope includes Tocopherol, Tocopheryl Acetate, Tocopheryl Linoleate, Tocopheryl Linoleate/Oleate, Tocopheryl Nicotinate, Tocopheryl Phosphate, Tocopheryl Succinate, and Tocotrienols.",
+      "url": "https://www.cir-safety.org/sites/default/files/tocoph032014FR.pdf",
+      "publication_date": "2014-03-01",
+      "retrieved_at": "2026-04-13T07:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-fiume-2018",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Tocopherols and Tocotrienols as Used in Cosmetics (Fiume, Bergfeld, Belsito et al., Int J Toxicol 37(2 Suppl):61S-94S, 2018)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30235959/",
+      "publication_date": "2018-09-01",
+      "retrieved_at": "2026-04-13T07:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2014-03-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Tocopheryl Acetate | S | [no detail column entry] | IJT 21(S3):51-116, 2002; Final report 03/2014 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 133",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp133tocoacet"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "30235959"
+    ],
+    "evidence_summary": "Tocopheryl Acetate (alpha-tocopheryl acetate; dl-alpha-tocopheryl acetate; vitamin E acetate; CAS 7695-91-2; C31H52O3) is the acetate ester of tocopherol, a lipid-soluble antioxidant derivative of vitamin E. Unlike free tocopherol, the acetate ester is chemically stable during formulation and storage — the 6-hydroxyl group is protected by the acetate, which prevents oxidation of the chromanol ring and extends shelf life. In the skin, tocopheryl acetate is slowly hydrolyzed by endogenous esterases to release free alpha-tocopherol, which then exerts its antioxidant activity. The Cosmetic Ingredient Review Expert Panel assessed Tocopheryl Acetate together with Tocopherol and 12 other tocopherol/tocotrienol ingredients in the same review — originally in 2002 (Int J Toxicol 21(S3):51-116) and amended in March 2014 to include additional tocopherol esters and tocotrienols. The published version is Fiume, Bergfeld, Belsito et al., Int J Toxicol 37(2 Suppl):61S-94S, 2018 (PMID 30235959). The Panel concluded that Tocopheryl Acetate and the other 13 tocopherol/tocotrienol ingredients are safe as used in cosmetics. Tocopheryl Acetate is commonly used in leave-on cosmetic formulations at 0.5-1% as both an antioxidant (protecting labile formulation components during shelf life) and a skin conditioning active. It is also FDA GRAS as a food-grade vitamin E source and widely used in multivitamin supplements. The QRT row carries no conditions or concentration limits.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Rare contact dermatitis reports exist in the patch-test literature, most often associated with high-concentration post-procedure applications to compromised skin rather than normal cosmetic use at 0.5-1% on healthy skin",
+      "Slower-acting than free tocopherol as an antioxidant because the ester must first be hydrolyzed by skin esterases — but more stable in the finished product, which is why it is the preferred vitamin E form for most cosmetic formulations"
+    ],
+    "known_benefits": [
+      "Stable ester form of vitamin E — resistant to oxidation in the bottle, unlike free tocopherol which can oxidize and lose activity during product shelf life",
+      "Slowly hydrolyzed by skin esterases to release free alpha-tocopherol, which then provides the lipid-peroxyl-radical scavenging antioxidant activity of vitamin E on and in the stratum corneum",
+      "Commonly paired with ascorbic acid derivatives in antioxidant serums: the vitamin C/vitamin E combination is synergistic because ascorbate regenerates oxidized tocopherol",
+      "CIR Expert Panel concluded safe as used in cosmetics across the 2002 original, 2014 amended, and 2018 published assessments (Fiume et al., IJT 2018, PMID 30235959) — same assessment covers 13 additional tocopherol and tocotrienol ingredients",
+      "FDA GRAS as a food-grade vitamin E source; long history of safe dietary and topical use"
+    ]
+  }
+}

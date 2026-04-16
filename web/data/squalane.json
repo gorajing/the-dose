@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SQUALANE",
+    "cas_number": "111-01-3",
+    "common_names": [
+      "Perhydrosqualene",
+      "2,6,10,15,19,23-Hexamethyltetracosane",
+      "Hexamethyltetracosane",
+      "Sugarcane squalane",
+      "Olive squalane"
+    ],
+    "chemical_formula": "C30H62",
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-13T05:15:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Squalane row: Finding 'S' (Safe), Citation 'JACT 1(2):37-56, 1982 confirmed 09/01 IJT 22(S1):1-35, 2003'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-13T05:15:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2019-rereview",
+      "source_type": "cir_report",
+      "title": "CIR Re-Review Summary: Squalane and Squalene (June 2019). Expert Panel confirmed the 1982 safety conclusion after reviewing newly available studies and updated use concentration data.",
+      "url": "https://www.cir-safety.org/sites/default/files/squal062019RRsum.pdf",
+      "publication_date": "2019-06-01",
+      "retrieved_at": "2026-04-13T05:15:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-squalane-2023",
+      "source_type": "pubmed_study",
+      "title": "Squalane and Squalene — Safety Assessment as Used in Cosmetics (CIR Expert Panel, 2023 published re-review)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37752766/",
+      "publication_date": "2023-09-01",
+      "retrieved_at": "2026-04-13T05:15:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2019-06-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Squalane | S | [no detail column entry] | JACT 1(2):37-56, 1982 confirmed 09/01 IJT 22(S1):1-35, 2003",
+        "page_reference": "QRT-122017revised072018.pdf, p. 125",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp125squalan82"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "37752766"
+    ],
+    "evidence_summary": "Squalane (2,6,10,15,19,23-hexamethyltetracosane; CAS 111-01-3; C30H62) is the fully saturated hydrogenation product of squalene, a natural C30 hydrocarbon that is also a primary component of human sebum (constituting up to 11% of human skin surface lipids). Unlike squalene, squalane has no unsaturated double bonds and is therefore highly resistant to oxidation and rancidification — making it a shelf-stable emollient with excellent skin compatibility. Historically squalane was derived from shark liver oil, but the modern cosmetic supply is primarily sourced from plant origins: sugarcane fermentation (Biossance's Neossance squalane) and olive oil squalene hydrogenation (Mediterranean olive squalane). In cosmetic formulations it functions as an emollient and carrier for lipid-soluble actives, typically at 1-100% (as a standalone facial oil). The Cosmetic Ingredient Review Expert Panel originally assessed squalane and squalene in 1982 (J Am Coll Toxicol 1(2):37-56) and concluded both are safe as cosmetic ingredients. The 1982 conclusion was reaffirmed in September 2001 (republished Int J Toxicol 22(Suppl 1):1-35, 2003) and again in a June 2019 re-review that reviewed newly available studies and updated use concentration data (VCRP usage grew from 595 formulations in 2001 to 2,785 in 2019 for squalane). The 2019 re-review was subsequently published in 2023 (PMID 37752766). All three assessments concluded squalane is safe as used. The QRT row carries no conditions or concentration limits.",
+    "evidence_quality": "moderate",
+    "known_concerns": [],
+    "known_benefits": [
+      "Lightweight, non-comedogenic emollient with excellent skin compatibility — closely matches human sebum composition, so it integrates into the skin's natural lipid layer without clogging pores",
+      "Oxidation-resistant: unlike unsaturated plant oils or squalene itself, squalane has no double bonds and does not rancidify during product shelf life — a key advantage for face-oil products",
+      "Plant-derived (sugarcane fermentation or olive oil squalene hydrogenation) options have largely replaced shark-derived squalane, addressing animal welfare concerns",
+      "CIR Expert Panel concluded safe as used in cosmetics across three assessments (1982 original, 2001 reaffirmation, 2019 re-review — subsequently published 2023, PMID 37752766)",
+      "Versatile carrier for lipid-soluble actives (retinol, tocopherol, vitamin F oils); common vehicle for single-ingredient face oils and multi-active serums"
+    ]
+  }
+}

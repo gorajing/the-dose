@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CAPRYLYL GLYCOL",
+    "cas_number": "1117-86-8",
+    "common_names": [
+      "1,2-Octanediol",
+      "Octane-1,2-diol",
+      "Caprylic glycol",
+      "Dermosoft Octiol"
+    ],
+    "chemical_formula": "C8H18O2",
+    "ingredient_class": "preservative"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-13T02:45:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Caprylyl Glycol row: Finding 'S' (Safe), Citation 'IJT 31(S4):147-168, 2012'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-13T02:45:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-johnson-2012",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of 1,2-Glycols as Used in Cosmetics (Johnson, Bergfeld, Belsito et al., Int J Toxicol 31(5 Suppl):147S-168S, 2012)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23064773/",
+      "publication_date": "2012-09-01",
+      "retrieved_at": "2026-04-13T02:45:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-12glc-final",
+      "source_type": "cir_report",
+      "title": "CIR Final Safety Assessment on 1,2-Glycols (Final Report, 2011; Caprylyl Glycol is among the four in current use reviewed)",
+      "url": "https://www.cir-safety.org/sites/default/files/119_final_12glc.pdf",
+      "publication_date": "2011-06-28",
+      "retrieved_at": "2026-04-13T02:45:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2012-09-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Caprylyl Glycol | S | [no detail column entry] | IJT 31 (S4): 147-168, 2012",
+        "page_reference": "QRT-122017revised072018.pdf, p. 21",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp21capglyc12"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "23064773"
+    ],
+    "evidence_summary": "Caprylyl Glycol (1,2-octanediol; CAS 1117-86-8; C8H18O2) is a C8 alkane-1,2-diol used in cosmetic formulations as a preservative booster, humectant, and skin conditioning agent. Like ethylhexylglycerin, it is frequently paired with phenoxyethanol and other preservatives to enhance antimicrobial efficacy and enable lower total preservative loads. The Cosmetic Ingredient Review Expert Panel reviewed caprylyl glycol together with 15 other 1,2-alkane-diols — including pentylene glycol, 1,2-hexanediol, and C15-18 glycol — and concluded they are safe in the present practices of use and concentration (Johnson, Bergfeld, Belsito et al., Int J Toxicol 31(5 Suppl):147S-168S, 2012, PMID 23064773). The Panel noted that while 1,2-glycols are dermally absorbed, modeling predicted decreased skin penetration for longer-chain members of the series; combined with negative oral toxicity and genotoxicity data on the shorter-chain 1,2-glycols, this supports the safety conclusion. The QRT row carries no conditions or concentration limits.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "As a small aliphatic diol, caprylyl glycol is dermally absorbed; the CIR 2012 assessment relied on predictive modeling and oral toxicity data on shorter-chain homologues rather than dedicated dermal absorption studies on caprylyl glycol itself",
+      "Occasional contact allergy reports exist in the dermatology literature but at low prevalence; caprylyl glycol is generally considered a mild sensitizer comparable to other preservative boosters"
+    ],
+    "known_benefits": [
+      "Preservative booster that enhances phenoxyethanol and organic-acid preservative efficacy, enabling lower total preservative concentrations",
+      "Humectant and skin conditioning agent with good skin compatibility at typical use levels (0.3-1.0%)",
+      "CIR Expert Panel concluded safe as used in cosmetics (Johnson et al., IJT 2012, PMID 23064773) — same assessment also clears pentylene glycol, 1,2-hexanediol, and C15-18 glycol",
+      "Skin penetration decreases with increasing alkyl chain length in the 1,2-glycol series, giving caprylyl glycol a more favorable dermal profile than the shorter butylene glycol or ethoxydiglycol"
+    ]
+  }
+}

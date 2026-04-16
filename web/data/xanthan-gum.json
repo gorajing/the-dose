@@ -1,0 +1,97 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "XANTHAN GUM",
+    "cas_number": "11138-66-2",
+    "common_names": [
+      "Xanthan",
+      "Corn sugar gum",
+      "Polysaccharide B-1459",
+      "E415"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": null
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-13T02:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Xanthan Gum row: Finding 'S' (Safe), Citation 'IJT 35(Suppl. 1):5-49, 2016'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-13T02:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-microbial-gums-2012",
+      "source_type": "cir_report",
+      "title": "CIR Safety Assessment of Microbial Polysaccharide Gums as Used in Cosmetics (Final Report, 2012; published as Fiume et al., Int J Toxicol 35(1 Suppl):5S-49S, 2016)",
+      "url": "https://www.cir-safety.org/sites/default/files/microb092012rep.pdf",
+      "publication_date": "2012-09-01",
+      "retrieved_at": "2026-04-13T02:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-fiume-2016",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Microbial Polysaccharide Gums as Used in Cosmetics (Fiume, Heldreth, Bergfeld et al., Int J Toxicol 35(1_suppl):5S-49S, 2016)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27383198/",
+      "publication_date": "2016-07-01",
+      "retrieved_at": "2026-04-13T02:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2016-07-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Xanthan Gum | S | [no detail column entry] | IJT 35(Suppl. 1):5-49, 2016",
+        "page_reference": "QRT-122017revised072018.pdf, p. 139",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp139xanthangums"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "27383198"
+    ],
+    "evidence_summary": "Xanthan Gum (CAS 11138-66-2) is a high-molecular-weight anionic polysaccharide produced by aerobic fermentation of a carbohydrate substrate with Xanthomonas campestris, composed of repeating pentasaccharide units of glucose, glucuronic acid, and mannose with acetyl and pyruvyl substituents. In cosmetic formulations it functions as a rheology modifier, thickener, viscosity-increasing agent, suspending agent, and emulsion stabilizer. The CIR Expert Panel assessed xanthan gum together with 33 other microbial polysaccharide gums and concluded they are 'safe in cosmetic formulations in the present practices of use and concentration' (Fiume, Heldreth, Bergfeld et al., Int J Toxicol 35(1 Suppl):5S-49S, 2016; PMID 27383198). The assessment noted that these very high molecular weight compounds do not significantly penetrate intact skin and have negligible topical bioavailability; coupled with a lack of systemic toxicity by other routes, topical application is not expected to produce systemic effects. Acute inhalation studies with xanthan gum powder produced no significant toxicity, and industrial exposure to xanthan gum dust caused no acute or chronic effects on pulmonary function. Xanthan gum is also GRAS for food use by the FDA and approved as food additive E415 in the EU.",
+    "evidence_quality": "moderate",
+    "known_concerns": [],
+    "known_benefits": [
+      "Rheology modifier and viscosity-increasing agent providing stable gel consistency across a wide pH range and resistance to temperature and salt",
+      "Emulsion stabilizer and suspending agent compatible with most cosmetic surfactants and actives",
+      "High molecular weight (approximately 2 million Daltons) prevents skin penetration; systemic exposure is effectively zero at topical use",
+      "CIR Expert Panel concluded safe as used in cosmetics (Fiume et al., IJT 2016, PMID 27383198) — same assessment covers Xanthan Gum Crosspolymer and Xanthan Hydroxypropyltrimonium Chloride on the QRT",
+      "FDA Generally Recognized As Safe (GRAS) for food use; approved as food additive E415 in the European Union"
+    ]
+  }
+}

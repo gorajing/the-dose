@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PENTYLENE GLYCOL",
+    "cas_number": "5343-92-0",
+    "common_names": [
+      "1,2-Pentanediol",
+      "Pentane-1,2-diol",
+      "Hydrolite 5"
+    ],
+    "chemical_formula": "C5H12O2",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-13T05:30:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Pentylene Glycol row: Finding 'S' (Safe), Citation 'IJT 31(S4):147-168, 2012'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-13T05:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-johnson-2012",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of 1,2-Glycols as Used in Cosmetics (Johnson, Bergfeld, Belsito et al., Int J Toxicol 31(5 Suppl):147S-168S, 2012)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23064773/",
+      "publication_date": "2012-09-01",
+      "retrieved_at": "2026-04-13T05:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-12glc-final",
+      "source_type": "cir_report",
+      "title": "CIR Final Safety Assessment on 1,2-Glycols (Final Report, 2011; Pentylene Glycol is among the four members in current cosmetic use reviewed)",
+      "url": "https://www.cir-safety.org/sites/default/files/119_final_12glc.pdf",
+      "publication_date": "2011-06-28",
+      "retrieved_at": "2026-04-13T05:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2012-09-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Pentylene Glycol | S | [no detail column entry] | IJT 31(S4):147-168, 2012",
+        "page_reference": "QRT-122017revised072018.pdf, p. 100",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp100penglyc"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "23064773"
+    ],
+    "evidence_summary": "Pentylene Glycol (1,2-pentanediol; CAS 5343-92-0; C5H12O2) is a C5 alkane-1,2-diol used in cosmetic formulations as a humectant, solvent, and preservative booster. It is one of four members of the 1,2-glycol series in current cosmetic use (alongside caprylyl glycol, 1,2-hexanediol, and C15-18 glycol), and sits in the middle of the series by chain length. Pentylene glycol is commonly used as a preservative booster in combination with phenoxyethanol or organic-acid preservatives because it enhances antimicrobial efficacy and allows lower total preservative concentrations, and separately as a humectant and penetration enhancer in lightweight hydrating formulations. The Cosmetic Ingredient Review Expert Panel reviewed pentylene glycol together with 15 other 1,2-alkane-diols and concluded they are safe in the present practices of use and concentration described in the assessment (Johnson, Bergfeld, Belsito et al., Int J Toxicol 31(5 Suppl):147S-168S, 2012, PMID 23064773). The Panel noted that dermal absorption of 1,2-glycols occurs but decreases for longer-chain members of the series; pentylene glycol is shorter-chain than caprylyl glycol so absorption is somewhat greater, but combined with negative oral toxicity, genotoxicity, and irritation data on the shorter-chain homologues the Panel judged the safety margin adequate. The QRT row carries no conditions or concentration limits.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Small aliphatic diols (including pentylene glycol) are dermally absorbed; the CIR 2012 assessment relied on modeling and oral toxicity data rather than dedicated dermal kinetics studies on pentylene glycol specifically",
+      "Contact allergy reports are uncommon at typical cosmetic use levels"
+    ],
+    "known_benefits": [
+      "Preservative booster that enhances phenoxyethanol and organic-acid preservative efficacy, enabling lower total preservative concentrations",
+      "Humectant and solvent commonly used in K-beauty toners, essences, and serums for lightweight texture",
+      "CIR Expert Panel concluded safe as used in cosmetics (Johnson et al., IJT 2012, PMID 23064773) — same assessment also clears caprylyl glycol, 1,2-hexanediol, and C15-18 glycol",
+      "Penetration enhancer useful for improving the dermal delivery of water-soluble actives in lightweight formulations"
+    ]
+  }
+}

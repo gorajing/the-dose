@@ -1,0 +1,85 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "BUTYLENE GLYCOL",
+    "cas_number": "107-88-0",
+    "common_names": [
+      "1,3-Butanediol",
+      "1,3-Butylene glycol",
+      "Butane-1,3-diol",
+      "beta-Butylene glycol"
+    ],
+    "chemical_formula": "C4H10O2",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-13T02:15:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Butylene Glycol row: Finding 'S' (Safe), Citation 'JACT 4(5):223-48, 1985 confirmed 02/04; IJT 25(S2):1-26, 2006'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-13T02:15:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-1985",
+      "source_type": "cir_report",
+      "title": "CIR Final Report on the Safety Assessment of Butylene Glycol, Hexylene Glycol, Ethoxydiglycol, and Dipropylene Glycol (J Am Coll Toxicol 4(5):223-48, 1985; reaffirmed 2004 and republished Int J Toxicol 25(Suppl 2):1-26, 2006)",
+      "url": "https://journals.sagepub.com/doi/10.3109/10915818509078692",
+      "publication_date": "1985-09-01",
+      "retrieved_at": "2026-04-13T02:15:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2006-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Butylene Glycol | S | [no detail column entry] | JACT 4(5):223-48, 1985 confirmed 02/04 IJT 25(S2):1-26, 2006",
+        "page_reference": "QRT-122017revised072018.pdf, p. 15",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp15butgly1003"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "Butylene Glycol (1,3-butanediol; CAS 107-88-0; C4H10O2) is a small aliphatic diol used in cosmetic formulations as a humectant, emulsifier, plasticizer, and solvent — often as a less-greasy alternative to glycerin or propylene glycol in hydrating toners, essences, and lightweight moisturizers. The Cosmetic Ingredient Review Expert Panel assessed butylene glycol together with hexylene glycol, ethoxydiglycol, and dipropylene glycol and concluded all four glycols are safe as cosmetic ingredients in the present practices of use (J Am Coll Toxicol 4(5):223-48, 1985; reaffirmed without reopening the assessment in 2004, republished Int J Toxicol 25(Suppl 2):1-26, 2006). Acute, subchronic, and chronic oral, parenteral, inhalation, and cutaneous toxicity studies across multiple animal species demonstrated a low order of toxicity. Butylene glycol produced only minimal to mild skin irritation in rabbit patch tests and mild to severe ocular irritation in rabbit eye tests (the latter shared with other low-MW glycols and not a concern for leave-on skin contact). The QRT row carries no conditions or concentration limits.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "Minimal to mild skin irritation observed at high concentrations in rabbit patch tests; not a clinical concern at typical cosmetic use levels (CIR 1985)",
+      "Mild to severe ocular irritation in rabbit eye tests — standard caution for avoiding direct eye contact shared with other low-MW glycols"
+    ],
+    "known_benefits": [
+      "Humectant that draws and retains moisture in the stratum corneum with a lighter, less-greasy skin feel than glycerin",
+      "Solvent and emulsifier that improves the penetration and spreadability of water-soluble actives in hydrating formulations",
+      "CIR Expert Panel concluded safe as used in cosmetics (JACT 4(5):223-48, 1985; reaffirmed 2004)",
+      "Small aliphatic diol with a long history of safe cosmetic use; the same CIR assessment also clears hexylene glycol, ethoxydiglycol, and dipropylene glycol"
+    ]
+  }
+}

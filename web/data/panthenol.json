@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PANTHENOL",
+    "cas_number": "81-13-0",
+    "common_names": [
+      "D-Panthenol",
+      "Dexpanthenol",
+      "Provitamin B5",
+      "(R)-2,4-Dihydroxy-N-(3-hydroxypropyl)-3,3-dimethylbutanamide",
+      "Pantothenyl alcohol"
+    ],
+    "chemical_formula": "C9H19NO4",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-13T04:45:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Panthenol row: Finding 'S' (Safe), Citation 'JACT 6(1):139-62, 1987 confirmed 12/04 IJT 25(S2), 2006; Final report 12/2017 available from CIR'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-13T04:45:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-panthenol-2017",
+      "source_type": "cir_report",
+      "title": "CIR Final Safety Assessment of Panthenol, Pantothenic Acid, and Derivatives as Used in Cosmetics (Final Report, December 2017; amended re-review of 1987 original assessment)",
+      "url": "https://www.cir-safety.org/sites/default/files/panthenol_0.pdf",
+      "publication_date": "2017-12-01",
+      "retrieved_at": "2026-04-13T04:45:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-scott-2022",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Panthenol, Pantothenic Acid, and Derivatives as Used in Cosmetics (Scott, Fiume, Bergfeld et al., Int J Toxicol 2022)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36177798/",
+      "publication_date": "2022-10-01",
+      "retrieved_at": "2026-04-13T04:45:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2017-12-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Panthenol | S | [no detail column entry] | JACT 6(1):139-62, 1987 confirmed 12/04 IJT 25(S2), 2006; Final report 12/2017 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 99",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp99panthen17"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "36177798"
+    ],
+    "evidence_summary": "Panthenol (D-panthenol; dexpanthenol; provitamin B5; CAS 81-13-0; C9H19NO4) is the stable alcohol analog of pantothenic acid (vitamin B5). In the skin and body, panthenol is enzymatically converted to pantothenic acid, which is a precursor of coenzyme A — a critical cofactor in lipid metabolism and stratum corneum barrier lipid biosynthesis. In cosmetic formulations it functions as a humectant, skin conditioning agent, hair conditioning agent, and solvent, with documented soothing and wound-healing-support properties at typical use concentrations (0.5-5%). The Cosmetic Ingredient Review Expert Panel originally assessed panthenol and pantothenic acid in 1987 (J Am Coll Toxicol 6(1):139-62), reaffirmed the safety conclusion in December 2004 (republished Int J Toxicol 25(Suppl 2), 2006), and issued an amended re-review in December 2017 that expanded the scope to include 5 additional pantothenic acid derivatives (Panthenyl Ethyl Ether, Panthenyl Ethyl Ether Acetate, Panthenyl Triacetate, and others). The 2017 re-review was subsequently published as Scott, Fiume, Bergfeld et al., Int J Toxicol 2022, PMID 36177798. All three assessments concluded that Panthenol and the related pantothenic acid derivatives are safe as used in cosmetics. The 2017/2022 re-review was initiated because of the high frequency of use of Panthenyl Ethyl Ether (382 reported cosmetic product uses in the US VCRP database) and found no additional safety concerns beyond the 1987 original. The QRT row carries no conditions or concentration limits.",
+    "evidence_quality": "moderate",
+    "known_concerns": [],
+    "known_benefits": [
+      "Provitamin: topically applied panthenol is enzymatically converted to pantothenic acid (vitamin B5), a precursor of coenzyme A, which supports stratum corneum barrier lipid biosynthesis and epidermal repair",
+      "Humectant and skin conditioning agent with documented soothing properties; commonly used in post-procedure skincare, after-sun products, and sensitive-skin formulations",
+      "Supports wound healing and barrier recovery — long clinical history of topical use for minor skin injuries, radiation dermatitis, and diaper rash (dexpanthenol is the active ingredient in Bepanthen)",
+      "CIR Expert Panel concluded safe as used in cosmetics across three assessments (1987 original, 2004 reaffirmation, 2017 amended re-review) — Scott et al., IJT 2022, PMID 36177798",
+      "FDA GRAS as a dietary supplement (vitamin B5); long history of safe topical and oral use at cosmetic-relevant concentrations"
+    ]
+  }
+}
