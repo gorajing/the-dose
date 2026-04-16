@@ -100,10 +100,10 @@ def verify_excerpt_against_text(
         # Normalize: collapse whitespace, strip colons/semicolons/dashes
         # that vary between hand-typed excerpts and PDF text extraction
         def norm(s: str) -> str:
-            s = re.sub(r"[\s:;]+", " ", s)
+            s = re.sub(r"[\s:;.]+", " ", s)
             s = re.sub(r"\s*-\s*", "-", s)
-            s = re.sub(r"\(\s+", "(", s)
-            s = re.sub(r"\s+\)", ")", s)
+            s = re.sub(r"\s*\(\s*", "(", s)
+            s = re.sub(r"\s*\)\s*", ") ", s)
             return s.strip().lower()
 
         checks["citation_found"] = norm(citation_fragment) in norm(page_text)

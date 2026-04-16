@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-16T03:27:39.259985+00:00",
+  "verified_at": "2026-04-16T07:19:25.937688+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -16,10 +16,10 @@
         "src-johnson-2012": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/23064773/",
           "source_type": "pubmed_study",
-          "sha256": "a8d368f14118487608f56d1d1263e556b96cb2c16eacaf594c00533043b0e6b1",
+          "sha256": "4b42d8eef8c09d2d91b716146988b4baf379ceca89dd41b927aaa4ba157abfca",
           "size_bytes": 181589,
           "fetch_status": "ok",
-          "archive": "a8d368f141184876.html"
+          "archive": "4b42d8eef8c09d2d.html"
         },
         "src-cir-12glc-final": {
           "url": "https://www.cir-safety.org/sites/default/files/119_final_12glc.pdf",
@@ -62,10 +62,10 @@
         "src-fiume-2017": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/29025328/",
           "source_type": "pubmed_study",
-          "sha256": "97eef76b77d08debbe70065ced7aa67f992c976e1a8d0a9825fc65a3faf50105",
+          "sha256": "dae97e1d4c8f9a4b498846e45655982f4b990537cfbad776ce751e8e4701b280",
           "size_bytes": 143840,
           "fetch_status": "ok",
-          "archive": "97eef76b77d08deb.html"
+          "archive": "dae97e1d4c8f9a4b.html"
         }
       },
       "excerpt_checks": [
@@ -78,12 +78,12 @@
           "verification": {
             "ingredient_found": true,
             "finding_found": true,
-            "citation_found": false,
-            "status": "mismatch"
+            "citation_found": true,
+            "status": "verified"
           }
         }
       ],
-      "status": "mismatch"
+      "status": "verified"
     },
     "allantoin": {
       "ingredient": "ALLANTOIN",
@@ -100,10 +100,10 @@
         "src-becker-2010": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/20448269/",
           "source_type": "pubmed_study",
-          "sha256": "412109c125c97d3098618f835510038a1f4af0d3f03fffef3d04fa6358947637",
+          "sha256": "7bd86bb4555220bc89d7c3d4c2ffb8e422d28f54f36b2930eedc6c79685729fd",
           "size_bytes": 136051,
           "fetch_status": "ok",
-          "archive": "412109c125c97d30.html"
+          "archive": "7bd86bb4555220bc.html"
         }
       },
       "excerpt_checks": [
@@ -212,10 +212,10 @@
         "src-johnson-2012": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/23064773/",
           "source_type": "pubmed_study",
-          "sha256": "a8d368f14118487608f56d1d1263e556b96cb2c16eacaf594c00533043b0e6b1",
+          "sha256": "4b42d8eef8c09d2d91b716146988b4baf379ceca89dd41b927aaa4ba157abfca",
           "size_bytes": 181589,
           "fetch_status": "ok",
-          "archive": "a8d368f141184876.html"
+          "archive": "4b42d8eef8c09d2d.html"
         },
         "src-cir-12glc-final": {
           "url": "https://www.cir-safety.org/sites/default/files/119_final_12glc.pdf",
@@ -296,26 +296,26 @@
         "src-hannuksela-1988": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/19456905/",
           "source_type": "pubmed_study",
-          "sha256": "b4825f7c2cafc47a21409691710b00f18d1c90b1390ab94e7d8face5354e2b9d",
+          "sha256": "b08d8abfdb57dc438d45ea9708f382fa90b20b176ca063a0d7410be91f377450",
           "size_bytes": 96118,
           "fetch_status": "ok",
-          "archive": "b4825f7c2cafc47a.html"
+          "archive": "b08d8abfdb57dc43.html"
         },
         "src-rademaker-1997": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/9431722/",
           "source_type": "pubmed_study",
-          "sha256": "a73a4568ad0c5192fd950c1a95b7e7acf4840670217fb4225e897a7b18446bf6",
+          "sha256": "878ebb4c511a6cbe2dccef27fa684d22eb47beba91bee86e6ec3b00f1dd37d77",
           "size_bytes": 131628,
           "fetch_status": "ok",
-          "archive": "a73a4568ad0c5192.html"
+          "archive": "878ebb4c511a6cbe.html"
         },
         "src-nishioka-2022": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/35174533/",
           "source_type": "pubmed_study",
-          "sha256": "db54d8f6a2323ccc15ac70fd5e63e14dae202c76d6f6aa0b5ff1402f6ed55fdb",
+          "sha256": "b554de38f36f1934265a6eca9398c697ed0a02b86a411e6a8688bbcc44922e3a",
           "size_bytes": 134699,
           "fetch_status": "ok",
-          "archive": "db54d8f6a2323ccc.html"
+          "archive": "b554de38f36f1934.html"
         }
       },
       "excerpt_checks": [
@@ -356,10 +356,10 @@
         "src-johnson-2014": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/24861369/",
           "source_type": "pubmed_study",
-          "sha256": "00a90c5c72f28b4ff2f9ba2190df81f83fc267b607076d40f9b4ed5beafdd9bd",
+          "sha256": "05f36c948516e4743989e388c687a932f9b03cb5b42c3c771e8f3ddfc5ed736e",
           "size_bytes": 110385,
           "fetch_status": "ok",
-          "archive": "00a90c5c72f28b4f.html"
+          "archive": "05f36c948516e474.html"
         }
       },
       "excerpt_checks": [
@@ -372,12 +372,12 @@
           "verification": {
             "ingredient_found": true,
             "finding_found": true,
-            "citation_found": false,
-            "status": "mismatch"
+            "citation_found": true,
+            "status": "verified"
           }
         }
       ],
-      "status": "mismatch"
+      "status": "verified"
     },
     "citric-acid": {
       "ingredient": "CITRIC ACID",
@@ -402,10 +402,10 @@
         "src-fiume-2014": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/24861367/",
           "source_type": "pubmed_study",
-          "sha256": "24da37c1b4aafeca45cd96584074cf5823238eba66ad348a64391d081d1e421b",
+          "sha256": "e4c07d8ff68149d74fb9dd8a6faba0c1dda3343e9e8d653598fbe7064d4dd251",
           "size_bytes": 113589,
           "fetch_status": "ok",
-          "archive": "24da37c1b4aafeca.html"
+          "archive": "e4c07d8ff68149d7.html"
         }
       },
       "excerpt_checks": [
@@ -514,10 +514,10 @@
         "src-linsen-2016": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/26876063/",
           "source_type": "pubmed_study",
-          "sha256": "c46b1139ce1467d18db4a2b481c809ede668a09ebf1294b669a42933bc98bc51",
+          "sha256": "4d148b8e7c79726665f4e9b57bd2abadabdcd9e5808222d6a0579d56c6b6f973",
           "size_bytes": 137387,
           "fetch_status": "ok",
-          "archive": "c46b1139ce1467d1.html"
+          "archive": "4d148b8e7c797266.html"
         }
       },
       "excerpt_checks": [
@@ -530,8 +530,8 @@
           "verification": {
             "ingredient_found": true,
             "finding_found": true,
-            "citation_found": false,
-            "status": "mismatch"
+            "citation_found": true,
+            "status": "verified"
           }
         }
       ],
@@ -560,26 +560,26 @@
         "src-becker-2019": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/31840548/",
           "source_type": "pubmed_study",
-          "sha256": "6f67fc7b33a02d27fc01deb7926811bfb0d2a17e8ed63b89130e21832a954d76",
+          "sha256": "9d35ce221b9f71d027aebc018d593dabd5f390819f0b52dccb2e2f1cfa77e5cc",
           "size_bytes": 139763,
           "fetch_status": "ok",
-          "archive": "6f67fc7b33a02d27.html"
+          "archive": "9d35ce221b9f71d0.html"
         },
         "src-loden-2001": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/18498456/",
           "source_type": "pubmed_study",
-          "sha256": "837354ad9b899e3349d6ff37662d551c3e23dbefefa960d1e106bb55e92ad910",
+          "sha256": "00a821ced3905ee5fb93fe84bc312da776dd24251fe0afb10e3474f161bf03bd",
           "size_bytes": 98521,
           "fetch_status": "ok",
-          "archive": "837354ad9b899e33.html"
+          "archive": "00a821ced3905ee5.html"
         },
         "src-fluhr-2008": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/18510666/",
           "source_type": "pubmed_study",
-          "sha256": "a91691f3f334d1f6d77579da8665846cd695c5dcdafb8f5037a304f49be22521",
+          "sha256": "9633d43369d9c4a8dbb62c693f953dd5697450da327c6833c59d075ba1253576",
           "size_bytes": 147595,
           "fetch_status": "ok",
-          "archive": "a91691f3f334d1f6.html"
+          "archive": "9633d43369d9c4a8.html"
         }
       },
       "excerpt_checks": [
@@ -660,18 +660,18 @@
         "src-johnson-2020": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/32975152/",
           "source_type": "pubmed_study",
-          "sha256": "2b4d1fb93830f6b03dddb6282aaf3359af0dbf3916bcb7c3a81d27e30605e481",
+          "sha256": "1a9f77a8230bb57619e0409f3f0a70fb432800335967885c059d093ed1499658",
           "size_bytes": 142436,
           "fetch_status": "ok",
-          "archive": "2b4d1fb93830f6b0.html"
+          "archive": "1a9f77a8230bb576.html"
         },
         "src-cir-2001-original": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/11358109/",
           "source_type": "pubmed_study",
-          "sha256": "5ad723f80c50fe80a2bb952614c93b5ecaf426c54c774858138a2d8307a3dcfa",
+          "sha256": "d58a15baae3c50f05597c784a4bae508a27f82b34c97ddccc54d295204b461ab",
           "size_bytes": 148765,
           "fetch_status": "ok",
-          "archive": "5ad723f80c50fe80.html"
+          "archive": "d58a15baae3c50f0.html"
         }
       },
       "excerpt_checks": [
@@ -706,34 +706,34 @@
         "src-andersen-2005": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/16596767/",
           "source_type": "pubmed_study",
-          "sha256": "b72d24c269723243a1b7b9958cc5a708f168314f502b7b93cdfb60a26bf31bf1",
+          "sha256": "dd17b99dc292c2b3694f9f3e166cce374dce776a8efe0b915755693d5090fea1",
           "size_bytes": 142255,
           "fetch_status": "ok",
-          "archive": "b72d24c269723243.html"
+          "archive": "dd17b99dc292c2b3.html"
         },
         "src-hakozaki-2002": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/12100180/",
           "source_type": "pubmed_study",
-          "sha256": "b930082148d3f542561ea49608f9392d2ac67d16c3e976f3dbb1d6dfb0a7da76",
+          "sha256": "0459a6faf9970c1322e9c8deb9f83b8cbc12df9206b9d91d8597ce39c0384b5e",
           "size_bytes": 158880,
           "fetch_status": "ok",
-          "archive": "b930082148d3f542.html"
+          "archive": "0459a6faf9970c13.html"
         },
         "src-tanno-2000": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/10971324/",
           "source_type": "pubmed_study",
-          "sha256": "a5891e3110da331f4e752898d34475ffed01ec4aee3da7dcf715473a7e404c6b",
+          "sha256": "59f194f9c2d59f66a6fe5b28fdfb7d42e656aaf7281a284d5f6de676818b3b32",
           "size_bytes": 158386,
           "fetch_status": "ok",
-          "archive": "a5891e3110da331f.html"
+          "archive": "59f194f9c2d59f66.html"
         },
         "src-bissett-2005": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/18492135/",
           "source_type": "pubmed_study",
-          "sha256": "48279aa5fbf84f7a1d307ce3fec20bd3f181a9dcafb1d952a0dc9f54be23932b",
-          "size_bytes": 100470,
+          "sha256": "41ab446858d34c82a6d41a03206ef2c8b74a903b787de84daa2bcb5b166c7b03",
+          "size_bytes": 21292,
           "fetch_status": "ok",
-          "archive": "48279aa5fbf84f7a.html"
+          "archive": "41ab446858d34c82.html"
         }
       },
       "excerpt_checks": [
@@ -776,10 +776,10 @@
         "src-scott-2022": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/36177798/",
           "source_type": "pubmed_study",
-          "sha256": "1b0b5666b6dfacdc69e78796342d90ac7b919ed0d0f4d9c19b0c265885debaeb",
+          "sha256": "fae053b4ec2c6f93a64f8fad238c8f077880da9dc1815a6c90637ee84518e57c",
           "size_bytes": 140753,
           "fetch_status": "ok",
-          "archive": "1b0b5666b6dfacdc.html"
+          "archive": "fae053b4ec2c6f93.html"
         }
       },
       "excerpt_checks": [
@@ -814,10 +814,10 @@
         "src-johnson-2012": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/23064773/",
           "source_type": "pubmed_study",
-          "sha256": "a8d368f14118487608f56d1d1263e556b96cb2c16eacaf594c00533043b0e6b1",
+          "sha256": "4b42d8eef8c09d2d91b716146988b4baf379ceca89dd41b927aaa4ba157abfca",
           "size_bytes": 181589,
           "fetch_status": "ok",
-          "archive": "a8d368f141184876.html"
+          "archive": "4b42d8eef8c09d2d.html"
         },
         "src-cir-12glc-final": {
           "url": "https://www.cir-safety.org/sites/default/files/119_final_12glc.pdf",
@@ -838,12 +838,12 @@
           "verification": {
             "ingredient_found": true,
             "finding_found": true,
-            "citation_found": false,
-            "status": "mismatch"
+            "citation_found": true,
+            "status": "verified"
           }
         }
       ],
-      "status": "mismatch"
+      "status": "verified"
     },
     "phenoxyethanol": {
       "ingredient": "PHENOXYETHANOL",
@@ -852,10 +852,10 @@
         "src-sccs": {
           "url": "https://health.ec.europa.eu/publications/phenoxyethanol_en",
           "source_type": "sccs_opinion",
-          "sha256": "cbbfe62d111306af4547a7a5fe8cbc7271130d092cf54bb77f7eca7d2a3f786c",
-          "size_bytes": 65089,
+          "sha256": "bb58056680b90a5ac8d481d9a76cd7e758f7f273ee0d9b4a95975c9561219760",
+          "size_bytes": 65081,
           "fetch_status": "ok",
-          "archive": "cbbfe62d111306af.html"
+          "archive": "bb58056680b90a5a.html"
         },
         "src-cir-qrt": {
           "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
@@ -868,42 +868,42 @@
         "src-dreno-2019": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/31588615/",
           "source_type": "pubmed_study",
-          "sha256": "6bbcd28d681bb2fd77e7c9b6b283d8e5951481146cb612f2cbe80e7143c6932a",
+          "sha256": "df3b8d4eeb9992fb99fca45f7f0c4f2157b6ee32c7f934614b124a83bf675199",
           "size_bytes": 168250,
           "fetch_status": "ok",
-          "archive": "6bbcd28d681bb2fd.html"
+          "archive": "df3b8d4eeb9992fb.html"
         },
         "src-sccs-pubmed": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/27825833/",
           "source_type": "pubmed_study",
-          "sha256": "2e6f24928126c273f1c1ff614382af8d1a61413173303b20cb2a95d2d6b8ee72",
+          "sha256": "93b17a11103441fb2ce87bf42e77736ba16c857e22dcf8f47ac7b6eb7fc053db",
           "size_bytes": 137093,
           "fetch_status": "ok",
-          "archive": "2e6f24928126c273.html"
+          "archive": "93b17a11103441fb.html"
         },
         "src-kolodziej-2022": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/34921565/",
           "source_type": "pubmed_study",
-          "sha256": "21caab9da4ed8cc86d240802ca1f9e48254d1041170c4b372a2555e6a3ac6949",
+          "sha256": "63d425fc573870e28bf1426301ef5ca4a5987f1e5f8403c93bc7854679d6269f",
           "size_bytes": 131977,
           "fetch_status": "ok",
-          "archive": "21caab9da4ed8cc8.html"
+          "archive": "63d425fc573870e2.html"
         },
         "src-lujan-2009": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/19804693/",
           "source_type": "pubmed_study",
-          "sha256": "079341a148ab99ea0400d9431eda79b53d2e264d2cdf2df0529ea09cee4e4e4b",
+          "sha256": "cd00dc925e3224e5977eccd5e5d69749f5b36dcc51fd3ef05e72f738aacf66cc",
           "size_bytes": 128501,
           "fetch_status": "ok",
-          "archive": "079341a148ab99ea.html"
+          "archive": "cd00dc925e3224e5.html"
         },
         "src-beene-2017": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/28098722/",
           "source_type": "pubmed_study",
-          "sha256": "61dbbcc51654acb6d4da7e7c5c46f970b8f1fb15046a309cef22e51e8c9417e3",
+          "sha256": "961fd08776b286002d65adf92e48cd86d0fd00688d655ab07be357e3ce7d31b5",
           "size_bytes": 142775,
           "fetch_status": "ok",
-          "archive": "61dbbcc51654acb6.html"
+          "archive": "961fd08776b28600.html"
         }
       },
       "excerpt_checks": [
@@ -1015,10 +1015,10 @@
         "src-fiume-2012": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/23064775/",
           "source_type": "pubmed_study",
-          "sha256": "3fb8b9ac6d8a2a6888a808404527f40c037ad52558450eb2e69057fe97c0e6d8",
+          "sha256": "5a7805c3cf6c8e0594ef5aa745cf7fe69dedf937ce5c60a9bbb023e999b0d46d",
           "size_bytes": 189809,
           "fetch_status": "ok",
-          "archive": "3fb8b9ac6d8a2a68.html"
+          "archive": "5a7805c3cf6c8e05.html"
         }
       },
       "excerpt_checks": [
@@ -1053,18 +1053,18 @@
         "src-johnson-2017": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/29243541/",
           "source_type": "pubmed_study",
-          "sha256": "868ef7a02efd7de673d70d6c455259656a2d05b93589815c1eb9c0bcc4ba3e6d",
+          "sha256": "09ab34afdf78d24666e28b4b2cdc9cdff1ccb52c5aef97cc944db2946ee3b075",
           "size_bytes": 150139,
           "fetch_status": "ok",
-          "archive": "868ef7a02efd7de6.html"
+          "archive": "09ab34afdf78d246.html"
         },
         "src-cir-2001": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/11766131/",
           "source_type": "pubmed_study",
-          "sha256": "eaae0fd50fc3c98c16cb41c8507ac2c16b293bee1f00b50b2afcb07a277102ad",
+          "sha256": "ea4456ef296bafe4c40c85e5b59d45917e9074852e3a976c6df50e1f0e2c9447",
           "size_bytes": 169855,
           "fetch_status": "ok",
-          "archive": "eaae0fd50fc3c98c.html"
+          "archive": "ea4456ef296bafe4.html"
         }
       },
       "excerpt_checks": [
@@ -1107,12 +1107,12 @@
           "verification": {
             "ingredient_found": true,
             "finding_found": true,
-            "citation_found": false,
-            "status": "mismatch"
+            "citation_found": true,
+            "status": "verified"
           }
         }
       ],
-      "status": "mismatch"
+      "status": "verified"
     },
     "sodium-hydroxide": {
       "ingredient": "SODIUM HYDROXIDE",
@@ -1181,10 +1181,10 @@
         "src-cir-squalane-2023": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/37752766/",
           "source_type": "pubmed_study",
-          "sha256": "d0e0b1b1fba36754ed645e097be14dccd023eecf70be4506288c46c1e398c36b",
+          "sha256": "0cbf719b013880cf85192afd8b2ba3f59ef3faa290f492338812c8dabc2f0302",
           "size_bytes": 128516,
           "fetch_status": "ok",
-          "archive": "d0e0b1b1fba36754.html"
+          "archive": "0cbf719b013880cf.html"
         }
       },
       "excerpt_checks": [
@@ -1265,10 +1265,10 @@
         "src-fiume-2018": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/30235959/",
           "source_type": "pubmed_study",
-          "sha256": "3d26c66bafcfa761cf30db4375f8f912ba730567432d7f7b80e7a370a6ff7a9b",
+          "sha256": "b91bbcdbbc9075149f4175b05f5db05b2a8ca5d3cd123b8caf7c77e20761ffae",
           "size_bytes": 152345,
           "fetch_status": "ok",
-          "archive": "3d26c66bafcfa761.html"
+          "archive": "b91bbcdbbc907514.html"
         }
       },
       "excerpt_checks": [
@@ -1311,10 +1311,10 @@
         "src-fiume-2018": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/30235959/",
           "source_type": "pubmed_study",
-          "sha256": "3d26c66bafcfa761cf30db4375f8f912ba730567432d7f7b80e7a370a6ff7a9b",
+          "sha256": "b91bbcdbbc9075149f4175b05f5db05b2a8ca5d3cd123b8caf7c77e20761ffae",
           "size_bytes": 152345,
           "fetch_status": "ok",
-          "archive": "3d26c66bafcfa761.html"
+          "archive": "b91bbcdbbc907514.html"
         }
       },
       "excerpt_checks": [
@@ -1387,10 +1387,10 @@
         "src-fiume-2016": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/27383198/",
           "source_type": "pubmed_study",
-          "sha256": "d46271dfe37037e6444d5b088b8970343b394d18c40b0c9a156e3a4f2311fcc8",
+          "sha256": "4a68ebafe6420fdf57a0f681a2fd3ec9dbdacc2d0280f294a45c1c1c84130f24",
           "size_bytes": 156101,
           "fetch_status": "ok",
-          "archive": "d46271dfe37037e6.html"
+          "archive": "4a68ebafe6420fdf.html"
         }
       },
       "excerpt_checks": [
