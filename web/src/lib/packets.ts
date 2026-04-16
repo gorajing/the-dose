@@ -3,6 +3,7 @@ import path from "path";
 import type { Packet } from "./types";
 
 const RESEARCH_DIR = path.join(process.cwd(), "data");
+const VERIFICATION_PATH = path.join(process.cwd(), "verification.json");
 
 export function getAllPackets(): Packet[] {
   if (!fs.existsSync(RESEARCH_DIR)) return [];
@@ -83,4 +84,62 @@ export function formatDateShort(iso: string | null): string {
   if (!iso) return "—";
   const d = new Date(iso);
   return d.toLocaleDateString("en-US", { year: "numeric", month: "short" });
+}
+
+// Verification report data
+export interface VerificationReport {
+  verified_at: string;
+  packets: Record<string, PacketVerification>;
+}
+
+export interface PacketVerification {
+  status: string;
+  sources: Record<
+    string,
+    {
+      sha256: string | null;
+      provenance: string;
+      fetch_status: string;
+    }
+  >;
+  excerpt_checks: {
+    source_id: string;
+    content_hash: string;
+    verification: { status: string };
+  }[];
+}
+
+export function getVerificationReport(): VerificationReport | null {
+  if (!fs.existsSync(VERIFICATION_PATH)) return null;
+  return JSON.parse(
+    fs.readFileSync(VERIFICATION_PATH, "utf-8")
+  ) as VerificationReport;
+}
+
+export function getPacketVerification(
+  slug: string
+): PacketVerification | null {
+  const report = getVerificationReport();
+  if (!report) return null;
+  return report.packets[slug] ?? null;
+}
+
+export function getVerificationLabel(status: string): {
+  text: string;
+  color: string;
+} {
+  switch (status) {
+    case "verified_archived":
+      return { text: "Verified against archived source", color: "text-safe" };
+    case "verified_live":
+      return { text: "Verified against live source", color: "text-safe" };
+    case "live_unavailable":
+      return { text: "Source unavailable", color: "text-conditions" };
+    case "unverifiable_legacy":
+      return { text: "Legacy — not yet verifiable", color: "text-foreground-muted" };
+    case "mismatch":
+      return { text: "Excerpt mismatch", color: "text-red-600" };
+    default:
+      return { text: "Unverified", color: "text-foreground-muted" };
+  }
 }

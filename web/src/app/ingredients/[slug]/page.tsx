@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 import {
   getAllPackets,
   getPacketBySlug,
+  getPacketVerification,
+  getVerificationLabel,
+  getVerificationReport,
   toSlug,
   getVerdictLabel,
   getVerdictTier,
@@ -11,6 +14,7 @@ import {
   formatDateShort,
 } from "@/lib/packets";
 import type { Packet, RegulatoryEntry, Source } from "@/lib/types";
+import type { PacketVerification } from "@/lib/packets";
 
 export async function generateStaticParams() {
   return getAllPackets().map((p) => ({ slug: toSlug(p.ingredient.inci_name) }));
@@ -40,6 +44,8 @@ export default async function IngredientPage({
   const packet = getPacketBySlug(slug);
   if (!packet) notFound();
 
+  const verification = getPacketVerification(slug);
+
   const primaryEntry = packet.regulatory_entries[0] as
     | RegulatoryEntry
     | undefined;
@@ -55,9 +61,9 @@ export default async function IngredientPage({
       <WhatToKnow packet={packet} />
       <Concerns packet={packet} />
       {packet.byproducts.length > 0 && <Byproducts packet={packet} />}
-      <SourcesReceipts packet={packet} />
+      <SourcesReceipts packet={packet} verification={verification} />
       <EvidenceProfile packet={packet} tier={tier} />
-      <FreshnessFooter packet={packet} />
+      <FreshnessFooter packet={packet} verification={verification} />
     </article>
   );
 }
@@ -230,17 +236,38 @@ function Byproducts({ packet }: { packet: Packet }) {
 
 /* ── Sources & Receipts ─────────────────────────────── */
 
-function SourcesReceipts({ packet }: { packet: Packet }) {
+function SourcesReceipts({
+  packet,
+  verification,
+}: {
+  packet: Packet;
+  verification: PacketVerification | null;
+}) {
   if (packet.sources.length === 0) return null;
+
+  const vLabel = verification
+    ? getVerificationLabel(verification.status)
+    : null;
 
   return (
     <section className="mb-10 bg-receipts-bg rounded-md p-5 -mx-1">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-foreground-muted mb-4">
-        Our sources
-      </h2>
+      <div className="flex items-baseline justify-between mb-4">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-foreground-muted">
+          Our sources
+        </h2>
+        {vLabel && (
+          <span className={`text-xs ${vLabel.color}`}>{vLabel.text}</span>
+        )}
+      </div>
       <ol className="space-y-5">
         {packet.sources.map((source, i) => (
-          <SourceCard key={source.id} source={source} index={i} packet={packet} />
+          <SourceCard
+            key={source.id}
+            source={source}
+            index={i}
+            packet={packet}
+            verification={verification}
+          />
         ))}
       </ol>
     </section>
@@ -251,18 +278,21 @@ function SourceCard({
   source,
   index,
   packet,
+  verification,
 }: {
   source: Source;
   index: number;
   packet: Packet;
+  verification: PacketVerification | null;
 }) {
   const excerpt = packet.regulatory_entries.find(
     (e) => e.source_id === source.id
   )?.support_excerpt;
 
-  const byproductExcerpt = packet.byproducts.find(
-    (b) => b.source_id === source.id
-  );
+  // Per-source verification state
+  const sourceV = verification?.sources?.[source.id];
+  const sourceHash = sourceV?.sha256;
+  const sourceProvenance = sourceV?.provenance;
 
   return (
     <li className="text-sm">
@@ -279,6 +309,9 @@ function SourceCard({
                 : null,
               source.verification_method
                 ? `verified via ${source.verification_method}`
+                : null,
+              sourceHash
+                ? `sha256:${sourceHash.slice(0, 12)}…`
                 : null,
             ]
               .filter(Boolean)
@@ -357,14 +390,28 @@ function EvidenceProfile({
 
 /* ── Freshness Footer ───────────────────────────────── */
 
-function FreshnessFooter({ packet }: { packet: Packet }) {
-  const verified = formatDate(packet.research_metadata.last_researched_at);
+function FreshnessFooter({
+  packet,
+  verification,
+}: {
+  packet: Packet;
+  verification: PacketVerification | null;
+}) {
+  const researched = formatDate(packet.research_metadata.last_researched_at);
+  const vStatus = verification?.status;
+  const vLabel = vStatus ? getVerificationLabel(vStatus) : null;
+
   return (
     <footer className="pt-6 mt-10 border-t border-border text-xs text-foreground-muted">
       <p>
-        Last verified: {verified}
-        <span className="ml-2 text-safe">✓</span>
+        Last researched: {researched}
       </p>
+      {vLabel && (
+        <p className={`mt-1 ${vLabel.color}`}>
+          {vStatus?.startsWith("verified") ? "✓ " : ""}
+          {vLabel.text}
+        </p>
+      )}
     </footer>
   );
 }
