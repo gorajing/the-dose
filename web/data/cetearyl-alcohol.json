@@ -37,7 +37,7 @@
     {
       "id": "src-cir-qrt",
       "source_type": "cir_report",
-      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Cetearyl Alcohol row: Finding 'SQ', citation 'JACT 7(3):359-413, 1988 confirmed 12/05'",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Cetearyl Alcohol row: Finding 'S' (Safe), Citation 'JACT 7(3):359-413, 1988 confirmed 12/05'",
       "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
       "publication_date": "2018-07-01",
       "retrieved_at": "2026-04-10T17:15:00Z",
@@ -90,14 +90,14 @@
       "max_concentration": null,
       "conditions": null,
       "assessment_date": null,
-      "source_id": "src-cir-1988",
+      "source_id": "src-cir-qrt",
       "support_origin": "directly_stated",
       "support_specificity": "ingredient_specific",
       "support_excerpt": {
-        "excerpt_text": "Safe as cosmetic ingredients in the present practices of use (CIR Expert Panel, 1988; reaffirmed 12/2005).",
-        "page_reference": "J Am Coll Toxicol 7(3):359-413, 1988",
+        "excerpt_text": "Cetearyl Alcohol | S | [no detail column entry] | JACT 7(3):359-413, 1988 confirmed 12/05",
+        "page_reference": "QRT-122017revised072018.pdf, p. 23",
         "extraction_method": "pdf_text",
-        "excerpt_hash": "circeteacira1988"
+        "excerpt_hash": "qrtp23cetearyls"
       }
     }
   ],

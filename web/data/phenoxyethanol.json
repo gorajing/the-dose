@@ -134,10 +134,10 @@
       "support_origin": "directly_stated",
       "support_specificity": "ingredient_specific",
       "support_excerpt": {
-        "excerpt_text": "Phenoxyethanol - Finding: S (Safe as used, unqualified). Citation: J Am Coll Toxicol 9(2):259-277, 1990.",
-        "page_reference": "CIR Quick Reference Table 12/2017 revised 07/2018, phenoxyethanol row",
+        "excerpt_text": "Phenoxyethanol | S | [no detail column entry] | JACT 9(2):259-77, 1990",
+        "page_reference": "QRT-122017revised072018.pdf, p. 100",
         "extraction_method": "pdf_text",
-        "excerpt_hash": "cirqrtphenox1990"
+        "excerpt_hash": "qrtp100phenoxs"
       }
     }
   ],
