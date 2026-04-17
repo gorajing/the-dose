@@ -82,6 +82,14 @@ Every source gets `verification_method` and `source_specificity`. Every regulato
 - `class_specific` — the source discusses the chemical class but not this specific ingredient
 - `general_reference` — the source is a general reference that doesn't single out this ingredient
 
+**Enum discipline — do not invent new values.**
+
+Sources and claims use similar-looking but DIFFERENT enum fields:
+- `source.source_specificity`: `ingredient_specific` | `document_specific` | `general_reference`
+- `claim.support_specificity`: `ingredient_specific` | `class_specific` | `general_reference`
+
+The middle value differs (`document_specific` for sources; `class_specific` for claims). Confusing these — e.g., putting `document_specific` on a claim — means the claim falls through to `_UNKNOWN_COMBINATION` in the matrix and becomes silently inadmissible. When in doubt, use `ingredient_specific` (if the source truly names the ingredient) or `class_specific`/`general_reference` for claims.
+
 ### 5. Admissibility rule matrix
 
 The importer uses this matrix (from `src/thedose/application/admissibility.py`):
