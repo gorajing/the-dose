@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PEG-100 STEARATE",
+    "cas_number": "9004-99-3",
+    "common_names": [
+      "Polyethylene glycol 100 stearate",
+      "Polyoxyethylene (100) stearate",
+      "PEG-100 monostearate"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "surfactant"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-16T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 PEG-100 Stearate row: Finding=S, Citation=JACT 2(7):17-60, 1983 confirmed 11/02 IJT 24(S1):74-80, 2005",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-16011869",
+      "source_type": "pubmed_study",
+      "title": "Safety assessment on polyethylene glycols (PEGs) and their derivatives as used in cosmetic products (Fruijtier-P\u00f6lloth C, 2005)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16011869/",
+      "publication_date": "2005-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2005-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "PEG-100 Stearate | S | | JACT 2(7):17-60, 1983 confirmed 11/02 IJT 24(S1):74-80, 2005",
+        "page_reference": "QRT-122017revised072018.pdf, p. 84",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "3bf385f5a2e669e1"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [
+    {
+      "byproduct_name": "1,4-Dioxane",
+      "byproduct_cas": "123-91-1",
+      "formation_process": "Trace impurity generated during the ethoxylation reaction used to synthesize PEG-100 Stearate. Ethylene oxide is added to stearic acid (or stearyl alcohol) in the presence of a catalyst to build the polyethylene glycol chain; cyclization of ethylene oxide units produces 1,4-dioxane as an unavoidable side reaction. It is not intentionally added and is not detectable on the ingredient label. Modern manufacturing applies vacuum stripping to reduce residual levels.",
+      "typical_contamination_level": "Trace; industry practice and SCCS guidance target below 10 ppm in finished cosmetic products",
+      "safety_threshold": null,
+      "detectable_on_label": false,
+      "source_id": "src-pubmed-16011869",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": [
+      "16011869",
+      "35023806"
+    ],
+    "evidence_summary": "PEG-100 STEARATE is a high-molecular-weight nonionic PEG ester emulsifier formed by reacting stearic acid with approximately 100 ethylene oxide units. Its large hydrophilic PEG chain gives it an HLB of approximately 18, making it a highly hydrophilic O/W emulsifier primarily used in moisturizers, lotions, and creams at typical concentrations of 0.5\u20135%. The CIR Expert Panel assessed PEG stearates as a group in 1983 (JACT 2(7):17-60) and confirmed the finding in 2002 (IJT 24(S1):74-80, 2005), concluding that PEG-100 Stearate is safe as used in cosmetics (Finding=S, no conditions). A 2005 peer-reviewed safety assessment of PEGs and their derivatives (Fruijtier-P\u00f6lloth, Toxicology) concurred, noting no safety concern with regard to genotoxicity or carcinogenicity for PEG stearates, and that stearates are safe for use in cosmetics across a wide molecular weight range. The principal safety concern for all ethoxylated ingredients is trace 1,4-dioxane contamination from the manufacturing process; this is addressed by vacuum stripping and is considered in the CIR safety evaluation.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "1,4-Dioxane is an unavoidable trace byproduct of the ethoxylation process used to manufacture PEG-100 Stearate; it is not listed on the label. Industry standard and SCCS guidance recommend finished product levels below 10 ppm, achievable by vacuum stripping during manufacturing (Fruijtier-P\u00f6lloth 2005, PMID 16011869).",
+      "A 2022 Drosophila in vivo study (PMID 35023806) found 1,4-dioxane induced genotoxic effects at non-toxic concentrations, underscoring continued concern about 1,4-dioxane residuals as a manufacturing impurity across all ethoxylated cosmetic ingredients."
+    ],
+    "known_benefits": [
+      "High-HLB (~18) nonionic emulsifier: creates stable, fine-droplet O/W emulsions; widely used as the primary or co-emulsifier in moisturizers and creams",
+      "Non-ionic character provides broad compatibility with anionic, cationic, and amphoteric ingredients",
+      "Confers a non-greasy, cosmetically elegant skin feel due to the hydrophilic PEG chain",
+      "CIR Expert Panel concluded safe as used in cosmetics (Finding=S, no conditions), confirmed in 2002 re-review"
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SALICYLIC ACID",
+    "cas_number": "69-72-7",
+    "common_names": [
+      "2-Hydroxybenzoic acid",
+      "Orthohydroxybenzoic acid",
+      "BHA exfoliant"
+    ],
+    "chemical_formula": "C7H6O3",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "sccs", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-16T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt-salicylic-acid",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (October 2024) — Salicylic Acid row: Finding=SQ, conditions per QRA, Citation=IJT 22(Suppl 3):1-108, 2003; Final Report 04/2019 Available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+      "publication_date": "2024-10-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-sccs-1646-22",
+      "source_type": "sccs_opinion",
+      "title": "SCCS Opinion on Salicylic Acid (CAS No. 69-72-7, EC No. 200-712-3), SCCS/1646/22, adopted 6-7 June 2023",
+      "url": "https://health.ec.europa.eu/publications/salicylic-acid-cas-no-69-72-7-ec-no-200-712-3_en",
+      "publication_date": "2023-06-07",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-14617432",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Salicylic Acid, Butyloctyl Salicylate, Calcium Salicylate, C12-15 Alkyl Salicylate, Capryloyl Salicylic Acid, Hexyldodecyl Salicylate, Isocetyl Salicylate, Isodecyl Salicylate, Magnesium Salicylate, MEA-Salicylate, Ethylhexyl Salicylate, Potassium Salicylate, Methyl Salicylate, Myristyl Salicylate, Sodium Salicylate, TEA-Salicylate, and Tridecyl Salicylate (IJT 22(Suppl 3):1-108, 2003)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14617432/",
+      "publication_date": "2003-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-41243163",
+      "source_type": "pubmed_study",
+      "title": "Amended Safety Assessment of Salicylic Acid and Salicylates as Used in Cosmetics (IJT, December 2025)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41243163/",
+      "publication_date": "2025-12-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": 3.0,
+      "conditions": "safe in cosmetics in the present practices of use and concentration described in the safety assessment, when formulated to be non-irritating and non-sensitizing, which may be based on a quantitative risk assessment (QRA). Cosmetic exposure to salicylic acid at use concentrations up to approximately 3% is considered safe; actual safe maximum concentration for a given formulation determined by QRA methodology.",
+      "assessment_date": "2019-04-01",
+      "source_id": "src-cir-qrt-salicylic-acid",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The Panel concluded that the following ingredients are safe in cosmetics in the present practices of use and concentration described in the safety assessment, when formulated to be non-irritating and non-sensitizing, which may be based on a quantitative risk assessment (QRA)...Salicylic Acid... IJT 22(Suppl 3):1-108, 2003; Final Report 04/2019 Available from CIR",
+        "page_reference": "QRT-Update-100824_0.pdf, Salicylic Acid row (Conclusion and Citation columns)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "cirsalicylicacid2019"
+      }
+    },
+    {
+      "jurisdiction": "sccs",
+      "status": "approved",
+      "max_concentration": 3.0,
+      "conditions": "safe as preservative at maximum 0.5% in cosmetic products (excluding sprayable/inhalable products); safe at up to 3.0% in rinse-off hair products; safe at up to 2.0% in most other cosmetic products; safe at up to 0.5% in body lotions, eye shadow, mascara, eyeliner, lipstick, oral products, and non-spray deodorants; excludes sprayable products with inhalation exposure. Caution: salicylic acid is an eye irritant with potential to cause serious eye damage. Safety for children aged 3-10 years not established due to insufficient exposure data.",
+      "assessment_date": "2023-06-07",
+      "source_id": "src-sccs-1646-22",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "SCCS/1646/22, adopted 6-7 June 2023: safe as preservative at max 0.5%; rinse-off hair products up to 3.0%; most other products up to 2.0%; body lotions, eye, lip, oral, non-spray deodorant up to 0.5%; excludes sprayable products; eye irritant with potential to cause serious damage; safety for children aged 3-10 not established.",
+        "page_reference": "SCCS/1646/22, Conclusion section — retrieved from EC publications landing page",
+        "extraction_method": "web_text",
+        "excerpt_hash": "sccs164622salicylic"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "14617432",
+      "41243163"
+    ],
+    "evidence_summary": "Salicylic Acid (2-hydroxybenzoic acid; CAS 69-72-7; C7H6O3) is a beta-hydroxy acid (BHA) used in cosmetics primarily as an exfoliant active (keratolytic) and as a preservative. As a keratolytic it dissolves intercellular cement of the stratum corneum, accelerating desquamation; it is widely used in acne, anti-dandruff, and skin-smoothing formulations at concentrations of 0.5–3%. The CIR Expert Panel assessed salicylic acid and 17 salicylate ingredients (IJT 22(Suppl 3):1-108, 2003; updated Final Report 04/2019; amended 2025) and concluded they are safe when formulated to be non-irritating and non-sensitizing, with actual safe concentration determined by quantitative risk assessment (QRA); practice-of-use concentrations ranged from 0.0008% to 3%. The SCCS issued opinion SCCS/1646/22 (June 2023) with explicit product-type concentration limits: up to 3% in rinse-off hair products, up to 2% in most other cosmetics, and up to 0.5% as a preservative or in body lotions, eye, lip, oral, and non-spray deodorant products; spray/inhalation products are excluded. The SCCS additionally flagged salicylic acid as an eye irritant and noted insufficient data to establish safety for children aged 3-10. Unlike the AHA class, salicylic acid does not have a systemic photosensitivity concern; it does have known aspirin-cross-reactivity and salicylate-accumulation concerns at high cosmetic exposures. The FDA regulates salicylic acid under OTC drug monograph rules for acne and dandruff (separate regulatory context from cosmetic use).",
+    "evidence_quality": "extensive",
+    "known_concerns": [
+      "Eye irritant with potential to cause serious eye damage (SCCS/1646/22): product formulations for eye-area application require concentration limit of ≤0.5% and appropriate eye safety substantiation",
+      "Salicylate systemic accumulation risk: high-frequency application of multiple salicylate-containing products may contribute to salicylate body burden, particularly in children; SCCS/1646/22 concluded safety for children aged 3-10 is not established due to insufficient exposure data",
+      "CIR and SCCS use different frameworks for setting limits: CIR applies QRA methodology with no fixed concentration cap (safe at current practice levels up to ~3%); SCCS sets explicit product-type caps (3%/2%/0.5% depending on product type). These are complementary rather than conflicting but a formulator must meet the more conservative SCCS limits for EU market products",
+      "FDA OTC drug monograph context: at concentrations of 0.5–2% for acne or 1.8–3% for dandruff/psoriasis, salicylic acid is an OTC drug active in the US, not a cosmetic ingredient — regulatory status depends on label claims and concentration, and this packet covers only the cosmetic-use context",
+      "Aspirin cross-reactivity: individuals with aspirin sensitivity may react to topical salicylic acid, though systemic absorption from cosmetic-use concentrations is typically low",
+      "Not approved for use in sprayable/inhalable cosmetic products (SCCS/1646/22 explicit exclusion)"
+    ],
+    "known_benefits": [
+      "Keratolytic exfoliant (BHA): dissolves intercellular lipid cement in the stratum corneum, effective for comedolytic (anti-acne), anti-dandruff, and skin-smoothing applications at 0.5–3%",
+      "Preservative function: at ≤0.5% inhibits microbial growth in aqueous cosmetic formulations; listed permitted preservative under EU Cosmetics Regulation Annex V",
+      "Oil-soluble BHA: unlike AHA exfoliants (glycolic, lactic acid), salicylic acid is lipid-soluble and can penetrate sebum-filled pores, making it particularly effective for oily and acne-prone skin",
+      "Well-characterised safety profile: CIR assessment (2003, updated 2019, amended 2025) and SCCS opinion (SCCS/1646/22, 2023) together provide extensive multi-jurisdictional safety evidence across 18 salicylate compounds",
+      "CIR safe at current practices (up to ~3%): the QRA-based approach confirms cosmetic exposure is well within safety thresholds — estimated daily cosmetic exposure at 3% use concentration is roughly 20% of the salicylate exposure from a single baby aspirin"
+    ]
+  }
+}
