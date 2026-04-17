@@ -30,6 +30,10 @@ from thedose.infrastructure.persistence.models.research_snapshot import (
     SnapshotSafetyThresholdModel,
     SnapshotSourceModel,
 )
+from thedose.infrastructure.persistence.models.slug_alias import (
+    CasToSlugModel,
+    SlugAliasModel,
+)
 from thedose.infrastructure.persistence.models.source import SourceModel
 from thedose.infrastructure.persistence.models.source_archive import (
     SourceArchiveModel,
@@ -56,4 +60,6 @@ __all__ = [
     "SnapshotSafetyThresholdModel",
     "SnapshotByproductModel",
     "ResearchQueueModel",
+    "SlugAliasModel",
+    "CasToSlugModel",
 ]
