@@ -176,6 +176,19 @@ def main() -> int:
     print()
     print(f"  CAS → slug: {inserted_cas} inserted/updated, {skipped_cas} no-op")
     print(f"  Aliases:    {inserted_alias} inserted, {skipped_alias} already present")
+
+    # Write JSON snapshot for web/src/proxy.ts to consume. Phase 0 uses
+    # file-based reads; the pre-launch sprint replaces this with direct
+    # DB reads from the Next.js proxy.
+    snapshot_path = Path("web/data/slug_aliases.json")
+    snapshot_path.parent.mkdir(parents=True, exist_ok=True)
+    snapshot = {
+        "slug_aliases": alias_candidates,
+        "cas_to_slug": cas_candidates,
+        "generated_at": str(date.today()),
+    }
+    snapshot_path.write_text(json.dumps(snapshot, indent=2, sort_keys=True))
+    print(f"  Snapshot:   wrote {snapshot_path}")
     return 0
 
 

@@ -1,0 +1,84 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CAPRYLIC/CAPRIC TRIGLYCERIDE",
+    "cas_number": "65381-09-1",
+    "common_names": [
+      "Medium-chain triglycerides (MCT)",
+      "MCT oil",
+      "Fractionated coconut oil",
+      "Miglyol 812",
+      "GTCC"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-16T23:30:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — CAPRYLIC/CAPRIC TRIGLYCERIDE row: Finding=S, Citation=JEPT 4(4):105-20, 1980 confirmed 06/01 IJT 22(S1):1-35, 2003; Final report 12/2017 available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-16T23:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-10685018",
+      "source_type": "pubmed_study",
+      "title": "Review of the toxicologic properties of medium-chain triglycerides (Traul KA et al., Food Chem Toxicol 38(1):79-98, 2000)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10685018/",
+      "publication_date": "2000-01-01",
+      "retrieved_at": "2026-04-16T23:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2017-12-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Caprylic/Capric Triglyceride | S | [no detail column entry] | JEPT 4(4):105-20, 1980 confirmed 06/01 IJT 22(S1):1-35, 2003; Final report 12/2017 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 20",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "4c7da0945483e5e8"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["10685018"],
+    "evidence_summary": "Caprylic/Capric Triglyceride is a medium-chain triglyceride (MCT) ester derived from coconut or palm kernel oil, composed primarily of C8 (caprylic) and C10 (capric) fatty acids esterified with glycerol. The CIR Expert Panel assessed it in 1980 (JEPT 4(4):105-20), reaffirmed safety in 2001 (IJT 22(S1):1-35, 2003), and issued an amended final report in December 2017; the QRT records a straightforward 'S' (Safe) finding with no conditions or concentration limits. A comprehensive toxicology review by Traul et al. (2000, PMID 10685018) confirms MCTs are essentially non-toxic in acute tests, show virtually no ocular or dermal irritation potential across multiple species and human clinical trials, exhibit no hypersensitivity induction capacity, and show no evidence of carcinogenicity in a 2-year rat study. No known concerns have emerged in the published literature.",
+    "evidence_quality": "moderate",
+    "known_concerns": [],
+    "known_benefits": [
+      "Lightweight, non-greasy emollient widely used in skincare — improves spreading and skin feel without occlusive residue",
+      "Oxidation-resistant: C8/C10 saturated fatty acids have no double bonds, providing excellent shelf-life stability versus unsaturated plant oils",
+      "Excellent solvent for lipid-soluble actives (retinol, tocopherol, fragrance compounds) in emulsion systems",
+      "CIR Expert Panel concluded safe across three assessments spanning 1980 to 2017 with no concentration limits imposed",
+      "Traul et al. (2000) comprehensive toxicology review: essentially non-toxic, no irritation potential, no sensitization, no carcinogenicity signal in MCTs"
+    ]
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SODIUM BENZOATE",
+    "cas_number": "532-32-1",
+    "common_names": [
+      "Sodium benzoate",
+      "Benzoic acid sodium salt",
+      "Antimol"
+    ],
+    "chemical_formula": "C7H5NaO2",
+    "ingredient_class": "preservative"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-16T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — SODIUM BENZOATE row: Finding=S, Citation=IJT 36(Suppl. 3):5-30, 2017; IJT 20(S3):23-50, 2001",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-nair-2001",
+      "source_type": "pubmed_study",
+      "title": "Final Report on the Safety Assessment of Benzyl Alcohol, Benzoic Acid, and Sodium Benzoate (Nair B, Int J Toxicol 20(Suppl 3):23-50, 2001) — PMID 11766131",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11766131/",
+      "publication_date": "2001-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-panico-2019",
+      "source_type": "pubmed_study",
+      "title": "Skin safety and health prevention: an overview of chemicals in cosmetic products (Panico A et al., J Prev Med Hyg, 2019) — PMID 31041411",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31041411/",
+      "publication_date": "2019-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "general_reference"
+    },
+    {
+      "id": "src-yazar-2011",
+      "source_type": "pubmed_study",
+      "title": "Preservatives and fragrances in selected consumer-available cosmetics and detergents (Yazar K et al., Contact Dermatitis, 2011) — PMID 21138445",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21138445/",
+      "publication_date": "2011-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "general_reference"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2017-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Sodium Benzoate | S | [no detail column entry] | IJT 36(Suppl. 3):5-30, 2017; IJT 20(S3):23-50, 2001",
+        "page_reference": "QRT-122017revised072018.pdf, p. 119",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "3f8a1c2d9b4e0756"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["11766131", "31041411", "21138445"],
+    "evidence_summary": "The CIR Expert Panel assessed sodium benzoate as part of a comprehensive safety review of benzoic acid and related salts, concluding it is safe for use in cosmetics at concentrations up to 5% (Nair B, IJT 2001, PMID 11766131). A 2017 re-review confirmed the S (Safe) finding, cited in IJT 36(Suppl. 3):5-30, 2017. Sodium benzoate is a widely used antimicrobial preservative found in approximately 35% of preserved cosmetic products surveyed (Panico et al., 2019). It is also listed as a permitted preservative in the EU Cosmetics Regulation (Annex V, entry no. 28) at a maximum concentration of 2.5% (leave-on products, general use), though this Annex listing could not be directly verified via web retrieval this session.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Can form benzene when combined with ascorbic acid (vitamin C) in the presence of heat or light; relevant primarily to food and beverage formulations but documented in some topical products",
+      "Nonimmunologic contact urticaria has been reported at higher concentrations; most reactions are mild and reversible",
+      "Some epidemiological studies have linked dietary sodium benzoate to hyperactivity in children (Southampton study), though this is a food-ingestion pathway, not a topical cosmetic exposure"
+    ],
+    "known_benefits": [
+      "Broad-spectrum antimicrobial preservative effective against bacteria, yeasts, and molds at cosmetic use concentrations",
+      "Well-characterized safety profile with multiple CIR reviews across several decades",
+      "Readily biodegradable and considered low environmental persistence at typical use concentrations",
+      "Generally recognized as safe (GRAS) by the FDA for food use, providing supporting safety context"
+    ]
+  }
+}

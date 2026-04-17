@@ -152,7 +152,7 @@ Output structure (all fields required unless noted):
   "research_metadata": {
     "last_researched_at": "<current UTC ISO timestamp>",
     "claude_run": {
-      "model": "claude-opus-4-6",
+      "model": "claude-sonnet-4-6",
       "session_id": null,
       "prompt_version": "research-ingredient/1.0"
     }
