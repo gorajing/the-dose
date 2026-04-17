@@ -1,0 +1,96 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "BUTYLENE GLYCOL",
+    "cas_number": "107-88-0",
+    "common_names": ["1,3-Butanediol", "1,3-Butylene Glycol", "Butane-1,3-diol"],
+    "chemical_formula": "C4H10O2",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-16T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — BUTYLENE GLYCOL row: Finding=S, Citation=JACT 4(5):223-48, 1985 confirmed 02/04 IJT 25(S2), 2006",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-38174390",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Alkane Diols as Used in Cosmetics (Scott et al., Int J Toxicol, 2024)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38174390/",
+      "publication_date": "2024-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    },
+    {
+      "id": "src-pubmed-25182293",
+      "source_type": "pubmed_study",
+      "title": "Case of allergic contact dermatitis due to 1,3-butylene glycol (Aizawa et al., J Dermatol, 2014)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25182293/",
+      "publication_date": "2014-09-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-9285172",
+      "source_type": "pubmed_study",
+      "title": "Contact dermatitis due to 1,3-butylene glycol (Sugiura & Hayakawa, Contact Dermatitis, 1997)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9285172/",
+      "publication_date": "1997-08-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Butylene Glycol | S | | JACT 4(5):223-48, 1985 confirmed 02/04 IJT 25(S2), 2006",
+        "page_reference": "QRT-122017revised072018.pdf, p. 14 (Bu section)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "b8ea5f88ffb2357d"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["38174390", "25182293", "9285172"],
+    "evidence_summary": "The CIR Expert Panel concluded butylene glycol is safe as used in cosmetics (JACT 1985, confirmed 2004/2006). A 2024 CIR review of alkane diols (including butylene glycol) affirmed safety in present practices of use. Rare cases of allergic contact dermatitis to 1,3-butylene glycol have been reported via patch testing, indicating it is a very uncommon contact allergen that clinicians should consider in patients reacting to multiple hypo-irritant cosmetics.",
+    "evidence_quality": "moderate",
+    "known_concerns": ["Rare cases of allergic contact dermatitis reported in patch-test literature (PMID 25182293, PMID 9285172); incidence considered uncommon"],
+    "known_benefits": ["Humectant: draws moisture into skin", "Solvent: enhances delivery of active ingredients", "Low irritation profile relative to propylene glycol", "Mild antimicrobial activity at 8-10% concentrations"]
+  }
+}

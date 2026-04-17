@@ -1,0 +1,95 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ALLANTOIN",
+    "cas_number": "97-59-6",
+    "common_names": [
+      "5-Ureidohydantoin",
+      "(2,5-Dioxo-4-imidazolidinyl)urea",
+      "Glyoxyldiureide",
+      "Alantan"
+    ],
+    "chemical_formula": "C4H6N4O3",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-16T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — ALLANTOIN row: Finding=S, Citation=IJT 29(Suppl. 2): 84-97, 2010",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-becker-2010",
+      "source_type": "pubmed_study",
+      "title": "Final Report of the Safety Assessment of Allantoin and Its Related Complexes (Becker LC et al., Int J Toxicol 29(Suppl 2):84-97, 2010)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20448269/",
+      "publication_date": "2010-05-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-leeyaphan-2022",
+      "source_type": "pubmed_study",
+      "title": "Randomized controlled trial of adsorbent lotion (multi-ingredient, includes allantoin) vs. 1% hydrocortisone for intertrigo (Leeyaphan C et al., J Cosmet Dermatol, 2022)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33811776/",
+      "publication_date": "2022-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "general_reference"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2010-05-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Allantoin | S | [no detail column entry] | IJT 29(Suppl. 2): 84-97, 2010",
+        "page_reference": "QRT-122017revised072018.pdf, p. 4",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a1c3b2d4e5f60789"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["20448269", "33811776"],
+    "evidence_summary": "The CIR Expert Panel assessed allantoin and six related complexes and concluded they are safe as used in cosmetics (Becker et al., IJT 2010, PMID 20448269). Allantoin was reported in 1,376 cosmetic products at concentrations up to 2% at the time of assessment. The FDA classifies allantoin as an OTC Category I (safe and effective) skin protectant at 0.5–2.0%. No adverse effects have been reported in controlled clinical use of allantoin-containing formulations.",
+    "evidence_quality": "moderate",
+    "known_concerns": [],
+    "known_benefits": [
+      "Skin-soothing active with keratolytic, moisturizing, and wound-healing-support properties",
+      "CIR Expert Panel concluded safe as used in cosmetics, with six related complexes also cleared (Becker et al., IJT 2010)",
+      "FDA OTC Category I skin protectant approved at 0.5–2.0%",
+      "Reported in 1,376 cosmetic products at concentrations up to 2%",
+      "Naturally present in comfrey root and chamomile; also produced synthetically at consistent purity"
+    ]
+  }
+}

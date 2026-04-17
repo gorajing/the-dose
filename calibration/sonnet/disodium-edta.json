@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "DISODIUM EDTA",
+    "cas_number": "139-33-3",
+    "common_names": [
+      "Disodium Ethylenediaminetetraacetate",
+      "EDTA Disodium Salt",
+      "Disodium EDTA",
+      "Ethylenediaminetetraacetic acid disodium salt"
+    ],
+    "chemical_formula": "C10H14N2Na2O8",
+    "ingredient_class": null
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-16T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — DISODIUM EDTA row: Finding=S, Citation=IJT 21(S2):95-142, 2002",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-lanigan-2002",
+      "source_type": "pubmed_study",
+      "title": "Final report on the safety assessment of EDTA, calcium disodium EDTA, diammonium EDTA, dipotassium EDTA, disodium EDTA, TEA-EDTA, tetrasodium EDTA, tripotassium EDTA, trisodium EDTA, HEDTA, and trisodium HEDTA (Lanigan RS, Yamarik TA, Int J Toxicol 21(S2):95-142, 2002)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12396676/",
+      "publication_date": "2002-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cherian-2023",
+      "source_type": "pubmed_study",
+      "title": "EDTA and Salts — Expert Panel re-review (Cherian P et al., Int J Toxicol 42(S3):32S-36S, 2023)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37772606/",
+      "publication_date": "2023-12-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-li-2024",
+      "source_type": "pubmed_study",
+      "title": "Study on percutaneous penetration of representative cosmetic ingredients in a baby wipe product in an in vitro diaper rash skin model (Li N et al., Toxicol In Vitro, 2024)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39069215/",
+      "publication_date": "2024-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2002-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Disodium EDTA | S | [no detail column entry] | IJT 21(S2):95-142, 2002",
+        "page_reference": "QRT-122017revised072018.pdf, p. 47",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "9de93621b977923d"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["12396676", "37772606", "39069215"],
+    "evidence_summary": "The CIR Expert Panel assessed disodium EDTA and ten related EDTA salts and found them safe as used in cosmetic formulations at typical concentrations below 2% (Lanigan & Yamarik, IJT 2002, PMID 12396676). The panel noted no skin absorption in clinical testing and concluded systemic exposure at cosmetic use levels is well below oral toxic doses; the main precautionary note is that these chelating agents can enhance percutaneous passage of co-formulated ingredients by binding calcium. A 2023 re-review by the Expert Panel for Cosmetic Ingredient Safety reaffirmed this conclusion with updated use data (Cherian et al., IJT 2023, PMID 37772606). A 2024 in vitro study found 1.8–3.3-fold increased absorption of disodium EDTA through compromised (diaper rash) skin relative to intact skin, a signal relevant for products applied to damaged skin barriers (Li et al., Toxicol In Vitro 2024, PMID 39069215).",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Chelation of calcium ions may enhance percutaneous penetration of co-formulated ingredients",
+      "1.8–3.3-fold increase in absorption through compromised (diaper rash) skin versus intact skin reported in vitro (PMID 39069215)",
+      "Weakly cytotoxic and genotoxic in vitro, though not carcinogenic at cosmetic use levels"
+    ],
+    "known_benefits": [
+      "Effective chelating agent that sequesters metal ions, preventing rancidity and product degradation",
+      "Enhances preservative efficacy by binding metal ions that would otherwise quench antimicrobials",
+      "CIR Expert Panel concluded safe as used in cosmetics at concentrations typically below 2% (Lanigan & Yamarik, IJT 2002)",
+      "Safety reaffirmed in 2023 re-review with updated use concentration data (Cherian et al., IJT 2023)",
+      "No skin absorption detected in clinical testing at typical cosmetic concentrations"
+    ]
+  }
+}
