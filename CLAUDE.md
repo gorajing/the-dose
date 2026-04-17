@@ -10,12 +10,13 @@ Clean architecture with domain isolation. Three layers with strict import rules:
 Research is produced outside the app by Claude Code; the app never makes HTTP calls. See the Research workflow section below.
 
 ## Tech Stack
-- Python 3.14, managed with uv
+- Python ≥3.12, managed with uv (per pyproject.toml)
 - SQLAlchemy 2.0 + Alembic for persistence
 - Pydantic v2 for packet validation at the infrastructure boundary (NOT in domain or application layer)
 - pytest for testing
 - click for CLI
-- SQLite (migrating to Postgres later)
+- SQLite (Postgres migration scheduled in pre-launch sprint at packet ~800)
+- Web: Next.js 16 + React 19 (see `docs/ops/nextjs_16_notes.md` — middleware is now `proxy`, params/cookies are async)
 
 ## Testing
 - TDD: write failing test first, then implement
@@ -36,11 +37,16 @@ Research is produced outside the app by Claude Code; the app never makes HTTP ca
 - VERIFIED_SAFE requires >=3 jurisdictions. Unreachable in Phase 1 (only 2 sources).
 
 ## Integrity
-- Agents propose; Jin approves. Never automate judgment.
+- Agents propose; Jin approves. Never automate judgment on research claims (admissibility, evidence tiers, safety verdicts). Operational triage (drift categorization, queue priority scoring, source metadata extraction) may be bucketed by model; classifications log to a review queue; **no triage state is terminal without human acknowledgment.**
 - No data -> flag as "insufficient data", never infer safety.
 - Every data point traces to a Source record (URL-level provenance).
 - **Never accept partial truth at a system boundary.** The readiness gate refuses to score incomplete products; the importer refuses to write incomplete packets. Same rule, two layers. If data is not in a state the app can trust, the app refuses to make a partial claim.
 - **Soft signals affect confidence, hard signals block.** Missing coverage, identity conflicts, and invalid packets are hard — they block the relevant operation. Stale research, sparse evidence, and data quality concerns are soft — they feed the confidence dimension but don't block.
+
+## Method freeze (Grind Phase)
+- The admissibility matrix and other load-bearing interfaces are frozen during the Grind Phase (mid-May 2026 → ~Q4 2026 launch). See `docs/ops/freeze_list.md` for the full list.
+- Edge cases discovered in research are **logged to `deferred_judgment/`, not re-classified in the moment**. See `docs/ops/matrix_revision_policy.md` for the review cadence and revision process.
+- The forcing function: any matrix change requires full re-verification of all affected prior packets. This makes rule changes deliberately expensive — cheap to defer, costly to enact.
 
 ## Research workflow
 - Research is produced by Claude Code (outside the app) as `IngredientResearchPacket` JSON files matching `docs/schemas/ingredient_research_packet.schema.json`.
