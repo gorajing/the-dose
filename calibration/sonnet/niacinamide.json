@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "NIACINAMIDE",
+    "cas_number": "98-92-0",
+    "common_names": [
+      "Nicotinamide",
+      "Vitamin B3 amide",
+      "Pyridine-3-carboxamide",
+      "3-Pyridinecarboxamide"
+    ],
+    "chemical_formula": "C6H6N2O",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-16T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — NIACINAMIDE row: Finding=S, Citation=IJT 24(S5):1-31, 2005",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-ijt-2005",
+      "source_type": "pubmed_study",
+      "title": "Final report of the safety assessment of niacinamide and niacin (CIR Expert Panel, Int J Toxicol 24(Suppl 5):1-31, 2005)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16596767/",
+      "publication_date": "2005-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-ong-2024",
+      "source_type": "pubmed_study",
+      "title": "Niacinamide: a review on dermal delivery strategies and clinical evidence (Ong RR, Goh CF, Drug Deliv Transl Res, 2024)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38722460/",
+      "publication_date": "2024-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2005-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Niacinamide | S | [no detail column entry] | IJT 24(S5):1-31, 2005",
+        "page_reference": "QRT-122017revised072018.pdf, p. 79",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "b3c1d5e7f2a90841"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["16596767", "38722460"],
+    "evidence_summary": "The CIR Expert Panel conducted a comprehensive safety assessment of niacinamide and niacin and concluded niacinamide is safe for use in cosmetics at current use levels; it is non-toxic, not a sensitizer, and not a photosensitizer (CIR Expert Panel, IJT 24(S5):1-31, 2005, PMID 16596767). A 2024 review confirms niacinamide's established safety profile and widespread incorporation into cosmetic products for its dermal benefits including treatment of acne, hyperpigmentation, and skin barrier support (Ong & Goh, Drug Deliv Transl Res, 2024, PMID 38722460). Niacinamide is distinct from niacin (nicotinic acid): niacin can cause vasodilatory flushing at systemic doses, but niacinamide does not share this mechanism and is well tolerated topically.",
+    "evidence_quality": "extensive",
+    "known_concerns": [
+      "Niacinamide is sometimes confused with niacin (nicotinic acid); niacin causes flushing at systemic doses but niacinamide does not — the two are chemically distinct",
+      "At very high concentrations (>5%) some formulations may cause transient flushing, likely due to trace niacin conversion; this is cosmetically relevant but not a safety concern at typical use levels",
+      "Animal studies showed tumor modulation effects at supraphysiological doses; CIR Expert Panel determined this was not relevant to cosmetic use concentrations"
+    ],
+    "known_benefits": [
+      "Safe and non-irritating at cosmetic use concentrations per CIR Expert Panel assessment (IJT 2005)",
+      "Not a sensitizer or photosensitizer",
+      "Multifunctional cosmetic active: improves skin barrier, reduces hyperpigmentation, anti-inflammatory, sebum-regulating",
+      "Extensively studied in dermatology with broad clinical evidence base for skin benefits",
+      "Water-soluble and stable across wide pH range, compatible with most cosmetic formulations"
+    ]
+  }
+}

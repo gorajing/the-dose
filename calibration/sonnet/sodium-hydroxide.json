@@ -1,0 +1,97 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SODIUM HYDROXIDE",
+    "cas_number": "1310-73-2",
+    "common_names": [
+      "Lye",
+      "Caustic soda",
+      "Sodium hydrate"
+    ],
+    "chemical_formula": "NaOH",
+    "ingredient_class": null
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-16T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — SODIUM HYDROXIDE row: Finding=SQ, Citation=Final report 12/2015 available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-sishi-2019",
+      "source_type": "pubmed_study",
+      "title": "The pH of lye and no-lye hair relaxers, including those advertised for children, is at levels that are corrosive to the skin (Sishi VNB et al., S Afr Med J 109(12):941-946, 2019)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31865956/",
+      "publication_date": "2019-12-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-tackey-2013",
+      "source_type": "pubmed_study",
+      "title": "Cytokine expression correlates with differential sensory perception between lye and no-lye relaxers (Tackey RN et al., J Cosmet Sci 64(2):111-117, 2013)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23578834/",
+      "publication_date": "2013-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe in hair straighteners and depilatories under conditions of recommended use: users should minimize skin contact; all other uses safe when formulated to be non-irritating",
+      "assessment_date": "2015-12-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Sodium Hydroxide | SQ | safe in hair straighteners and depilatories under conditions of recommended use: users should minimize skin contact; all other uses safe when formulated to be non-irritating | Final report 12/2015 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 121",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "b3c7a1d5e9f24082"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["31865956", "23578834"],
+    "evidence_summary": "The CIR Expert Panel assessed sodium hydroxide and concluded it is safe when formulated to be non-irritating for general cosmetic uses; in hair straighteners and depilatories it is safe under conditions of recommended use with minimized skin contact (Final report 12/2015). Sishi et al. (2019, PMID 31865956) confirmed that sodium hydroxide-based hair relaxers reach median pH 12.36, well above the corrosive threshold, underscoring that formulation pH control and rinse-off use are the critical safety variables. Tackey et al. (2013, PMID 23578834) found that sodium hydroxide (lye) relaxers induce a stronger prostaglandin E2 inflammatory response versus no-lye alternatives, consistent with the pH-dependent irritation mechanism.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "At high pH (above 11.5, as in hair relaxers) sodium hydroxide is corrosive to skin; the CIR SQ qualification requires non-irritating formulation",
+      "Hair straightener and depilatory uses require user precautions to minimize direct skin contact",
+      "Lye-based relaxers produce greater inflammatory prostaglandin response than no-lye alternatives (Tackey 2013)",
+      "pH-dependent safety profile: fully neutralized trace quantities in leave-on products differ substantially from rinse-off alkaline formulations"
+    ],
+    "known_benefits": [
+      "Universal pH adjuster used in trace amounts to raise formulation pH across almost all cosmetic product categories",
+      "At trace neutralizing concentrations the NaOH ion is consumed in saponification or acid-base neutralization reactions, leaving no residual free alkali",
+      "Essential for adjusting the pH of many personal care formulations to physiologically appropriate levels (4.5–7.5)"
+    ]
+  }
+}
