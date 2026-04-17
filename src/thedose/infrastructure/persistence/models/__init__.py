@@ -31,12 +31,16 @@ from thedose.infrastructure.persistence.models.research_snapshot import (
     SnapshotSourceModel,
 )
 from thedose.infrastructure.persistence.models.source import SourceModel
+from thedose.infrastructure.persistence.models.source_archive import (
+    SourceArchiveModel,
+)
 
 __all__ = [
     "Base",
     "TimestampMixin",
     "VersionMixin",
     "SourceModel",
+    "SourceArchiveModel",
     "IngredientModel",
     "RegulatoryEntryModel",
     "SafetyThresholdModel",
