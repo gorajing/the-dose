@@ -22,6 +22,7 @@ The verification report is written to web/verification.json.
 
 import hashlib
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -37,15 +38,103 @@ REPORT_PATH = REPO_ROOT / "web" / "verification.json"
 _content_cache: dict[str, tuple[bytes, str]] = {}
 
 
-def load_archived(sha256_prefix: str) -> tuple[bytes, str] | None:
-    """Try to load content from the local archive by hash prefix."""
+# --------------------------------------------------------------------------- #
+# R2 storage layer (optional; graceful degradation if not configured)
+# --------------------------------------------------------------------------- #
+# If R2 env vars are present, new live fetches are also uploaded to the R2
+# primary bucket with content-addressed key archives/{sha256}.{ext}. Reads
+# check local first (fast, 90-day grace period), then R2 if available. If
+# neither, fall through to live fetch.
+
+_r2_storage = None
+
+
+def _get_r2_storage():
+    """Return an R2Storage instance if configured, else None."""
+    global _r2_storage
+    if _r2_storage is not None:
+        return _r2_storage
+
+    if not os.environ.get("R2_ACCOUNT_ID"):
+        return None
+
+    try:
+        # Local import so this script still runs without boto3 when R2 isn't configured
+        sys.path.insert(0, str(REPO_ROOT / "src"))
+        from thedose.infrastructure.r2_storage import R2Storage  # type: ignore
+
+        _r2_storage = R2Storage()
+        return _r2_storage
+    except Exception as e:
+        print(f"[!] R2 configured but could not initialize: {e}", file=sys.stderr)
+        return None
+
+
+def load_archived(sha256_prefix: str, full_sha: str | None = None) -> tuple[bytes, str] | None:
+    """Try to load archived content.
+
+    Checks local archive first (by 16-char prefix, legacy scheme), then R2
+    (by full sha256, if available). Graceful degradation: R2 lookup only
+    happens if R2_ACCOUNT_ID is set and the full sha is known.
+    """
+    # Local first (fast, 90-day grace period per docs/ops/r2_retention_policy.md)
     for ext in ("pdf", "html"):
         path = ARCHIVE_DIR / f"{sha256_prefix}.{ext}"
         if path.exists():
             content = path.read_bytes()
             sha = hashlib.sha256(content).hexdigest()
             return content, sha
+
+    # R2 fallback (only if we have the full sha256)
+    storage = _get_r2_storage()
+    if storage is not None and full_sha:
+        for ext in ("pdf", "html"):
+            key = f"archives/{full_sha}.{ext}"
+            try:
+                content = storage.get_object(
+                    bucket=storage.config.primary_bucket, key=key
+                )
+                sha = hashlib.sha256(content).hexdigest()
+                return content, sha
+            except Exception:
+                continue  # try next extension, or fall through to None
+
     return None
+
+
+def upload_to_r2(content: bytes, sha: str, url: str) -> bool:
+    """Upload content to R2 primary bucket. Returns True on success.
+
+    Best-effort: R2 unavailable or upload errors do not break verification.
+    The local archive still serves during the 90-day grace period.
+    """
+    storage = _get_r2_storage()
+    if storage is None:
+        return False
+
+    ext = "pdf" if url.lower().endswith(".pdf") else "html"
+    key = f"archives/{sha}.{ext}"
+    content_type = "application/pdf" if ext == "pdf" else "text/html"
+
+    try:
+        # head_object is cheap; skip upload if already present
+        existing = storage.head_object(
+            bucket=storage.config.primary_bucket, key=key
+        )
+        if existing is not None:
+            return True
+
+        storage.put_object(
+            bucket=storage.config.primary_bucket,
+            key=key,
+            content=content,
+            content_type=content_type,
+            expected_sha256=sha,
+        )
+        return True
+    except Exception as e:
+        print(f"[!] R2 upload failed for {key}: {e}", file=sys.stderr)
+        return False
 
 
 def fetch_live(url: str) -> tuple[bytes, str]:
@@ -81,9 +170,9 @@ def get_source_content(url: str, known_hash: str | None = None) -> dict:
             "error": None,
         }
 
-    # Try archive first (if we have a known hash prefix)
+    # Try archive first (local by 16-char prefix, then R2 by full sha256)
     if known_hash:
-        archived = load_archived(known_hash[:16])
+        archived = load_archived(known_hash[:16], full_sha=known_hash)
         if archived:
             content, sha = archived
             _content_cache[cache_key] = (content, sha)
@@ -111,18 +200,24 @@ def get_source_content(url: str, known_hash: str | None = None) -> dict:
         _content_cache[url] = (content, sha)
         _content_cache[sha] = (content, sha)
 
-        # Save to archive
+        # Save to local archive (legacy 16-char prefix scheme)
         ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
         ext = "pdf" if url.lower().endswith(".pdf") else "html"
         archive_path = ARCHIVE_DIR / f"{sha[:16]}.{ext}"
         if not archive_path.exists():
             archive_path.write_bytes(content)
 
+        # Best-effort upload to R2 primary bucket (content-addressed full sha256).
+        # Failures here are logged but do not fail verification — local copy
+        # remains authoritative during the 90-day grace period.
+        r2_uploaded = upload_to_r2(content, sha, url)
+
         return {
             "content": content,
             "sha256": sha,
             "provenance": "live",
             "archive": archive_path.name,
+            "r2_uploaded": r2_uploaded,
             "error": None,
         }
     except Exception as e:
