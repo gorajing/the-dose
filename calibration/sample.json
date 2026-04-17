@@ -1,0 +1,74 @@
+{
+  "selected_at": "2026-04-16",
+  "spec_version": "0cee16f",
+  "plan_task": "W2.1",
+  "method": "stratified random by ingredient_class",
+  "seed": 20260416,
+  "sample_size": 25,
+  "classes_covered": 5,
+  "by_class": {
+    "active": [
+      "allantoin",
+      "niacinamide",
+      "panthenol",
+      "tocopherol",
+      "tocopheryl-acetate"
+    ],
+    "emollient": [
+      "caprylic-capric-triglyceride",
+      "cetearyl-alcohol",
+      "dimethicone",
+      "squalane",
+      "stearic-acid"
+    ],
+    "humectant": [
+      "butylene-glycol",
+      "glycerin",
+      "pentylene-glycol",
+      "propylene-glycol",
+      "sodium-hyaluronate"
+    ],
+    "preservative": [
+      "1-2-hexanediol",
+      "caprylyl-glycol",
+      "chlorphenesin",
+      "ethylhexylglycerin",
+      "sodium-benzoate"
+    ],
+    "structural_unclassed": [
+      "disodium-edta",
+      "glyceryl-stearate",
+      "lecithin",
+      "sodium-hydroxide",
+      "xanthan-gum"
+    ]
+  },
+  "ingredients": [
+    "1-2-hexanediol",
+    "allantoin",
+    "butylene-glycol",
+    "caprylic-capric-triglyceride",
+    "caprylyl-glycol",
+    "cetearyl-alcohol",
+    "chlorphenesin",
+    "dimethicone",
+    "disodium-edta",
+    "ethylhexylglycerin",
+    "glycerin",
+    "glyceryl-stearate",
+    "lecithin",
+    "niacinamide",
+    "panthenol",
+    "pentylene-glycol",
+    "propylene-glycol",
+    "sodium-benzoate",
+    "sodium-hyaluronate",
+    "sodium-hydroxide",
+    "squalane",
+    "stearic-acid",
+    "tocopherol",
+    "tocopheryl-acetate",
+    "xanthan-gum"
+  ],
+  "rationale": "Stratify across 5 classes (active, emollient, humectant, preservative, structural_unclassed). 5 per class to surface class-specific Sonnet weaknesses. structural_unclassed bucket holds packets without an ingredient_class set; treated as a class for sampling purposes only."
+}
