@@ -44,6 +44,12 @@ def upgrade() -> None:
             nullable=False,
             server_default=sa.text("(datetime('now'))"),
         ),
+        sa.Column(
+            'updated_at',
+            sa.DateTime(timezone=True),
+            nullable=False,
+            server_default=sa.text("(datetime('now'))"),
+        ),
     )
     op.create_index(
         'ix_slug_alias_historical',
@@ -63,6 +69,12 @@ def upgrade() -> None:
         sa.Column('slug', sa.String(200), nullable=False),
         sa.Column(
             'created_at',
+            sa.DateTime(timezone=True),
+            nullable=False,
+            server_default=sa.text("(datetime('now'))"),
+        ),
+        sa.Column(
+            'updated_at',
             sa.DateTime(timezone=True),
             nullable=False,
             server_default=sa.text("(datetime('now'))"),

@@ -49,6 +49,12 @@ def upgrade() -> None:
             nullable=False,
             server_default=sa.text("(datetime('now'))"),
         ),
+        sa.Column(
+            'updated_at',
+            sa.DateTime(timezone=True),
+            nullable=False,
+            server_default=sa.text("(datetime('now'))"),
+        ),
     )
     op.create_index(
         'ix_source_archive_sha256',

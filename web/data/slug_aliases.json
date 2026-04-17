@@ -1,0 +1,43 @@
+{
+  "cas_to_slug": {
+    "104-29-0": "chlorphenesin",
+    "107-88-0": "butylene-glycol",
+    "111-01-3": "squalane",
+    "11138-66-2": "xanthan-gum",
+    "1117-86-8": "caprylyl-glycol",
+    "122-99-6": "phenoxyethanol",
+    "1310-73-2": "sodium-hydroxide",
+    "139-33-3": "disodium-edta",
+    "178949-82-1": "trisodium-ethylenediamine-disuccinate",
+    "31566-31-1": "glyceryl-stearate",
+    "504-63-2": "propanediol",
+    "532-32-1": "sodium-benzoate",
+    "5343-92-0": "pentylene-glycol",
+    "56-81-5": "glycerin",
+    "57-11-4": "stearic-acid",
+    "57-55-6": "propylene-glycol",
+    "59-02-9": "tocopherol",
+    "65381-09-1": "caprylic-capric-triglyceride",
+    "6920-22-5": "1-2-hexanediol",
+    "70445-33-9": "ethylhexylglycerin",
+    "7695-91-2": "tocopheryl-acetate",
+    "77-92-9": "citric-acid",
+    "8002-43-5": "lecithin",
+    "8005-44-5": "cetearyl-alcohol",
+    "81-13-0": "panthenol",
+    "9005-64-5": "polysorbate-20",
+    "9006-65-9": "dimethicone",
+    "9067-32-7": "sodium-hyaluronate",
+    "97-59-6": "allantoin",
+    "98-92-0": "niacinamide"
+  },
+  "generated_at": "2026-04-17",
+  "slug_aliases": {
+    "ha": "sodium-hyaluronate",
+    "hyaluronic-acid": "sodium-hyaluronate",
+    "tocopherol-acetate": "tocopheryl-acetate",
+    "vitamin-b3": "niacinamide",
+    "vitamin-b5": "panthenol",
+    "vitamin-e": "tocopherol"
+  }
+}
