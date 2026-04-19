@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-19T20:46:18.876524+00:00",
+  "verified_at": "2026-04-19T21:32:36.919326+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -9,8 +9,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
           "source_type": "cir_report",
           "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
-          "provenance": "live",
-          "archive": "95653d5e52b34e1b.pdf",
+          "provenance": "archive",
           "size_bytes": 545461,
           "fetch_status": "ok"
         },
@@ -18,8 +17,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/23064773/",
           "source_type": "pubmed_study",
           "sha256": "92a56eb848bb4926657f31b0e81efd3b16835b53739801a31d5a8261529f870c",
-          "provenance": "live",
-          "archive": "92a56eb848bb4926.html",
+          "provenance": "archive",
           "size_bytes": 181589,
           "fetch_status": "ok"
         },
@@ -27,8 +25,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/119_final_12glc.pdf",
           "source_type": "cir_report",
           "sha256": "a019426091871ef05d0d89a12afb9baaece48e510ea67bcc2a2e2585009b27b6",
-          "provenance": "live",
-          "archive": "a019426091871ef0.pdf",
+          "provenance": "archive",
           "size_bytes": 2720836,
           "fetch_status": "ok"
         }
@@ -44,11 +41,11 @@
             "ingredient_found": true,
             "finding_found": true,
             "citation_found": true,
-            "status": "verified_live"
+            "status": "verified_archived"
           }
         }
       ],
-      "status": "verified_live"
+      "status": "verified_archived"
     },
     "acrylates-c10-30-alkyl-acrylate-crosspolymer": {
       "ingredient": "ACRYLATES/C10-30 ALKYL ACRYLATE CROSSPOLYMER",
@@ -66,8 +63,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/29025328/",
           "source_type": "pubmed_study",
           "sha256": "450ee67a9e9237956c145f5cf5b5ac0c6933998ba1a1356dbd745d9741dad50d",
-          "provenance": "live",
-          "archive": "450ee67a9e923795.html",
+          "provenance": "archive",
           "size_bytes": 143840,
           "fetch_status": "ok"
         }
@@ -89,6 +85,45 @@
       ],
       "status": "verified_live"
     },
+    "adenosine": {
+      "ingredient": "ADENOSINE",
+      "file": "adenosine.json",
+      "sources": {
+        "src-cir-2024": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38146080/",
+          "source_type": "cir_report",
+          "sha256": "edcb1f33c566132827e60e99ddceaa8a2657d461de2d369f749384f7f64c2117",
+          "provenance": "archive",
+          "size_bytes": 130339,
+          "fetch_status": "ok"
+        },
+        "src-kang-2018": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29574973/",
+          "source_type": "pubmed_study",
+          "sha256": "ad2ebaaacc57484220bdde3ed86ee2f0900c351fee7ee7f2d6f765619d08b074",
+          "provenance": "archive",
+          "size_bytes": 154945,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-2024",
+          "excerpt_text": "the five adenosine ingredients reviewed in this report are safe in cosmetics in the present practice\u2026",
+          "page_reference": "PubMed abstract, PMID 38146080",
+          "old_hash": "a3f2c7e1b9d04512",
+          "content_hash": "2b47f84550afe59a",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
     "allantoin": {
       "ingredient": "ALLANTOIN",
       "file": "allantoin.json",
@@ -105,8 +140,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/20448269/",
           "source_type": "pubmed_study",
           "sha256": "0fdafe5945e519dc90c51dc45a4e287c1eec85f6b7c959436dcad85ed7a996a7",
-          "provenance": "live",
-          "archive": "0fdafe5945e519dc.html",
+          "provenance": "archive",
           "size_bytes": 136051,
           "fetch_status": "ok"
         }
@@ -136,8 +170,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/Ascorbic%20Acid.pdf",
           "source_type": "cir_report",
           "sha256": "2ef7018fcbe49ef2e3ccdc78fe249be57395e6c8345d7f864d7c92f39734ef1c",
-          "provenance": "live",
-          "archive": "2ef7018fcbe49ef2.pdf",
+          "provenance": "archive",
           "size_bytes": 1772255,
           "fetch_status": "ok"
         },
@@ -145,8 +178,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/12823436/",
           "source_type": "pubmed_study",
           "sha256": "cdb7d8e4a2fc7b17ff9ea18576f7c82fd1067efc24f21beb58773e453891f608",
-          "provenance": "live",
-          "archive": "cdb7d8e4a2fc7b17.html",
+          "provenance": "archive",
           "size_bytes": 154918,
           "fetch_status": "ok"
         },
@@ -154,8 +186,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/36200216/",
           "source_type": "pubmed_study",
           "sha256": "c4c3cb529571efb998a9a9df1b939898f8f28d08501952c3b051e0bcbef4de52",
-          "provenance": "live",
-          "archive": "c4c3cb529571efb9.html",
+          "provenance": "archive",
           "size_bytes": 134427,
           "fetch_status": "ok"
         }
@@ -194,8 +225,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/19456905/",
           "source_type": "pubmed_study",
           "sha256": "fcc6c3e63594c0f7ab98647060118758326d09a8efb005c17d7e51ce01e1bb2d",
-          "provenance": "live",
-          "archive": "fcc6c3e63594c0f7.html",
+          "provenance": "archive",
           "size_bytes": 96118,
           "fetch_status": "ok"
         },
@@ -203,8 +233,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/35174533/",
           "source_type": "pubmed_study",
           "sha256": "ae9b29cbc7a403c8e588d9a9f8e13e3f0ce59c670c452cce6a3ca923a353f8bf",
-          "provenance": "live",
-          "archive": "ae9b29cbc7a403c8.html",
+          "provenance": "archive",
           "size_bytes": 134699,
           "fetch_status": "ok"
         },
@@ -212,8 +241,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/11464183/",
           "source_type": "pubmed_study",
           "sha256": "ae7926d21694a5264851b693cd7c46e4058a11778fce266f2987d7c85fceb4fb",
-          "provenance": "live",
-          "archive": "ae7926d21694a526.html",
+          "provenance": "archive",
           "size_bytes": 173548,
           "fetch_status": "ok"
         }
@@ -235,6 +263,52 @@
       ],
       "status": "verified_live"
     },
+    "betaine": {
+      "ingredient": "BETAINE",
+      "file": "betaine.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-filatov-2024": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38611819/",
+          "source_type": "pubmed_study",
+          "sha256": "fd918b24d29d7968a1b4f227935e3ecd234e2d3e974c3265e7c8a05c9ba1f636",
+          "provenance": "archive",
+          "size_bytes": 166150,
+          "fetch_status": "ok"
+        },
+        "src-cho-2017": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30263674/",
+          "source_type": "pubmed_study",
+          "sha256": "767356d2090ca8de7a72657a549690006764d0eee0ae76e6c26a8e876feff542",
+          "provenance": "archive",
+          "size_bytes": 129063,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Betaine | SQ | safe for use in cosmetics when formulated to be non-irritating | Final report 03/2014\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 12",
+          "old_hash": "b3ta1ne5qc1rqrt",
+          "content_hash": "b05ced60bb75afde",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
     "bht": {
       "ingredient": "BHT",
       "file": "bht.json",
@@ -243,8 +317,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
           "source_type": "cir_report",
           "sha256": "2ca1b4a008b0e1b184d4dd8f80f3e8f48076fca36f6870dbc049f405ceeca98f",
-          "provenance": "live",
-          "archive": "2ca1b4a008b0e1b1.pdf",
+          "provenance": "archive",
           "size_bytes": 2220010,
           "fetch_status": "ok"
         },
@@ -252,8 +325,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/37751543/",
           "source_type": "cir_report",
           "sha256": "580d07b36226d9094c4b9caaca8961b859aca7eb0215b650ddc40257bf477540",
-          "provenance": "live",
-          "archive": "580d07b36226d909.html",
+          "provenance": "archive",
           "size_bytes": 131830,
           "fetch_status": "ok"
         },
@@ -261,8 +333,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/12396675/",
           "source_type": "cir_report",
           "sha256": "50f2c8b8d4b5caae2dacdf1312e4914ac6b3668965acc0eac8d68d408633d41a",
-          "provenance": "live",
-          "archive": "50f2c8b8d4b5caae.html",
+          "provenance": "archive",
           "size_bytes": 142476,
           "fetch_status": "ok"
         },
@@ -270,8 +341,7 @@
           "url": "https://health.ec.europa.eu/publications/butylated-hydroxytoluene-bht_en",
           "source_type": "sccs_opinion",
           "sha256": "851a68e91b27c8f96c0c87d598a0075a9074be1dd730b80aa4b8da8628db32d7",
-          "provenance": "live",
-          "archive": "851a68e91b27c8f9.html",
+          "provenance": "archive",
           "size_bytes": 66336,
           "fetch_status": "ok"
         },
@@ -279,8 +349,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/36161505/",
           "source_type": "pubmed_study",
           "sha256": "1c8212b42d9bbf90d15bdb62d4efe3305b6e7ce50bbc825fad9c19c0e7625c8a",
-          "provenance": "live",
-          "archive": "1c8212b42d9bbf90.html",
+          "provenance": "archive",
           "size_bytes": 134373,
           "fetch_status": "ok"
         }
@@ -371,8 +440,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/trygly122017FAR.pdf",
           "source_type": "cir_report",
           "sha256": "fb3ec0e190a28b17238a48fa70b204cd51a7851cf2601be59ce716ce67726fc5",
-          "provenance": "live",
-          "archive": "fb3ec0e190a28b17.pdf",
+          "provenance": "archive",
           "size_bytes": 1155820,
           "fetch_status": "ok"
         }
@@ -470,6 +538,68 @@
       ],
       "status": "verified_live"
     },
+    "ceramide-np": {
+      "ingredient": "CERAMIDE NP",
+      "file": "ceramide-np.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-choi-2015": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26206496/",
+          "source_type": "pubmed_study",
+          "sha256": "bd44ac5d7d96c74e1919c49d44009a7415b4eb7c8c86cfaeec4b6af8cdf9a68d",
+          "provenance": "archive",
+          "size_bytes": 162442,
+          "fetch_status": "ok"
+        },
+        "src-su-2025": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40682399/",
+          "source_type": "pubmed_study",
+          "sha256": "0b3c2e52529d1942ef4aa6a8355f21f136ffa49f9b743220d014179e8d7537c1",
+          "provenance": "archive",
+          "size_bytes": 200911,
+          "fetch_status": "ok"
+        },
+        "src-choi-2022": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35262269/",
+          "source_type": "pubmed_study",
+          "sha256": "6dfe5590dbe6dc45ae86ee3cf6b907f3f9eb77537edb9e437515c4a6bcb94878",
+          "provenance": "archive",
+          "size_bytes": 146020,
+          "fetch_status": "ok"
+        },
+        "src-lim-2022": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34348350/",
+          "source_type": "pubmed_study",
+          "sha256": "0839c4a5ce7dcf2c959a29d58266a8167ce3bb9ddd589ac34e0083b1b47d4e33",
+          "provenance": "archive",
+          "size_bytes": 138176,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Ceramide NP | S | | Final report 03/2015 available from CIR",
+          "page_reference": "QRT-122017revised072018.pdf, p. 22",
+          "old_hash": "qrtp22ceramidnps",
+          "content_hash": "bae0149321c30e02",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
     "cetearyl-alcohol": {
       "ingredient": "CETEARYL ALCOHOL",
       "file": "cetearyl-alcohol.json",
@@ -478,8 +608,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/115_buff3a_suppl.pdf",
           "source_type": "cir_report",
           "sha256": "436f6db9ed3b01c3629731bb01a8b311fac01691d9605065b88acb1695710c29",
-          "provenance": "live",
-          "archive": "436f6db9ed3b01c3.pdf",
+          "provenance": "archive",
           "size_bytes": 4084177,
           "fetch_status": "ok"
         },
@@ -503,8 +632,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/9431722/",
           "source_type": "pubmed_study",
           "sha256": "2cebc99a1aeab8f5aab630057a1346fbb67272304c3549f611986475d9daef9f",
-          "provenance": "live",
-          "archive": "2cebc99a1aeab8f5.html",
+          "provenance": "archive",
           "size_bytes": 131628,
           "fetch_status": "ok"
         },
@@ -534,6 +662,36 @@
       ],
       "status": "verified_live"
     },
+    "cetearyl-olivate": {
+      "ingredient": "CETEARYL OLIVATE",
+      "file": "cetearyl-olivate.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "archive",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Cetearyl Olivate | SQ | safe for use in cosmetics when formulated to be non-irritating | IJT 34(Supp\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 23",
+          "old_hash": "2eddb4fe00b5f6c9",
+          "content_hash": "2eddb4fe00b5f6c9",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
     "cetyl-alcohol": {
       "ingredient": "CETYL ALCOHOL",
       "file": "cetyl-alcohol.json",
@@ -550,8 +708,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/21291645/",
           "source_type": "pubmed_study",
           "sha256": "ac3ef5ba8270b0dc625661bd7e6b0e4e620a2a1b9eed6f8a9f50a07b0a4dae8d",
-          "provenance": "live",
-          "archive": "ac3ef5ba8270b0dc.html",
+          "provenance": "archive",
           "size_bytes": 112762,
           "fetch_status": "ok"
         },
@@ -559,8 +716,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/9034687/",
           "source_type": "pubmed_study",
           "sha256": "96040052eb8623d1d09a8a1992e6e55ebfda220badee9c6fbd8a60f6f9f30c5a",
-          "provenance": "live",
-          "archive": "96040052eb8623d1.html",
+          "provenance": "archive",
           "size_bytes": 164818,
           "fetch_status": "ok"
         }
@@ -598,8 +754,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/Chlorp092012rep.pdf",
           "source_type": "cir_report",
           "sha256": "900cf4fe95df7df2ef45231387f7aaae4db87cbf8d847f81d79afd6d41303daf",
-          "provenance": "live",
-          "archive": "900cf4fe95df7df2.pdf",
+          "provenance": "archive",
           "size_bytes": 210227,
           "fetch_status": "ok"
         },
@@ -607,8 +762,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/24861369/",
           "source_type": "pubmed_study",
           "sha256": "1f08fb425a6c504cbe4a0f39e760e3e384e3bef6f8335ca2b1388e771c30e8c5",
-          "provenance": "live",
-          "archive": "1f08fb425a6c504c.html",
+          "provenance": "archive",
           "size_bytes": 110385,
           "fetch_status": "ok"
         }
@@ -620,6 +774,60 @@
           "page_reference": "QRT-122017revised072018.pdf, p. 26",
           "old_hash": "qrtp26chlorphen14",
           "content_hash": "80f118803044ed0e",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "cholesterol": {
+      "ingredient": "CHOLESTEROL",
+      "file": "cholesterol.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-zettersten-1997": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9308554/",
+          "source_type": "pubmed_study",
+          "sha256": "471b99dab5768a0b6123683ec0f5f3c24944f1bf1363da6493311398e9d1de80",
+          "provenance": "archive",
+          "size_bytes": 163885,
+          "fetch_status": "ok"
+        },
+        "src-coderch-2003": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12553851/",
+          "source_type": "pubmed_study",
+          "sha256": "4c9492b09b79dcb0c947b47af980001b0bee361bec5367ea084776e167c52ff1",
+          "provenance": "archive",
+          "size_bytes": 132893,
+          "fetch_status": "ok"
+        },
+        "src-schild-2024": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39113291/",
+          "source_type": "pubmed_study",
+          "sha256": "afe747bc0997b922a2c6480091db69b8e845a5cfb66cc16d2612d915f2c3d241",
+          "provenance": "archive",
+          "size_bytes": 123388,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Cholesterol | S | | JACT 5(5):491-516, 1986 confirmed 12/04 IJT 25(S2), 2006",
+          "page_reference": "QRT-122017revised072018.pdf, p. 26",
+          "old_hash": "qrtp26cholesterols",
+          "content_hash": "811438f2052d577b",
           "verification": {
             "ingredient_found": true,
             "finding_found": true,
@@ -646,8 +854,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/citric032012FR.pdf",
           "source_type": "cir_report",
           "sha256": "1849557800648adba1c189aadcb9bb9c3ef781d165b4e576a2dd61e470fd23c0",
-          "provenance": "live",
-          "archive": "1849557800648adb.pdf",
+          "provenance": "archive",
           "size_bytes": 350149,
           "fetch_status": "ok"
         },
@@ -655,8 +862,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/24861367/",
           "source_type": "pubmed_study",
           "sha256": "a49a3ecd064a8eed8b7c8b49e764b7db77ae12d693aa6d1b5f10051f8958a8e9",
-          "provenance": "live",
-          "archive": "a49a3ecd064a8eed.html",
+          "provenance": "archive",
           "size_bytes": 113589,
           "fetch_status": "ok"
         }
@@ -694,8 +900,7 @@
           "url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_029.pdf",
           "source_type": "sccs_opinion",
           "sha256": "9376d87d4366dbb9b5532b6b17c31040a2f0dad96377b25aab7bc935ced5fd0b",
-          "provenance": "live",
-          "archive": "9376d87d4366dbb9.pdf",
+          "provenance": "archive",
           "size_bytes": 1164175,
           "fetch_status": "ok"
         }
@@ -724,7 +929,7 @@
             "ingredient_found": true,
             "finding_found": null,
             "citation_found": null,
-            "status": "verified_live"
+            "status": "verified_archived"
           }
         }
       ],
@@ -806,8 +1011,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/ethylh122011finalx.pdf",
           "source_type": "cir_report",
           "sha256": "f859c08c4a226c84b5a68afa8805715a221762fd9801c12fac12609120dc69ea",
-          "provenance": "live",
-          "archive": "f859c08c4a226c84.pdf",
+          "provenance": "archive",
           "size_bytes": 209659,
           "fetch_status": "ok"
         },
@@ -823,8 +1027,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/26876063/",
           "source_type": "pubmed_study",
           "sha256": "9f3841e704530bd2b1a0c8646c480e38e760a17fc2b0582f5e1fab3ceeef8c5d",
-          "provenance": "live",
-          "archive": "9f3841e704530bd2.html",
+          "provenance": "archive",
           "size_bytes": 137387,
           "fetch_status": "ok"
         }
@@ -862,8 +1065,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/glycer_122014_FR.pdf",
           "source_type": "cir_report",
           "sha256": "feda10277fd8965be0d7a420452c25ff6f3777bde7203965e6f268712536de60",
-          "provenance": "live",
-          "archive": "feda10277fd8965b.pdf",
+          "provenance": "archive",
           "size_bytes": 438592,
           "fetch_status": "ok"
         },
@@ -871,8 +1073,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/31840548/",
           "source_type": "pubmed_study",
           "sha256": "688cbf431e71e09f47ebed485658d265554d5a7cc68f0addfb73e2455d3d5108",
-          "provenance": "live",
-          "archive": "688cbf431e71e09f.html",
+          "provenance": "archive",
           "size_bytes": 139763,
           "fetch_status": "ok"
         },
@@ -880,8 +1081,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/18498456/",
           "source_type": "pubmed_study",
           "sha256": "5871d02d9ee5ed0f54b9485591df201bb51477fab8c0600255a716cb00a6d54a",
-          "provenance": "live",
-          "archive": "5871d02d9ee5ed0f.html",
+          "provenance": "archive",
           "size_bytes": 98521,
           "fetch_status": "ok"
         },
@@ -889,8 +1089,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/18510666/",
           "source_type": "pubmed_study",
           "sha256": "e57ea0b9994bf28583e9dcad8dce515472e29b11355a0d191c7f403130187f60",
-          "provenance": "live",
-          "archive": "e57ea0b9994bf285.html",
+          "provenance": "archive",
           "size_bytes": 147595,
           "fetch_status": "ok"
         }
@@ -928,8 +1127,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/glyest122015FAR.pdf",
           "source_type": "cir_report",
           "sha256": "c773dfbc54e35ab08720fb6f88ac12353f988178aac059bd09c65b3d6b67c469",
-          "provenance": "live",
-          "archive": "c773dfbc54e35ab0.pdf",
+          "provenance": "archive",
           "size_bytes": 3661242,
           "fetch_status": "ok"
         }
@@ -1035,8 +1233,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/6229554/",
           "source_type": "pubmed_study",
           "sha256": "e7a2d680916ef7f0d5d51c63bd0bf043cf7cb7e838639e57e55c8cb96b7174f6",
-          "provenance": "live",
-          "archive": "e7a2d680916ef7f0.html",
+          "provenance": "archive",
           "size_bytes": 149827,
           "fetch_status": "ok"
         },
@@ -1044,8 +1241,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/22614257/",
           "source_type": "pubmed_study",
           "sha256": "968503f89f5e596e1d9e2de6cf4952ae3760963a9c9ab46ac98de9336bd7fe55",
-          "provenance": "live",
-          "archive": "968503f89f5e596e.html",
+          "provenance": "archive",
           "size_bytes": 132288,
           "fetch_status": "ok"
         }
@@ -1083,8 +1279,7 @@
           "url": "https://ec.europa.eu/health/ph_risk/committees/sccp/documents/out284_en.pdf",
           "source_type": "sccs_opinion",
           "sha256": "46ae81319e71b51db36b73da6ed6b5b4442e9513f8295c6b8c243e45c4b5b662",
-          "provenance": "live",
-          "archive": "46ae81319e71b51d.pdf",
+          "provenance": "archive",
           "size_bytes": 137493,
           "fetch_status": "ok"
         },
@@ -1092,8 +1287,7 @@
           "url": "https://ec.europa.eu/health/ph_risk/committees/sccp/documents/out121_en.pdf",
           "source_type": "sccs_opinion",
           "sha256": "c2fc440fcdecbb1a781dc884943482802ef056c7eae2cb2f0a0826667b950600",
-          "provenance": "live",
-          "archive": "c2fc440fcdecbb1a.pdf",
+          "provenance": "archive",
           "size_bytes": 84898,
           "fetch_status": "ok"
         },
@@ -1101,8 +1295,7 @@
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11268769/",
           "source_type": "pubmed_study",
           "sha256": "6e7faab84bd86b017366df6cc527cd0cf9144929faeb7a1c6721773be34b5aa6",
-          "provenance": "live",
-          "archive": "6e7faab84bd86b01.html",
+          "provenance": "archive",
           "size_bytes": 323364,
           "fetch_status": "ok"
         }
@@ -1155,8 +1348,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/lecith032015rep.pdf",
           "source_type": "cir_report",
           "sha256": "f4eff3da6c313b97f4922dee7a10962a85410d292ddc9ccd450e5863119e77aa",
-          "provenance": "live",
-          "archive": "f4eff3da6c313b97.pdf",
+          "provenance": "archive",
           "size_bytes": 991925,
           "fetch_status": "ok"
         },
@@ -1164,8 +1356,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/32975152/",
           "source_type": "pubmed_study",
           "sha256": "e3ac2419dc32f7b8be0141e4a724b5b2612e5c647ba67329e89ef988057070ae",
-          "provenance": "live",
-          "archive": "e3ac2419dc32f7b8.html",
+          "provenance": "archive",
           "size_bytes": 142436,
           "fetch_status": "ok"
         },
@@ -1173,8 +1364,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/11358109/",
           "source_type": "pubmed_study",
           "sha256": "373825225d211303c2405ac639198d4ecb10927a1b3a2b3b1dfc39e63f42b409",
-          "provenance": "live",
-          "archive": "373825225d211303.html",
+          "provenance": "archive",
           "size_bytes": 148765,
           "fetch_status": "ok"
         }
@@ -1220,8 +1410,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/19101832/",
           "source_type": "pubmed_study",
           "sha256": "6312d24c159712f0de7e214a42ed6c4a8619a4244e3071367bd946a39e4e5af0",
-          "provenance": "live",
-          "archive": "6312d24c159712f0.html",
+          "provenance": "archive",
           "size_bytes": 126102,
           "fetch_status": "ok"
         },
@@ -1229,8 +1418,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/25857369/",
           "source_type": "pubmed_study",
           "sha256": "38997583eb770a09998d7f7a3fd0a1bbb0740840c7fb20b470694c740629f7e7",
-          "provenance": "live",
-          "archive": "38997583eb770a09.html",
+          "provenance": "archive",
           "size_bytes": 148693,
           "fetch_status": "ok"
         },
@@ -1238,8 +1426,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/15208741/",
           "source_type": "pubmed_study",
           "sha256": "3fadc79665cc4be1470b31dea78ef1e253834c10cc0606beff64f6b046134150",
-          "provenance": "live",
-          "archive": "3fadc79665cc4be1.html",
+          "provenance": "archive",
           "size_bytes": 166356,
           "fetch_status": "ok"
         },
@@ -1247,8 +1434,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/34921565/",
           "source_type": "pubmed_study",
           "sha256": "e22471752ba025bc38b6980fd045822045beedac094a4af1c07ffb14d7c2716e",
-          "provenance": "live",
-          "archive": "e22471752ba025bc.html",
+          "provenance": "archive",
           "size_bytes": 131977,
           "fetch_status": "ok"
         }
@@ -1305,8 +1491,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/3358168/",
           "source_type": "pubmed_study",
           "sha256": "65a2ca85ee6192c6676129c564f25d1805837800a3118820010a0b0d12a92805",
-          "provenance": "live",
-          "archive": "65a2ca85ee6192c6.html",
+          "provenance": "archive",
           "size_bytes": 110905,
           "fetch_status": "ok"
         }
@@ -1344,8 +1529,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/16596767/",
           "source_type": "pubmed_study",
           "sha256": "f95449bf36fa21425d41e19b281d87d6c2be70b07471dcf63d6af75880569cf4",
-          "provenance": "live",
-          "archive": "f95449bf36fa2142.html",
+          "provenance": "archive",
           "size_bytes": 142255,
           "fetch_status": "ok"
         },
@@ -1353,8 +1537,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/12100180/",
           "source_type": "pubmed_study",
           "sha256": "d941ffa70a8d2b260f54d66dadf2b6666b9e2d6d98da2d168d66c1645102418a",
-          "provenance": "live",
-          "archive": "d941ffa70a8d2b26.html",
+          "provenance": "archive",
           "size_bytes": 158880,
           "fetch_status": "ok"
         },
@@ -1362,8 +1545,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/10971324/",
           "source_type": "pubmed_study",
           "sha256": "7c77c178393c217cfdc9f941e4f88267354019be07a6f19c88e15b4e0741d0c5",
-          "provenance": "live",
-          "archive": "7c77c178393c217c.html",
+          "provenance": "archive",
           "size_bytes": 158386,
           "fetch_status": "ok"
         },
@@ -1371,8 +1553,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/18492135/",
           "source_type": "pubmed_study",
           "sha256": "f3468b599f2dec04d864b3ac94860b7f024a885b8811aac6334302079b444944",
-          "provenance": "live",
-          "archive": "f3468b599f2dec04.html",
+          "provenance": "archive",
           "size_bytes": 100470,
           "fetch_status": "ok"
         }
@@ -1410,8 +1591,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/panthenol_0.pdf",
           "source_type": "cir_report",
           "sha256": "dcb160a2cb1894885bf929c219daa8ce0ac141e44bd7c7536c9542116ce29c9d",
-          "provenance": "live",
-          "archive": "dcb160a2cb189488.pdf",
+          "provenance": "archive",
           "size_bytes": 6195852,
           "fetch_status": "ok"
         },
@@ -1419,8 +1599,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/36177798/",
           "source_type": "pubmed_study",
           "sha256": "67105cc103a5bd5fa6f8774c276c0b22f8c57fdd18eaf37359e4381ad063cc46",
-          "provenance": "live",
-          "archive": "67105cc103a5bd5f.html",
+          "provenance": "archive",
           "size_bytes": 140753,
           "fetch_status": "ok"
         }
@@ -1458,8 +1637,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/16011869/",
           "source_type": "pubmed_study",
           "sha256": "2cb62aece10ca05f876a7d97ee0fe33b801c5f21329f6589b63f1456ccd9854b",
-          "provenance": "live",
-          "archive": "2cb62aece10ca05f.html",
+          "provenance": "archive",
           "size_bytes": 123633,
           "fetch_status": "ok"
         }
@@ -1535,8 +1713,7 @@
           "url": "https://health.ec.europa.eu/publications/phenoxyethanol_en",
           "source_type": "sccs_opinion",
           "sha256": "8f448f5084ac9c2d57b86b7043276abb49c82b76412f163a9ea9cdc175e42568",
-          "provenance": "live",
-          "archive": "8f448f5084ac9c2d.html",
+          "provenance": "archive",
           "size_bytes": 65085,
           "fetch_status": "ok"
         },
@@ -1552,8 +1729,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/31588615/",
           "source_type": "pubmed_study",
           "sha256": "220381bdbd865db206a650da5356b22c07973426e8473e187573094cda225730",
-          "provenance": "live",
-          "archive": "220381bdbd865db2.html",
+          "provenance": "archive",
           "size_bytes": 168250,
           "fetch_status": "ok"
         },
@@ -1561,8 +1737,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/27825833/",
           "source_type": "pubmed_study",
           "sha256": "4bc4bc9840d553e68a9757a87391c776c963bcf8eeb56297c991b060d372999e",
-          "provenance": "live",
-          "archive": "4bc4bc9840d553e6.html",
+          "provenance": "archive",
           "size_bytes": 137093,
           "fetch_status": "ok"
         },
@@ -1578,8 +1753,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/19804693/",
           "source_type": "pubmed_study",
           "sha256": "bebc1c72742c11ab2f8cffcfafe06917bbc50a17d007ab241850d57d3e515108",
-          "provenance": "live",
-          "archive": "bebc1c72742c11ab.html",
+          "provenance": "archive",
           "size_bytes": 128501,
           "fetch_status": "ok"
         },
@@ -1587,8 +1761,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/28098722/",
           "source_type": "pubmed_study",
           "sha256": "18afe38b5b8b12d25b1528eb93394e00ad2eee134f915b2f3a035a9190623c74",
-          "provenance": "live",
-          "archive": "18afe38b5b8b12d2.html",
+          "provenance": "archive",
           "size_bytes": 142775,
           "fetch_status": "ok"
         }
@@ -1624,6 +1797,46 @@
       ],
       "status": "verified_document"
     },
+    "phytosphingosine": {
+      "ingredient": "PHYTOSPHINGOSINE",
+      "file": "phytosphingosine.json",
+      "sources": {
+        "src-kim-2014": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24177187/",
+          "source_type": "pubmed_study",
+          "sha256": "42ebc1a3d5820b88f5ff85dc58c731acf160ef752132db4ecb8e90f9549c150d",
+          "provenance": "archive",
+          "size_bytes": 187650,
+          "fetch_status": "ok"
+        },
+        "src-choi-2017": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28936777/",
+          "source_type": "pubmed_study",
+          "sha256": "96378656a8f65a864715467bc63e016cb43748efb0e414f1eb082d9304913a0e",
+          "provenance": "archive",
+          "size_bytes": 184067,
+          "fetch_status": "ok"
+        },
+        "src-jang-2017": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28390782/",
+          "source_type": "pubmed_study",
+          "sha256": "f7bc9d5837e92cf3600c7f30b3456c41de0932fa1b0b560eff81ff0a2f0f965d",
+          "provenance": "archive",
+          "size_bytes": 164083,
+          "fetch_status": "ok"
+        },
+        "src-lee-2012": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22566145/",
+          "source_type": "pubmed_study",
+          "sha256": "af9666052e6a3a70762870a54fcdac801b864c14621b7180f147d2cb46214e02",
+          "provenance": "archive",
+          "size_bytes": 173501,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
+    },
     "polysorbate-20": {
       "ingredient": "POLYSORBATE 20",
       "file": "polysorbate-20.json",
@@ -1640,8 +1853,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/PSorba_062015_FR_0.pdf",
           "source_type": "cir_report",
           "sha256": "da74d2f5e8ce8ea4a9f338206b96f7aeb16196628c1088a8cd4232136e06a24b",
-          "provenance": "live",
-          "archive": "da74d2f5e8ce8ea4.pdf",
+          "provenance": "archive",
           "size_bytes": 1869010,
           "fetch_status": "ok"
         }
@@ -1653,6 +1865,44 @@
           "page_reference": "QRT-122017revised072018.pdf, p. 108",
           "old_hash": "qrtp108ps20sq15",
           "content_hash": "04b8225f0a858321",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "polysorbate-60": {
+      "ingredient": "POLYSORBATE 60",
+      "file": "polysorbate-60.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-cir-polysorbates-2015": {
+          "url": "https://www.cir-safety.org/sites/default/files/PSorba_062015_FR_0.pdf",
+          "source_type": "cir_report",
+          "sha256": "da74d2f5e8ce8ea4a9f338206b96f7aeb16196628c1088a8cd4232136e06a24b",
+          "provenance": "cache",
+          "size_bytes": 1869010,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Polysorbate 60 | SQ | safe as used when formulated to be non-irritating | JACT 3(5):1-82, 1984; Fina\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 108",
+          "old_hash": "qrtp108ps60sq15",
+          "content_hash": "81a0589580db5dac",
           "verification": {
             "ingredient_found": true,
             "finding_found": true,
@@ -1679,8 +1929,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/8458215/",
           "source_type": "pubmed_study",
           "sha256": "23aa4e2ebe9c467a0002e244b408785b7d14876ff0a4a599382c388a9dcfe4e0",
-          "provenance": "live",
-          "archive": "23aa4e2ebe9c467a.html",
+          "provenance": "archive",
           "size_bytes": 130074,
           "fetch_status": "ok"
         },
@@ -1688,8 +1937,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/39153997/",
           "source_type": "pubmed_study",
           "sha256": "81e39ee79a5d043d058c9600ee57720f3a0d9d38b1eb1b874039e2bbd57d70f7",
-          "provenance": "live",
-          "archive": "81e39ee79a5d043d.html",
+          "provenance": "archive",
           "size_bytes": 165999,
           "fetch_status": "ok"
         },
@@ -1697,8 +1945,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/28673419/",
           "source_type": "pubmed_study",
           "sha256": "ffe933eec6d63c8ae8795c91988fdbafe7e3a42dfe481277de5beb991efed96d",
-          "provenance": "live",
-          "archive": "ffe933eec6d63c8a.html",
+          "provenance": "archive",
           "size_bytes": 152856,
           "fetch_status": "ok"
         }
@@ -1729,8 +1976,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/aldiol032018FR.pdf",
           "source_type": "cir_report",
           "sha256": "82049f3865b358becd3f98dcf380da39abe704a124f47c8d7ce04073d953e311",
-          "provenance": "live",
-          "archive": "82049f3865b358be.pdf",
+          "provenance": "archive",
           "size_bytes": 1132632,
           "fetch_status": "ok"
         }
@@ -1746,11 +1992,11 @@
             "ingredient_found": true,
             "finding_found": null,
             "citation_found": null,
-            "status": "verified_live"
+            "status": "verified_archived"
           }
         }
       ],
-      "status": "verified_live"
+      "status": "verified_archived"
     },
     "propylene-glycol": {
       "ingredient": "PROPYLENE GLYCOL",
@@ -1768,8 +2014,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/23064775/",
           "source_type": "pubmed_study",
           "sha256": "4bb6db729dfcc0c48d661714fc62e48fbec176ba51d711813156c6c096613d96",
-          "provenance": "live",
-          "archive": "4bb6db729dfcc0c4.html",
+          "provenance": "archive",
           "size_bytes": 189809,
           "fetch_status": "ok"
         }
@@ -1807,8 +2052,7 @@
           "url": "https://health.ec.europa.eu/publications/salicylic-acid-cas-no-69-72-7-ec-no-200-712-3_en",
           "source_type": "sccs_opinion",
           "sha256": "422804b1b243ac9ec94e0b234c85f3bc347cd0ebb03b9d92c41dabfc4d2464a2",
-          "provenance": "live",
-          "archive": "422804b1b243ac9e.html",
+          "provenance": "archive",
           "size_bytes": 68303,
           "fetch_status": "ok"
         },
@@ -1816,8 +2060,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/14617432/",
           "source_type": "pubmed_study",
           "sha256": "31e1dc343c094d6029f9ee66fa19eada07e0bcdd1af985beb1ca6fbf1047383f",
-          "provenance": "live",
-          "archive": "31e1dc343c094d60.html",
+          "provenance": "archive",
           "size_bytes": 136680,
           "fetch_status": "ok"
         },
@@ -1825,8 +2068,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/41243163/",
           "source_type": "pubmed_study",
           "sha256": "8b4e4e8d7e3befdeffee63d847fcf7e892ee1c05947072b273d2b7dd2c3cd1b3",
-          "provenance": "live",
-          "archive": "8b4e4e8d7e3befde.html",
+          "provenance": "archive",
           "size_bytes": 149501,
           "fetch_status": "ok"
         }
@@ -1879,8 +2121,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/29243541/",
           "source_type": "pubmed_study",
           "sha256": "6bd4adf54e9c0438c58738e95fa019d9ab9a7891ea4826792155c77174a79aab",
-          "provenance": "live",
-          "archive": "6bd4adf54e9c0438.html",
+          "provenance": "archive",
           "size_bytes": 150139,
           "fetch_status": "ok"
         },
@@ -1888,8 +2129,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/11766131/",
           "source_type": "pubmed_study",
           "sha256": "a626757598b64d59bcf0a56d437d848b749058539794f07482ad171681dbb422",
-          "provenance": "live",
-          "archive": "a626757598b64d59.html",
+          "provenance": "archive",
           "size_bytes": 169855,
           "fetch_status": "ok"
         }
@@ -1910,6 +2150,52 @@
         }
       ],
       "status": "verified_live"
+    },
+    "sodium-hyaluronate-crosspolymer": {
+      "ingredient": "SODIUM HYALURONATE CROSSPOLYMER",
+      "file": "sodium-hyaluronate-crosspolymer.json",
+      "sources": {
+        "src-cir-2024-priorities": {
+          "url": "https://www.cir-safety.org/sites/default/files/2024_Final_Priorities.pdf",
+          "source_type": "cir_report",
+          "sha256": "b57b7a95c0ba54e99392baee950592d1206587b72d14cad2ed0fe86310e8322e",
+          "provenance": "archive",
+          "size_bytes": 586247,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-lee2019": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30942947/",
+          "source_type": "pubmed_study",
+          "sha256": "ab07552cdba88a78fe78c3d6a04c1243b426710a5146296ff238a3a184cbbb53",
+          "provenance": "archive",
+          "size_bytes": 124409,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-sundaram2018": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29601621/",
+          "source_type": "pubmed_study",
+          "sha256": "402589f1b42d968c4d83fb80ca87609e20dc6a53d663ece3cc2a69581d67fc84",
+          "provenance": "archive",
+          "size_bytes": 144524,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-2024-priorities",
+          "excerpt_text": "Sodium Hyaluronate Crosspolymer  FOU = 207\nDefinition:  Sodium Hyaluronate Crosspolymer is the sodiu\u2026",
+          "page_reference": "2024_Final_Priorities.pdf, p. 6",
+          "old_hash": "f3a9c1b7d2e84056",
+          "content_hash": "d059c347f3f46f1a",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
     },
     "sodium-hyaluronate": {
       "ingredient": "SODIUM HYALURONATE",
@@ -1995,8 +2281,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/39555956/",
           "source_type": "cir_report",
           "sha256": "067731f5c37c1f80808e95849f062e86ef4b615ada6260d33548ee53b12a90a9",
-          "provenance": "live",
-          "archive": "067731f5c37c1f80.html",
+          "provenance": "archive",
           "size_bytes": 154948,
           "fetch_status": "ok"
         }
@@ -2035,8 +2320,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/squal062019RRsum.pdf",
           "source_type": "cir_report",
           "sha256": "425dd4b7525fcf254ac866cc723eb0cf6bfb9daa1d6dd7c2d70f71a063c92240",
-          "provenance": "live",
-          "archive": "425dd4b7525fcf25.pdf",
+          "provenance": "archive",
           "size_bytes": 191933,
           "fetch_status": "ok"
         },
@@ -2044,8 +2328,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/37752766/",
           "source_type": "pubmed_study",
           "sha256": "631e877c9381316b7c8e4c68bd5cbebaf615063e0abf66fd73f03a1bfaa217b9",
-          "provenance": "live",
-          "archive": "631e877c9381316b.html",
+          "provenance": "archive",
           "size_bytes": 128516,
           "fetch_status": "ok"
         }
@@ -2083,8 +2366,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/115_draft_steary_suppl3.pdf",
           "source_type": "cir_report",
           "sha256": "62d016b7a55da4e2f62d0c0cb9adecde8562b0b4d6b75ac516e7aaffc7c0d659",
-          "provenance": "live",
-          "archive": "62d016b7a55da4e2.pdf",
+          "provenance": "archive",
           "size_bytes": 5873813,
           "fetch_status": "ok"
         }
@@ -2136,6 +2418,60 @@
       ],
       "status": "verified_live"
     },
+    "titanium-dioxide": {
+      "ingredient": "TITANIUM DIOXIDE",
+      "file": "titanium-dioxide.json",
+      "sources": {
+        "src-sccs-1617-20": {
+          "url": "https://health.ec.europa.eu/system/files/2021-11/sccs_o_238.pdf",
+          "source_type": "sccs_opinion",
+          "sha256": "a703a25ee23d1fd05e0dca380ab9d44b81dde6e95d279a3fe60f330c382b4694",
+          "provenance": "archive",
+          "size_bytes": 1719810,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-31588611": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31588611/",
+          "source_type": "pubmed_study",
+          "sha256": "362e7db5475f7d4edc8cdb021224546e8c33c50f53dd6c9286cc112b32d96186",
+          "provenance": "archive",
+          "size_bytes": 164173,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24198489": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24198489/",
+          "source_type": "pubmed_study",
+          "sha256": "35cb65264badd770aa794855364d291785f38552526ca725a1bb3a9da2d5e7ad",
+          "provenance": "archive",
+          "size_bytes": 127056,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-21642632": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21642632/",
+          "source_type": "pubmed_study",
+          "sha256": "6d8492abbaf7851d294501efc877ba7452b0f2c5591ad226b5f6a316a8af5edd",
+          "provenance": "archive",
+          "size_bytes": 175586,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-sccs-1617-20",
+          "excerpt_text": "On the basis of safety assessment, the SCCS is of the opinion that the use of pigmentary titanium di\u2026",
+          "page_reference": "SCCS/1617/20 Final Opinion, p. 4 (Abstract section)",
+          "old_hash": "sccs161720tio2p4abs",
+          "content_hash": "2d37a1e0aebdcb2e",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
     "tocopherol": {
       "ingredient": "TOCOPHEROL",
       "file": "tocopherol.json",
@@ -2152,8 +2488,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/tocoph032014FR.pdf",
           "source_type": "cir_report",
           "sha256": "656e7ded9a2f3be9b4e2f5e65c0a251afa14eef5ecef19607582b31ca8981447",
-          "provenance": "live",
-          "archive": "656e7ded9a2f3be9.pdf",
+          "provenance": "archive",
           "size_bytes": 652029,
           "fetch_status": "ok"
         },
@@ -2161,8 +2496,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/30235959/",
           "source_type": "pubmed_study",
           "sha256": "890898d5860b9290eef6142e9061da4e2c6621db1ca275399fc52bd21ea263e8",
-          "provenance": "live",
-          "archive": "890898d5860b9290.html",
+          "provenance": "archive",
           "size_bytes": 152345,
           "fetch_status": "ok"
         }
@@ -2238,8 +2572,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/FR_TrisodiumEthylenediamineDisuccinate_032023.pdf",
           "source_type": "cir_report",
           "sha256": "9c18c3c1625b22ef27b414c05536017bbbfcad00aca8b8d1f871b235308b57cb",
-          "provenance": "live",
-          "archive": "9c18c3c1625b22ef.pdf",
+          "provenance": "archive",
           "size_bytes": 476576,
           "fetch_status": "ok"
         }
@@ -2254,6 +2587,44 @@
           "verification": {
             "ingredient_found": true,
             "finding_found": null,
+            "citation_found": null,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
+    "tromethamine": {
+      "ingredient": "TROMETHAMINE",
+      "file": "tromethamine.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-cir-2018-ijt": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29761730/",
+          "source_type": "pubmed_study",
+          "sha256": "438976dd7f959b153f2e1270e1b0fa4173283d85ddced491fb6c4abb8ceb1767",
+          "provenance": "archive",
+          "size_bytes": 160651,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Tromethamine | S | | Final report 09/2013 available from CIR",
+          "page_reference": "QRT-122017revised072018.pdf, p. 137",
+          "old_hash": "tromethamineqrtp137s",
+          "content_hash": "c017128e501177d5",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
             "citation_found": null,
             "status": "verified_live"
           }
@@ -2277,8 +2648,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/microb092012rep.pdf",
           "source_type": "cir_report",
           "sha256": "37130dc13d291a296cda2149ea71b51f42a4e076d4a188ae100a30e2f193dfeb",
-          "provenance": "live",
-          "archive": "37130dc13d291a29.pdf",
+          "provenance": "archive",
           "size_bytes": 679086,
           "fetch_status": "ok"
         },
@@ -2286,8 +2656,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/27383198/",
           "source_type": "pubmed_study",
           "sha256": "d833dc6f48d6b51b916c55c89cc98e58ecf8d30e1ddaf7a9594ab91673a243a9",
-          "provenance": "live",
-          "archive": "d833dc6f48d6b51b.html",
+          "provenance": "archive",
           "size_bytes": 156101,
           "fetch_status": "ok"
         }
