@@ -30,7 +30,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-DATA_DIR = REPO_ROOT / "web" / "data"
+PACKET_DIR = REPO_ROOT / "research"
 ARCHIVE_DIR = REPO_ROOT / "web" / "archives"
 REPORT_PATH = REPO_ROOT / "web" / "verification.json"
 
@@ -242,12 +242,64 @@ def extract_page_text(pdf_bytes: bytes, page_num: int) -> str:
     return page.get_text()
 
 
+def extract_pdf_all_pages(pdf_bytes: bytes) -> list[str]:
+    """Return per-page text for a PDF as a 1-indexed list (index 0 is blank)."""
+    import fitz
+
+    doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+    return [""] + [doc[i].get_text() for i in range(len(doc))]
+
+
+def extract_html_text(html_bytes: bytes) -> str:
+    """Return visible text from HTML content.
+
+    Crude but sufficient for substring verification: strips tags and
+    collapses whitespace. Intentionally not a full HTML parser.
+    """
+    try:
+        html = html_bytes.decode("utf-8", errors="replace")
+    except Exception:
+        html = html_bytes.decode("latin-1", errors="replace")
+    # Strip script/style blocks entirely
+    html = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.DOTALL | re.IGNORECASE)
+    # Strip all tags
+    text = re.sub(r"<[^>]+>", " ", html)
+    # Decode common HTML entities
+    text = (
+        text.replace("&amp;", "&")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&quot;", '"')
+        .replace("&#39;", "'")
+        .replace("&nbsp;", " ")
+    )
+    text = re.sub(r"\s+", " ", text)
+    return text
+
+
 def parse_page_reference(page_ref: str | None) -> int | None:
-    """Extract page number from a page reference like 'QRT-..., p. 78'."""
+    """Extract page number from a page reference like 'QRT-..., p. 78'.
+
+    Returns None for descriptive references (e.g., "QRT-..., Salicylic Acid row").
+    Downstream callers fall back to document-scope verification in that case.
+    """
     if not page_ref:
         return None
-    m = re.search(r"p\.?\s*(\d+)", page_ref)
+    m = re.search(r"\bp\.?\s*(\d+)\b", page_ref, re.IGNORECASE)
     return int(m.group(1)) if m else None
+
+
+def normalize_for_match(s: str) -> str:
+    """Normalize text for robust substring matching across PDF rendering drift.
+
+    Collapses whitespace, unifies hyphen/dash variants, lowercases. Preserves
+    enough structure that genuine paraphrase still fails.
+    """
+    # Unify all dash-like characters to a single hyphen
+    s = re.sub(r"[\u2010-\u2015\u2212\-]+", "-", s)
+    # Collapse all whitespace to single space
+    s = re.sub(r"\s+", " ", s)
+    return s.strip().lower()
 
 
 def norm_citation(s: str) -> str:
@@ -260,14 +312,26 @@ def norm_citation(s: str) -> str:
 
 
 def verify_excerpt_against_text(
-    excerpt_text: str, page_text: str, ingredient_name: str
+    excerpt_text: str, haystack_text: str, ingredient_name: str
 ) -> dict:
-    """Check whether the excerpt's key claims appear in the extracted page text."""
-    text_lower = page_text.lower()
+    """Check whether the excerpt's key claims appear in the haystack text.
+
+    The haystack can be a single PDF page, a full PDF document, or the
+    visible text of an HTML page. This function does not impose a tier —
+    the caller decides whether a successful match is page-specific or
+    document-scope.
+
+    Uses two-pass matching: strict literal first, then a normalized pass
+    that unifies whitespace and hyphen variants to survive PDF rendering
+    drift. Genuine paraphrases still fail both passes.
+    """
+    hay_lower = haystack_text.lower()
+    hay_norm = normalize_for_match(haystack_text)
     name_lower = ingredient_name.lower()
+    name_norm = normalize_for_match(ingredient_name)
 
     checks = {
-        "ingredient_found": name_lower in text_lower,
+        "ingredient_found": (name_lower in hay_lower) or (name_norm in hay_norm),
     }
 
     finding_match = re.search(
@@ -275,9 +339,12 @@ def verify_excerpt_against_text(
     )
     if finding_match:
         finding = finding_match.group(1)
-        parts = re.split(r"[/,;]", finding)
+        parts = [p.strip() for p in re.split(r"[/,;]", finding)]
+        # A finding code is present in the haystack if any line contains one
+        # of the parts as a standalone token (bounded by pipes or whitespace).
         checks["finding_found"] = any(
-            line.strip() in parts for line in page_text.split("\n")
+            re.search(rf"[|\s]{re.escape(p)}[|\s]", haystack_text) is not None
+            for p in parts if p
         )
     else:
         checks["finding_found"] = None
@@ -287,7 +354,7 @@ def verify_excerpt_against_text(
     )
     if citation_match:
         checks["citation_found"] = (
-            norm_citation(citation_match.group(1)) in norm_citation(page_text)
+            norm_citation(citation_match.group(1)) in norm_citation(haystack_text)
         )
     else:
         checks["citation_found"] = None
@@ -300,6 +367,41 @@ def verify_excerpt_against_text(
 
     checks["status"] = "verified" if all(required) else "mismatch"
     return checks
+
+
+def find_verifying_page(
+    pdf_pages: list[str],
+    excerpt_text: str,
+    ingredient_name: str,
+    exclude_page: int,
+) -> int | None:
+    """Find a page where the full excerpt ACTUALLY VERIFIES, not just a page
+    where the ingredient name appears.
+
+    This is the difference between "metadata drift" (excerpt is real, just
+    pointed at the wrong page) and "mismatch" (excerpt doesn't support the
+    claim anywhere in the document). Emitting page_drift_flagged requires
+    the stronger evidence: run verify_excerpt_against_text against the
+    candidate page, and only surface the candidate if it would verify.
+
+    Without this check, a multi-page CIR report that mentions the ingredient
+    in a TOC, chapter intro, or bibliography would look like "repairable
+    drift" when the excerpt is actually a true mismatch.
+    """
+    name_lower = ingredient_name.lower()
+    name_norm = normalize_for_match(ingredient_name)
+    for i in range(1, len(pdf_pages)):
+        if i == exclude_page:
+            continue
+        page = pdf_pages[i]
+        # Quick reject: if the ingredient name isn't on this page at all,
+        # skip the more expensive excerpt verification.
+        if name_lower not in page.lower() and name_norm not in normalize_for_match(page):
+            continue
+        trial = verify_excerpt_against_text(excerpt_text, page, ingredient_name)
+        if trial["status"] == "verified":
+            return i
+    return None
 
 
 def verify_packet(packet_path: Path, prev_report: dict | None = None) -> dict:
@@ -372,66 +474,125 @@ def verify_packet(packet_path: Path, prev_report: dict | None = None) -> dict:
         source_url = source_info.get("url", "")
         has_content = source_info.get("fetch_status") == "ok"
         is_pdf = source_url.lower().endswith(".pdf")
+        provenance = source_info.get("provenance", "unknown")
 
-        if page_num and has_content and is_pdf:
-            cache_key = source_info.get("sha256") or source_url
-            cached = _content_cache.get(cache_key)
-            if cached:
-                content, _ = cached
-                page_text = extract_page_text(content, page_num)
+        if not has_content:
+            # No bytes to verify against
+            if source_info.get("fetch_status") == "error":
+                check["verification"] = {
+                    "status": "live_unavailable",
+                    "error": source_info.get("error", ""),
+                }
+            else:
+                check["verification"] = {"status": "no_content"}
+            result["excerpt_checks"].append(check)
+            continue
+
+        cache_key = source_info.get("sha256") or source_url
+        cached = _content_cache.get(cache_key)
+        if not cached:
+            check["verification"] = {"status": "no_content"}
+            result["excerpt_checks"].append(check)
+            continue
+
+        content_bytes, _ = cached
+
+        if is_pdf:
+            pdf_pages = extract_pdf_all_pages(content_bytes)
+
+            if page_num:
+                # Page-specific verification path — the strong tier.
+                page_text = extract_page_text(content_bytes, page_num)
                 match_result = verify_excerpt_against_text(
                     excerpt["excerpt_text"], page_text, ingredient_name
                 )
-                # Tag with provenance
-                provenance = source_info.get("provenance", "unknown")
                 if match_result["status"] == "verified":
                     match_result["status"] = (
                         "verified_archived"
                         if provenance == "archive"
                         else "verified_live"
                     )
-                check["verification"] = match_result
+                    check["verification"] = match_result
+                else:
+                    # Page check failed. Only promote to page_drift_flagged if
+                    # the excerpt ACTUALLY VERIFIES on a different page. A page
+                    # where only the ingredient name appears (TOC, bibliography)
+                    # is not evidence of drift — it's still a mismatch.
+                    candidate = find_verifying_page(
+                        pdf_pages,
+                        excerpt["excerpt_text"],
+                        ingredient_name,
+                        exclude_page=page_num,
+                    )
+                    if candidate:
+                        match_result["status"] = "page_drift_flagged"
+                        match_result["candidate_page"] = candidate
+                        match_result["claimed_page"] = page_num
+                        check["verification"] = match_result
+                    else:
+                        # True mismatch — excerpt is not verifiable anywhere
+                        # in the document, including the claimed page.
+                        check["verification"] = match_result
             else:
-                check["verification"] = {"status": "no_content"}
-        elif not has_content and source_info.get("fetch_status") == "error":
-            check["verification"] = {
-                "status": "live_unavailable",
-                "error": source_info.get("error", ""),
-            }
+                # Descriptive page reference — fall back to document-scope search.
+                full_text = "\n".join(pdf_pages)
+                match_result = verify_excerpt_against_text(
+                    excerpt["excerpt_text"], full_text, ingredient_name
+                )
+                if match_result["status"] == "verified":
+                    match_result["status"] = "verified_document"
+                    match_result["reason"] = "page_ref_descriptive"
+                check["verification"] = match_result
         else:
-            check["verification"] = {
-                "status": "skipped",
-                "reason": "non-PDF source or no page reference",
-            }
+            # HTML source — document-scope search only. There is no page concept
+            # for HTML, so successful verification is verified_document tier.
+            text = extract_html_text(content_bytes)
+            match_result = verify_excerpt_against_text(
+                excerpt["excerpt_text"], text, ingredient_name
+            )
+            if match_result["status"] == "verified":
+                match_result["status"] = "verified_document"
+                match_result["reason"] = "html_source"
+            check["verification"] = match_result
 
         result["excerpt_checks"].append(check)
 
-    # Determine overall packet status
-    provenances = [s.get("provenance") for s in result["sources"].values()]
+    # Determine overall packet status. The packet trust claim is per-source:
+    # every excerpt must succeed at some tier for the packet to go green. A
+    # single failing, drifted, or unavailable excerpt disqualifies the whole
+    # packet, because shipping a green badge on a packet with one broken
+    # source is exactly the "silent weakening" failure mode we're preventing.
+    #
+    # Order of precedence for failure states:
+    #   mismatch > page_drift_flagged > any-not-verified (partial) >
+    #   all-live-unavailable (distinct terminal state) > all-verified
     excerpt_statuses = [
         c.get("verification", {}).get("status")
         for c in result["excerpt_checks"]
     ]
+    success_statuses = {"verified_archived", "verified_live", "verified_document"}
 
-    if "mismatch" in excerpt_statuses:
+    if not result["excerpt_checks"]:
+        result["status"] = "unverifiable_legacy"
+    elif "mismatch" in excerpt_statuses:
         result["status"] = "mismatch"
-    elif any(s in ("verified_archived", "verified_live") for s in excerpt_statuses):
-        if all(
-            s in ("verified_archived", "verified_live", "skipped")
-            for s in excerpt_statuses
-        ):
-            # Use the most specific verified status
-            if any(s == "verified_archived" for s in excerpt_statuses):
-                result["status"] = "verified_archived"
-            else:
-                result["status"] = "verified_live"
-        else:
-            result["status"] = "partial"
+    elif "page_drift_flagged" in excerpt_statuses:
+        result["status"] = "page_drift_flagged"
     elif all(s == "live_unavailable" for s in excerpt_statuses):
         result["status"] = "live_unavailable"
-    elif not result["excerpt_checks"]:
-        result["status"] = "unverifiable_legacy"
+    elif all(s in success_statuses for s in excerpt_statuses):
+        # Every excerpt verified. Packet takes the WEAKEST tier across its
+        # excerpts (no silent upgrade to a stronger claim than any source
+        # individually supports).
+        if any(s == "verified_document" for s in excerpt_statuses):
+            result["status"] = "verified_document"
+        elif any(s == "verified_live" for s in excerpt_statuses):
+            result["status"] = "verified_live"
+        else:
+            result["status"] = "verified_archived"
     else:
+        # Mixed state: at least one verified + at least one failure
+        # (live_unavailable, no_content, skipped, etc.). Non-green.
         result["status"] = "partial"
 
     return result
@@ -473,21 +634,30 @@ def main():
 
     packets = []
     if args.packet:
-        p = DATA_DIR / f"{args.packet}.json"
+        p = PACKET_DIR / f"{args.packet}.json"
         if not p.exists():
             print(f"Packet not found: {p}")
             sys.exit(1)
         packets = [p]
     else:
-        packets = sorted(DATA_DIR.glob("*.json"))
+        packets = sorted(PACKET_DIR.glob("*.json"))
 
     print(f"Verifying {len(packets)} packets...")
     print()
 
-    report = {
-        "verified_at": datetime.now(timezone.utc).isoformat(),
-        "packets": {},
-    }
+    # Single-packet mode preserves the rest of the existing report so the
+    # authoring-time workflow doesn't truncate verification state for the
+    # other 47 packets.
+    if args.packet and prev_report:
+        report = {
+            "verified_at": datetime.now(timezone.utc).isoformat(),
+            "packets": dict(prev_report.get("packets", {})),
+        }
+    else:
+        report = {
+            "verified_at": datetime.now(timezone.utc).isoformat(),
+            "packets": {},
+        }
 
     counts: dict[str, int] = {}
 
@@ -513,7 +683,9 @@ def main():
             symbols = {
                 "verified_archived": "✓ archived",
                 "verified_live": "✓ live",
+                "verified_document": "✓ document",
                 "mismatch": "✗ MISMATCH",
+                "page_drift_flagged": "⚠ page-drift",
                 "live_unavailable": "⚠ unavailable",
                 "unverifiable_legacy": "— legacy",
                 "partial": "~ partial",

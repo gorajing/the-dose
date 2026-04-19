@@ -133,6 +133,21 @@ export function getVerificationLabel(status: string): {
       return { text: "Verified against archived source", color: "text-safe" };
     case "verified_live":
       return { text: "Verified against live source", color: "text-safe" };
+    case "verified_document":
+      return {
+        text: "Verified (document match, page not specified)",
+        color: "text-safe",
+      };
+    case "page_drift_flagged":
+      return {
+        text: "Page reference needs correction",
+        color: "text-conditions",
+      };
+    case "partial":
+      return {
+        text: "Partially verified — one or more sources unreachable",
+        color: "text-conditions",
+      };
     case "live_unavailable":
       return { text: "Source unavailable", color: "text-conditions" };
     case "unverifiable_legacy":

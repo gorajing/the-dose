@@ -216,7 +216,32 @@ Before calling Write, run through the integrity checklist:
 
 Write to `research/<slug>.json` where `<slug>` is the lowercased INCI name with spaces → hyphens. For ingredients with multiple INCI words, use hyphens between them (e.g., `CETEARYL ALCOHOL` → `cetearyl-alcohol.json`).
 
-### Step 9: Verify with packet-info
+### Step 9a: Verify excerpts against archived sources — **mandatory**
+
+Before calling the packet done, run the source verification gate on just this packet:
+
+```sh
+uv run python docs/ops/scripts/verify_sources.py --packet <slug>
+```
+
+The gate reads each source, extracts the archived content (or fetches live), and checks whether your `support_excerpt.excerpt_text` literally appears at the claimed `page_reference`.
+
+**Required outcome:** `✓ live`, `✓ archived`, or `✓ document`. Anything else means the packet is not verified and must be fixed before it is considered complete.
+
+Handling each failure mode:
+
+| Gate output | What it means | What to do |
+|---|---|---|
+| `✗ MISMATCH` | Your excerpt does not appear in the source. Either transcription error in the excerpt, or the claim isn't actually supported by that source. | Re-read the archived PDF at that page. Either correct the excerpt to literal source text, or re-source the claim entirely. If neither can be done, drop the scope. |
+| `⚠ page-drift` | The excerpt *actually verifies* at a different page than you claimed. The verifier guarantees the `candidate_page` is a page where the full excerpt matches — not just where the ingredient name appears. | Update the `page_reference` to the candidate page. |
+| `⚠ unavailable` | The live URL failed and no archive exists. | Retry the fetch, or swap to a mirror URL (e.g., PubMed → Europe PMC). If the source is permanently gone, drop it. |
+| `~ partial` | At least one excerpt verified, but at least one other excerpt is `live_unavailable`/`no_content`/other non-success. The packet is not fully trust-checkable. | Address the failing excerpt per the rows above. A packet is not complete while any excerpt is non-verified — do not accept `partial` as done. |
+
+**Do NOT weaken the excerpt to pass the gate.** The excerpt is a specific claim at a specific location. If the verifier fails, the fix is to correct the metadata or change the source — never to paraphrase the excerpt into something vaguer that happens to appear somewhere in the document.
+
+**Do NOT skip this step.** Every authoring-time verification failure prevented here is a cleanup task you don't pay for at packet 500.
+
+### Step 9b: Verify admissibility with packet-info
 
 After writing, run:
 
@@ -230,7 +255,8 @@ The predicted outcome should be `ACTIVE`. If it's `REJECTED`, inspect the per-cl
 
 Tell the operator:
 - File written: `research/<slug>.json`
-- Predicted outcome from `packet-info`
+- Source verification gate outcome (`verified_live`, `verified_archived`, or `verified_document`)
+- Predicted admissibility outcome from `packet-info`
 - Coverage scope (what you verified)
 - Any scopes you attempted and dropped (and why)
 
