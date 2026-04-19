@@ -41,7 +41,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 40,Titanium Dioxide,TITANIUM DIOXIDE,12,"La Roche-Posay Cicaplast Baume B5; Olay Regenerist Micro-Sculpting Cream; Tatcha The Dewy Skin Cream",mineral_pigment,yes,done
 41,Betaine,BETAINE,12,"COSRX Advanced Snail 96 Mucin Power Essence; Glossier Milky Jelly Cleanser; Klairs Supple Preparation Facial Toner",skin_active,yes,done
 42,Lactic Acid,LACTIC ACID,12,"The Ordinary AHA 30% + BHA 2% Peeling Solution; Eucerin Advanced Repair Lotion; Sunday Riley Good Genes All-In-One Lactic Acid Treatment",exfoliating_acid,yes,done
-43,Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer,HYDROXYETHYL ACRYLATE/SODIUM ACRYLOYLDIMETHYL TAURATE COPOLYMER,12,"Drunk Elephant Protini Polypeptide Cream; EltaMD UV Clear Broad-Spectrum SPF 46; Drunk Elephant C-Firma Day Serum",thickener_polymer,yes,pending
+43,Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer,HYDROXYETHYL ACRYLATE/SODIUM ACRYLOYLDIMETHYL TAURATE COPOLYMER,12,"Drunk Elephant Protini Polypeptide Cream; EltaMD UV Clear Broad-Spectrum SPF 46; Drunk Elephant C-Firma Day Serum",thickener_polymer,yes,done
 44,Adenosine,ADENOSINE,12,"Purito Centella Green Level Unscented Sun SPF50+ PA++++; Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+ PA++++; La Roche-Posay Pure Vitamin C10 Serum",other,yes,done
 45,Tromethamine,TROMETHAMINE,12,"Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+ PA++++; Laneige Water Sleeping Mask; Innisfree Green Tea Seed Serum",other,yes,done
 46,Cholesterol,CHOLESTEROL,11,"CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion",skin_lipid,yes,done
@@ -50,17 +50,17 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 49,Polysorbate 60,POLYSORBATE 60,11,"The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream; Drunk Elephant C-Firma Day Serum",nonionic_emulsifier,yes,done
 50,Phytosphingosine,PHYTOSPHINGOSINE,10,"CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion",skin_lipid,yes,done
 51,Cetearyl Olivate,CETEARYL OLIVATE,10,"Neutrogena Hydro Boost Water Gel; Drunk Elephant Protini Polypeptide Cream; Purito Centella Green Level Unscented Sun SPF50+ PA++++",other,yes,done
-52,Sorbitan Olivate,SORBITAN OLIVATE,10,"Neutrogena Hydro Boost Water Gel; Drunk Elephant Protini Polypeptide Cream; Purito Centella Green Level Unscented Sun SPF50+ PA++++",other,yes,pending
+52,Sorbitan Olivate,SORBITAN OLIVATE,10,"Neutrogena Hydro Boost Water Gel; Drunk Elephant Protini Polypeptide Cream; Purito Centella Green Level Unscented Sun SPF50+ PA++++",other,yes,done
 53,Salicylic Acid,SALICYLIC ACID,10,"Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant; The Ordinary AHA 30% + BHA 2% Peeling Solution; Kiehl's Ultra Facial Cream",exfoliating_acid,yes,done
-54,Arginine,ARGININE,10,"COSRX Advanced Snail 96 Mucin Power Essence; The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream",skin_active,yes,pending
+54,Arginine,ARGININE,10,"COSRX Advanced Snail 96 Mucin Power Essence; The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream",skin_active,yes,done
 55,Behenyl Alcohol,BEHENYL ALCOHOL,10,"Olay Regenerist Micro-Sculpting Cream; Tatcha The Dewy Skin Cream; Neutrogena Ultra Sheer Dry-Touch Sunscreen Broad Spectrum SPF 55",fatty_alcohol,yes,done
-56,Ceteareth-20,CETEARETH-20,9,"CeraVe Moisturizing Cream; CeraVe PM Facial Moisturizing Lotion; Sunday Riley Good Genes All-In-One Lactic Acid Treatment",nonionic_emulsifier,yes,pending
-57,Sodium Lauroyl Lactylate,SODIUM LAUROYL LACTYLATE,9,"CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion",other,yes,pending
-58,Glyceryl Stearate SE,GLYCERYL STEARATE SE,9,"La Roche-Posay Toleriane Double Repair Face Moisturizer; Eucerin Advanced Repair Lotion; Beauty of Joseon Dynasty Cream",emollient_ester,yes,pending
-59,Butyrospermum Parkii Butter,BUTYROSPERMUM PARKII BUTTER,9,"La Roche-Posay Cicaplast Baume B5; Eucerin Advanced Repair Lotion; Supergoop! Unseen Sunscreen SPF 40",plant_butter,yes,pending
-60,Isohexadecane,ISOHEXADECANE,9,"Olay Regenerist Micro-Sculpting Cream; Glossier Milky Jelly Cleanser; Supergoop! Unseen Sunscreen SPF 40",petroleum_emollient,yes,pending
-61,Sodium PCA,SODIUM PCA,9,"The Ordinary Natural Moisturizing Factors + HA; Eucerin Advanced Repair Lotion; Drunk Elephant Protini Polypeptide Cream",nmf_component,yes,pending
-62,Triethanolamine,TRIETHANOLAMINE,9,"The Ordinary Natural Moisturizing Factors + HA; Sunday Riley Good Genes All-In-One Lactic Acid Treatment; La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60",ph_buffer,yes,pending
+56,Ceteareth-20,CETEARETH-20,9,"CeraVe Moisturizing Cream; CeraVe PM Facial Moisturizing Lotion; Sunday Riley Good Genes All-In-One Lactic Acid Treatment",nonionic_emulsifier,yes,done
+57,Sodium Lauroyl Lactylate,SODIUM LAUROYL LACTYLATE,9,"CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion",other,yes,done
+58,Glyceryl Stearate SE,GLYCERYL STEARATE SE,9,"La Roche-Posay Toleriane Double Repair Face Moisturizer; Eucerin Advanced Repair Lotion; Beauty of Joseon Dynasty Cream",emollient_ester,yes,done
+59,Butyrospermum Parkii Butter,BUTYROSPERMUM PARKII BUTTER,9,"La Roche-Posay Cicaplast Baume B5; Eucerin Advanced Repair Lotion; Supergoop! Unseen Sunscreen SPF 40",plant_butter,yes,done
+60,Isohexadecane,ISOHEXADECANE,9,"Olay Regenerist Micro-Sculpting Cream; Glossier Milky Jelly Cleanser; Supergoop! Unseen Sunscreen SPF 40",petroleum_emollient,yes,done
+61,Sodium PCA,SODIUM PCA,9,"The Ordinary Natural Moisturizing Factors + HA; Eucerin Advanced Repair Lotion; Drunk Elephant Protini Polypeptide Cream",nmf_component,yes,done
+62,Triethanolamine,TRIETHANOLAMINE,9,"The Ordinary Natural Moisturizing Factors + HA; Sunday Riley Good Genes All-In-One Lactic Acid Treatment; La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60",ph_buffer,yes,done
 63,Alcohol,ALCOHOL,9,"Tatcha The Dewy Skin Cream; Biore UV Aqua Rich Watery Essence SPF 50+ PA++++; Sunday Riley A+ High Dose Retinoid Serum",solvent_alcohol,no,pending
 64,Homosalate,HOMOSALATE,9,"CeraVe AM Facial Moisturizing Lotion SPF 30; La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60; Neutrogena Ultra Sheer Dry-Touch Sunscreen Broad Spectrum SPF 55",uv_filter,yes,pending
 65,Hydroxyethylcellulose,HYDROXYETHYLCELLULOSE,9,"CeraVe AM Facial Moisturizing Lotion SPF 30; Mad Hippie Vitamin C Serum; Paula's Choice Clinical 1% Retinol Treatment",thickener_polymer,yes,done

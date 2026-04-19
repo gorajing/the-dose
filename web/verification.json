@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-19T21:32:36.919326+00:00",
+  "verified_at": "2026-04-19T21:48:59.460300+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -152,6 +152,44 @@
           "page_reference": "QRT-122017revised072018.pdf, p. 4",
           "old_hash": "qrtp4allantoin10",
           "content_hash": "fb62ee4656592aaf",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "arginine": {
+      "ingredient": "ARGININE",
+      "file": "arginine.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24335967": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24335967/",
+          "source_type": "pubmed_study",
+          "sha256": "e6d8ae1bfbfe6ab79d91636fb68653f7d0e6e4e8c5b97191e7c9d4aec0b127b8",
+          "provenance": "archive",
+          "size_bytes": 116468,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Arginine | S | | IJT 32(S4):41-64, 2013",
+          "page_reference": "QRT-122017revised072018.pdf, p. 8",
+          "old_hash": "argininequrtp8s2013",
+          "content_hash": "caaf23a3c29da7e7",
           "verification": {
             "ingredient_found": true,
             "finding_found": true,
@@ -424,6 +462,60 @@
       ],
       "status": "verified_live"
     },
+    "butyrospermum-parkii-butter": {
+      "ingredient": "BUTYROSPERMUM PARKII (SHEA) BUTTER",
+      "file": "butyrospermum-parkii-butter.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-38166445": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38166445/",
+          "source_type": "pubmed_study",
+          "sha256": "064d068243526078c116f314dd591fb88afa9567e1e13df757cfed2d627f5cd5",
+          "provenance": "archive",
+          "size_bytes": 120982,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-38123238": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38123238/",
+          "source_type": "pubmed_study",
+          "sha256": "142ef51c48305db837d44ba3cac59540823326d1bfe7e803d373fa3fdb6c64db",
+          "provenance": "archive",
+          "size_bytes": 123966,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-32385930": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32385930/",
+          "source_type": "pubmed_study",
+          "sha256": "3edf52f92bcb1c3b379fa798a2c664d4179e2b1abaa8a7923f6c289c9d225f93",
+          "provenance": "archive",
+          "size_bytes": 127300,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Butyrospermum Parkii (Shea) Butter | SQ | safe when formulated to be non-sensitizing | IJT 36(Suppl.\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 15",
+          "old_hash": "a3f8d2c1e4b56790",
+          "content_hash": "c12e59304265b7e8",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
     "caprylic-capric-triglyceride": {
       "ingredient": "CAPRYLIC/CAPRIC TRIGLYCERIDE",
       "file": "caprylic-capric-triglyceride.json",
@@ -600,6 +692,44 @@
       ],
       "status": "verified_live"
     },
+    "ceteareth-20": {
+      "ingredient": "CETEARETH-20",
+      "file": "ceteareth-20.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-16011869": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16011869/",
+          "source_type": "pubmed_study",
+          "sha256": "e98f5f4413cf5fc7b7ff44c29c3ea98509cb6c83483a635bdceecfdf9ce1e435",
+          "provenance": "archive",
+          "size_bytes": 123633,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Ceteareth-20 | SQ | Safe as used in cosmetics when formulated to be non- irritating | IJT 18(S3):41-\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 23",
+          "old_hash": "ce20sq32qrt2017r",
+          "content_hash": "decf7c0f37b202dd",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
     "cetearyl-alcohol": {
       "ingredient": "CETEARYL ALCOHOL",
       "file": "cetearyl-alcohol.json",
@@ -670,7 +800,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
           "source_type": "cir_report",
           "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
-          "provenance": "archive",
+          "provenance": "cache",
           "size_bytes": 545461,
           "fetch_status": "ok"
         }
@@ -686,11 +816,11 @@
             "ingredient_found": true,
             "finding_found": true,
             "citation_found": true,
-            "status": "verified_archived"
+            "status": "verified_live"
           }
         }
       ],
-      "status": "verified_archived"
+      "status": "verified_live"
     },
     "cetyl-alcohol": {
       "ingredient": "CETYL ALCOHOL",
@@ -1111,6 +1241,36 @@
       ],
       "status": "verified_live"
     },
+    "glyceryl-stearate-se": {
+      "ingredient": "GLYCERYL STEARATE SE",
+      "file": "glyceryl-stearate-se.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Glyceryl Stearate SE | S | | JACT 1(4):169-92, 1982; Final report 12/2015 available from CIR",
+          "page_reference": "QRT-122017revised072018.pdf, p. 53",
+          "old_hash": "a3f8c1d2e5b7f094",
+          "content_hash": "b521b48dc564a47a",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
     "glyceryl-stearate": {
       "ingredient": "GLYCERYL STEARATE",
       "file": "glyceryl-stearate.json",
@@ -1187,6 +1347,36 @@
       ],
       "status": "verified_live"
     },
+    "hydroxyethyl-acrylate-sodium-acryloyldimethyl-taurate-copolymer": {
+      "ingredient": "HYDROXYETHYL ACRYLATE/SODIUM ACRYLOYLDIMETHYL TAURATE COPOLYMER",
+      "file": "hydroxyethyl-acrylate-sodium-acryloyldimethyl-taurate-copolymer.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer | S | | Final report 3/2017 availabl\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 62",
+          "old_hash": "qrtp57heasat2017s",
+          "content_hash": "5c0bd2ef6de04bfd",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
     "hydroxyethylcellulose": {
       "ingredient": "HYDROXYETHYLCELLULOSE",
       "file": "hydroxyethylcellulose.json",
@@ -1211,6 +1401,52 @@
             "ingredient_found": true,
             "finding_found": true,
             "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "isohexadecane": {
+      "ingredient": "ISOHEXADECANE",
+      "file": "isohexadecane.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-15186389": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15186389/",
+          "source_type": "pubmed_study",
+          "sha256": "856164aa95360f914ed812a03c97dcae1fd5a8f4638fef86f63cd6f5369ae63a",
+          "provenance": "archive",
+          "size_bytes": 137645,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-32446159": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32446159/",
+          "source_type": "pubmed_study",
+          "sha256": "61b2f3e55284a3b2443015ad2db8dcc4842aefceba45d000507838cc4bde0593",
+          "provenance": "archive",
+          "size_bytes": 128234,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Isohexadecane | SQ | safe when formulated to be non- irritating | IJT 31(S3): 269-295 (2012)",
+          "page_reference": "QRT-122017revised072018.pdf, p. 64",
+          "old_hash": "a3f7c2d9e1b8450f",
+          "content_hash": "6d8a5a3711de6301",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
             "status": "verified_live"
           }
         }
@@ -1636,8 +1872,8 @@
         "src-pubmed-16011869": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/16011869/",
           "source_type": "pubmed_study",
-          "sha256": "2cb62aece10ca05f876a7d97ee0fe33b801c5f21329f6589b63f1456ccd9854b",
-          "provenance": "archive",
+          "sha256": "e98f5f4413cf5fc7b7ff44c29c3ea98509cb6c83483a635bdceecfdf9ce1e435",
+          "provenance": "cache",
           "size_bytes": 123633,
           "fetch_status": "ok"
         }
@@ -2273,6 +2509,137 @@
       ],
       "status": "verified_live"
     },
+    "sodium-lauroyl-lactylate": {
+      "ingredient": "SODIUM LAUROYL LACTYLATE",
+      "file": "sodium-lauroyl-lactylate.json",
+      "sources": {
+        "src-cir-alkanoyl-2024": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39039928/",
+          "source_type": "cir_report",
+          "sha256": "e62a56ad862f0183f84e32c913915c523f38aefcd7b03b55a88f2b031299abfc",
+          "provenance": "archive",
+          "size_bytes": 147941,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-gooran-2023": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37298235/",
+          "source_type": "pubmed_study",
+          "sha256": "b25401cfd6112234bfadce9f564e56ccd6c6a4b0c5ca99c9dbe50014423a6ec4",
+          "provenance": "archive",
+          "size_bytes": 168169,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-fan-2022": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36512764/",
+          "source_type": "pubmed_study",
+          "sha256": "ddbe405f2b54f2bb8492324b54f73083507641a9a4deb6fc19cc175212fb8dea",
+          "provenance": "archive",
+          "size_bytes": 128141,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-alkanoyl-2024",
+          "excerpt_text": "Safety Assessment of Alkanoyl Lactyl Lactate Salts as Used in Cosmetics... Sodium Lauroyl Lactylate.\u2026",
+          "page_reference": "Int J Toxicol 43(4_suppl):108-129, 2024; PMID 39039928",
+          "old_hash": "cir2024sll108129ij",
+          "content_hash": "63ec66b123bbf281",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "sodium-pca": {
+      "ingredient": "SODIUM PCA",
+      "file": "sodium-pca.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-31522652": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31522652/",
+          "source_type": "pubmed_study",
+          "sha256": "9abb727d37288215adea6fb2af26a305b3590f723cc968c894ce04cb0824bde5",
+          "provenance": "archive",
+          "size_bytes": 150126,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-19469932": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19469932/",
+          "source_type": "pubmed_study",
+          "sha256": "a07fc9253325b23c2bc087f9cb03e72ac4a7cca8575a04c856e86b48172aa667",
+          "provenance": "archive",
+          "size_bytes": 97449,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-7773146": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7773146/",
+          "source_type": "pubmed_study",
+          "sha256": "1a93012d2da951ff34faeb9a1370cc9b2a59166be5b994f71e748a232687fd8e",
+          "provenance": "archive",
+          "size_bytes": 141723,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Sodium PCA\tSQ\tsafe as used; should not be used in cosmetic products in which N-nitroso compounds can\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 122",
+          "old_hash": "a3f9c2e1b7d04581",
+          "content_hash": "3cba579fc643141d",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "sorbitan-olivate": {
+      "ingredient": "SORBITAN OLIVATE",
+      "file": "sorbitan-olivate.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Sorbitan Olivate | S | | IJT 21(S1):93- 112, 2002; Final report 12/2014 available from CIR",
+          "page_reference": "QRT-122017revised072018.pdf, p. 125",
+          "old_hash": "a3f2e1b4c8d09e7f",
+          "content_hash": "df4cbae96dbe04eb",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
     "sorbitol": {
       "ingredient": "SORBITOL",
       "file": "sorbitol.json",
@@ -2554,6 +2921,44 @@
           "page_reference": "QRT-122017revised072018.pdf, p. 133",
           "old_hash": "qrtp133tocoacet",
           "content_hash": "6242e8055600cae9",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "triethanolamine": {
+      "ingredient": "TRIETHANOLAMINE",
+      "file": "triethanolamine.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-23696578": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23696578/",
+          "source_type": "pubmed_study",
+          "sha256": "2ef9ba31ae750f785a0d63a55b3de2144c92f752d4fe78abe9fc2a5c1e19937b",
+          "provenance": "archive",
+          "size_bytes": 140370,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Triethanolamine | SQ | safe for use in rinse-off products; but 5% in leave-on cosmetic products; and\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 135",
+          "old_hash": "c3a248dfa6cfc648",
+          "content_hash": "c3a248dfa6cfc648",
           "verification": {
             "ingredient_found": true,
             "finding_found": true,
