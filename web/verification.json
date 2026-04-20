@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-20T00:07:15.320971+00:00",
+  "verified_at": "2026-04-20T00:32:40.287633+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -285,6 +285,69 @@
       ],
       "status": "verified_document"
     },
+    "avobenzone": {
+      "ingredient": "BUTYL METHOXYDIBENZOYLMETHANE",
+      "file": "avobenzone.json",
+      "sources": {
+        "src-fda-21cfr352": {
+          "url": "https://www.govinfo.gov/content/pkg/FR-1997-04-30/html/97-11116.htm",
+          "source_type": "cir_report",
+          "sha256": "5b93769e9387a018eea7781e959cce5d302414d0ad4b04ba87f28c74e72683e2",
+          "provenance": "archive",
+          "size_bytes": 42138,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-31961417": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31961417/",
+          "source_type": "pubmed_study",
+          "sha256": "19ca1e9eb906085703bd9653f10eefcaa81b8ba3958895bbf6900c95512dbba6",
+          "provenance": "archive",
+          "size_bytes": 232034,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-40910486": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40910486/",
+          "source_type": "pubmed_study",
+          "sha256": "7c59148a0c0b600fdc4c08028e203abb4df53d709b583ce80613921c0e14bb85",
+          "provenance": "archive",
+          "size_bytes": 156129,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-16289662": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16289662/",
+          "source_type": "pubmed_study",
+          "sha256": "24b010255779cb58b4e135bfe5bfe2137fbaff32e83d21c4439d535dea419a0e",
+          "provenance": "archive",
+          "size_bytes": 182976,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-36986867": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10059943/",
+          "source_type": "pubmed_study",
+          "sha256": "648f93d86e62481c87314e16a32a8d4f831233a0bdb0546ceceb85a2d1b6f4ef",
+          "provenance": "archive",
+          "size_bytes": 381967,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-fda-21cfr352",
+          "excerpt_text": "sunscreen drug products containing avobenzone (Parsol 1789) at concentrations of up to 3 percent alo\u2026",
+          "page_reference": "Federal Register Vol. 62 No. 83, 1997-04-30, avobenzone enforcement policy section",
+          "old_hash": "fda1997avobenz3pct",
+          "content_hash": "21fc6a7441155955",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
     "behenyl-alcohol": {
       "ingredient": "BEHENYL ALCOHOL",
       "file": "behenyl-alcohol.json",
@@ -554,6 +617,52 @@
       ],
       "status": "verified_live"
     },
+    "c12-15-alkyl-benzoate": {
+      "ingredient": "C12-15 ALKYL BENZOATE",
+      "file": "c12-15-alkyl-benzoate.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-23283706": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23283706/",
+          "source_type": "pubmed_study",
+          "sha256": "cc68a451f639a9dde60e8db1cde460b37518bf2591fd324b66cbf2382b7b8411",
+          "provenance": "archive",
+          "size_bytes": 142522,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-40504031": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40504031/",
+          "source_type": "pubmed_study",
+          "sha256": "008008d99581eb57e571d7e0f9c35d620f1fcc920cdee893c8c6560fe11f2dca",
+          "provenance": "archive",
+          "size_bytes": 142669,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "C12-15 Alkyl Benzoate | S | | IJT 31(3):342-372 (2012)",
+          "page_reference": "QRT-122017revised072018.pdf, p. 16",
+          "old_hash": "c1215alkylbenz16",
+          "content_hash": "1cb88ffa92861746",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
     "camellia-sinensis-leaf-extract": {
       "ingredient": "CAMELLIA SINENSIS LEAF EXTRACT",
       "file": "camellia-sinensis-leaf-extract.json",
@@ -708,6 +817,52 @@
             "ingredient_found": true,
             "finding_found": true,
             "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "centella-asiatica-extract": {
+      "ingredient": "CENTELLA ASIATICA EXTRACT",
+      "file": "centella-asiatica-extract.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-36812692": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36812692/",
+          "source_type": "pubmed_study",
+          "sha256": "5a4cbba69338f745d7617caf8b9db1248242e69e9dae0a32400ee6f51849cd44",
+          "provenance": "archive",
+          "size_bytes": 133741,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-36756687": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36756687/",
+          "source_type": "pubmed_study",
+          "sha256": "5a8ddce2f33744ec78168f70577523cfbf7fafd1880a58a495331e4797135405",
+          "provenance": "archive",
+          "size_bytes": 164126,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Centella Asiatica Extract | SQ | safe as used when formulated to be non-sensitizing | Final report 0\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 22",
+          "old_hash": "010154db72be55ad",
+          "content_hash": "010154db72be55ad",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
             "status": "verified_live"
           }
         }
@@ -1098,6 +1253,36 @@
       ],
       "status": "verified_live"
     },
+    "coco-caprylate-caprate": {
+      "ingredient": "COCO-CAPRYLATE/CAPRATE",
+      "file": "coco-caprylate-caprate.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Coco-Caprylate/Caprate | SQ | safe for use in cosmetics when formulated to be non-irritating | IJT 3\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 38",
+          "old_hash": "qrtp38cocacapcap",
+          "content_hash": "25c2b9887458d192",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
     "cyclopentasiloxane": {
       "ingredient": "CYCLOPENTASILOXANE",
       "file": "cyclopentasiloxane.json",
@@ -1149,6 +1334,36 @@
       ],
       "status": "verified_live"
     },
+    "dimethicone-vinyl-dimethicone-crosspolymer": {
+      "ingredient": "DIMETHICONE/VINYL DIMETHICONE CROSSPOLYMER",
+      "file": "dimethicone-vinyl-dimethicone-crosspolymer.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Dimethicone/Vinyl Dimethicone Crosspolymer | S | | IJT 33 (S2): 65-115, 2014",
+          "page_reference": "QRT-122017revised072018.pdf, p. 13",
+          "old_hash": "qrtp45dvdcs2014safe",
+          "content_hash": "6297cb1631b47948",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
     "dimethicone": {
       "ingredient": "DIMETHICONE",
       "file": "dimethicone.json",
@@ -1169,6 +1384,44 @@
           "page_reference": "QRT-122017revised072018.pdf, p. 44",
           "old_hash": "qrtp44dimethicones",
           "content_hash": "347e09fa009abc02",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "dimethiconol": {
+      "ingredient": "DIMETHICONOL",
+      "file": "dimethiconol.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-29243542": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29243542/",
+          "source_type": "journal_article",
+          "sha256": "d45485e1243cce7320d963dc9b4fdfb18aa61fc3de25046b6e6d049def54a466",
+          "provenance": "archive",
+          "size_bytes": 150577,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Dimethiconol | S | | IJT 36(Suppl. 3):31-50, 2017",
+          "page_reference": "QRT-122017revised072018.pdf, p. 45",
+          "old_hash": "qrtp46dimethiconols",
+          "content_hash": "1d6fe4aedbfb30ce",
           "verification": {
             "ingredient_found": true,
             "finding_found": true,
@@ -1271,6 +1524,62 @@
             "ingredient_found": true,
             "finding_found": true,
             "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "ethylhexyl-salicylate": {
+      "ingredient": "ETHYLHEXYL SALICYLATE",
+      "file": "ethylhexyl-salicylate.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-31961417": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31961417/",
+          "source_type": "pubmed_study",
+          "sha256": "19ca1e9eb906085703bd9653f10eefcaa81b8ba3958895bbf6900c95512dbba6",
+          "provenance": "cache",
+          "size_bytes": 232034,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-40208192": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40208192/",
+          "source_type": "pubmed_study",
+          "sha256": "9d2cfb840cf291d52944aad338b0c094ba6fb3c08d5c53f64f5c1c541f9d72ce",
+          "provenance": "live",
+          "archive": "9d2cfb840cf291d5.html",
+          "size_bytes": 175971,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-18031898": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18031898/",
+          "source_type": "pubmed_study",
+          "sha256": "8676755cfa57ae061fee48f926bfc6ae8cdb45888d78a89a7d1cb83b5d13a974",
+          "provenance": "live",
+          "archive": "8676755cfa57ae06.html",
+          "size_bytes": 153561,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Ethylhexyl Salicylate SQ safe when formulated to avoid irritation and to avoid increasing sun sensit\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 50",
+          "old_hash": "ehs_cir_qrt_sq_p50",
+          "content_hash": "3ec875181c7a0d24",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
             "status": "verified_live"
           }
         }
@@ -1461,6 +1770,60 @@
       ],
       "status": "verified_live"
     },
+    "helianthus-annuus-seed-oil": {
+      "ingredient": "HELIANTHUS ANNUUS (SUNFLOWER) SEED OIL",
+      "file": "helianthus-annuus-seed-oil.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-22995032": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22995032/",
+          "source_type": "pubmed_study",
+          "sha256": "1a57db7de943eb9a409db02fda2d48f35a4c23533b4a6b30aea2e1832ad583a5",
+          "provenance": "archive",
+          "size_bytes": 149943,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-29280987": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29280987/",
+          "source_type": "pubmed_study",
+          "sha256": "b8e12f5976212c5cda1d697459c380ed08c7afd8fcb8ede049069a4ba7555155",
+          "provenance": "archive",
+          "size_bytes": 164407,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-30548578": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30548578/",
+          "source_type": "pubmed_study",
+          "sha256": "dfee6a1483b2e877236598a3a7163117f50460341171357357cbe13da18bef28",
+          "provenance": "archive",
+          "size_bytes": 134081,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Helianthus Annuus (Sunflower) Seed Oil | S | | IJT 36(Suppl. 3):51-129, 2017",
+          "page_reference": "QRT-122017revised072018.pdf, p. 56",
+          "old_hash": "b7f3a2d1e9c04851",
+          "content_hash": "a2b7da3209e4b4aa",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
     "hexylene-glycol": {
       "ingredient": "HEXYLENE GLYCOL",
       "file": "hexylene-glycol.json",
@@ -1552,6 +1915,36 @@
         }
       ],
       "status": "verified_archived"
+    },
+    "hyaluronic-acid": {
+      "ingredient": "HYALURONIC ACID",
+      "file": "hyaluronic-acid.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Hyaluronic Acid | S | | IJT 28 (1): 5-67, 2009",
+          "page_reference": "QRT-122017revised072018.pdf, p. 57",
+          "old_hash": "215aa4709f09e5aa",
+          "content_hash": "215aa4709f09e5aa",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
     },
     "hydroxyethyl-acrylate-sodium-acryloyldimethyl-taurate-copolymer": {
       "ingredient": "HYDROXYETHYL ACRYLATE/SODIUM ACRYLOYLDIMETHYL TAURATE COPOLYMER",
@@ -1828,6 +2221,36 @@
       ],
       "status": "verified_live"
     },
+    "maltodextrin": {
+      "ingredient": "MALTODEXTRIN",
+      "file": "maltodextrin.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Maltodextrin | S | | Final report 09/2015 available from CIR",
+          "page_reference": "QRT-122017revised072018.pdf, p. 73",
+          "old_hash": "a3f9b1c4e82d7f56",
+          "content_hash": "1c64d9f8bb512e02",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
     "methylparaben": {
       "ingredient": "METHYLPARABEN",
       "file": "methylparaben.json",
@@ -2016,6 +2439,60 @@
         }
       ],
       "status": "verified_live"
+    },
+    "octocrylene": {
+      "ingredient": "OCTOCRYLENE",
+      "file": "octocrylene.json",
+      "sources": {
+        "src-sccs-1627-21": {
+          "url": "https://health.ec.europa.eu/system/files/2022-08/sccs_o_249.pdf",
+          "source_type": "sccs_opinion",
+          "sha256": "dde67b46eeed0f2a65c126d95bec724c439868971e37471f8eeb020c0097541f",
+          "provenance": "archive",
+          "size_bytes": 955867,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-33682414": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33682414/",
+          "source_type": "pubmed_study",
+          "sha256": "851b303a8a5fadb985c525461b269bccd908660a96ed3c824664c420c7d7a80d",
+          "provenance": "archive",
+          "size_bytes": 143834,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-33763894": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33763894/",
+          "source_type": "pubmed_study",
+          "sha256": "717d4e7606c81e652862790131cb639a9079f5c0fc3b6cd88fd383fa9d16049d",
+          "provenance": "archive",
+          "size_bytes": 161069,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-31961417": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31961417/",
+          "source_type": "pubmed_study",
+          "sha256": "19ca1e9eb906085703bd9653f10eefcaa81b8ba3958895bbf6900c95512dbba6",
+          "provenance": "cache",
+          "size_bytes": 232034,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-sccs-1627-21",
+          "excerpt_text": "On the basis of safety assessment, and considering the concerns related to potential endocrine disru\u2026",
+          "page_reference": "SCCS/1627/21 Final Opinion, p. 3 (Abstract section)",
+          "old_hash": "sccs162721oct10pctabs",
+          "content_hash": "d910124e158f97d2",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
     },
     "panthenol": {
       "ingredient": "PANTHENOL",
@@ -2278,6 +2755,36 @@
       },
       "excerpt_checks": [],
       "status": "unverifiable_legacy"
+    },
+    "polymethylsilsesquioxane": {
+      "ingredient": "POLYMETHYLSILSESQUIOXANE",
+      "file": "polymethylsilsesquioxane.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Polymethylsilsesquioxane | S | | Final report 12/2017 available from CIR",
+          "page_reference": "QRT-122017revised072018.pdf, p. 107",
+          "old_hash": "a3f2c1d4e5b6a7c8",
+          "content_hash": "7e92ed8f85b19192",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
     },
     "polysorbate-20": {
       "ingredient": "POLYSORBATE 20",
@@ -2715,6 +3222,52 @@
       ],
       "status": "verified_document"
     },
+    "sclerocarya-birrea-seed-oil": {
+      "ingredient": "SCLEROCARYA BIRREA SEED OIL",
+      "file": "sclerocarya-birrea-seed-oil.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-26528587": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26528587/",
+          "source_type": "pubmed_study",
+          "sha256": "bd6bb1384239f0961fe532f9255c466bb71047e027eb6efa4672370c0e9dea00",
+          "provenance": "archive",
+          "size_bytes": 170368,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-37515510": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37515510/",
+          "source_type": "pubmed_study",
+          "sha256": "8b65f17797d6c6955d415af60fe5b31183bd9133e88e035be5875e13339393f2",
+          "provenance": "archive",
+          "size_bytes": 132891,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Sclerocarya Birrea Seed Oil | S | | IJT 36(Suppl. 3):51-129, 2017",
+          "page_reference": "QRT-122017revised072018.pdf, p. 116",
+          "old_hash": "709afdbdcbfa973c",
+          "content_hash": "ed3dc065585f0795",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
     "silica": {
       "ingredient": "SILICA",
       "file": "silica.json",
@@ -2814,6 +3367,38 @@
         }
       ],
       "status": "verified_live"
+    },
+    "sodium-chloride": {
+      "ingredient": "SODIUM CHLORIDE",
+      "file": "sodium-chloride.json",
+      "sources": {
+        "src-pubmed-30787167": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30787167/",
+          "source_type": "pubmed_study",
+          "sha256": "a5518baf9a3d7bf789fcdc50c83baf27cd5792d54e152f3e08621e3d80317301",
+          "provenance": "archive",
+          "size_bytes": 200720,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-11174088": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11174088/",
+          "source_type": "pubmed_study",
+          "sha256": "1595fb3cbde5fac5209e678348e712ecf0d3f54d99a11b02793fd1cc0a9dd250",
+          "provenance": "archive",
+          "size_bytes": 142379,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-33098717": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33098717/",
+          "source_type": "pubmed_study",
+          "sha256": "b9536503c081d0b2f7d2df6cc1b5acd01d33e083bede061fdf741c299a2e949b",
+          "provenance": "archive",
+          "size_bytes": 122827,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
     },
     "sodium-hyaluronate-crosspolymer": {
       "ingredient": "SODIUM HYALURONATE CROSSPOLYMER",
@@ -3077,6 +3662,44 @@
           "verification": {
             "ingredient_found": true,
             "finding_found": null,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "sorbitan-isostearate": {
+      "ingredient": "SORBITAN ISOSTEARATE",
+      "file": "sorbitan-isostearate.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-12042063": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12042063/",
+          "source_type": "journal_article",
+          "sha256": "12abd3d35f250bf0c15a952d6c0d0f20d5055c6eba275d06e03e59bad0b22f63",
+          "provenance": "archive",
+          "size_bytes": 130784,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Sorbitan Isostearate | S | | IJT 21(S1):93-112, 2002; Final report 12/2014 available from CIR",
+          "page_reference": "QRT-122017revised072018.pdf, p. 125",
+          "old_hash": "b3e1a9c7f204d5e8",
+          "content_hash": "58f465a13e1d3ec0",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
             "citation_found": true,
             "status": "verified_live"
           }

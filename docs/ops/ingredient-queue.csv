@@ -76,26 +76,26 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 75,Aloe Barbadensis Leaf Juice,ALOE BARBADENSIS LEAF JUICE,8,"Olay Regenerist Micro-Sculpting Cream; FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; Coola Classic Face Organic Sunscreen Lotion SPF 30",botanical_extract,yes,done
 76,Retinol,RETINOL,8,"The Ordinary Retinol 0.5% in Squalane; Paula's Choice Clinical 1% Retinol Treatment; The Ordinary Granactive Retinoid 2% Emulsion",vitamin_a,yes,done
 77,Sodium Lactate,SODIUM LACTATE,8,"The Ordinary Natural Moisturizing Factors + HA; Eucerin Advanced Repair Lotion; Drunk Elephant Protini Polypeptide Cream",nmf_component,yes,done
-78,Sodium Chloride,SODIUM CHLORIDE,8,"The Ordinary Natural Moisturizing Factors + HA; Cetaphil Daily Facial Cleanser; Tatcha The Water Cream",ph_buffer,yes,pending
-79,Octisalate,OCTISALATE,8,"Aveeno Daily Moisturizing Lotion SPF 15; Neutrogena Ultra Sheer Dry-Touch Sunscreen Broad Spectrum SPF 55; Supergoop! Unseen Sunscreen SPF 40",uv_filter,yes,pending
-80,Avobenzone,AVOBENZONE,8,"Aveeno Daily Moisturizing Lotion SPF 15; Neutrogena Ultra Sheer Dry-Touch Sunscreen Broad Spectrum SPF 55; Supergoop! Unseen Sunscreen SPF 40",uv_filter,yes,pending
-81,Octocrylene,OCTOCRYLENE,8,"Aveeno Daily Moisturizing Lotion SPF 15; CeraVe AM Facial Moisturizing Lotion SPF 30; La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60",uv_filter,yes,pending
-82,C12-15 Alkyl Benzoate,C12-15 ALKYL BENZOATE,8,"Aveeno Daily Moisturizing Lotion SPF 15; FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; Biore UV Aqua Rich Watery Essence SPF 50+ PA++++",other,yes,pending
+78,Sodium Chloride,SODIUM CHLORIDE,8,"The Ordinary Natural Moisturizing Factors + HA; Cetaphil Daily Facial Cleanser; Tatcha The Water Cream",ph_buffer,yes,done
+79,Octisalate,OCTISALATE,8,"Aveeno Daily Moisturizing Lotion SPF 15; Neutrogena Ultra Sheer Dry-Touch Sunscreen Broad Spectrum SPF 55; Supergoop! Unseen Sunscreen SPF 40",uv_filter,yes,done
+80,Avobenzone,AVOBENZONE,8,"Aveeno Daily Moisturizing Lotion SPF 15; Neutrogena Ultra Sheer Dry-Touch Sunscreen Broad Spectrum SPF 55; Supergoop! Unseen Sunscreen SPF 40",uv_filter,yes,done
+81,Octocrylene,OCTOCRYLENE,8,"Aveeno Daily Moisturizing Lotion SPF 15; CeraVe AM Facial Moisturizing Lotion SPF 30; La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60",uv_filter,yes,done
+82,C12-15 Alkyl Benzoate,C12-15 ALKYL BENZOATE,8,"Aveeno Daily Moisturizing Lotion SPF 15; FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; Biore UV Aqua Rich Watery Essence SPF 50+ PA++++",other,yes,done
 83,Geraniol,GERANIOL,8,"Glossier Milky Jelly Cleanser; La Mer Creme de la Mer Moisturizing Cream; Kiehl's Midnight Recovery Concentrate",fragrance_allergen,no,pending
-84,Sclerocarya Birrea Seed Oil,SCLEROCARYA BIRREA SEED OIL,8,"Drunk Elephant Protini Polypeptide Cream; Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Drunk Elephant C-Firma Day Serum",plant_oil,yes,pending
-85,Polymethylsilsesquioxane,POLYMETHYLSILSESQUIOXANE,8,"La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60; Supergoop! Unseen Sunscreen SPF 40; Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+ PA++++",other,yes,pending
-86,Maltodextrin,MALTODEXTRIN,8,"La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60; La Roche-Posay Anthelios Clear Skin Dry Touch Sunscreen SPF 60; Drunk Elephant C-Firma Day Serum",other,yes,pending
+84,Sclerocarya Birrea Seed Oil,SCLEROCARYA BIRREA SEED OIL,8,"Drunk Elephant Protini Polypeptide Cream; Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Drunk Elephant C-Firma Day Serum",plant_oil,yes,done
+85,Polymethylsilsesquioxane,POLYMETHYLSILSESQUIOXANE,8,"La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60; Supergoop! Unseen Sunscreen SPF 40; Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+ PA++++",other,yes,done
+86,Maltodextrin,MALTODEXTRIN,8,"La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60; La Roche-Posay Anthelios Clear Skin Dry Touch Sunscreen SPF 60; Drunk Elephant C-Firma Day Serum",other,yes,done
 87,Linalool,LINALOOL,8,"FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; La Mer Creme de la Mer Moisturizing Cream; Kiehl's Midnight Recovery Concentrate",fragrance_allergen,no,pending
-88,Centella Asiatica Extract,CENTELLA ASIATICA EXTRACT,8,"Purito Centella Green Level Unscented Sun SPF50+ PA++++; Klairs Supple Preparation Facial Toner; Klairs Freshly Juiced Vitamin C Serum",botanical_extract,yes,pending
+88,Centella Asiatica Extract,CENTELLA ASIATICA EXTRACT,8,"Purito Centella Green Level Unscented Sun SPF50+ PA++++; Klairs Supple Preparation Facial Toner; Klairs Freshly Juiced Vitamin C Serum",botanical_extract,yes,done
 89,Scutellaria Baicalensis Root Extract,SCUTELLARIA BAICALENSIS ROOT EXTRACT,8,"Klairs Freshly Juiced Vitamin C Serum; Tatcha Violet-C Brightening Serum; Tatcha Luminous Dewy Skin Mist",botanical_extract,no,pending
-90,Hyaluronic Acid,HYALURONIC ACID,7,"CeraVe Foaming Facial Cleanser; FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; Purito Centella Green Level Unscented Sun SPF50+ PA++++",humectant_ha,yes,pending
+90,Hyaluronic Acid,HYALURONIC ACID,7,"CeraVe Foaming Facial Cleanser; FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; Purito Centella Green Level Unscented Sun SPF50+ PA++++",humectant_ha,yes,done
 91,Hexylene Glycol,HEXYLENE GLYCOL,7,"The Ordinary Hyaluronic Acid 2% + B5; Sunday Riley A+ High Dose Retinoid Serum; Shani Darden Retinol Reform",humectant_solvent,yes,done
-92,Dimethicone/Vinyl Dimethicone Crosspolymer,DIMETHICONE/VINYL DIMETHICONE CROSSPOLYMER,7,"Neutrogena Hydro Boost Water Gel; Tatcha The Dewy Skin Cream; Biore UV Aqua Rich Watery Essence SPF 50+ PA++++",silicone,yes,pending
-93,Dimethiconol,DIMETHICONOL,7,"Neutrogena Hydro Boost Water Gel; Cetaphil Moisturizing Cream; Olay Regenerist Micro-Sculpting Cream",silicone,yes,pending
+92,Dimethicone/Vinyl Dimethicone Crosspolymer,DIMETHICONE/VINYL DIMETHICONE CROSSPOLYMER,7,"Neutrogena Hydro Boost Water Gel; Tatcha The Dewy Skin Cream; Biore UV Aqua Rich Watery Essence SPF 50+ PA++++",silicone,yes,done
+93,Dimethiconol,DIMETHICONOL,7,"Neutrogena Hydro Boost Water Gel; Cetaphil Moisturizing Cream; Olay Regenerist Micro-Sculpting Cream",silicone,yes,done
 94,Citronellol,CITRONELLOL,7,"Glossier Milky Jelly Cleanser; Lancome Advanced Genifique Youth Activating Serum; La Mer Creme de la Mer Moisturizing Cream",fragrance_allergen,no,pending
-95,Coco-Caprylate/Caprate,COCO-CAPRYLATE/CAPRATE,7,"Drunk Elephant Protini Polypeptide Cream; Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+ PA++++; The Ordinary Vitamin C Suspension 23% + HA Spheres 2%",emollient_ester,yes,pending
-96,Sorbitan Isostearate,SORBITAN ISOSTEARATE,7,"Drunk Elephant Protini Polypeptide Cream; Tatcha The Dewy Skin Cream; Drunk Elephant C-Firma Day Serum",emollient_ester,yes,pending
-97,Helianthus Annuus Seed Oil,HELIANTHUS ANNUUS SEED OIL,7,"Kiehl's Ultra Facial Cream; Sunday Riley A+ High Dose Retinoid Serum; Beauty of Joseon Dynasty Cream",plant_oil,yes,pending
+95,Coco-Caprylate/Caprate,COCO-CAPRYLATE/CAPRATE,7,"Drunk Elephant Protini Polypeptide Cream; Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+ PA++++; The Ordinary Vitamin C Suspension 23% + HA Spheres 2%",emollient_ester,yes,done
+96,Sorbitan Isostearate,SORBITAN ISOSTEARATE,7,"Drunk Elephant Protini Polypeptide Cream; Tatcha The Dewy Skin Cream; Drunk Elephant C-Firma Day Serum",emollient_ester,yes,done
+97,Helianthus Annuus Seed Oil,HELIANTHUS ANNUUS SEED OIL,7,"Kiehl's Ultra Facial Cream; Sunday Riley A+ High Dose Retinoid Serum; Beauty of Joseon Dynasty Cream",plant_oil,yes,done
 98,Citral,CITRAL,7,"FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; La Mer Creme de la Mer Moisturizing Cream; Kiehl's Midnight Recovery Concentrate",fragrance_allergen,no,pending
 99,Tetrahexyldecyl Ascorbate,TETRAHEXYLDECYL ASCORBATE,7,"Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Paula's Choice Clinical 1% Retinol Treatment; Medik8 Crystal Retinal 3",vitamin_c,yes,pending
 100,Helianthus Annuus (Sunflower) Seed Oil,HELIANTHUS ANNUUS (SUNFLOWER) SEED OIL,7,"Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Dove Deep Moisture Body Wash; Drunk Elephant Kamili Cream Body Cleanser",plant_oil,yes,pending
