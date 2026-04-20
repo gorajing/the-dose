@@ -62,20 +62,20 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 61,Sodium PCA,SODIUM PCA,9,"The Ordinary Natural Moisturizing Factors + HA; Eucerin Advanced Repair Lotion; Drunk Elephant Protini Polypeptide Cream",nmf_component,yes,done
 62,Triethanolamine,TRIETHANOLAMINE,9,"The Ordinary Natural Moisturizing Factors + HA; Sunday Riley Good Genes All-In-One Lactic Acid Treatment; La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60",ph_buffer,yes,done
 63,Alcohol,ALCOHOL,9,"Tatcha The Dewy Skin Cream; Biore UV Aqua Rich Watery Essence SPF 50+ PA++++; Sunday Riley A+ High Dose Retinoid Serum",solvent_alcohol,no,pending
-64,Homosalate,HOMOSALATE,9,"CeraVe AM Facial Moisturizing Lotion SPF 30; La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60; Neutrogena Ultra Sheer Dry-Touch Sunscreen Broad Spectrum SPF 55",uv_filter,yes,pending
+64,Homosalate,HOMOSALATE,9,"CeraVe AM Facial Moisturizing Lotion SPF 30; La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60; Neutrogena Ultra Sheer Dry-Touch Sunscreen Broad Spectrum SPF 55",uv_filter,yes,done
 65,Hydroxyethylcellulose,HYDROXYETHYLCELLULOSE,9,"CeraVe AM Facial Moisturizing Lotion SPF 30; Mad Hippie Vitamin C Serum; Paula's Choice Clinical 1% Retinol Treatment",thickener_polymer,yes,done
-66,Silica,SILICA,9,"Neutrogena Ultra Sheer Dry-Touch Sunscreen Broad Spectrum SPF 55; Supergoop! Unseen Sunscreen SPF 40; La Roche-Posay Anthelios Clear Skin Dry Touch Sunscreen SPF 60",other,yes,pending
+66,Silica,SILICA,9,"Neutrogena Ultra Sheer Dry-Touch Sunscreen Broad Spectrum SPF 55; Supergoop! Unseen Sunscreen SPF 40; La Roche-Posay Anthelios Clear Skin Dry Touch Sunscreen SPF 60",other,yes,done
 67,Cyclopentasiloxane,CYCLOPENTASILOXANE,9,"EltaMD UV Clear Broad-Spectrum SPF 46; Neutrogena Rapid Wrinkle Repair Retinol Regenerating Cream; Laneige Water Sleeping Mask",silicone,yes,done
 68,Limonene,LIMONENE,9,"FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; Burt's Bees Beeswax Lip Balm; Lancome Advanced Genifique Youth Activating Serum",fragrance_allergen,no,pending
-69,Dipropylene Glycol,DIPROPYLENE GLYCOL,9,"Biore UV Aqua Rich Watery Essence SPF 50+ PA++++; Some By Mi AHA-BHA-PHA 30 Days Miracle Toner; Beauty of Joseon Glow Serum Propolis Niacinamide",humectant_solvent,yes,pending
+69,Dipropylene Glycol,DIPROPYLENE GLYCOL,9,"Biore UV Aqua Rich Watery Essence SPF 50+ PA++++; Some By Mi AHA-BHA-PHA 30 Days Miracle Toner; Beauty of Joseon Glow Serum Propolis Niacinamide",humectant_solvent,yes,done
 70,Ascorbic Acid,ASCORBIC ACID,9,"Drunk Elephant C-Firma Day Serum; Paula's Choice C15 Super Booster; The Ordinary Vitamin C Suspension 23% + HA Spheres 2%",vitamin_c,yes,done
-71,Stearyl Alcohol,STEARYL ALCOHOL,8,"CeraVe Foaming Facial Cleanser; Olay Regenerist Micro-Sculpting Cream; The Ordinary Natural Moisturizing Factors + HA",fatty_alcohol,yes,pending
-72,Propylparaben,PROPYLPARABEN,8,"CeraVe Foaming Facial Cleanser; Olay Regenerist Micro-Sculpting Cream; CeraVe AM Facial Moisturizing Lotion SPF 30",preservative,yes,pending
-73,Ethoxydiglycol,ETHOXYDIGLYCOL,8,"The Ordinary Niacinamide 10% + Zinc 1%; The Ordinary Hyaluronic Acid 2% + B5; SkinCeuticals C E Ferulic",humectant_solvent,yes,pending
-74,Camellia Sinensis Leaf Extract,CAMELLIA SINENSIS LEAF EXTRACT,8,"Olay Regenerist Micro-Sculpting Cream; Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+ PA++++; Drunk Elephant C-Firma Day Serum",botanical_extract,yes,pending
-75,Aloe Barbadensis Leaf Juice,ALOE BARBADENSIS LEAF JUICE,8,"Olay Regenerist Micro-Sculpting Cream; FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; Coola Classic Face Organic Sunscreen Lotion SPF 30",botanical_extract,yes,pending
-76,Retinol,RETINOL,8,"The Ordinary Retinol 0.5% in Squalane; Paula's Choice Clinical 1% Retinol Treatment; The Ordinary Granactive Retinoid 2% Emulsion",vitamin_a,yes,pending
-77,Sodium Lactate,SODIUM LACTATE,8,"The Ordinary Natural Moisturizing Factors + HA; Eucerin Advanced Repair Lotion; Drunk Elephant Protini Polypeptide Cream",nmf_component,yes,pending
+71,Stearyl Alcohol,STEARYL ALCOHOL,8,"CeraVe Foaming Facial Cleanser; Olay Regenerist Micro-Sculpting Cream; The Ordinary Natural Moisturizing Factors + HA",fatty_alcohol,yes,done
+72,Propylparaben,PROPYLPARABEN,8,"CeraVe Foaming Facial Cleanser; Olay Regenerist Micro-Sculpting Cream; CeraVe AM Facial Moisturizing Lotion SPF 30",preservative,yes,done
+73,Ethoxydiglycol,ETHOXYDIGLYCOL,8,"The Ordinary Niacinamide 10% + Zinc 1%; The Ordinary Hyaluronic Acid 2% + B5; SkinCeuticals C E Ferulic",humectant_solvent,yes,done
+74,Camellia Sinensis Leaf Extract,CAMELLIA SINENSIS LEAF EXTRACT,8,"Olay Regenerist Micro-Sculpting Cream; Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+ PA++++; Drunk Elephant C-Firma Day Serum",botanical_extract,yes,done
+75,Aloe Barbadensis Leaf Juice,ALOE BARBADENSIS LEAF JUICE,8,"Olay Regenerist Micro-Sculpting Cream; FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; Coola Classic Face Organic Sunscreen Lotion SPF 30",botanical_extract,yes,done
+76,Retinol,RETINOL,8,"The Ordinary Retinol 0.5% in Squalane; Paula's Choice Clinical 1% Retinol Treatment; The Ordinary Granactive Retinoid 2% Emulsion",vitamin_a,yes,done
+77,Sodium Lactate,SODIUM LACTATE,8,"The Ordinary Natural Moisturizing Factors + HA; Eucerin Advanced Repair Lotion; Drunk Elephant Protini Polypeptide Cream",nmf_component,yes,done
 78,Sodium Chloride,SODIUM CHLORIDE,8,"The Ordinary Natural Moisturizing Factors + HA; Cetaphil Daily Facial Cleanser; Tatcha The Water Cream",ph_buffer,yes,pending
 79,Octisalate,OCTISALATE,8,"Aveeno Daily Moisturizing Lotion SPF 15; Neutrogena Ultra Sheer Dry-Touch Sunscreen Broad Spectrum SPF 55; Supergoop! Unseen Sunscreen SPF 40",uv_filter,yes,pending
 80,Avobenzone,AVOBENZONE,8,"Aveeno Daily Moisturizing Lotion SPF 15; Neutrogena Ultra Sheer Dry-Touch Sunscreen Broad Spectrum SPF 55; Supergoop! Unseen Sunscreen SPF 40",uv_filter,yes,pending

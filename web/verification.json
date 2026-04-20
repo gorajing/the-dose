@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-19T21:48:59.460300+00:00",
+  "verified_at": "2026-04-20T00:07:15.320971+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -152,6 +152,44 @@
           "page_reference": "QRT-122017revised072018.pdf, p. 4",
           "old_hash": "qrtp4allantoin10",
           "content_hash": "fb62ee4656592aaf",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "aloe-barbadensis-leaf-juice": {
+      "ingredient": "ALOE BARBADENSIS LEAF JUICE",
+      "file": "aloe-barbadensis-leaf-juice.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-cir-ijt-2007": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17613130/",
+          "source_type": "pubmed_study",
+          "sha256": "76b2898ec6d6a71d6475cca1d69e0efb71ae76e2a9c818e9dd0b73d3f6d0b125",
+          "provenance": "archive",
+          "size_bytes": 134286,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Aloe Barbadensis Leaf Juice | SQ | safe as cosmetic ingredients in the practices of use and concentr\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 4",
+          "old_hash": "aloebarblj2007sq50",
+          "content_hash": "862551b386f0362d",
           "verification": {
             "ingredient_found": true,
             "finding_found": true,
@@ -510,6 +548,52 @@
             "ingredient_found": true,
             "finding_found": true,
             "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "camellia-sinensis-leaf-extract": {
+      "ingredient": "CAMELLIA SINENSIS LEAF EXTRACT",
+      "file": "camellia-sinensis-leaf-extract.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-31840549": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31840549/",
+          "source_type": "pubmed_study",
+          "sha256": "825d178781c527ae33d3552589fde0bc9b5197248c8e7472b168dca0b5527a60",
+          "provenance": "archive",
+          "size_bytes": 137756,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-16387402": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16387402/",
+          "source_type": "pubmed_study",
+          "sha256": "f5b6b3328e4e4428ea9c8f80b2d45bb8f89f2bc5e4965d72e3e44ba679c0c778",
+          "provenance": "archive",
+          "size_bytes": 169935,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Camellia Sinensis Leaf Extract | SQ | safe for use in cosmetics when formulated to be non-sensitizin\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 20",
+          "old_hash": "c7e3a1f9b2d84506",
+          "content_hash": "b077b3d4bdcae286",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
             "status": "verified_live"
           }
         }
@@ -1095,6 +1179,44 @@
       ],
       "status": "verified_live"
     },
+    "dipropylene-glycol": {
+      "ingredient": "DIPROPYLENE GLYCOL",
+      "file": "dipropylene-glycol.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-cir-1985": {
+          "url": "https://journals.sagepub.com/doi/10.3109/10915818509078692",
+          "source_type": "cir_report",
+          "sha256": null,
+          "provenance": "unavailable",
+          "fetch_status": "error",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Dipropylene Glycol | S | | JACT 4(5):223- 48, 1985 confirmed 02/04 IJT 25(S2), 2006",
+          "page_reference": "QRT-122017revised072018.pdf, p. 46",
+          "old_hash": "qrtp46diprglc1985",
+          "content_hash": "9edf91ee2eaa2288",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
     "disodium-edta": {
       "ingredient": "DISODIUM EDTA",
       "file": "disodium-edta.json",
@@ -1115,6 +1237,36 @@
           "page_reference": "QRT-122017revised072018.pdf, p. 47",
           "old_hash": "qrtp47disodedtas",
           "content_hash": "9de93621b977923d",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "ethoxydiglycol": {
+      "ingredient": "ETHOXYDIGLYCOL",
+      "file": "ethoxydiglycol.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Ethoxydiglycol | S | | JACT 4(5):223-48, 1985 confirmed 02/04 IJT 25(S2), 2006",
+          "page_reference": "QRT-122017revised072018.pdf, p. 48",
+          "old_hash": "qrtp48ethoxydiglycol1985",
+          "content_hash": "126cc63543114301",
           "verification": {
             "ingredient_found": true,
             "finding_found": true,
@@ -1346,6 +1498,60 @@
         }
       ],
       "status": "verified_live"
+    },
+    "homosalate": {
+      "ingredient": "HOMOSALATE",
+      "file": "homosalate.json",
+      "sources": {
+        "src-sccs-1622-20": {
+          "url": "https://health.ec.europa.eu/system/files/2022-08/sccs_o_244.pdf",
+          "source_type": "sccs_opinion",
+          "sha256": "fdf555acea0bca415d635898438931c1ca3876b0340d596890f870224b951887",
+          "provenance": "archive",
+          "size_bytes": 1105226,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-38485782": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38485782/",
+          "source_type": "pubmed_study",
+          "sha256": "53832c08a5be1013ebac94e14191d6f5fc67f5df9cf2616002f203c1e8558067",
+          "provenance": "archive",
+          "size_bytes": 161972,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-37758070": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37758070/",
+          "source_type": "pubmed_study",
+          "sha256": "91bdc1644eb4b0f56e691bd798088ca0cdbe1a004776453ec4b42c24e361cb41",
+          "provenance": "archive",
+          "size_bytes": 160927,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-33991024": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33991024/",
+          "source_type": "pubmed_study",
+          "sha256": "7d7d146b7baa908cfa2571eb12a9e31a1b259999de78cb76bab0c28ade7c8fdf",
+          "provenance": "archive",
+          "size_bytes": 129334,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-sccs-1622-20",
+          "excerpt_text": "In the SCCS's opinion, the use of homosalate as a UV filter in cosmetic products is safe for the con\u2026",
+          "page_reference": "SCCS/1622/20 Final Opinion, p. 3 (Abstract section)",
+          "old_hash": "sccs162220hms0p5pct",
+          "content_hash": "2acbebcb893d04d1",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
     },
     "hydroxyethyl-acrylate-sodium-acryloyldimethyl-taurate-copolymer": {
       "ingredient": "HYDROXYETHYL ACRYLATE/SODIUM ACRYLOYLDIMETHYL TAURATE COPOLYMER",
@@ -2272,6 +2478,174 @@
       ],
       "status": "verified_live"
     },
+    "propylparaben": {
+      "ingredient": "PROPYLPARABEN",
+      "file": "propylparaben.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-sccs-1514": {
+          "url": "https://health.ec.europa.eu/publications/revised-opinion-parabens_en",
+          "source_type": "sccs_opinion",
+          "sha256": null,
+          "provenance": "unavailable",
+          "fetch_status": "error",
+          "error": "HTTP Error 404: Not Found"
+        },
+        "src-sccs-1623": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34274358/",
+          "source_type": "sccs_opinion",
+          "sha256": "fdb27e282071a2f59b79248f3ee77658b50b9cef4505393259b19b39738287d5",
+          "provenance": "archive",
+          "size_bytes": 147999,
+          "fetch_status": "ok"
+        },
+        "src-cir-2008-group": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19101832/",
+          "source_type": "pubmed_study",
+          "sha256": "6312d24c159712f0de7e214a42ed6c4a8619a4244e3071367bd946a39e4e5af0",
+          "provenance": "cache",
+          "size_bytes": 126102,
+          "fetch_status": "ok"
+        },
+        "src-boberg-2010": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20381602/",
+          "source_type": "pubmed_study",
+          "sha256": "3d41ef3067bc8c71eb5fc432db799999a86837b3cb16e89d94c1b53b40163328",
+          "provenance": "archive",
+          "size_bytes": 163378,
+          "fetch_status": "ok"
+        },
+        "src-matwiejczuk-2020": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31903662/",
+          "source_type": "pubmed_study",
+          "sha256": "5b789ece51fdad9f0216ed79c248d79e4d2432f82e2033be9f2d92f356a11e4c",
+          "provenance": "archive",
+          "size_bytes": 145640,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Propylparaben S IJT 27(S4): 1-82, 2008 JACT 3(5):147-209, 1984 (original report)",
+          "page_reference": "QRT-122017revised072018.pdf, p. 113",
+          "old_hash": "qrtp113propylpar",
+          "content_hash": "36659820390fb5fc",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        },
+        {
+          "source_id": "src-sccs-1623",
+          "excerpt_text": "propylparaben is safe when used as a preservative in cosmetic products up to a maximum concentration\u2026",
+          "page_reference": "PMID 34274358 (SCCS/1623/20) abstract / conclusions",
+          "old_hash": "sccs1623propyl21",
+          "content_hash": "4354d1303469e9bd",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "retinol": {
+      "ingredient": "RETINOL",
+      "file": "retinol.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-sccs-1639-21": {
+          "url": "https://health.ec.europa.eu/system/files/2023-08/sccs_o_261.pdf",
+          "source_type": "sccs_opinion",
+          "sha256": "72cd1f4169bef4937e58dc8ccb9476ba1388fd3caaea9b65bc9f671ef84d6c9a",
+          "provenance": "archive",
+          "size_bytes": 845205,
+          "fetch_status": "ok"
+        },
+        "src-eu-reg-2024-996": {
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202400996",
+          "source_type": "sccs_opinion",
+          "sha256": "9842b5a2aca6a367d8cc1fcb194d2a93d80de1cec6fce374acc7ae1bdceb7815",
+          "provenance": "archive",
+          "size_bytes": 547614,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-9699111": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9699111/",
+          "source_type": "pubmed_study",
+          "sha256": "b219c61653d15477c9ef62be5136be4a50232eabf12c08e94bbefff27e72c170",
+          "provenance": "archive",
+          "size_bytes": 131548,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-10072990": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10072990/",
+          "source_type": "pubmed_study",
+          "sha256": "ad958be891926f6f5b726426175858687e0fc4826fb3b2858574f52f5775ae81",
+          "provenance": "archive",
+          "size_bytes": 117888,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-16910140": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16910140/",
+          "source_type": "pubmed_study",
+          "sha256": "2887efaa3432033feb7af0ef6778acdfc1cf3ec856919649c35b8d238b46e3f0",
+          "provenance": "archive",
+          "size_bytes": 141939,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Retinol | S | | JACT 6(3):279-320, 1987 confirmed 06/05",
+          "page_reference": "QRT-122017revised072018.pdf, Retinol row (R section)",
+          "old_hash": "cir_retinol_s_jact1987",
+          "content_hash": "7692fe4539d990fd",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_document",
+            "reason": "page_ref_descriptive"
+          }
+        },
+        {
+          "source_id": "src-sccs-1639-21",
+          "excerpt_text": "The SCCS concludes the following: In light of the data provided, does the SCCS consider that the con\u2026",
+          "page_reference": "sccs_o_261.pdf, p. 4 (Section 1 Abstract)",
+          "old_hash": "sccs163921_abstract_p4",
+          "content_hash": "a09e3fe915674a7e",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
     "salicylic-acid": {
       "ingredient": "SALICYLIC ACID",
       "file": "salicylic-acid.json",
@@ -2340,6 +2714,60 @@
         }
       ],
       "status": "verified_document"
+    },
+    "silica": {
+      "ingredient": "SILICA",
+      "file": "silica.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-37541533": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37541533/",
+          "source_type": "pubmed_study",
+          "sha256": "0070dbf5304936d4bf9dc90359ddab2dc80e9af2c5d5ab813f5b4e1f6bee027b",
+          "provenance": "archive",
+          "size_bytes": 142411,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-22349641": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22349641/",
+          "source_type": "pubmed_study",
+          "sha256": "f3011af4a71fe0e3e30acc9cf3507f7c2df7793ac3c6c0553d3396fa06a2f207",
+          "provenance": "archive",
+          "size_bytes": 145167,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-40932354": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40932354/",
+          "source_type": "pubmed_study",
+          "sha256": "0cea65da2a3ef6ace4d0f666362b906935a2b01dc6944c7c34076aebbc5f9a2d",
+          "provenance": "archive",
+          "size_bytes": 135904,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Silica (amorphous) | S | | Final Report 09/09 available from CIR",
+          "page_reference": "QRT-122017revised072018.pdf, p. 117",
+          "old_hash": "a3f8e2b1c7d94f20",
+          "content_hash": "e2ed4830545cc2fe",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
     },
     "sodium-benzoate": {
       "ingredient": "SODIUM BENZOATE",
@@ -2503,6 +2931,52 @@
             "ingredient_found": true,
             "finding_found": true,
             "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "sodium-lactate": {
+      "ingredient": "SODIUM LACTATE",
+      "file": "sodium-lactate.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-15086563": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15086563/",
+          "source_type": "pubmed_study",
+          "sha256": "aac63a14f61289718f08fce8e8eaf6fdd55439247c4b30ae8f85b2e7b071eede",
+          "provenance": "archive",
+          "size_bytes": 140859,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-22464763": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22464763/",
+          "source_type": "pubmed_study",
+          "sha256": "2a7f81cc03b582a99232d0990117c32ca93b47dee48b3714fc5a1267a6f0f86b",
+          "provenance": "archive",
+          "size_bytes": 166636,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Sodium Lactate SQ safe for use in cosmetic products at concentrations less than or equal to 10%, at \u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 120",
+          "old_hash": "cirsodiuumlacsq1998",
+          "content_hash": "9196759734bc567c",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": true,
             "status": "verified_live"
           }
         }
@@ -2745,6 +3219,52 @@
           "page_reference": "QRT-122017revised072018.pdf, p. 127",
           "old_hash": "qrtp127stear06",
           "content_hash": "a5fddff3abec9e5e",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "stearyl-alcohol": {
+      "ingredient": "STEARYL ALCOHOL",
+      "file": "stearyl-alcohol.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "cache",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-35174533": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35174533/",
+          "source_type": "pubmed_study",
+          "sha256": "ae9b29cbc7a403c8e588d9a9f8e13e3f0ce59c670c452cce6a3ca923a353f8bf",
+          "provenance": "cache",
+          "size_bytes": 134699,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-33759209": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33759209/",
+          "source_type": "pubmed_study",
+          "sha256": "c689949474bc6a19677f92b828f42f23237b5d8f572c808aad5c199c755752fa",
+          "provenance": "archive",
+          "size_bytes": 102484,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Stearyl Alcohol | S | | JACT 4(5):1-29, 1985 confirmed 03/04 IJT 25(S2), 2006",
+          "page_reference": "QRT-122017revised072018.pdf, p. 127",
+          "old_hash": "b3e9c4a71f2d5e8a",
+          "content_hash": "8e6edb35e37a0a95",
           "verification": {
             "ingredient_found": true,
             "finding_found": true,
