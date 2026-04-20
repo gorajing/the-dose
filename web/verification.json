@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-20T00:32:40.287633+00:00",
+  "verified_at": "2026-04-20T01:49:54.632190+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -1408,7 +1408,7 @@
         },
         "src-pubmed-29243542": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/29243542/",
-          "source_type": "journal_article",
+          "source_type": "pubmed_study",
           "sha256": "d45485e1243cce7320d963dc9b4fdfb18aa61fc3de25046b6e6d049def54a466",
           "provenance": "archive",
           "size_bytes": 150577,
@@ -1554,8 +1554,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/40208192/",
           "source_type": "pubmed_study",
           "sha256": "9d2cfb840cf291d52944aad338b0c094ba6fb3c08d5c53f64f5c1c541f9d72ce",
-          "provenance": "live",
-          "archive": "9d2cfb840cf291d5.html",
+          "provenance": "archive",
           "size_bytes": 175971,
           "fetch_status": "ok"
         },
@@ -1563,8 +1562,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/18031898/",
           "source_type": "pubmed_study",
           "sha256": "8676755cfa57ae061fee48f926bfc6ae8cdb45888d78a89a7d1cb83b5d13a974",
-          "provenance": "live",
-          "archive": "8676755cfa57ae06.html",
+          "provenance": "archive",
           "size_bytes": 153561,
           "fetch_status": "ok"
         }
@@ -3683,7 +3681,7 @@
         },
         "src-pubmed-12042063": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/12042063/",
-          "source_type": "journal_article",
+          "source_type": "pubmed_study",
           "sha256": "12abd3d35f250bf0c15a952d6c0d0f20d5055c6eba275d06e03e59bad0b22f63",
           "provenance": "archive",
           "size_bytes": 130784,
