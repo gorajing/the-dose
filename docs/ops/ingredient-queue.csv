@@ -98,7 +98,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 97,Helianthus Annuus Seed Oil,HELIANTHUS ANNUUS SEED OIL,7,"Kiehl's Ultra Facial Cream; Sunday Riley A+ High Dose Retinoid Serum; Beauty of Joseon Dynasty Cream",plant_oil,yes,done
 98,Citral,CITRAL,7,"FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; La Mer Creme de la Mer Moisturizing Cream; Kiehl's Midnight Recovery Concentrate",fragrance_allergen,no,pending
 99,Tetrahexyldecyl Ascorbate,TETRAHEXYLDECYL ASCORBATE,7,"Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Paula's Choice Clinical 1% Retinol Treatment; Medik8 Crystal Retinal 3",vitamin_c,yes,pending
-100,Helianthus Annuus (Sunflower) Seed Oil,HELIANTHUS ANNUUS (SUNFLOWER) SEED OIL,7,"Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Dove Deep Moisture Body Wash; Drunk Elephant Kamili Cream Body Cleanser",plant_oil,yes,pending
+100,Helianthus Annuus (Sunflower) Seed Oil,HELIANTHUS ANNUUS (SUNFLOWER) SEED OIL,7,"Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Dove Deep Moisture Body Wash; Drunk Elephant Kamili Cream Body Cleanser",plant_oil,yes,done
 101,Dimethyl Isosorbide,DIMETHYL ISOSORBIDE,7,"Drunk Elephant C-Firma Day Serum; The Ordinary Granactive Retinoid 2% Emulsion; Sunday Riley A+ High Dose Retinoid Serum",other,yes,pending
 102,Dipotassium Glycyrrhizate,DIPOTASSIUM GLYCYRRHIZATE,7,"Drunk Elephant C-Firma Day Serum; Paula's Choice Clinical 1% Retinol Treatment; Drunk Elephant B-Hydra Intensive Hydration Serum",other,yes,pending
 103,Glycyrrhiza Glabra Root Extract,GLYCYRRHIZA GLABRA ROOT EXTRACT,7,"Paula's Choice Clinical 1% Retinol Treatment; Klairs Supple Preparation Facial Toner; Tatcha Violet-C Brightening Serum",botanical_extract,yes,pending
@@ -199,7 +199,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 198,Portulaca Oleracea Extract,PORTULACA OLERACEA EXTRACT,4,"Klairs Supple Preparation Facial Toner; Anua Heartleaf 77% Soothing Toner; Dr. Jart+ Ceramidin Cream",botanical_extract,no,pending
 199,Cananga Odorata Flower Oil,CANANGA ODORATA FLOWER OIL,4,"Klairs Supple Preparation Facial Toner; Sunday Riley Luna Sleeping Night Oil; Eminence Facial Recovery Oil",plant_oil,yes,pending
 200,Ascorbyl Glucoside,ASCORBYL GLUCOSIDE,4,"Laneige Water Sleeping Mask; Lancome Advanced Genifique Youth Activating Serum; Paula's Choice 10 Percent Niacinamide Booster",vitamin_c,yes,pending
-201,Camellia Sinensis (Green Tea) Leaf Extract,CAMELLIA SINENSIS (GREEN TEA) LEAF EXTRACT,4,"Innisfree Green Tea Seed Serum; Tatcha Luminous Dewy Skin Mist; Youth To The People Superfood Air-Whip Moisture Cream",botanical_extract,no,pending
+201,Camellia Sinensis (Green Tea) Leaf Extract,CAMELLIA SINENSIS (GREEN TEA) LEAF EXTRACT,4,"Innisfree Green Tea Seed Serum; Tatcha Luminous Dewy Skin Mist; Youth To The People Superfood Air-Whip Moisture Cream",botanical_extract,no,done
 202,Dextrin,DEXTRIN,4,"Innisfree Green Tea Seed Serum; Beauty of Joseon Glow Serum Propolis Niacinamide; Drunk Elephant T.L.C. Sukari Babyfacial",other,yes,pending
 203,Sodium Citrate,SODIUM CITRATE,4,"Some By Mi AHA-BHA-PHA 30 Days Miracle Toner; Tatcha The Water Cream; Tatcha Violet-C Brightening Serum",other,yes,pending
 204,Lanolin Alcohol,LANOLIN ALCOHOL,4,"Nivea Creme; Eucerin Original Healing Cream; Clinique Dramatically Different Moisturizing Lotion+",other,yes,pending
@@ -283,7 +283,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 282,Guar Hydroxypropyltrimonium Chloride,GUAR HYDROXYPROPYLTRIMONIUM CHLORIDE,3,"Dove Deep Moisture Body Wash; CeraVe Hydrating Body Wash; Aveeno Skin Relief Body Wash Fragrance Free",cationic_conditioner,yes,pending
 283,Chamomilla Recutita (Matricaria) Flower Extract,CHAMOMILLA RECUTITA (MATRICARIA) FLOWER EXTRACT,3,"Weleda Skin Food; Jurlique Skin Balancing Face Oil; Youth To The People Superfood Air-Whip Moisture Cream",botanical_extract,no,pending
 284,Rosa Canina Fruit Extract,ROSA CANINA FRUIT EXTRACT,3,"Mario Badescu Rose Hips Nourishing Oil; Pai Rosehip Bioregenerate Oil; Ole Henriksen Banana Bright Eye Creme",botanical_extract,no,pending
-285,Butyrospermum Parkii (Shea) Butter,BUTYROSPERMUM PARKII (SHEA) BUTTER,3,"The Face Shop Rice and Ceramide Moisturizing Cream; Ole Henriksen Banana Bright Eye Creme; Farmacy Honey Halo Ultra-Hydrating Ceramide Moisturizer",plant_butter,yes,pending
+285,Butyrospermum Parkii (Shea) Butter,BUTYROSPERMUM PARKII (SHEA) BUTTER,3,"The Face Shop Rice and Ceramide Moisturizing Cream; Ole Henriksen Banana Bright Eye Creme; Farmacy Honey Halo Ultra-Hydrating Ceramide Moisturizer",plant_butter,yes,done
 286,Iron Oxides,IRON OXIDES,3,"Glamglow Supermud Clearing Treatment; Origins GinZing Refreshing Eye Cream; Dr. Jart+ Cicapair Tiger Grass Color Correcting Treatment",mineral_pigment,yes,pending
 287,Ceramide 6 II,CERAMIDE 6 II,2,"CeraVe Foaming Facial Cleanser; CeraVe Hydrating Body Wash",skin_lipid_ceramide,yes,pending
 288,Ceramide 1,CERAMIDE 1,2,"CeraVe Foaming Facial Cleanser; CeraVe Hydrating Body Wash",skin_lipid_ceramide,yes,pending
@@ -561,7 +561,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 560,Pseudoalteromonas Ferment Extract,PSEUDOALTEROMONAS FERMENT EXTRACT,1,Kiehl's Ultra Facial Cream,ferment,yes,pending
 561,Hydroxypalmitoyl Sphinganine,HYDROXYPALMITOYL SPHINGANINE,1,Kiehl's Ultra Facial Cream,skin_lipid,yes,pending
 562,Menthyl Anthranilate,MENTHYL ANTHRANILATE,1,CeraVe AM Facial Moisturizing Lotion SPF 30,other,yes,pending
-563,Ethylhexyl Salicylate,ETHYLHEXYL SALICYLATE,1,La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60,other,yes,pending
+563,Ethylhexyl Salicylate,ETHYLHEXYL SALICYLATE,1,La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60,other,yes,done
 564,Trisiloxane,TRISILOXANE,1,La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60,silicone,yes,pending
 565,Acrylates/Dimethicone Copolymer,ACRYLATES/DIMETHICONE COPOLYMER,1,La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60,silicone,yes,pending
 566,Sodium Dodecylbenzenesulfonate,SODIUM DODECYLBENZENESULFONATE,1,La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60,other,yes,pending
