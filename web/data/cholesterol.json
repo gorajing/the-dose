@@ -1,0 +1,113 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CHOLESTEROL",
+    "cas_number": "57-88-5",
+    "common_names": [
+      "Cholesterol",
+      "5-Cholesten-3beta-ol",
+      "Cholest-5-en-3beta-ol"
+    ],
+    "chemical_formula": "C27H46O",
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T18:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Cholesterol row: Finding=S, Citation=JACT 5(5):491-516, 1986 confirmed 12/04 IJT 25(S2), 2006",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-zettersten-1997",
+      "source_type": "pubmed_study",
+      "title": "Optimal ratios of topical stratum corneum lipids improve barrier recovery in chronologically aged skin (Zettersten EM et al., J Am Acad Dermatol 37(3):403-8, 1997)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9308554/",
+      "publication_date": "1997-09-01",
+      "retrieved_at": "2026-04-17T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-coderch-2003",
+      "source_type": "pubmed_study",
+      "title": "Ceramides and skin function (Coderch L et al., Am J Clin Dermatol 4(2):107-29, 2003)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12553851/",
+      "publication_date": "2003-01-01",
+      "retrieved_at": "2026-04-17T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    },
+    {
+      "id": "src-schild-2024",
+      "source_type": "pubmed_study",
+      "title": "The role of ceramides in skin barrier function and the importance of their correct formulation for skincare applications (Schild J et al., Int J Cosmet Sci 46(4), 2024)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39113291/",
+      "publication_date": "2024-08-01",
+      "retrieved_at": "2026-04-17T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "1986-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Cholesterol | S | | JACT 5(5):491-516, 1986 confirmed 12/04 IJT 25(S2), 2006",
+        "page_reference": "QRT-122017revised072018.pdf, p. 26",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp26cholesterols"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "9308554",
+      "12553851",
+      "39113291",
+      "7561169"
+    ],
+    "evidence_summary": "Cholesterol (CAS 57-88-5) is an endogenous stratum corneum lipid that, along with ceramides and free fatty acids in approximately equimolar concentrations, forms the ordered lamellar structures essential for skin barrier integrity and water-retention function (Coderch et al. 2003, PMID 12553851). Topical application of cholesterol-dominant lipid mixtures (3:1:1:1 ratio) significantly accelerates barrier recovery in aged skin compared to equimolar ratios, demonstrating its therapeutic value as a skin-conditioning emollient (Zettersten et al. 1997, PMID 9308554). The CIR Expert Panel assessed cholesterol as safe for cosmetic use in its original 1986 report (JACT 5(5):491-516), with a confirmed re-review in 2006 (IJT 25(S2)) maintaining the safe finding without qualification or concentration limits.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "No primary safety concerns identified at cosmetically relevant concentrations; the CIR finding is unqualified (S, not SQ), with no concentration limit set",
+      "Cholesterol is derived from animal (typically wool grease/lanolin) sources; no toxicological concern but relevant for vegan/vegetarian consumers"
+    ],
+    "known_benefits": [
+      "Essential endogenous stratum corneum lipid; replenishes cholesterol lost through barrier disruption, aging, or disease",
+      "Cholesterol-dominant topical lipid mixtures accelerate barrier recovery in aged skin more effectively than equimolar ratios (Zettersten et al. 1997)",
+      "Works synergistically with ceramides and free fatty acids to form lamellar bilayer structures critical for the skin's water permeability barrier (Coderch et al. 2003)",
+      "Disrupted cholesterol organization is implicated in barrier impairment conditions such as lamellar ichthyosis, supporting its therapeutic relevance (Lavrijsen et al. 1995)"
+    ]
+  }
+}

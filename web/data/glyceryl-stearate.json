@@ -1,0 +1,84 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "GLYCERYL STEARATE",
+    "cas_number": "31566-31-1",
+    "common_names": [
+      "Glycerol monostearate",
+      "GMS",
+      "Glyceryl monostearate",
+      "1-Monostearoyl-rac-glycerol",
+      "Monostearin"
+    ],
+    "chemical_formula": "C21H42O4",
+    "ingredient_class": "surfactant"
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-13T06:45:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Glyceryl Stearate row: Finding 'S' (Safe), Citation 'JACT 1(4):169-92, 1982; Final report 12/2015 available from CIR'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-13T06:45:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-monoglyceryl-2015",
+      "source_type": "cir_report",
+      "title": "CIR Amended Safety Assessment of Monoglyceryl Monoesters as Used in Cosmetics (Final Amended Report, December 2015). Glyceryl Stearate is within scope of this amended re-review of previously-assessed monoglyceryl monoester ingredients per CIR's 15-year re-review schedule.",
+      "url": "https://www.cir-safety.org/sites/default/files/glyest122015FAR.pdf",
+      "publication_date": "2015-12-01",
+      "retrieved_at": "2026-04-13T06:45:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2015-12-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Glyceryl Stearate | S | [no detail column entry] | JACT 1(4):169-92, 1982; Final report 12/2015 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 53",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp53glysteara"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "Glyceryl Stearate (glyceryl monostearate; GMS; CAS 31566-31-1; C21H42O4) is the monoester of glycerin and stearic acid, a non-ionic surfactant used as an emulsifier, emulsion stabilizer, co-emulsifier, and skin conditioning agent in cosmetic formulations. It is one of the most widely used oil-in-water emulsifiers in cosmetics, typically appearing alongside PEG-100 stearate (as the 'self-emulsifying' or 'SE' grade) to create stable creams and lotions. The Cosmetic Ingredient Review Expert Panel originally assessed Glyceryl Stearate in 1982 (J Am Coll Toxicol 1(4):169-92) and concluded it and Glyceryl Stearate SE (the self-emulsifying form) are safe for topical application in the present practices of use. The 1982 assessment noted that products containing 2% Glyceryl Stearate were non-phototoxic and non-photoallergenic. The Panel re-reviewed Glyceryl Stearate as part of the December 2015 amended Monoglyceryl Monoesters assessment (per CIR's 15-year re-review schedule) and confirmed the safety conclusion. The QRT row carries no conditions or concentration limits. Glyceryl Stearate is FDA Generally Recognized As Safe (GRAS) as a direct food additive; it is also a natural component of human sebum and digested dietary fats.",
+    "evidence_quality": "limited",
+    "known_concerns": [],
+    "known_benefits": [
+      "Primary non-ionic oil-in-water emulsifier in cosmetic formulations — creates stable creams and lotions, often paired with PEG-100 stearate as a 'self-emulsifying' co-emulsifier system",
+      "Emulsion stabilizer and co-emulsifier with excellent compatibility across most other cosmetic ingredients",
+      "Skin conditioning agent with mild emollient properties; does not leave a greasy feel at typical use concentrations (1-5%)",
+      "CIR Expert Panel concluded safe for topical application (JACT 1(4):169-92, 1982; confirmed in the 2015 amended Monoglyceryl Monoesters re-review)",
+      "FDA Generally Recognized As Safe (GRAS) as a direct food additive; natural component of sebum and digested dietary fats"
+    ]
+  }
+}

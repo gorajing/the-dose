@@ -1,0 +1,125 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "OCTYLDODECANOL",
+    "cas_number": "5333-42-6",
+    "common_names": [
+      "2-Octyldodecanol",
+      "2-Octyldodecan-1-ol",
+      "C20 branched fatty alcohol"
+    ],
+    "chemical_formula": "C20H42O",
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Octyldodecanol row: Finding=S, Citation=JACT 4(5):1-29, 1985 confirmed 03/04; IJT 25(S2), 2006",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-9165214",
+      "source_type": "pubmed_study",
+      "title": "Contact dermatitis due to octyldodecanol in clotrimazole cream (Dharmagunawardena and Charles-Holmes, 1997)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9165214/",
+      "publication_date": "1997-04-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-12653724",
+      "source_type": "pubmed_study",
+      "title": "Genital swelling caused by octyldodecanol contact dermatitis (Dawn and Forsyth, 2003)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12653724/",
+      "publication_date": "2003-03-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-17441857",
+      "source_type": "pubmed_study",
+      "title": "Contact sensitivity to octyldodecanol and trometamol in an anti-itch cream (Singh, Winhoven, Beck, 2007)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17441857/",
+      "publication_date": "2007-05-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-16880631",
+      "source_type": "pubmed_study",
+      "title": "Effects of ethylcellulose and 2-octyldodecanol additives on skin permeation and irritation with ethylene-vinyl acetate copolymer matrix patches containing formoterol fumarate (Kakubari et al., 2006)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16880631/",
+      "publication_date": "2006-08-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Octyldodecanol | S | [no detail column entry] | JACT 4(5):1-29, 1985 confirmed 03/04; IJT 25(S2), 2006",
+        "page_reference": "QRT-122017revised072018.pdf, p. 79",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "bc63777de3682261"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "9165214",
+      "12653724",
+      "17441857",
+      "16880631"
+    ],
+    "evidence_summary": "Octyldodecanol (2-octyldodecan-1-ol, CAS 5333-42-6) is a branched C20 fatty alcohol used as an emollient and solvent in cosmetics. The CIR Expert Panel assessed it as safe (Finding=S, no conditions) under JACT 4(5):1-29, 1985, with the finding confirmed in 03/2004 and an updated assessment published in IJT 25(S2), 2006. Notably, unlike straight-chain fatty alcohols (cetyl, stearyl, behenyl), octyldodecanol has a documented patch-test literature showing ingredient-specific allergic contact dermatitis: case reports in Contact Dermatitis and Clinical and Experimental Dermatology identify octyldodecanol as the causative allergen in antifungal creams, anti-itch preparations, and anti-aging cosmetics (PMIDs 9165214, 12653724, 17441857). This distinguishes it from the broader fatty alcohol class where sensitization is typically impurity-driven. A 2006 permeation study with transdermal patches (PMID 16880631) measured mild primary irritation indices (1.29-1.46 vs. 0.21 control) in animal models, consistent with mild irritant potential at pharmaceutical patch concentrations.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Patch-test-confirmed allergic contact dermatitis to octyldodecanol specifically (not attributed to impurities): documented in clotrimazole cream (Dharmagunawardena & Charles-Holmes 1997, PMID 9165214), anti-itch cream (Singh et al. 2007, PMID 17441857), and as the cause of genital swelling (Dawn & Forsyth 2003, PMID 12653724)",
+      "Mild primary irritation indices measured in animal transdermal patch models at pharmaceutical patch concentrations (Kakubari et al. 2006, PMID 16880631); relevance to typical leave-on cosmetic concentrations is uncertain"
+    ],
+    "known_benefits": [
+      "Emollient, spreading agent, and solvent with excellent compatibility across skin, lip, and hair care formulations",
+      "CIR Expert Panel found safe as used in cosmetics (JACT 4(5):1-29, 1985; confirmed 03/04; IJT 25(S2), 2006)",
+      "Branched chain structure provides lighter skin feel and better spreadability than equivalent straight-chain fatty alcohols; low polarity and good solubilizing properties make it effective for fragrance and active solubilization",
+      "Long history of cosmetic use at typical concentrations of 1-20%; EWG hazard rating of 1 (low concern)"
+    ]
+  }
+}

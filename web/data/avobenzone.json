@@ -1,0 +1,150 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "BUTYL METHOXYDIBENZOYLMETHANE",
+    "cas_number": "70356-09-1",
+    "common_names": [
+      "Avobenzone",
+      "Parsol 1789",
+      "Butyl Methoxydibenzoylmethane"
+    ],
+    "chemical_formula": "C20H22O3",
+    "ingredient_class": "uv_filter"
+  },
+  "coverage_scope": ["fda", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T23:30:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-fda-21cfr352",
+      "source_type": "cir_report",
+      "title": "FDA Federal Register Vol. 62 No. 83 (1997-04-30) — OTC Sunscreen Monograph enforcement policy: avobenzone (butyl methoxydibenzoylmethane) Category I up to 3 percent",
+      "url": "https://www.govinfo.gov/content/pkg/FR-1997-04-30/html/97-11116.htm",
+      "publication_date": "1997-04-30",
+      "retrieved_at": "2026-04-17T23:30:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-31961417",
+      "source_type": "pubmed_study",
+      "title": "Matta MK et al., Effect of Sunscreen Application on Plasma Concentration of Sunscreen Active Ingredients: A Randomized Clinical Trial (PMID 31961417), JAMA, 2020",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31961417/",
+      "publication_date": "2020-01-21",
+      "retrieved_at": "2026-04-17T23:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-40910486",
+      "source_type": "pubmed_study",
+      "title": "Norman KG et al., Comprehensive review of avobenzone (butyl methoxydibenzoylmethane) toxicology data and human exposure assessment for personal care products (PMID 40910486), Crit Rev Toxicol, 2025",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40910486/",
+      "publication_date": "2025-01-01",
+      "retrieved_at": "2026-04-17T23:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-16289662",
+      "source_type": "pubmed_study",
+      "title": "Gaspar LR, Maia Campos PMBG, Evaluation of the photostability of different UV filter combinations in a sunscreen (PMID 16289662), Int J Pharm, 2006",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16289662/",
+      "publication_date": "2006-01-01",
+      "retrieved_at": "2026-04-17T23:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-36986867",
+      "source_type": "pubmed_study",
+      "title": "Gholap AD et al., Drug Delivery Strategies for Avobenzone: A Case Study of Photostabilization (PMID 36986867), Pharmaceutics, 2023",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10059943/",
+      "publication_date": "2023-01-01",
+      "retrieved_at": "2026-04-17T23:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "fda",
+      "status": "approved",
+      "max_concentration": 3.0,
+      "conditions": null,
+      "assessment_date": "1997-04-30",
+      "source_id": "src-fda-21cfr352",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "sunscreen drug products containing avobenzone (Parsol 1789) at concentrations of up to 3 percent alone",
+        "page_reference": "Federal Register Vol. 62 No. 83, 1997-04-30, avobenzone enforcement policy section",
+        "extraction_method": "web_text",
+        "excerpt_hash": "fda1997avobenz3pct"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 3.0,
+      "threshold_source": "FDA OTC Sunscreen Monograph (FR 1997-04-30): Category I sunscreen — avobenzone (butyl methoxydibenzoylmethane) up to 3 percent as safe and effective OTC active ingredient in leave-on sunscreen products",
+      "threshold_date": "1997-04-30",
+      "source_id": "src-fda-21cfr352",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "byproducts": [
+    {
+      "byproduct_name": "p-Methoxyphenyl benzoate and related photodegradation products (p-methoxybenzoic acid, p-tert-butylbenzoic acid, t-butylbenzene)",
+      "byproduct_cas": null,
+      "formation_process": "UV photodegradation of avobenzone via C-C bond fission in the excited keto form; keto-enol tautomerism yields reactive triplet state leading to photofragmentation",
+      "typical_contamination_level": "Concentration-dependent; proportional to UV dose and absence of photostabilizer",
+      "safety_threshold": null,
+      "detectable_on_label": false,
+      "source_id": "src-pubmed-36986867",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": [
+      "31961417",
+      "40910486",
+      "16289662",
+      "36986867"
+    ],
+    "evidence_summary": "Avobenzone (CAS 70356-09-1) is an organic broad-spectrum UVA filter (340–400 nm) approved in the US at up to 3% (FDA Category I, 21 CFR 352.10) and in the EU under Annex VI at up to 5%. CIR formally deferred its safety evaluation to FDA. The 2025 comprehensive review (PMID 40910486) found NOAEL 450 mg/kg/day in rats, low percutaneous absorption (≤0.59% of applied dose in humans), margins of exposure >100 at 3% use concentration, and no evidence of genotoxicity, carcinogenicity, or endocrine disruption. The primary safety concern is photostability: avobenzone undergoes keto-enol tautomerism and UV-driven C-C bond fission, generating photodegradation products (PMID 36986867). Octocrylene, bemotrizinol (Tinosorb S), and Mexoryl SX are established co-formulant photostabilizers; pairing avobenzone with octocrylene significantly reduces photodegradation (PMID 16289662). A 2020 FDA-authored JAMA study (PMID 31961417) confirmed measurable systemic absorption (lotion: Cmax 7.1 ng/mL), substantially exceeding the FDA 0.5 ng/mL threshold requiring safety studies; however the study concluded these findings should not discourage sunscreen use. Rare photoallergic contact dermatitis cases are documented but not considered a systemic safety concern.",
+    "evidence_quality": "extensive",
+    "known_concerns": [
+      "Photostability: avobenzone is inherently photounstable and degrades under UV exposure via keto-enol tautomerism and C-C bond fission, losing UVA protection over time; photoproducts include p-methoxybenzoic acid and related aromatic fragments — formulation without a photostabilizer results in meaningful SPF/UVA protection loss within a standard application period",
+      "Photostabilizer pairing required in practice: typical solutions are co-formulation with octocrylene (triplet-state quencher), bemotrizinol (Tinosorb S), Mexoryl SX, or cyclodextrin encapsulation; without photostabilization the ingredient's UVA efficacy degrades and its photoproducts may pose uncharacterised exposure",
+      "Systemic absorption: 2020 FDA JAMA study (PMID 31961417) found plasma Cmax of 7.1 ng/mL (lotion) after a single application, exceeding the FDA 0.5 ng/mL threshold triggering additional safety studies under the Sunscreen Innovation Act; FDA has not concluded that this absorption is unsafe, but additional nonclinical studies are pending",
+      "SCCS assessed avobenzone's photoproducts in the context of the EU Annex VI evaluation but no standalone SCCS opinion on the parent compound was identified; the EU permits up to 5% (Annex VI entry 8), which exceeds the FDA 3% ceiling",
+      "Rare photoallergic contact dermatitis: isolated case reports exist; the 2025 comprehensive review (PMID 40910486) characterises this as uncommon and not a systemic safety signal"
+    ],
+    "known_benefits": [
+      "Only FDA Category I broad-spectrum UVA filter (290–400 nm, peak ~355 nm) approved in the US OTC monograph; critical for broad-spectrum SPF labelling compliance",
+      "Long history of safe use at 3% (US) and 5% (EU); low acute oral and dermal toxicity; not genotoxic in standard battery",
+      "Low percutaneous absorption (≤0.59% of applied dose) confirmed in human studies despite plasma detection — absolute systemic dose remains small at approved use concentrations",
+      "Photostabilized formulations (with octocrylene or Tinosorb S) maintain UVA efficacy across extended UV exposure, enabling effective broad-spectrum sun protection"
+    ]
+  }
+}

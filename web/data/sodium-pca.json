@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SODIUM PCA",
+    "cas_number": "54571-67-4",
+    "common_names": ["Sodium Pyrrolidone Carboxylate", "Sodium Pyroglutamate", "NaPCA", "Sodium 2-Pyrrolidone-5-Carboxylate"],
+    "chemical_formula": "C5H6NO3Na",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — SODIUM PCA row: Finding=SQ, Citation=IJT 18(S2):25-34, 1999; Final report 12/2014 available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-31522652",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of PCA (2-Pyrrolidone-5-Carboxylic Acid) and Its Salts as Used in Cosmetics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31522652/",
+      "publication_date": "2019-09-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-19469932",
+      "source_type": "pubmed_study",
+      "title": "Pyrrolidone carboxylic acid and the skin",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19469932/",
+      "publication_date": "1981-06-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-7773146",
+      "source_type": "pubmed_study",
+      "title": "Direct or indirect skin lipid-ordering effect of pyrrolidone carboxylate sodium after topical treatment with penetration enhancers",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7773146/",
+      "publication_date": "1995-01-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "should not be used in cosmetic products in which N-nitroso compounds can be formed",
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Sodium PCA\tSQ\tsafe as used; should not be used in cosmetic products in which N-nitroso compounds can be formed\tIJT 18(S2):25-34, 1999; Final report 12/2014 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 122",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a3f9c2e1b7d04581"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["31522652", "19469932", "7773146"],
+    "evidence_summary": "The CIR Expert Panel (2019) confirmed that PCA and its salts, including Sodium PCA, are safe in cosmetics at present practices of use and concentration, with the qualification that they should not be used in products where N-nitroso compounds can form. Sodium PCA is a component of the skin's natural moisturizing factor (NMF) and has been shown to function as an effective humectant at concentrations of at least 2% in appropriate vehicles. It is nonirritating and nonsensitizing in clinical testing up to 50% concentration.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Should not be incorporated into formulations where N-nitroso compound formation is possible"
+    ],
+    "known_benefits": [
+      "Component of the skin's natural moisturizing factor (NMF)",
+      "Effective humectant — attracts and retains moisture in the stratum corneum",
+      "Nonirritating and nonsensitizing at cosmetic use concentrations",
+      "Assists in restoring ordered lipid bilayer structure in skin"
+    ]
+  }
+}

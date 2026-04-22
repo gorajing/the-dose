@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PHENOXYETHANOL",
+    "cas_number": "122-99-6",
+    "common_names": ["2-Phenoxyethanol", "Ethylene glycol monophenyl ether", "Phenoxetol"],
+    "chemical_formula": "C8H10O2",
+    "ingredient_class": "preservative"
+  },
+  "coverage_scope": ["cir", "sccs", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-16T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — PHENOXYETHANOL row: Finding=S, Citation=JACT 9(2):259-77, 1990",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-sccs-1575-16",
+      "source_type": "sccs_opinion",
+      "title": "SCCS Opinion on Phenoxyethanol (SCCS/1575/16) — Final version 6 October 2016",
+      "url": "https://health.ec.europa.eu/system/files/2021-08/sccs_o_195_0.pdf",
+      "publication_date": "2016-10-06",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-31588615",
+      "source_type": "pubmed_study",
+      "title": "Safety review of phenoxyethanol when used as a preservative in cosmetics (Dréno et al., 2019)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31588615/",
+      "publication_date": "2019-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-34921565",
+      "source_type": "pubmed_study",
+      "title": "Allergic contact dermatitis to phenoxyethanol: A rare, but possible cause of hand dermatitis (Kolodziej et al., 2022)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34921565/",
+      "publication_date": "2022-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Phenoxyethanol | S | | JACT 9(2):259-77, 1990",
+        "page_reference": "QRT-122017revised072018.pdf, Ph section",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a3f1c2e4b9d07865"
+      }
+    },
+    {
+      "jurisdiction": "sccs",
+      "status": "approved",
+      "max_concentration": 1.0,
+      "conditions": "Safe for use as a preservative with a maximum concentration of 1.0%. The MoS of about 50 for children also covers this specific age group who might be higher exposed to 2-phenoxyethanol than adults.",
+      "assessment_date": "2016-10-06",
+      "source_id": "src-sccs-1575-16",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The SCCS considers 2-phenoxyethanol safe for use as a preservative with a maximum concentration of 1.0%, taking into account the information provided.",
+        "page_reference": "SCCS/1575/16, p. 83 (Section 4, Conclusion, item 1)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "c7a2f0e8d31b4956"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "threshold_type": "max_concentration",
+      "value": 1.0,
+      "unit": "%",
+      "context": "Maximum concentration authorized as preservative in cosmetic products (EU Cosmetics Regulation (EC) n.1223/2009, Annex V/29; confirmed by SCCS/1575/16)",
+      "source_id": "src-sccs-1575-16",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["31588615", "34921565"],
+    "evidence_summary": "Phenoxyethanol is a well-studied preservative with a broad antimicrobial spectrum. The SCCS (2016) confirmed safety at up to 1.0% including for children, with a Margin of Safety of approximately 50. Sensitization is documented but rare: a 2022 case report characterizes allergic contact dermatitis as a possible but uncommon adverse event, and a 2019 systematic safety review (Dréno et al.) concludes it is one of the most well-tolerated preservatives in cosmetics.",
+    "evidence_quality": "extensive",
+    "known_concerns": [
+      "Rare allergic contact dermatitis reported in occupational and cosmetic exposure settings",
+      "French regulatory agency (ANSM) raised concerns about use in children under 3 years and nappy-area products, though SCCS concluded MoS is adequate",
+      "Does not account for non-cosmetic exposure sources per SCCS scope limitation"
+    ],
+    "known_benefits": [
+      "Broad-spectrum antimicrobial activity against bacteria and yeasts",
+      "Considered one of the most well-tolerated cosmetic preservatives",
+      "Minimal disruption to beneficial resident skin flora"
+    ]
+  }
+}

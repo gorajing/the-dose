@@ -1,5 +1,7 @@
 # Phase 1 Design: TheDose Foundation
 
+> **SUPERSEDED IN PART (2026-04-09).** The sections of this document covering external data source clients (CosIng, CIR, PubMed) and the agent orchestration layer (ingredient lookup agent, product intake agent, assessment agent) are superseded by [`docs/specs/2026-04-09-packet-based-research-pipeline-design.md`](2026-04-09-packet-based-research-pipeline-design.md). The packet-based design replaces all runtime HTTP lookups with an import workflow where Claude Code produces validated research packets and TheDose imports, validates, and scores them. Sections of this document covering domain entities, value objects, scoring engine, persistence schema, and application use cases for `assess_product` / `intake_product` remain current.
+
 ## Overview
 
 TheDose is a science-based consumer product safety platform that rates products by dose-contextualized safety. Phase 1 builds the foundational data layer, scoring engine, and first agent pipelines.

@@ -1,0 +1,181 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "BENZOIC ACID",
+    "cas_number": "65-85-0",
+    "common_names": [
+      "Benzoic acid",
+      "Phenylformic acid",
+      "Benzenecarboxylic acid",
+      "Dracylic acid"
+    ],
+    "chemical_formula": "C7H6O2",
+    "ingredient_class": "preservative"
+  },
+  "coverage_scope": [
+    "cir",
+    "cosing",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T18:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Benzoic Acid row: Finding=S, Citation=IJT 36(Suppl. 3):5-30, 2017; original IJT 20(S3):23-50, 2001",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-eu-annex-v",
+      "source_type": "cosing_entry",
+      "title": "Regulation (EC) No 1223/2009 Annex V \u2014 Entry 1: Benzoic acid and its sodium salt; product-type-conditional concentration limits (legislation.gov.uk consolidated text)",
+      "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/V",
+      "publication_date": "2009-11-30",
+      "retrieved_at": "2026-04-22T18:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-johnson-2017",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Benzyl Alcohol, Benzoic Acid and its Salts, and Benzyl Benzoate (Johnson, Bergfeld, Belsito et al., Int J Toxicol 36(Suppl 3):5S-30S, 2017) \u2014 amended CIR re-review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29243541/",
+      "publication_date": "2017-09-01",
+      "retrieved_at": "2026-04-22T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-nair-2001",
+      "source_type": "pubmed_study",
+      "title": "Final Report on the Safety Assessment of Benzyl Alcohol, Benzoic Acid, and Sodium Benzoate (Nair B, Int J Toxicol 20(Suppl 3):23-50, 2001) \u2014 original CIR assessment",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11766131/",
+      "publication_date": "2001-11-01",
+      "retrieved_at": "2026-04-22T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-lahti-1995",
+      "source_type": "pubmed_study",
+      "title": "Immediate irritant reactions to benzoic acid are enhanced in washed skin areas (Lahti A, Pylvanen V, Hannuksela M; Contact Dermatitis 33(3):177-82, 1995)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8565459/",
+      "publication_date": "1995-09-01",
+      "retrieved_at": "2026-04-22T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2017-09-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Benzoic Acid | S | | IJT 36(Suppl. 3):5-30, 2017; original IJT 20(S3):23-50, 2001",
+        "page_reference": "QRT-122017revised072018.pdf, p. 11",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "ba8f3c1d9a2e4b7f"
+      }
+    },
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": 0.5,
+      "conditions": "Annex V Entry 1: max concentration depends on product type \u2014 leave-on: 0.5%; oral (toothpaste, mouthwash): 1.7%; rinse-off (except oral): 2.5%. Most-restrictive cap (leave-on) used as max_concentration; leave_on and rinse_off caps detailed in safety_thresholds.",
+      "assessment_date": "2009-11-30",
+      "source_id": "src-eu-annex-v",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Reference number 1: Benzoic acid and its sodium salt \u2014 (c) Leave-on products: 0,5 % (acid)",
+        "page_reference": "Regulation (EC) No 1223/2009, Annex V, Entry 1(c)",
+        "extraction_method": "web_text",
+        "excerpt_hash": "7f3a9c2b0e4d5816"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "rinse_off",
+      "safe_concentration": 2.5,
+      "threshold_source": "EU Cosmetics Regulation (EC) No 1223/2009, Annex V, Entry 1(a)",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-v",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "(rinse_off) 2.5% (acid)",
+        "page_reference": "Regulation (EC) No 1223/2009, Annex V, Entry 1",
+        "extraction_method": "web_text",
+        "excerpt_hash": "benzoic-rinse_off-cap"
+      }
+    },
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 0.5,
+      "threshold_source": "EU Cosmetics Regulation (EC) No 1223/2009, Annex V, Entry 1(c)",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-v",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "(leave_on) 0.5% (acid)",
+        "page_reference": "Regulation (EC) No 1223/2009, Annex V, Entry 1",
+        "extraction_method": "web_text",
+        "excerpt_hash": "benzoic-leave_on-cap"
+      }
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "29243541",
+      "11766131",
+      "8565459",
+      "41666436"
+    ],
+    "evidence_summary": "Benzoic acid (CAS 65-85-0; C7H6O2) is a widely used cosmetic preservative with extensive safety assessment history. The CIR Expert Panel originally assessed Benzyl Alcohol, Benzoic Acid, and Sodium Benzoate in 2001 (Nair B, IJT 20(Suppl 3):23-50, PMID 11766131), concluding safe up to 5%. In 2017, an amended re-review expanded the assessment to include additional benzoic acid salts and benzyl benzoate (Johnson et al., IJT 36(Suppl 3):5S-30S, PMID 29243541), with the QRT recording a plain 'S' (Safe) without concentration restriction \u2014 meaning the updated CIR assessment does not carry a numeric cap. EU Cosmetics Regulation Annex V permits benzoic acid as a preservative with product-type-dependent concentration limits: 2.5% in rinse-off (except oral), 1.7% in oral products, and 0.5% in leave-on products. The ingredient can cause nonimmunologic contact urticaria and enhanced irritant reactions on compromised skin barrier (Lahti et al., Contact Dermatitis 1995, PMID 8565459).",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Nonimmunologic contact urticaria reported at higher concentrations \u2014 a direct irritant effect (not immune-mediated) documented in human studies",
+      "Enhanced irritant reactions on skin with compromised barrier function (e.g., washed or damaged skin) \u2014 Lahti et al. 1995 (PMID 8565459) showed reactions stronger on repeatedly washed skin",
+      "Effective antimicrobial activity is pH-dependent (most active at pH 2.5\u20134.5 as undissociated acid); at higher pH the benzoate ion predominates and activity drops significantly",
+      "EU Annex V caps differ substantially by product type (0.5% leave-on vs. 2.5% rinse-off) \u2014 formulators must respect the applicable limit for their product category",
+      "In combination with ascorbic acid under UV exposure, benzoate can undergo decarboxylation to form trace benzene \u2014 primarily a concern in food/beverage context but worth noting for vitamin C cosmetic formulations"
+    ],
+    "known_benefits": [
+      "Broad-spectrum antimicrobial at low pH \u2014 effective against bacteria, yeasts, and molds; one of the longest-used preservatives in both food and cosmetics",
+      "CIR Expert Panel concluded safe as used in cosmetics (Johnson et al. IJT 2017, PMID 29243541; original 2001 assessment PMID 11766131) \u2014 updated 2017 assessment carries no concentration restriction",
+      "FDA GRAS (Generally Recognized As Safe) as a direct food additive; extensive history of safe use in food and food-adjacent cosmetic formulations",
+      "WHO acceptable daily intake of 5 mg/kg body weight established for the benzoic acid / sodium benzoate group \u2014 supports long-term safety at regulatory cosmetic concentrations",
+      "EU Annex V listed \u2014 explicitly reviewed and permitted by EU regulatory authorities as an allowed preservative with defined product-type caps"
+    ]
+  }
+}

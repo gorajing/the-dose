@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "POLYSORBATE 60",
+    "cas_number": "9005-67-8",
+    "common_names": [
+      "Polyoxyethylene (20) sorbitan monostearate",
+      "Tween 60",
+      "PEG(20) sorbitan monostearate",
+      "Sorbitan monostearate, poly(oxy-1,2-ethanediyl) derivatives"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "surfactant"
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Polysorbate 60 row: Finding=SQ, Detail='safe as used when formulated to be non-irritating', Citation='JACT 3(5):1-82, 1984; Final report 06/2015 available from CIR'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-polysorbates-2015",
+      "source_type": "cir_report",
+      "title": "CIR Amended Safety Assessment of Polysorbates as Used in Cosmetics (Final Amended Report, June 2015). Scope covers Polysorbates 20, 21, 40, 60, 61, 65, 80, 81, and 85.",
+      "url": "https://www.cir-safety.org/sites/default/files/PSorba_062015_FR_0.pdf",
+      "publication_date": "2015-06-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe as used when formulated to be non-irritating",
+      "assessment_date": "2015-06-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Polysorbate 60 | SQ | safe as used when formulated to be non-irritating | JACT 3(5):1-82, 1984; Final report 06/2015 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 108",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp108ps60sq15"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [
+    {
+      "byproduct_name": "1,4-Dioxane",
+      "byproduct_cas": "123-91-1",
+      "formation_process": "Trace impurity from the ethoxylation reaction used to synthesize Polysorbate 60 (and all polyethoxylated surfactants). 1,4-Dioxane is generated as a byproduct when ethylene oxide units are added to sorbitan monostearate to build the polyoxyethylene chain; cyclization of ethylene oxide produces 1,4-dioxane as an unavoidable side reaction. It is not intentionally added and is not detectable on the ingredient label. Modern manufacturing processes apply vacuum stripping to reduce residual 1,4-dioxane to trace levels.",
+      "typical_contamination_level": "Trace; current industry practice targets below 10 ppm in raw material after vacuum stripping",
+      "safety_threshold": null,
+      "detectable_on_label": false,
+      "source_id": "src-cir-polysorbates-2015",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "Polysorbate 60 (polyoxyethylene (20) sorbitan monostearate; Tween 60; CAS 9005-67-8) is a nonionic emulsifier produced by ethoxylation of sorbitan monostearate with approximately 20 ethylene oxide units. Its HLB value of approximately 14.9 makes it a versatile O/W emulsifier used in creams, lotions, and other water-based formulations. The CIR Expert Panel originally assessed Polysorbate 60 and eight other polysorbates (20, 21, 40, 61, 65, 80, 81, 85) in 1984 (JACT 3(5):1-82) and concluded they are safe as cosmetic ingredients. The Panel issued an amended final report in June 2015 reaffirming this conclusion with updated use data and toxicology. The QRT row carries SQ (Safe Qualified) status with the Detail 'safe as used when formulated to be non-irritating', consistent with the qualification applied to all polysorbates in the group assessment. Like all ethoxylated ingredients, Polysorbate 60 may contain trace 1,4-dioxane as a manufacturing byproduct; the CIR 2015 assessment considered this and concluded safety was unaffected when modern vacuum-stripping controls are applied.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "1,4-Dioxane trace impurity (documented byproduct in the byproducts section) \u2014 a recognized manufacturing byproduct of the ethoxylation process; industry standard is vacuum stripping to reduce residual levels below ~10 ppm, and the CIR 2015 polysorbates assessment considered this when concluding safety",
+      "As a nonionic surfactant/emulsifier, Polysorbate 60 can enhance skin penetration of co-formulated ingredients; formulators should consider consequences when paired with actives that should remain at the surface",
+      "Rare contact sensitization reports exist in the patch-test literature at low prevalence; CIR qualified safety with the formulation-to-be-non-irritating condition"
+    ],
+    "known_benefits": [
+      "Nonionic O/W emulsifier with HLB approximately 14.9: creates stable emulsions in creams and lotions; widely used at typical cosmetic concentrations of 0.5\u20135%",
+      "Non-ionic compatibility: does not interact with most anionic or cationic ingredients, allowing broad formulation flexibility",
+      "Higher HLB than Polysorbate 20 (~16.7) makes Polysorbate 60 better suited to emulsification (rather than solubilization), offering formulators a complementary option within the polysorbate series",
+      "CIR Expert Panel concluded safe as used in cosmetics (JACT 3(5):1-82, 1984; reaffirmed in the June 2015 amended polysorbates assessment) \u2014 same assessment clears Polysorbates 20, 21, 40, 61, 65, 80, 81, and 85"
+    ]
+  }
+}

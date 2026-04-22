@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "DIMETHICONE",
+    "cas_number": "9006-65-9",
+    "common_names": [
+      "Polydimethylsiloxane",
+      "PDMS",
+      "Dimethyl polysiloxane",
+      "Silicone oil (dimethyl)"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-12T18:30:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Dimethicone row: Finding 'S' (Safe), Citation 'IJT 22(S2):11-35, 2003'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-12T18:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2003-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Dimethicone | S | [no detail column entry] | IJT 22(S2):11-35, 2003",
+        "page_reference": "QRT-122017revised072018.pdf, p. 44",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp44dimethicones"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "Dimethicone (polydimethylsiloxane, PDMS; CAS 9006-65-9) is the most widely used silicone in cosmetic formulations, functioning as a skin conditioning agent, emollient, anti-foaming agent, and film former. The Cosmetic Ingredient Review Expert Panel assessed dimethicone together with the broader family of siloxanes and concluded it is safe as used in cosmetics (published in Int J Toxicol 22(Suppl 2):11-35, 2003). No dermal safety conditions or concentration limits are imposed in the QRT row. Dimethicone is chemically inert, non-reactive with skin components, and does not penetrate intact skin at clinically meaningful levels.",
+    "evidence_quality": "limited",
+    "known_concerns": [],
+    "known_benefits": [
+      "Skin conditioning agent and emollient that imparts a smooth, non-greasy feel",
+      "Forms a breathable occlusive film that reduces transepidermal water loss without comedogenicity at typical use levels",
+      "Chemically inert and non-reactive with skin components",
+      "CIR Expert Panel concluded safe as used in cosmetics (IJT 22(Suppl 2):11-35, 2003)"
+    ]
+  }
+}

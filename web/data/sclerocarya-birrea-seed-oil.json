@@ -1,0 +1,92 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SCLEROCARYA BIRREA SEED OIL",
+    "cas_number": null,
+    "common_names": [
+      "Marula Oil",
+      "Marula Seed Oil"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Sclerocarya Birrea Seed Oil row: Finding=S, Citation=IJT 36(Suppl. 3):51-129, 2017",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-26528587",
+      "source_type": "pubmed_study",
+      "title": "Safety and efficacy of Sclerocarya birrea (A.Rich.) Hochst (Marula) oil: A clinical perspective",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26528587/",
+      "publication_date": "2015-01-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-37515510",
+      "source_type": "pubmed_study",
+      "title": "Characterisation of Sclerocarya birrea (marula) seed oil and investigation of the geographical origin by applying similarity calculations, differential NMR and hierarchical cluster analysis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37515510/",
+      "publication_date": "2023-12-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Sclerocarya Birrea Seed Oil | S | | IJT 36(Suppl. 3):51-129, 2017",
+        "page_reference": "QRT-122017revised072018.pdf, p. 116",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "709afdbdcbfa973c"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["26528587", "37515510"],
+    "evidence_summary": "A 2015 randomized controlled trial (n=20, PMID 26528587) found marula oil to be non-irritant on topical application (p<0.001) and demonstrated significant moisturizing, hydrating, and occlusive effects. The oil's fatty acid profile is dominated by oleic acid (~69%), followed by palmitic (~15%) and linoleic (~9%), which are biomimetic to skin lipids. A 2023 NMR-based characterization study (PMID 37515510) established analytical methods for oil authentication and confirmed consistent compositional profiles across geographic sources.",
+    "evidence_quality": "limited",
+    "known_concerns": [],
+    "known_benefits": [
+      "Non-irritant in clinical patch testing at topical use concentrations",
+      "Moisturizing and hydrating — statistically significant effect on dry skin (PMID 26528587)",
+      "Occlusive effect on normal skin, reducing transepidermal water loss",
+      "High oleic acid content (~69%) is biomimetic to skin surface lipids"
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "DICAPRYLYL CARBONATE",
+    "cas_number": "1680-31-5",
+    "common_names": [
+      "Dioctyl carbonate",
+      "Carbonic acid dioctyl ester",
+      "Cetiol CC"
+    ],
+    "chemical_formula": "C17H34O3",
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — DICAPRYLYL CARBONATE: absent from table (no row found in Di- alphabetical section between Dicapryl/Capryl Sebacate and Diethanolamine entries)",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "not_assessed",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["32065958"],
+    "evidence_summary": "Dicaprylyl Carbonate (CAS 1680-31-5) is a dialkyl carbonate ester — the carbonic acid diester of two caprylic acid (C8) chains — functioning as a lightweight, non-greasy emollient in cosmetic and sunscreen formulations. It is structurally related to carboxylate esters such as Caprylic/Capric Triglyceride but uses a carbonate (–O–CO–O–) rather than carboxylate (–C(=O)–O–) linkage. One PubMed result (PMID 32065958) includes dicaprylyl carbonate as one of six emollient vehicles tested for their effect on UV filter absorbance; it is not a safety study. No dedicated CIR safety assessment was found in the QRT as of 12/2017 (revised 07/2018); CosIng was not verifiable (JS-rendered SPA). The ingredient is widely used in cosmetic commerce and is listed in EU CosIng general inventory, but no peer-reviewed independent safety assessment by CIR or SCCS was locatable for this specific ingredient.",
+    "evidence_quality": "limited",
+    "known_concerns": [],
+    "known_benefits": [
+      "Lightweight, low-viscosity emollient providing dry, non-greasy skin feel — frequently used in sunscreens and skin care formulations",
+      "Good solubilizer for crystalline UV filters (polar emollient properties demonstrated in Sohn et al. 2020, J Photochem Photobiol B)",
+      "Structurally stable carbonate ester — oxidation-resistant C8 saturated chains, no unsaturated double bonds",
+      "Marketed commercially as Cetiol CC (BASF) and equivalent grades; widely accepted in EU cosmetics trade"
+    ]
+  }
+}

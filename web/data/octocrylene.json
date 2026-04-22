@@ -1,0 +1,157 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "OCTOCRYLENE",
+    "cas_number": "6197-30-4",
+    "common_names": [
+      "Octocrylene",
+      "2-ethylhexyl 2-cyano-3,3-diphenylacrylate",
+      "Parsol 340",
+      "Uvinul N 539 T",
+      "Sunkem OTC"
+    ],
+    "chemical_formula": "C24H27NO2",
+    "ingredient_class": "uv_filter"
+  },
+  "coverage_scope": ["sccs", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T23:30:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-sccs-1627-21",
+      "source_type": "sccs_opinion",
+      "title": "SCCS Opinion on Octocrylene (CAS No 6197-30-4, EC No 228-250-8) — SCCS/1627/21, Final Opinion adopted 30-31 March 2021",
+      "url": "https://health.ec.europa.eu/system/files/2022-08/sccs_o_249.pdf",
+      "publication_date": "2021-03-31",
+      "retrieved_at": "2026-04-17T23:30:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-33682414",
+      "source_type": "pubmed_study",
+      "title": "Downs CA, DiNardo JC, Stien D et al., Benzophenone accumulates over time from the degradation of octocrylene in commercial sunscreen products (PMID 33682414), Chem Res Toxicol 34(4):1046-1054, 2021",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33682414/",
+      "publication_date": "2021-03-01",
+      "retrieved_at": "2026-04-17T23:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-33763894",
+      "source_type": "pubmed_study",
+      "title": "Foubert K, Dendooven E, Theunis M et al., The presence of benzophenone in sunscreens and cosmetics containing the organic UV filter octocrylene (PMID 33763894), Contact Dermatitis 85(1):69-77, 2021",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33763894/",
+      "publication_date": "2021-07-01",
+      "retrieved_at": "2026-04-17T23:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-31961417",
+      "source_type": "pubmed_study",
+      "title": "Matta MK, Florian J, Zusterzeel R et al., Effect of sunscreen application on plasma concentration of sunscreen active ingredients (PMID 31961417), JAMA 323(3):256-267, 2020",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31961417/",
+      "publication_date": "2020-01-21",
+      "retrieved_at": "2026-04-17T23:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "sccs",
+      "status": "restricted",
+      "max_concentration": 10.0,
+      "conditions": "Safe as UV-filter in cosmetic products at concentrations up to 10% (as acid) when used individually. Safe at 10% in combined use scenarios (sunscreen cream/lotion, sunscreen pump spray, face cream, hand cream, and lipstick). Use in sunscreen propellant spray at 10% or above is not considered safe for combined use; safe in propellant spray only when concentration does not exceed 9% when used together with face cream, hand cream, and lipstick containing 10% Octocrylene. Benzophenone is a hazardous impurity and degradation product of Octocrylene and should be monitored and kept at trace levels.",
+      "assessment_date": "2021-03-31",
+      "source_id": "src-sccs-1627-21",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "On the basis of safety assessment, and considering the concerns related to potential endocrine disrupting properties of Octocrylene, the SCCS is of the opinion that Octocrylene is safe as a UV-filter at concentrations up to 10% in cosmetic products when used individually.",
+        "page_reference": "SCCS/1627/21 Final Opinion, p. 3 (Abstract section)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "sccs162721oct10pctabs"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 10.0,
+      "threshold_source": "SCCS/1627/21 (2021): 10% max in leave-on cosmetics (sunscreen cream/lotion, face cream, hand cream) as EU Annex VI entry 10; safe for individual and combined non-propellant use",
+      "threshold_date": "2021-03-31",
+      "source_id": "src-sccs-1627-21",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    },
+    {
+      "product_type": "lip",
+      "safe_concentration": 10.0,
+      "threshold_source": "SCCS/1627/21 (2021): 10% max in lipstick in combined-use scenario with face cream, hand cream, and sunscreen cream/lotion",
+      "threshold_date": "2021-03-31",
+      "source_id": "src-sccs-1627-21",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    },
+    {
+      "product_type": "spray_inhalation",
+      "safe_concentration": 9.0,
+      "threshold_source": "SCCS/1627/21 (2021): 9% max in sunscreen propellant spray when used together with face cream, hand cream, and lipstick each containing 10% Octocrylene; 10% or above in propellant spray not safe in combined use",
+      "threshold_date": "2021-03-31",
+      "source_id": "src-sccs-1627-21",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "byproducts": [
+    {
+      "byproduct_name": "Benzophenone",
+      "byproduct_cas": "119-61-9",
+      "formation_process": "thermal/photodegradation of octocrylene via retro-aldol condensation",
+      "typical_contamination_level": "6-186 mg/kg in new products; averaging 75 mg/kg (range 9.8-435 mg/kg) after accelerated aging",
+      "safety_threshold": null,
+      "detectable_on_label": false,
+      "source_id": "src-sccs-1627-21",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": [
+      "33682414",
+      "33763894",
+      "31961417"
+    ],
+    "evidence_summary": "Octocrylene (CAS 6197-30-4) is an organic UVB filter and photostabilizer for avobenzone, regulated in the EU at up to 10% under Annex VI entry 10. SCCS/1627/21 (Final Opinion, March 2021) concluded it is safe at 10% individually and in most combined product scenarios, but not safe at 10% or above in propellant spray when combined with other octocrylene-containing products (safe propellant spray limit is 9%). The SCCS flagged benzophenone — a suspected carcinogen formed through retro-aldol condensation — as a hazardous impurity and degradation product requiring monitoring and minimization. Peer-reviewed literature confirms benzophenone accumulates in octocrylene products over time (averaging 75 mg/kg post-aging; PMID 33682414), is detectable in raw OCT material and all tested OCT-containing consumer products (PMID 33763894), and octocrylene itself is systemically absorbed with plasma concentrations exceeding FDA thresholds after whole-body sunscreen application (PMID 31961417).",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Benzophenone (CAS 119-61-9) is a degradation product formed via retro-aldol condensation; SCCS/1627/21 states it is a hazardous impurity that must be monitored and kept at trace levels; benzophenone is reclassified as a suspected carcinogen (Category 2) under EU CLP",
+      "Systemic absorption confirmed in humans: octocrylene plasma concentrations exceeded FDA's 0.5 ng/mL threshold on day 1 of application across all four sunscreen formulations tested (JAMA 2020, PMID 31961417); maximum plasma concentration in lotion formulation was 7.8 ng/mL",
+      "Potential endocrine disrupting activity: SCCS/1627/21 notes inconclusive in vivo evidence suggesting endocrine effects; evidence insufficient to derive a specific endocrine-related toxicological point of departure; included in the EU Commission's 2019 priority list of 14 potential EDs for cosmetics safety assessment",
+      "Photoallergy: occurrence of photoallergic contact dermatitis to octocrylene is strongly associated with prior photoallergy to topical ketoprofen; SCCS/1627/21 notes the number of reported cases is negligible given widespread use",
+      "Propellant spray combined-use restriction: SCCS/1627/21 found that use of octocrylene at 10% or above in sunscreen propellant spray is not safe when used in combination with face cream, hand cream, and lipstick also containing octocrylene"
+    ],
+    "known_benefits": [
+      "Effective UVB filter with broad absorption from approximately 280-320 nm; permitted in EU sunscreens at up to 10% under Annex VI entry 10; provides both UV filtration and photostabilization of other UV filters",
+      "Photostabilizer for avobenzone (butyl methoxydibenzoylmethane): octocrylene absorbs energy from excited avobenzone, preventing its photodegradation and maintaining UVA protection efficacy in combination sunscreen formulations",
+      "Good safety profile in acute toxicity: SCCP (1994) concluded non-toxic, non-irritant, and non-sensitising; confirmed by SCCS/1627/21 extended evaluation including reproductive toxicity studies showing no reproductive toxicity at up to 450 mg/kg bw/day",
+      "High photostability: stable in olive oil carrier for at least seven days at 305 nm; GC purity ≥99.4%; well-characterized physicochemical profile supports reliable formulation at permitted concentrations"
+    ]
+  }
+}

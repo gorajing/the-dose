@@ -1,0 +1,72 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CETEARYL OLIVATE",
+    "cas_number": null,
+    "common_names": [
+      "Cetearyl Olivate",
+      "Olive Oil Fatty Acids, Cetearyl Ester"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "surfactant"
+  },
+  "coverage_scope": [
+    "cir"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 CETEARYL OLIVATE row: Finding=SQ, Citation=IJT 34(Suppl.2):5-69, 2015",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe for use in cosmetics when formulated to be non-irritating",
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Cetearyl Olivate | SQ | safe for use in cosmetics when formulated to be non-irritating | IJT 34(Suppl.2):5-69, 2015",
+        "page_reference": "QRT-122017revised072018.pdf, p. 23",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "2eddb4fe00b5f6c9"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "Cetearyl Olivate is the ester of cetearyl alcohol and olive oil fatty acids, functioning as a nonionic emulsifier and skin-conditioning agent. The CIR Expert Panel assessed it as safe qualified (SQ), meaning it is safe when formulated to be non-irritating. No PubMed-indexed studies specific to this ingredient were found; it is often studied in combination with Sorbitan Olivate as the commercial blend Olivem 1000 rather than as a standalone INCI.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "Formulation-dependent irritation potential \u2014 safety is conditioned on being formulated to be non-irritating"
+    ],
+    "known_benefits": [
+      "Nonionic emulsifier",
+      "Skin-conditioning / emollient",
+      "Forms lamellar liquid crystal structures mimicking stratum corneum lipid organization",
+      "Derived from olive oil \u2014 natural-origin emulsifier"
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "DIMETHICONE CROSSPOLYMER",
+    "cas_number": "213629-14-2",
+    "common_names": [
+      "Dimethicone elastomer",
+      "Silicone elastomer (dimethicone-based)",
+      "Crosslinked polydimethylsiloxane"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Dimethicone Crosspolymer row: Finding=S, Citation=IJT 33 (S2): 65-115, 2014",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-24861370",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Dimethicone Crosspolymers as Used in Cosmetics (Int J Toxicol 33(2 Suppl):65S-115S, 2014)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24861370/",
+      "publication_date": "2014-05-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2014-05-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Dimethicone Crosspolymer | S | | IJT 33 (S2): 65-115, 2014",
+        "page_reference": "QRT-122017revised072018.pdf, p. 44",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "11709e31b0665f5f"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["24861370"],
+    "evidence_summary": "Dimethicone Crosspolymer (CAS 213629-14-2, specific to C5 grade) is a three-dimensional silicone elastomer formed by crosslinking polydimethylsiloxane chains with a C3–C20 alkyl group. The CIR Expert Panel evaluated 62 dimethicone crosspolymer ingredients in its 2014 group safety assessment (IJT 33(Suppl 2):65-115; PMID 24861370) and concluded all are safe as used in cosmetics. Key findings: dermal LD50 >2000 mg/kg (rabbits), oral LD50 >2000 mg/kg (rats), not mutagenic in Ames tests up to 1000 µg/plate, not irritating to human skin at 100% in repeated insult patch testing, and not sensitizing to guinea pigs at 100%. The large polymer network structure prevents skin penetration, eliminating systemic absorption concerns.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "CAS 213629-14-2 is specific to the C5 alkyl-crosslinked grade; other CAS numbers apply to other grades within the INCI name — no toxicological significance but relevant for regulatory traceability",
+      "Residual monomers (e.g., vinyl acetate, platinum catalyst, α,ω-divinyl alkenes) were noted as a manufacturing concern by the CIR Panel; Panel concluded levels are below toxicological concern based on available data"
+    ],
+    "known_benefits": [
+      "Silicone elastomer texture modifier; imparts a silky, soft-focus skin feel and reduces tackiness in formulations",
+      "Three-dimensional crosslinked polymer; does not penetrate intact skin, eliminating systemic exposure concern",
+      "CIR Expert Panel found safe as used in cosmetics across 62 crosspolymer variants (IJT 33(Suppl 2):65-115, 2014)",
+      "Not irritating to human skin at 100% concentration in repeated insult patch testing; not mutagenic in multiple Ames tests",
+      "Chemically inert silicone backbone; no known sensitization potential at cosmetic use concentrations"
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SODIUM PHYTATE",
+    "cas_number": "14306-25-3",
+    "common_names": [
+      "Sodium phytate",
+      "Phytic acid sodium salt",
+      "Inositol hexaphosphate sodium salt",
+      "Sodium inositol hexaphosphate",
+      "Phytin (sodium form)"
+    ],
+    "chemical_formula": "C6H6O24P6Na12",
+    "ingredient_class": null
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-preprint",
+      "source_type": "cir_report",
+      "title": "CIR Safety Assessment of Polyol Phosphates as Used in Cosmetics (Scientific Literature Review for Public Comment, Dec 2017) — covers Sodium Phytate, Phytic Acid, and 8 related polyol phosphates",
+      "url": "https://www.cir-safety.org/sites/default/files/phytic122017rep.pdf",
+      "publication_date": "2017-12-08",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-final",
+      "source_type": "cir_report",
+      "title": "Johnson W Jr et al. Safety Assessment of Polyol Phosphates as Used in Cosmetics. Int J Toxicol. 2024;43(4_suppl):78-107. PMID 39046084",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39046084/",
+      "publication_date": "2024-07-24",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-38549196",
+      "source_type": "pubmed_study",
+      "title": "Furmanczyk M et al. Efficacy and tolerability of a depigmenting gel serum comprising tranexamic acid, niacinamide, 4-butylresorcinol, phytic acid, and hydroxy acids. J Cosmet Dermatol. 2024;23(6):2058-2065. PMID 38549196",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38549196/",
+      "publication_date": "2024-03-28",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2024-07-24",
+      "source_id": "src-cir-final",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Sodium Phytate, Phytic Acid, Phytin, and Trisodium Inositol Triphosphate are safe in cosmetics in the present practices of use and concentration described in the safety assessment.",
+        "page_reference": "Int J Toxicol 43(4_suppl):78-107, 2024 — abstract conclusion (PMID 39046084)",
+        "extraction_method": "web_text",
+        "excerpt_hash": "42134f167582dff3"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["39046084", "38549196"],
+    "evidence_summary": "Sodium Phytate (CAS 14306-25-3) is the sodium salt of phytic acid (inositol hexaphosphoric acid), a naturally occurring chelating agent derived from plant bran and seeds (primarily rice bran and maize). It functions as a chelating agent in cosmetics by binding divalent metal ions (Fe2+, Ca2+, Mg2+, Cu2+), thereby stabilizing formulations and potentiating antimicrobial preservatives. According to 2017 VCRP data reviewed by CIR, Sodium Phytate was reported in 363 cosmetic products (225 leave-on), with use concentrations up to 2% in leave-on products. The CIR Expert Panel's final 2024 assessment (IJT 43(4_suppl):78-107) concluded that Sodium Phytate, Phytic Acid, Phytin, and Trisodium Inositol Triphosphate are safe in cosmetics at present use concentrations. Dermal penetration studies show phytic acid is systemically absorbed following topical application at cosmetic use levels, though no adverse effects were observed in clinical studies. One animal tumor-promotion study (urinary bladder, dietary 2% sodium phytate in a nitrosamine initiation model) is noted in the CIR record; the Panel concluded safety at cosmetic use concentrations. The ingredient is not listed on the EU prohibited or restricted substances lists.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Dermal absorption confirmed in animal and human studies (systemic phytic acid detected in urine following topical application); significance at cosmetic concentrations is assessed as low by CIR",
+      "One rodent dietary tumor-promotion study (urinary bladder, 2% dietary sodium phytate following nitrosamine initiation); not considered relevant at cosmetic use concentrations by CIR Expert Panel",
+      "Allergenicity: animal study (i.v. dosing model) indicated Sodium Phytate can act as a partial allergen (hapten); no skin sensitization studies at cosmetic use concentrations available"
+    ],
+    "known_benefits": [
+      "Natural plant-derived chelating agent (rice bran, maize); marketed as alternative to synthetic EDTA salts",
+      "Chelates divalent metal ions (Fe2+, Ca2+, Mg2+, Cu2+) to improve formulation stability and prevent metal-catalyzed oxidation",
+      "Potentiates antimicrobial preservatives by sequestering metal ions required for microbial growth",
+      "Antiphotocarcinogenic and anticarcinogenic effects demonstrated in animal studies (phytic acid)",
+      "Anti-inflammatory activity demonstrated in animal models",
+      "CIR Expert Panel concluded safe as used in cosmetics (IJT 2024, PMID 39046084)"
+    ]
+  }
+}

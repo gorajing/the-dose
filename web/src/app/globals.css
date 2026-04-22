@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FAFAF8;
+  --foreground: #1A1A1A;
+  --foreground-muted: #6B6B6B;
+  --border: #E5E2DE;
+  --receipts-bg: #F3F1EE;
+  --accent: #2B7A78;
+  --accent-hover: #1F5F5D;
+  --safe: #2D6A4F;
+  --safe-bg: #F0F7F4;
+  --safe-border: #B7DBCB;
+  --conditions: #92400E;
+  --conditions-bg: #FFFBEB;
+  --conditions-border: #FCD34D;
+  --insufficient: #6B7280;
+  --insufficient-bg: #F3F4F6;
+  --insufficient-border: #D1D5DB;
+  --concern: #92400E;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-border: var(--border);
+  --color-receipts-bg: var(--receipts-bg);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-safe: var(--safe);
+  --color-safe-bg: var(--safe-bg);
+  --color-safe-border: var(--safe-border);
+  --color-conditions: var(--conditions);
+  --color-conditions-bg: var(--conditions-bg);
+  --color-conditions-border: var(--conditions-border);
+  --color-insufficient: var(--insufficient);
+  --color-insufficient-bg: var(--insufficient-bg);
+  --color-insufficient-border: var(--insufficient-border);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}

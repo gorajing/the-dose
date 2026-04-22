@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CHLORPHENESIN",
+    "cas_number": "104-29-0",
+    "common_names": [
+      "3-(4-Chlorophenoxy)-1,2-propanediol",
+      "3-(p-Chlorophenoxy)propane-1,2-diol",
+      "4-Chlorophenyl glyceryl ether",
+      "Maolate"
+    ],
+    "chemical_formula": "C9H11ClO3",
+    "ingredient_class": "preservative"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-13T06:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Chlorphenesin row: Finding 'S' (Safe), Citation 'IJT 33(2):5-15, 2014' (QRT row renders the volume/issue/pages in a compressed format)",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-13T06:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-chlorphenesin-2012",
+      "source_type": "cir_report",
+      "title": "CIR Final Safety Assessment on Chlorphenesin (Final Report, September 2012)",
+      "url": "https://www.cir-safety.org/sites/default/files/Chlorp092012rep.pdf",
+      "publication_date": "2012-09-01",
+      "retrieved_at": "2026-04-13T06:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-johnson-2014",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Chlorphenesin as Used in Cosmetics (Johnson, Bergfeld, Belsito et al., Int J Toxicol 33(2):5-15, 2014)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24861369/",
+      "publication_date": "2014-03-01",
+      "retrieved_at": "2026-04-13T06:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2014-03-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Chlorphenesin | S | [no detail column entry] | IJT 33(2):5-15, 2014",
+        "page_reference": "QRT-122017revised072018.pdf, p. 26",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp26chlorphen14"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "24861369"
+    ],
+    "evidence_summary": "Chlorphenesin (3-(4-chlorophenoxy)-1,2-propanediol; CAS 104-29-0; C9H11ClO3) is a synthetic biocide used in cosmetic formulations as a preservative and preservative booster. It is structurally a chlorinated phenoxy glyceryl ether with broad-spectrum antimicrobial activity against bacteria, yeasts, and molds. It is commonly paired with phenoxyethanol and organic-acid preservatives to enhance antimicrobial efficacy and enable lower total preservative loads. The Cosmetic Ingredient Review Expert Panel assessed chlorphenesin and concluded it is safe in the present practices of use and concentration (Johnson, Bergfeld, Belsito et al., Safety Assessment of Chlorphenesin as Used in Cosmetics, Int J Toxicol 33(2):5-15, 2014, PMID 24861369; CIR Final Report September 2012). The Panel reported typical use concentrations of up to 0.32% in rinse-off products and up to 0.3% in leave-on products. The Panel noted that chlorphenesin is well absorbed when applied to the skin of rats; this dermal absorption was a considered point in the assessment but was judged not to raise safety concerns given the absence of systemic toxicity in the available animal data, the low typical use concentrations, and the absence of genotoxicity, reproductive toxicity, or irritation/sensitization signals at cosmetic-relevant levels. The QRT row carries no conditions or concentration limits. Chlorphenesin is unrelated to chlorphenamine (an antihistamine) and chlorhexidine (a disinfectant) despite the similar-sounding names — it is a chemically distinct preservative.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Chlorphenesin is well-absorbed dermally in rat skin studies — the CIR 2014 assessment explicitly discussed this absorption as a considered point, concluding the safety margin was adequate given the absence of systemic toxicity at use-level exposures",
+      "Rare contact allergy reports exist in the patch-test literature, consistent with most synthetic preservatives; prevalence is low but affected individuals should be aware of products containing chlorphenesin when their preservative options are limited"
+    ],
+    "known_benefits": [
+      "Broad-spectrum biocide effective against bacteria, yeasts, and molds — used as a preservative and preservative booster, often combined with phenoxyethanol or organic-acid preservatives",
+      "Allows lower total preservative loads in finished products because of its broad-spectrum activity and synergy with other preservatives",
+      "CIR Expert Panel concluded safe as used in cosmetics (Johnson et al., IJT 2014, PMID 24861369) at use concentrations up to 0.32% rinse-off / 0.3% leave-on",
+      "Chemically distinct from chlorphenamine and chlorhexidine despite similar names; no shared safety concerns with those unrelated compounds"
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CENTELLA ASIATICA EXTRACT",
+    "cas_number": null,
+    "common_names": [
+      "Gotu Kola Extract",
+      "Centella Extract",
+      "CICA Extract"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Centella Asiatica Extract row: Finding=SQ, Citation=Final report 06/2015 available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-36812692",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Centella asiatica-Derived Ingredients as Used in Cosmetics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36812692/",
+      "publication_date": "2023-02-22",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-36756687",
+      "source_type": "pubmed_study",
+      "title": "Therapeutic properties and pharmacological activities of asiaticoside and madecassoside: A review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36756687/",
+      "publication_date": "2023-03-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe as used when formulated to be non-sensitizing",
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Centella Asiatica Extract | SQ | safe as used when formulated to be non-sensitizing | Final report 06/2015 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 22",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "010154db72be55ad"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["36812692", "36756687"],
+    "evidence_summary": "The CIR Expert Panel assessed nine Centella asiatica-derived ingredients, including Centella Asiatica Extract, as safe in current cosmetic use concentrations when formulated to be non-sensitizing (Final report 06/2015; re-reviewed in IJT 2023, PMID 36812692). The primary bioactive triterpenoids — asiaticoside and madecassoside — have documented anti-inflammatory, wound-healing, and collagen-stimulating properties across a broad body of in vitro and in vivo research (PMID 36756687). Sensitization potential is the primary safety concern, motivating the CIR's non-sensitizing formulation condition.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Sensitization potential — CIR condition requires formulation to be non-sensitizing",
+      "Cumulative sensitization risk when co-formulated with other botanical allergens (e.g., plants in Apiaceae/Umbelliferae family cross-reactors)"
+    ],
+    "known_benefits": [
+      "Anti-inflammatory activity via asiaticoside and madecassoside triterpenoids",
+      "Wound healing and skin regeneration — stimulates collagen synthesis and fibroblast migration",
+      "Antioxidant properties supporting UV-related skin protection",
+      "Barrier-reinforcing and soothing effects documented in sensitive skin clinical studies"
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SODIUM CHLORIDE",
+    "cas_number": "7647-14-5",
+    "common_names": [
+      "Salt",
+      "Table Salt",
+      "NaCl",
+      "Sea Salt",
+      "Rock Salt"
+    ],
+    "chemical_formula": "NaCl",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-pubmed-30787167",
+      "source_type": "pubmed_study",
+      "title": "Matthias J et al. Sodium chloride is an ionic checkpoint for human TH2 cells and shapes the atopic skin microenvironment. Sci Transl Med. 2019 Feb 20;11(480):eaau0683. PMID 30787167",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30787167/",
+      "publication_date": "2019-02-20",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-11174088",
+      "source_type": "pubmed_study",
+      "title": "Hagstroemer L et al. Do urea and sodium chloride together increase the efficacy of moisturisers for atopic dermatitis skin? A comparative double-blind and randomised study. Skin Pharmacol Appl Skin Physiol. 2001;14(1):27-33. PMID 11174088",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11174088/",
+      "publication_date": "2001-01-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-33098717",
+      "source_type": "pubmed_study",
+      "title": "El-Amawy HS, Sarsik SM. Saline in Dermatology: A literature review. J Cosmet Dermatol. 2021 Jul;20(7):2040-2051. PMID 33098717",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33098717/",
+      "publication_date": "2021-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "30787167",
+      "11174088",
+      "33098717"
+    ],
+    "evidence_summary": "Sodium chloride (NaCl; CAS 7647-14-5) is a ubiquitous cosmetic excipient used primarily to adjust viscosity, osmolality, and ionic strength in rinse-off and leave-on formulations. CIR has not published a standalone safety assessment for sodium chloride; it is absent from the CIR Quick Reference Table (QRT-122017revised072018), likely because the ingredient is considered an endogenous human electrolyte with a fundamentally understood safety profile. Matthias et al. (Sci Transl Med 2019; PMID 30787167) demonstrated that sodium chloride potently promotes TH2 cell responses and that atopic dermatitis lesional skin exhibits elevated sodium — a mechanistic finding indicating NaCl is not immunologically inert in the skin microenvironment at elevated concentrations. Hagstroemer et al. (Skin Pharmacol 2001; PMID 11174088) found that a moisturizer containing both urea and sodium chloride was somewhat more effective than one without NaCl in atopic dermatitis patients, with improved electrical impedance measurements. El-Amawy and Sarsik (J Cosmet Dermatol 2021; PMID 33098717) reviewed dermatological uses of saline, finding it broadly well-tolerated as a diluent, irrigant, and topical agent across clinical contexts. At typical cosmetic use concentrations (0.5–3%), sodium chloride is considered non-irritating and non-sensitizing; at high concentrations it is hypertonic and may disrupt skin barrier function.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Matthias et al. 2019 (PMID 30787167) showed elevated NaCl in the atopic skin microenvironment drives TH2 immune polarization via osmosensitive pathways, raising mechanistic concern that high topical NaCl could exacerbate atopic dermatitis in susceptible individuals",
+      "Hypertonic concentrations (above physiological ~0.9%) may impair skin barrier function and increase transepidermal water loss — a formulation concern at high doses",
+      "CIR has not formally assessed sodium chloride as a standalone cosmetic ingredient; the absence of a CIR QRT entry means there is no peer-reviewed regulatory safety determination specific to cosmetic use concentrations"
+    ],
+    "known_benefits": [
+      "Ubiquitous, well-tolerated excipient used to adjust viscosity and osmolality in topical formulations across all product categories",
+      "Hagstroemer et al. 2001 (PMID 11174088) found NaCl improved moisturization efficacy (electrical impedance) in a urea-containing atopic dermatitis cream vs urea alone",
+      "Isotonic saline (0.9% NaCl) is extensively used in wound irrigation and dermatological procedures with a well-established tolerability profile (El-Amawy 2021)",
+      "Endogenous electrolyte present in all human body fluids; systemic toxicity via topical exposure is not a credible concern at cosmetic use levels"
+    ]
+  }
+}

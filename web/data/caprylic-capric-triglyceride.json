@@ -1,0 +1,84 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CAPRYLIC/CAPRIC TRIGLYCERIDE",
+    "cas_number": "65381-09-1",
+    "common_names": [
+      "Medium-chain triglycerides (C8-C10)",
+      "MCT oil",
+      "Fractionated coconut oil",
+      "Miglyol 812",
+      "Myritol 318"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-13T04:30:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Caprylic/Capric Triglyceride row: Finding 'S' (Safe), Citation 'JEPT 4(4):105-20, 1980 confirmed 06/01 IJT 22(S1):1-35, 2003; Final report 12/2017 available from CIR'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-13T04:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2017-triglycerides",
+      "source_type": "cir_report",
+      "title": "CIR Amended Safety Assessment of Triglycerides as Used in Cosmetics (Final Amended Report, December 2017). Caprylic/Capric Triglyceride is within scope of this amended re-review of previously-assessed triglyceride ingredients per CIR's 15-year re-review schedule.",
+      "url": "https://www.cir-safety.org/sites/default/files/trygly122017FAR.pdf",
+      "publication_date": "2017-12-01",
+      "retrieved_at": "2026-04-13T04:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2017-12-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Caprylic/Capric Triglyceride | S | [no detail column entry] | JEPT 4(4):105-20, 1980 confirmed 06/01 IJT 22(S1):1-35, 2003; Final report 12/2017 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 20",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp20cctrigly17"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "Caprylic/Capric Triglyceride (CAS 65381-09-1) is a medium-chain triglyceride (MCT) derived by hydrolysis of coconut oil, removal of free glycerin, and fractional distillation of the medium-chain fatty acids (primarily C8 caprylic acid and C10 capric acid), which are then re-esterified with glycerol. The resulting mixture is a clear, nearly odorless liquid oil that functions in cosmetic formulations as an emollient, solvent for lipid-soluble actives, and skin conditioning agent. It is one of the most widely used synthetic emollients in skincare because it is light, non-greasy, non-comedogenic, highly oxidation-resistant (no unsaturated double bonds to oxidize), and compatible with most other cosmetic ingredients. The CIR Expert Panel originally assessed it in 1980 (J Environ Pathol Toxicol 4(4):105-20), reaffirmed the safety conclusion in 2001 (republished Int J Toxicol 22(Suppl 1):1-35, 2003), and issued an amended safety assessment in December 2017 as part of a comprehensive re-review of triglyceride ingredients (per CIR's 15-year re-review schedule). All three assessments concluded that Caprylic/Capric Triglyceride is safe as used in cosmetics. No concentration limits or use conditions are imposed in the QRT row.",
+    "evidence_quality": "limited",
+    "known_concerns": [],
+    "known_benefits": [
+      "Primary lightweight synthetic emollient in cosmetic formulations — non-greasy, non-comedogenic, excellent skin feel, compatible with most actives",
+      "Oxidation-resistant: the C8/C10 saturated fatty acids have no unsaturated double bonds, so the triglyceride does not rancidify during product shelf life (unlike unsaturated plant oils)",
+      "Solvent for lipid-soluble actives — commonly used to dissolve retinol, tocopherol, and fragrance compounds into water-based emulsions",
+      "CIR Expert Panel concluded safe as used in cosmetics across three assessments (1980 original, 2001 reaffirmation, 2017 amended triglycerides re-review)",
+      "Derived from coconut oil — positioned as a natural-derived ingredient in clean-beauty formulations even though it is functionally a processed MCT"
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "HYALURONIC ACID",
+    "cas_number": "9004-61-9",
+    "common_names": [
+      "Hyaluronic acid",
+      "Hyaluronane",
+      "HA",
+      "Hyaluronan (free acid form)"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Hyaluronic Acid row: Finding=S (Safe), Citation=IJT 28(1):5-67, 2009",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2009-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Hyaluronic Acid | S | | IJT 28 (1): 5-67, 2009",
+        "page_reference": "QRT-122017revised072018.pdf, p. 57",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "215aa4709f09e5aa"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "Hyaluronic Acid (CAS 9004-61-9) is the free-acid form of hyaluronane, a naturally occurring high-molecular-weight glycosaminoglycan composed of repeating D-glucuronic acid and N-acetyl-D-glucosamine disaccharide units. It is less stable in formulation than its sodium salt (Sodium Hyaluronate, CAS 9067-32-7) and consequently less common in finished cosmetics, though functionally equivalent as a humectant. The CIR Expert Panel assessed hyaluronic acid, sodium hyaluronate, and potassium hyaluronate as a group and concluded they are safe as used in cosmetics (Int J Toxicol 28(1):5-67, 2009). The QRT lists Hyaluronic Acid as a separate named row with Finding S and no use conditions.",
+    "evidence_quality": "limited",
+    "known_concerns": [],
+    "known_benefits": [
+      "Potent humectant — binds large amounts of water to increase skin hydration in the stratum corneum",
+      "Structurally identical to endogenous hyaluronan, supporting excellent biocompatibility",
+      "High-molecular-weight forms remain at or above the stratum corneum; minimal systemic absorption expected at topical use",
+      "CIR Expert Panel concluded safe as used in cosmetics (Int J Toxicol 28(1):5-67, 2009)"
+    ]
+  }
+}

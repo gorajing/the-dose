@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "TETRASODIUM EDTA",
+    "cas_number": "64-02-8",
+    "common_names": [
+      "Tetrasodium edetate",
+      "EDTA tetrasodium salt",
+      "Edetate tetrasodium",
+      "Na4EDTA",
+      "Tetrasodium ethylenediaminetetraacetate"
+    ],
+    "chemical_formula": "C10H12N2Na4O8",
+    "ingredient_class": null
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-16T08:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Tetrasodium EDTA row: Finding=S (Safe), Citation=IJT 21(S2):95-142, 2002",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-16T08:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2002-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Tetrasodium EDTA | S | [no detail column entry] | IJT 21(S2):95- 142, 2002",
+        "page_reference": "QRT-122017revised072018.pdf, p. 133",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp133tetnaedtas"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "Tetrasodium EDTA (tetrasodium ethylenediaminetetraacetate; CAS 64-02-8; C10H12N2Na4O8) is the fully-neutralized tetrasodium salt of EDTA, used in cosmetic formulations at typical concentrations of 0.01–0.5% as a chelating agent to sequester divalent metal ions (Ca2+, Mg2+, Fe2+, Cu2+), improve formulation stability, prevent metal-catalyzed oxidation of actives and fragrances, and enhance the activity of antimicrobial preservatives. The Cosmetic Ingredient Review Expert Panel assessed EDTA and its salts as a group and concluded they are safe as used in cosmetic formulations, with the assessment published in Int J Toxicol 21(Suppl. 2):95-142, 2002. Tetrasodium EDTA has its own individual QRT row (Finding=S, no conditions or concentration cap), as do all the other EDTA salts reviewed in that group assessment (Disodium EDTA, Trisodium EDTA, Dipotassium EDTA, Tripotassium EDTA, TEA-EDTA, and EDTA itself). Tetrasodium EDTA is the fully-dissociated anion form at cosmetic pH ranges and, like other EDTA salts, is poorly absorbed through intact skin due to its high ionic polarity and large molecular weight.",
+    "evidence_quality": "limited",
+    "known_concerns": [],
+    "known_benefits": [
+      "Chelates divalent metal ions (Ca2+, Mg2+, Fe2+, Cu2+) to prevent metal-catalyzed oxidation of formulation components and improve stability",
+      "Enhances antimicrobial preservative efficacy by sequestering metal ions required for gram-negative bacterial outer-membrane integrity",
+      "Poorly absorbed through intact skin due to high ionic polarity (fully neutralized tetrasodium salt at cosmetic pH)",
+      "CIR Expert Panel concluded safe as used in cosmetic formulations as part of EDTA-salts group assessment (IJT 21(Suppl. 2):95-142, 2002); QRT row Finding=S with no conditions"
+    ]
+  }
+}

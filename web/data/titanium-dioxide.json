@@ -1,0 +1,135 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "TITANIUM DIOXIDE",
+    "cas_number": "13463-67-7",
+    "common_names": [
+      "Titanium dioxide",
+      "TiO2",
+      "Titania",
+      "CI 77891"
+    ],
+    "chemical_formula": "TiO2",
+    "ingredient_class": "uv_filter"
+  },
+  "coverage_scope": ["sccs", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T20:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-sccs-1617-20",
+      "source_type": "sccs_opinion",
+      "title": "SCCS Opinion on Titanium dioxide (TiO2) used in cosmetic products that lead to exposure by inhalation — SCCS/1617/20, adopted 6 October 2020",
+      "url": "https://health.ec.europa.eu/system/files/2021-11/sccs_o_238.pdf",
+      "publication_date": "2020-10-06",
+      "retrieved_at": "2026-04-17T20:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-31588611",
+      "source_type": "pubmed_study",
+      "title": "Dreno B et al., Safety of titanium dioxide nanoparticles in cosmetics (PMID 31588611), J Eur Acad Dermatol Venereol 33(Suppl 7), 2019",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31588611/",
+      "publication_date": "2019-11-01",
+      "retrieved_at": "2026-04-17T20:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-24198489",
+      "source_type": "pubmed_study",
+      "title": "Smijs TG, Pavel S. Titanium dioxide and zinc oxide nanoparticles in sunscreens: focus on their safety and effectiveness (PMID 24198489), Nanotechnol Sci Appl 4:95-112, 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24198489/",
+      "publication_date": "2011-10-13",
+      "retrieved_at": "2026-04-17T20:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-21642632",
+      "source_type": "pubmed_study",
+      "title": "Monteiro-Riviere NA et al., Safety evaluation of sunscreen formulations containing titanium dioxide and zinc oxide nanoparticles in UVB sunburned skin (PMID 21642632), Toxicol Sci 123(1), 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21642632/",
+      "publication_date": "2011-07-01",
+      "retrieved_at": "2026-04-17T20:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "sccs",
+      "status": "restricted",
+      "max_concentration": 25.0,
+      "conditions": "Not safe for consumers or hairdressers in hair styling aerosol spray products up to 25%. Safe for general consumer in loose powder face make-up up to 25%. Restriction applies to cosmetic product forms that cause inhalation exposure (aerosols, sprays, loose powders with inhalation route). Conclusions based on pigmentary TiO2 in context of Carcinogen Cat. 2 classification via inhalation under Regulation (EC) No. 1272/2008.",
+      "assessment_date": "2020-10-06",
+      "source_id": "src-sccs-1617-20",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "On the basis of safety assessment, the SCCS is of the opinion that the use of pigmentary titanium dioxide (TiO2) up to a maximum concentration of 25% in a typical hair styling aerosol spray product is not safe for either general consumers or hairdressers. The safety assessment has shown that the use of pigmentary TiO2 in loose powder up to a maximum concentration of 25% in a typical face make-up application is safe for the general consumer.",
+        "page_reference": "SCCS/1617/20 Final Opinion, p. 4 (Abstract section)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "sccs161720tio2p4abs"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 25.0,
+      "threshold_source": "SCCS/1617/20 (2020): 25% max in leave-on non-inhalation cosmetics (dermal sunscreens, foundations)",
+      "threshold_date": "2020-10-06",
+      "source_id": "src-sccs-1617-20",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    },
+    {
+      "product_type": "spray_inhalation",
+      "safe_concentration": 1.4,
+      "threshold_source": "SCCS/1617/20 (2020): 1.4% max concentration for general consumers in hair styling aerosol spray products",
+      "threshold_date": "2020-10-06",
+      "source_id": "src-sccs-1617-20",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "31588611",
+      "24198489",
+      "21642632"
+    ],
+    "evidence_summary": "Titanium dioxide (TiO2; CAS 13463-67-7) is a widely used mineral UV filter and white pigment. The EU SCCS opinion SCCS/1617/20 (adopted October 2020) evaluated pigmentary TiO2 specifically in the context of inhalation exposure, concluding it is not safe at up to 25% in aerosol hair spray products but is safe at up to 25% in loose powder face make-up for general consumers. Dermal-route applications (sunscreens, foundations) are broadly considered safe based on evidence that TiO2 does not penetrate beyond the stratum corneum to viable skin cells. Peer-reviewed literature (PMIDs 31588611, 24198489, 21642632) consistently finds negligible dermal absorption in intact and compromised skin; the primary concern is the inhalation route due to TiO2's classification as a Carcinogen Category 2 by inhalation under EU Regulation (EC) No. 1272/2008.",
+    "evidence_quality": "extensive",
+    "known_concerns": [
+      "Inhalation route: TiO2 is classified as a Carcinogen Category 2 by inhalation under EU Regulation (EC) No. 1272/2008; aerosol and spray cosmetic products containing TiO2 are restricted by the EU, and SCCS/1617/20 found aerosol hair spray use at 25% unsafe for both consumers and hairdressers",
+      "Nano-form TiO2 in inhalation-risk products: SCCS opinions SCCS/1516/13 (2013) and SCCS/1583/17 (2017) addressed nano-form TiO2 as a UV filter in sunscreens, concluding nano TiO2 does not pose a risk via dermal absorption but flagging inhalation risk in spray/powder products",
+      "France's 2020 national measures (pre-ban on E171 food additive) were directed at oral/ingestion route of nano TiO2 in food, not cosmetic use; this concern does not directly apply to topical cosmetic products but adds to the broader regulatory attention on TiO2 particle safety",
+      "Photocatalytic activity of nano-form TiO2 can generate reactive oxygen species (ROS) upon UV exposure; coatings (silica, alumina, dimethicone) are used in cosmetic grades to suppress this activity",
+      "SCCS/1661/23 (2024) raised genotoxicity concerns for TiO2 grades used in oral cosmetic products (toothpastes, lip products), noting insufficient evidence to exclude genotoxicity potential for most grades except two specific nano grades (RM09, RM11)"
+    ],
+    "known_benefits": [
+      "Effective broad-spectrum UV filter (UVA and UVB protection) used in sunscreens, foundations, and BB creams at concentrations up to 25%; EU Annex VI entry 27 permits use as UV filter at up to 25%",
+      "White pigment (CI 77891) providing opacity, whiteness, and coverage in makeup products including foundations, concealers, and powders",
+      "Physical UV filter with no known systemic absorption through intact skin at cosmetic use concentrations; does not penetrate beyond stratum corneum under normal use conditions",
+      "Non-sensitizing and non-irritating to skin; SCCS considers nano-form TiO2 non-sensitizing and mild/non-irritant for dermal applications"
+    ]
+  }
+}

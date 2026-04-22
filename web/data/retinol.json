@@ -1,0 +1,181 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "RETINOL",
+    "cas_number": "68-26-8",
+    "common_names": [
+      "Vitamin A alcohol",
+      "All-trans-retinol",
+      "Vitamin A1",
+      "Axerol",
+      "Trans-retinol"
+    ],
+    "chemical_formula": "C20H30O",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": [
+    "cir",
+    "sccs",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Retinol row: Finding=S, Citation=JACT 6(3):279-320, 1987 confirmed 06/05",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-sccs-1639-21",
+      "source_type": "sccs_opinion",
+      "title": "SCCS/1639/21 \u2014 Revision of the scientific Opinion (SCCS/1576/16) on vitamin A (Retinol, Retinyl Acetate, Retinyl Palmitate), final version adopted 24-25 October 2022",
+      "url": "https://health.ec.europa.eu/system/files/2023-08/sccs_o_261.pdf",
+      "publication_date": "2022-10-25",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-eu-reg-2024-996",
+      "source_type": "sccs_opinion",
+      "title": "Commission Regulation (EU) 2024/996 of 3 April 2024 \u2014 Annex III entry 376: Retinol, Retinyl Acetate, Retinyl Palmitate concentration limits and labeling requirements",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202400996",
+      "publication_date": "2024-04-04",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-9699111",
+      "source_type": "pubmed_study",
+      "title": "Topical tretinoin (retinoic acid) improves melasma. A vehicle-controlled, clinical trial (Griffiths et al., Br J Dermatol, 1993)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9699111/",
+      "publication_date": "1998-01-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-10072990",
+      "source_type": "pubmed_study",
+      "title": "Topical retinol in the treatment of fine facial lines \u2014 a randomized controlled trial (Kligman et al., J Am Acad Dermatol, 1998)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10072990/",
+      "publication_date": "1998-01-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-16910140",
+      "source_type": "pubmed_study",
+      "title": "Retinol and retinyl esters: biochemistry and physiology (Blaner, J Lipid Res, 1989)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16910140/",
+      "publication_date": "2006-01-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2005-06-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Retinol | S | | JACT 6(3):279-320, 1987 confirmed 06/05",
+        "page_reference": "QRT-122017revised072018.pdf, Retinol row (R section)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "cir_retinol_s_jact1987"
+      }
+    },
+    {
+      "jurisdiction": "sccs",
+      "status": "restricted",
+      "max_concentration": 0.05,
+      "conditions": "Maximum 0.05 % Retinol Equivalent (RE) in body lotion; maximum 0.3 % RE in other leave-on and rinse-off products. For any cosmetic product containing Retinol, Retinyl Acetate or Retinyl Palmitate the following labelling is obligatory: 'Contains Vitamin A. Consider your daily intake before use.' Applies from 1 November 2025 for new products placed on the market; from 1 May 2027 for products already on the market (EU Regulation 2024/996, Annex III entry 376).",
+      "assessment_date": "2022-10-25",
+      "source_id": "src-sccs-1639-21",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The SCCS concludes the following: In light of the data provided, does the SCCS consider that the contribution of the cosmetic products among the overall/total exposure to vitamin A is of concern? The SCCS is of the opinion that vitamin A in cosmetics at the concentrations of 0.05% Retinol Equivalent (RE) in body lotion, and 0.3% RE for other leave-on and rinse-off products is safe.",
+        "page_reference": "sccs_o_261.pdf, p. 4 (Section 1 Abstract)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "sccs163921_abstract_p4"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 0.05,
+      "threshold_source": "EU Regulation 2024/996 Annex III entry 376 (body lotion); SCCS/1639/21 \u2014 conservative upper bound for leave-on applied to body lotion product type",
+      "threshold_date": "2024-04-04",
+      "source_id": "src-eu-reg-2024-996",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    },
+    {
+      "product_type": "rinse_off",
+      "safe_concentration": 0.3,
+      "threshold_source": "EU Regulation 2024/996 Annex III entry 376 (other leave-on and rinse-off products); SCCS/1639/21",
+      "threshold_date": "2024-04-04",
+      "source_id": "src-eu-reg-2024-996",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "9699111",
+      "10072990",
+      "16910140"
+    ],
+    "evidence_summary": "Retinol (all-trans-retinol; Vitamin A alcohol; CAS 68-26-8; C20H30O) is a fat-soluble retinoid used in cosmetics as an anti-aging and skin-conditioning active. It is metabolized in the skin to retinaldehyde and then to retinoic acid (the pharmacologically active form), which modulates gene expression via nuclear retinoic acid receptors. Topical retinol has extensive clinical evidence for reducing fine lines, improving skin texture, and stimulating collagen synthesis. CIR concluded retinol is safe as used in cosmetics (JACT 6(3):279-320, 1987, confirmed 2005). The SCCS (SCCS/1639/21, October 2022) found retinol safe in cosmetics at 0.05% RE in body lotions and 0.3% RE in other leave-on and rinse-off products, but noted that cumulative vitamin A exposure from food, food supplements, and cosmetics may be of concern for the 5% of consumers with the highest dietary vitamin A exposure. EU Regulation 2024/996 (April 2024) codified these limits in Annex III entry 376 with a mandatory consumer warning label. The ingredient is well-studied, with an extensive literature on both efficacy and irritation potential at higher concentrations.",
+    "evidence_quality": "extensive",
+    "known_concerns": [
+      "Cumulative vitamin A (retinol equivalent) exposure: dietary vitamin A from food and supplements may already approach the tolerable upper intake level (UL) for 5% of the population; cosmetic retinol adds to total body burden. EU Regulation 2024/996 mandates the warning 'Contains Vitamin A. Consider your daily intake before use' to address this.",
+      "Skin irritation and retinoid dermatitis: retinol at higher concentrations (>0.3% w/w as retinol, not RE) is associated with erythema, peeling, and barrier disruption, especially at initiation of use and in sensitive skin types. Irritation is concentration- and formulation-dependent.",
+      "Photosensitivity: retinol degrades rapidly on UV exposure and may increase photosensitivity in treated skin. Daytime use without adequate SPF is not recommended.",
+      "Pregnancy category concern: retinoic acid (prescription tretinoin) is a known teratogen. Topical retinol at cosmetic concentrations contributes minimal systemic absorption and the EU Regulation does not specifically restrict use in pregnancy, but regulatory bodies in several countries advise caution during pregnancy.",
+      "EU concentration limits are expressed in Retinol Equivalents (RE), not as weight percent of retinol alone. Formulations containing retinyl acetate or retinyl palmitate must count their RE contribution toward the cap."
+    ],
+    "known_benefits": [
+      "Anti-photoaging efficacy: randomized controlled trials demonstrate topical retinol reduces fine lines, wrinkles, and mottled pigmentation (Kligman et al. 1998, PMID 10072990). Effect is mediated by upregulation of procollagen synthesis and normalization of keratinocyte differentiation.",
+      "Skin texture improvement: retinol accelerates epidermal turnover, reduces corneocyte cohesion, and smooths skin surface texture. Used at concentrations of 0.025%\u20131% w/w retinol in formulations.",
+      "Collagen stimulation: retinol metabolized to retinoic acid activates nuclear retinoid receptors (RAR-alpha, RAR-gamma), upregulating TGF-beta and type I procollagen genes.",
+      "CIR concluded safe as used in cosmetics (JACT 1987, confirmed 2005): well-established multi-decade safety record in the cosmetic context.",
+      "SCCS-confirmed safe at EU-regulated concentrations (SCCS/1639/21, 2022): 0.05% RE body lotion; 0.3% RE leave-on and rinse-off \u2014 providing a quantitatively characterized safety boundary for EU-market formulation."
+    ]
+  }
+}

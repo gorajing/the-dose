@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PROPANEDIOL",
+    "cas_number": "504-63-2",
+    "common_names": [
+      "1,3-Propanediol",
+      "Propane-1,3-diol",
+      "Trimethylene glycol",
+      "Zemea"
+    ],
+    "chemical_formula": "C3H8O2",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-13T04:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-alkane-diols-2018",
+      "source_type": "cir_report",
+      "title": "CIR Safety Assessment of Alkane Diols as Used in Cosmetics (Final Report, June 13, 2018; Panel Meeting March 5-6, 2018). Propanediol (1,3-propanediol) is the first of 10 alkane diols in the scope; the Panel concluded 7 are safe (Propanediol included by scope minus the 3 insufficient-data exclusions: 1,4-Butanediol, 2,3-Butanediol, Octanediol).",
+      "url": "https://www.cir-safety.org/sites/default/files/aldiol032018FR.pdf",
+      "publication_date": "2018-06-13",
+      "retrieved_at": "2026-04-13T04:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2018-06-13",
+      "source_id": "src-cir-alkane-diols-2018",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The Cosmetic Ingredient Review (CIR) Expert Panel assessed the safety of 10 alkane diol ingredients as used in cosmetics. ... concluded that seven alkane diols are safe in cosmetics in the present practices of use and concentration described in this safety assessment, but that the available data are insufficient to make a determination of safety for three ingredients, namely 1,4-Butanediol, 2,3-Butanediol, and Octanediol. [Scope list names Propanediol (1,3-propanediol) as first ingredient; therefore Propanediol is among the seven safe.]",
+        "page_reference": "aldiol032018FR.pdf, Abstract (p. 2)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "aldiol2018abs12"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "Propanediol (1,3-propanediol; CAS 504-63-2; C3H8O2) is a small aliphatic diol increasingly used in cosmetic formulations as a solvent, humectant, and viscosity-decreasing agent, typically positioned as a plant-derived (corn-sugar-fermentation) alternative to propylene glycol (1,2-propanediol). The CIR Expert Panel reviewed Propanediol as part of the 2018 Safety Assessment of 10 Alkane Diols as Used in Cosmetics (Final Report, June 13, 2018) and concluded that seven of the ten alkane diols, including Propanediol, are safe in cosmetics in the present practices of use and concentration. The three ingredients excluded from the safe conclusion for insufficient data were 1,4-Butanediol, 2,3-Butanediol, and Octanediol. Propanediol may be prepared by fermentation from corn-derived glucose using a non-pathogenic Escherichia coli K-12 biocatalyst, or by traditional petrochemical routes. Note: the CIR 2018 Quick Reference Table does not list Propanediol as a standalone row because the alkane diols assessment was published after the QRT revision — the alkane diols 2018 final report PDF is the authoritative ingredient-specific source for Propanediol safety.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "As a small aliphatic diol, Propanediol is likely dermally absorbed; the CIR 2018 assessment did not impose concentration limits but relied on oral toxicity, genotoxicity, and irritation data from the broader alkane diols group",
+      "Not to be confused with 1,4-Butanediol, 2,3-Butanediol, or Octanediol — the three alkane diols excluded from the safe conclusion in the same CIR assessment for insufficient data"
+    ],
+    "known_benefits": [
+      "Plant-derived (corn-sugar-fermentation) humectant and solvent positioned as a sustainable alternative to petrochemical propylene glycol",
+      "CIR Expert Panel concluded safe as used in cosmetics (Safety Assessment of Alkane Diols, Final Report June 2018)",
+      "Multifunctional: solvent for water-insoluble actives, humectant for hydration, viscosity-decreasing agent for lightweight textures",
+      "Commonly used in K-beauty and 'clean beauty' hydrating serums and toners as a non-petrochemical ingredient"
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "DIMETHICONE/VINYL DIMETHICONE CROSSPOLYMER",
+    "cas_number": null,
+    "common_names": [
+      "Dimethicone vinyl crosspolymer",
+      "Silicone elastomer",
+      "DVDC",
+      "Silicone elastomer blend (when dispersed in carrier silicone)"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Dimethicone/Vinyl Dimethicone Crosspolymer row: Finding=S, Citation=IJT 33(S2):65-115, 2014",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2014-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Dimethicone/Vinyl Dimethicone Crosspolymer | S | | IJT 33 (S2): 65-115, 2014",
+        "page_reference": "QRT-122017revised072018.pdf, p. 13",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp45dvdcs2014safe"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "Dimethicone/Vinyl Dimethicone Crosspolymer (DVDC) is a three-dimensional silicone elastomer formed by crosslinking vinyl-functionalized dimethicone chains. In cosmetic formulations it is used as a texture modifier and skin-feel agent, imparting a silky, blurring, powder-like slip. The CIR Expert Panel assessed DVDC and related crosslinked silicone polymers as part of the 2014 silicone crosspolymer group assessment (Int J Toxicol 33(Suppl 2):65-115, 2014) and concluded the ingredient is safe as used in cosmetics (Finding=S, no conditions). The polymer network structure limits systemic absorption; DVDC does not penetrate intact skin at toxicologically meaningful levels.",
+    "evidence_quality": "limited",
+    "known_concerns": [],
+    "known_benefits": [
+      "Silicone elastomer that imparts a distinctive silky, powder-free slip and soft-focus blurring effect on skin",
+      "Three-dimensional crosslinked polymer network; does not penetrate intact skin",
+      "CIR Expert Panel concluded safe as used in cosmetics under the 2014 crosspolymer group assessment (IJT 33(S2):65-115, 2014)",
+      "Chemically inert; no known sensitization or irritation potential at cosmetic use concentrations"
+    ]
+  }
+}

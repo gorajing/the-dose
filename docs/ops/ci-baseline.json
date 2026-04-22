@@ -1,0 +1,37 @@
+{
+  "timestamp": "2026-04-12T18:34:47.937480+00:00",
+  "directory": "/tmp/thedose-baseline/corpus",
+  "phases": {
+    "batch_import": {
+      "elapsed_seconds": 1.2214711669366807,
+      "total_files": 100,
+      "imported": 100,
+      "no_op": 0,
+      "rejected": 0,
+      "failed": 0,
+      "skipped_v1": 0,
+      "errors": []
+    },
+    "reprioritize": {
+      "elapsed_seconds": 0.0012509579537436366,
+      "entries_updated": 0
+    },
+    "verify_projection": {
+      "elapsed_seconds": 0.06470333400648087,
+      "verified_count": 100,
+      "drifted_count": 0,
+      "drifted_ingredients": []
+    },
+    "audit": {
+      "elapsed_seconds": 0.009277333039790392,
+      "error_count": 0,
+      "warning_count": 0,
+      "findings": []
+    }
+  },
+  "total_seconds": 1.2967027919366956,
+  "rejection_rate": 0.0,
+  "max_rejection_rate": 0.05,
+  "processed_count": 100,
+  "passed": true
+}

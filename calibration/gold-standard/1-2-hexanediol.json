@@ -1,0 +1,95 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "1,2-HEXANEDIOL",
+    "cas_number": "6920-22-5",
+    "common_names": [
+      "Hexane-1,2-diol",
+      "1,2-Dihydroxyhexane",
+      "Hexylene-alpha-glycol"
+    ],
+    "chemical_formula": "C6H14O2",
+    "ingredient_class": "preservative"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-16T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — 1,2-Hexanediol row: Finding=S, Citation=IJT 31(S2):147-168, 2012",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-19514921",
+      "source_type": "pubmed_study",
+      "title": "Safety of a preservative system containing 1,2-hexanediol and caprylyl glycol (Levy, Dulichan, Helman; Cutaneous and Ocular Toxicology, 2009, PMID 19514921)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19514921/",
+      "publication_date": "2009-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-25631558",
+      "source_type": "pubmed_study",
+      "title": "Food-grade antimicrobials potentiate the antibacterial activity of 1,2-hexanediol (Yogiara et al.; Letters in Applied Microbiology, 2015, PMID 25631558)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25631558/",
+      "publication_date": "2015-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "1,2-Hexanediol | S | (no detail) | IJT 31(S2):147-168, 2012",
+        "page_reference": "QRT-122017revised072018.pdf, p. 1",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "1446b5fd0ee1e108"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["19514921", "25631558"],
+    "evidence_summary": "1,2-Hexanediol (CAS 6920-22-5) is a C6 alkane-1,2-diol used in cosmetics as a preservative booster, humectant, and solvent. The CIR Expert Panel reviewed 1,2-hexanediol as part of the 1,2-glycols safety assessment and found it safe as used (IJT 31(S2):147-168, 2012). A 200-subject repeat insult patch test found no delayed Type IV hypersensitivity reactions (PMID 19514921). Antimicrobial studies confirm broad-spectrum activity against gram-positive and gram-negative bacteria at 0.5–2% MIC (PMID 25631558), consistent with its use as a preservative booster at typical cosmetic concentrations of 1–3%.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Dermal absorption occurs; CIR assessment relied on homologue toxicity data and modeling rather than dedicated dermal kinetics for 1,2-hexanediol specifically",
+      "No documented sensitization or irritation at typical cosmetic use levels based on patch testing data"
+    ],
+    "known_benefits": [
+      "Broad-spectrum antimicrobial activity enabling use as preservative booster at low concentrations",
+      "Humectant and texture-enhancing solvent widely used in lightweight Korean-beauty-style formulations",
+      "No hypersensitivity reactions observed in 200-subject repeat insult patch test (Levy et al., 2009)"
+    ]
+  }
+}

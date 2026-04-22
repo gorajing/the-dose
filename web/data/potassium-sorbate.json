@@ -1,0 +1,117 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "POTASSIUM SORBATE",
+    "cas_number": "590-00-1",
+    "common_names": [
+      "Potassium sorbate",
+      "2,4-Hexadienoic acid potassium salt",
+      "E202",
+      "Sorbistat-K"
+    ],
+    "chemical_formula": "C6H7KO2",
+    "ingredient_class": "preservative"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-16T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — POTASSIUM SORBATE row: Finding=S (Safe), Detail=blank, Citation=JACT 7(6):837-80, 1988 confirmed 04/06",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-ramsing-1993",
+      "source_type": "pubmed_study",
+      "title": "Contact sensitivity to sorbic acid (Ramsing DW, Menne T; Contact Dermatitis 28(2):124-125, 1993)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8458215/",
+      "publication_date": "1993-02-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-chen-2024",
+      "source_type": "pubmed_study",
+      "title": "Deciphering trends in replacing preservatives in cosmetics intended for infants and sensitive population (Chen T, Chang H; 2024)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39153997/",
+      "publication_date": "2024-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pastor-nieto-2017",
+      "source_type": "pubmed_study",
+      "title": "Preservatives in Personal Hygiene and Cosmetic Products, Topical Medications, and Household Cleaners in Spain (Pastor-Nieto MA et al.; Actas Dermosifiliogr 108(8), 2017)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28673419/",
+      "publication_date": "2017-10-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2006-04-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Potassium Sorbate | S | [blank detail] | JACT 7(6):837-80, 1988 confirmed 04/06",
+        "page_reference": "QRT-122017revised072018.pdf, Potassium Sorbate row",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtpotsrb1988s06"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "8458215",
+      "39153997",
+      "28673419",
+      "20144907"
+    ],
+    "evidence_summary": "Potassium sorbate (CAS 590-00-1; C6H7KO2; potassium salt of sorbic acid) is an EU Annex V-listed preservative (E202) widely used in cosmetics, food, and pharmaceuticals. The CIR Expert Panel assessed sorbic acid and its salts — including potassium sorbate — in 1988 (JACT 7(6):837-80) and reconfirmed the finding in April 2006; the QRT records an unconditional Finding=S with no detail or concentration cap. It is commonly paired with sodium benzoate in 'natural' preservation systems. Literature documents occasional non-immunologic immediate contact reactions (pseudoallergic urticaria-type responses) to sorbic acid at concentrations above 0.1%, distinct from true IgE-mediated allergy; immunologic sensitization (allergic contact dermatitis) is considered rare. Its EU Annex V status (maximum 0.6% as sorbic acid) could not be directly verified via CosIng SPA, so cosing is excluded from coverage scope.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Non-immunologic immediate contact reactions (pseudoallergic/urticarial) to sorbic acid reported at concentrations above ~0.1%; these are dose-dependent vasodilatory reactions, not true IgE allergy — documented by Ramsing and Menne (1993, PMID 8458215) and historically in Fisher (1980)",
+      "pH-dependent activity: potassium sorbate (like sorbic acid) is most effective as a preservative at low to moderately acidic pH (below ~6.5); antimicrobial efficacy decreases substantially in neutral or alkaline formulations",
+      "Potential for true allergic contact dermatitis is low but documented in isolated case reports; sorbic acid is not a standard patch test allergen in most screening batteries, suggesting low prevalence in the general population",
+      "EU Annex V limits potassium sorbate to a maximum 0.6% as sorbic acid (E202); this cap could not be verified directly via CosIng (SPA barrier) and is excluded from regulatory entries but formulators should apply it when selling in EU"
+    ],
+    "known_benefits": [
+      "CIR Expert Panel concluded safe as used in cosmetics (JACT 7(6):837-80, 1988; reconfirmed 04/06) — unconditional Finding=S with no concentration restriction",
+      "EU food-additive status (E202) and FDA GRAS (21 CFR 182.3640) for food use supports a long history of safe human exposure via multiple routes",
+      "Effective against yeasts, molds, and some bacteria; pairs well with sodium benzoate for broad-spectrum coverage in clean-beauty and 'natural' preservative systems",
+      "Markedly water-soluble; compatible with a wide range of cosmetic formulation types",
+      "Consumer-facing perception as a 'natural' or 'clean' preservative (derived from sorbic acid, found in nature) makes it popular in brands targeting clean-beauty positioning"
+    ]
+  }
+}

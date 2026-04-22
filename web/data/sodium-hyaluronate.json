@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SODIUM HYALURONATE",
+    "cas_number": "9067-32-7",
+    "common_names": [
+      "Hyaluronic acid sodium salt",
+      "Sodium hyaluronan",
+      "Hyaluronan sodium salt",
+      "Sodium salt of hyaluronic acid"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-12T18:30:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Sodium Hyaluronate row: Finding 'S' (Safe), Citation 'IJT 28(1):5-67, 2009'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-12T18:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2009-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Sodium Hyaluronate | S | [no detail column entry] | IJT 28(1):5-67, 2009",
+        "page_reference": "QRT-122017revised072018.pdf, p. 120",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp120sodhyalurs"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "Sodium Hyaluronate (CAS 9067-32-7) is the sodium salt of hyaluronic acid, a naturally occurring high-molecular-weight glycosaminoglycan polymer of repeating D-glucuronic acid and N-acetyl-D-glucosamine disaccharide units. In cosmetic formulations it functions as a humectant and skin conditioning agent, binding water molecules in the stratum corneum to increase hydration. The Cosmetic Ingredient Review Expert Panel assessed hyaluronic acid, sodium hyaluronate, and potassium hyaluronate as a group, concluding they are safe as used in cosmetics (Int J Toxicol 28(1):5-67, 2009). No concentration limits or use conditions are imposed in the QRT row. High molecular weight sodium hyaluronate does not penetrate the stratum corneum; lower molecular weight variants may reach the upper epidermis.",
+    "evidence_quality": "limited",
+    "known_concerns": [],
+    "known_benefits": [
+      "Potent humectant that binds approximately 1000 times its weight in water, increasing skin hydration in the stratum corneum",
+      "Identical in chemistry to endogenous hyaluronan, the skin's native matrix polymer, supporting excellent biocompatibility",
+      "No systemic absorption at topical use; high-MW forms remain at or above the stratum corneum",
+      "CIR Expert Panel concluded safe as used in cosmetics (Int J Toxicol 28(1):5-67, 2009)"
+    ]
+  }
+}

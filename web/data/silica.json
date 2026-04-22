@@ -1,0 +1,113 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SILICA",
+    "cas_number": "7631-86-9",
+    "common_names": [
+      "Amorphous silica",
+      "Synthetic amorphous silica",
+      "SAS",
+      "Silicon dioxide (amorphous)",
+      "Fumed silica",
+      "Precipitated silica"
+    ],
+    "chemical_formula": "SiO2",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Silica (amorphous) row: Finding=S, Citation=Final Report 09/09 available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-37541533",
+      "source_type": "pubmed_study",
+      "title": "Investigation on the skin penetration of synthetic amorphous silica (SAS) used in cosmetic products",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37541533/",
+      "publication_date": "2024-01-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-22349641",
+      "source_type": "pubmed_study",
+      "title": "The toxicological mode of action and the safety of synthetic amorphous silica-a nanostructured material",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22349641/",
+      "publication_date": "2012-01-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-40932354",
+      "source_type": "pubmed_study",
+      "title": "Amended Safety Assessment of Synthetically Manufactured Amorphous Silica and Hydrated Silica as Used in Cosmetics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40932354/",
+      "publication_date": "2025-01-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2009-09-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Silica (amorphous) | S | | Final Report 09/09 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 117",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a3f8e2b1c7d94f20"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["37541533", "22349641", "40932354"],
+    "evidence_summary": "Cosmetic silica is amorphous (synthetic amorphous silica, SAS; CAS 7631-86-9), which is chemically and toxicologically distinct from crystalline silica (CAS 14808-60-7, an IARC Group 1 inhalation carcinogen not used in cosmetics). CIR assessed amorphous silica and found it safe (Final Report 09/09). Skin penetration studies confirm SAS does not penetrate intact skin at relevant cosmetic use concentrations. A 2025 CIR amended assessment reaffirmed safety in the present practices of use when formulated to be non-irritating. Review literature finds no novel toxicological mechanism for SAS. Concerns about inhalation toxicity for crystalline silica are not applicable to the cosmetic-grade amorphous form.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Crystalline silica (CAS 14808-60-7, quartz/cristobalite) is an IARC Group 1 inhalation carcinogen — this is NOT the cosmetic grade. Cosmetic silica is always amorphous.",
+      "Powder/aerosol formulations using amorphous silica carry theoretical inhalation risk; CIR sister ingredients Silica Dimethyl Silylate and Silica Silylate carry a respiratory-tract condition (SQ) for this reason. The plain amorphous silica CIR finding is S with no condition, but formulators should avoid inhalable aerosol formats.",
+      "Nanoparticle amorphous silica has been examined for cytotoxic and inflammatory potential in vitro; dermal route studies confirm no significant skin penetration at cosmetic use levels."
+    ],
+    "known_benefits": [
+      "Absorbent and anti-caking agent that controls excess oil/sebum in skin and hair products",
+      "Bulking and opacifying agent used in powders, foundations, and sunscreens",
+      "Improves slip, spreadability, and sensory feel in leave-on formulations",
+      "Chemically inert and non-reactive with other formulation components",
+      "CIR Expert Panel concluded safe as used in cosmetics (Final Report 09/09)"
+    ]
+  }
+}

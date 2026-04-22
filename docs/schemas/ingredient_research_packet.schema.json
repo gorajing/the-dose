@@ -1,0 +1,544 @@
+{
+  "$defs": {
+    "AuthorityLevel": {
+      "description": "How authoritative the source is for safety claims.",
+      "enum": [
+        "regulatory",
+        "peer_reviewed",
+        "industry",
+        "brand_self_reported"
+      ],
+      "title": "AuthorityLevel",
+      "type": "string"
+    },
+    "ByproductModel": {
+      "additionalProperties": false,
+      "properties": {
+        "byproduct_cas": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Byproduct Cas"
+        },
+        "byproduct_name": {
+          "title": "Byproduct Name",
+          "type": "string"
+        },
+        "detectable_on_label": {
+          "title": "Detectable On Label",
+          "type": "boolean"
+        },
+        "formation_process": {
+          "title": "Formation Process",
+          "type": "string"
+        },
+        "safety_threshold": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Safety Threshold"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "typical_contamination_level": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Typical Contamination Level"
+        }
+      },
+      "required": [
+        "byproduct_name",
+        "formation_process",
+        "detectable_on_label",
+        "source_id"
+      ],
+      "title": "ByproductModel",
+      "type": "object"
+    },
+    "ClaudeRunModel": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "prompt_version": {
+          "title": "Prompt Version",
+          "type": "string"
+        },
+        "session_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Session Id"
+        }
+      },
+      "required": [
+        "model",
+        "prompt_version"
+      ],
+      "title": "ClaudeRunModel",
+      "type": "object"
+    },
+    "EvidenceModel": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_quality": {
+          "$ref": "#/$defs/EvidenceQuality",
+          "default": "none"
+        },
+        "evidence_summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Summary"
+        },
+        "known_benefits": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Known Benefits",
+          "type": "array"
+        },
+        "known_concerns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Known Concerns",
+          "type": "array"
+        },
+        "pubmed_pmids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Pubmed Pmids",
+          "type": "array"
+        }
+      },
+      "title": "EvidenceModel",
+      "type": "object"
+    },
+    "EvidenceQuality": {
+      "description": "Quality / breadth of safety evidence for an ingredient.",
+      "enum": [
+        "extensive",
+        "moderate",
+        "limited",
+        "none"
+      ],
+      "title": "EvidenceQuality",
+      "type": "string"
+    },
+    "IngredientClass": {
+      "description": "Functional classification of a cosmetic ingredient.",
+      "enum": [
+        "preservative",
+        "surfactant",
+        "emollient",
+        "humectant",
+        "uv_filter",
+        "fragrance",
+        "colorant",
+        "active"
+      ],
+      "title": "IngredientClass",
+      "type": "string"
+    },
+    "IngredientIdentityModel": {
+      "additionalProperties": false,
+      "properties": {
+        "cas_number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cas Number"
+        },
+        "chemical_formula": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chemical Formula"
+        },
+        "common_names": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Common Names",
+          "type": "array"
+        },
+        "inci_name": {
+          "title": "Inci Name",
+          "type": "string"
+        },
+        "ingredient_class": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IngredientClass"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "inci_name"
+      ],
+      "title": "IngredientIdentityModel",
+      "type": "object"
+    },
+    "Jurisdiction": {
+      "description": "Regulatory jurisdiction/source for ingredient safety data.\n\nExactly 5 members -- this count drives the ``authoritative_source_count``\ndimension in the scoring engine.",
+      "enum": [
+        "cosing",
+        "cir",
+        "sccs",
+        "fda",
+        "prop65"
+      ],
+      "title": "Jurisdiction",
+      "type": "string"
+    },
+    "ProductType": {
+      "description": "Product exposure category (affects dose calculation).",
+      "enum": [
+        "leave_on",
+        "rinse_off",
+        "lip",
+        "eye",
+        "baby",
+        "spray_inhalation"
+      ],
+      "title": "ProductType",
+      "type": "string"
+    },
+    "RegulatoryEntryModel": {
+      "additionalProperties": false,
+      "properties": {
+        "assessment_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assessment Date"
+        },
+        "conditions": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conditions"
+        },
+        "jurisdiction": {
+          "$ref": "#/$defs/Jurisdiction"
+        },
+        "max_concentration": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Concentration"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/RegulatoryStatus"
+        }
+      },
+      "required": [
+        "jurisdiction",
+        "status",
+        "source_id"
+      ],
+      "title": "RegulatoryEntryModel",
+      "type": "object"
+    },
+    "RegulatoryStatus": {
+      "description": "Regulatory approval status of an ingredient in a jurisdiction.",
+      "enum": [
+        "approved",
+        "restricted",
+        "banned",
+        "not_assessed"
+      ],
+      "title": "RegulatoryStatus",
+      "type": "string"
+    },
+    "ResearchMetadataModel": {
+      "additionalProperties": false,
+      "properties": {
+        "claude_run": {
+          "$ref": "#/$defs/ClaudeRunModel"
+        },
+        "last_researched_at": {
+          "format": "date-time",
+          "title": "Last Researched At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "last_researched_at",
+        "claude_run"
+      ],
+      "title": "ResearchMetadataModel",
+      "type": "object"
+    },
+    "ResearchScope": {
+      "description": "Research dimensions a packet can claim to cover.\n\nDistinct from :class:`Jurisdiction`: ``pubmed`` is a research\ndimension (literature evidence) that sits outside the regulatory\nmodel. An ingredient's ``coverage_scope`` is a list of these\nvalues; the readiness gate checks it against a configured required\nscope (see ``application/readiness.py``).",
+      "enum": [
+        "cosing",
+        "cir",
+        "pubmed",
+        "sccs",
+        "fda",
+        "prop65"
+      ],
+      "title": "ResearchScope",
+      "type": "string"
+    },
+    "SafetyThresholdModel": {
+      "additionalProperties": false,
+      "properties": {
+        "product_type": {
+          "$ref": "#/$defs/ProductType"
+        },
+        "safe_concentration": {
+          "title": "Safe Concentration",
+          "type": "number"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "threshold_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold Date"
+        },
+        "threshold_source": {
+          "title": "Threshold Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_type",
+        "safe_concentration",
+        "threshold_source",
+        "source_id"
+      ],
+      "title": "SafetyThresholdModel",
+      "type": "object"
+    },
+    "SourceModel": {
+      "additionalProperties": false,
+      "properties": {
+        "authority_level": {
+          "$ref": "#/$defs/AuthorityLevel"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "publication_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Publication Date"
+        },
+        "retrieval_method": {
+          "title": "Retrieval Method",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "format": "date-time",
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "source_type": {
+          "$ref": "#/$defs/SourceType"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "source_type",
+        "title",
+        "url",
+        "retrieved_at",
+        "authority_level",
+        "retrieval_method"
+      ],
+      "title": "SourceModel",
+      "type": "object"
+    },
+    "SourceType": {
+      "description": "Classification of the data source.",
+      "enum": [
+        "cir_report",
+        "sccs_opinion",
+        "pubmed_study",
+        "prop65_listing",
+        "cosing_entry",
+        "fda_caers",
+        "ewg_page",
+        "brand_website",
+        "retailer_page",
+        "lab_report"
+      ],
+      "title": "SourceType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "byproducts": {
+      "items": {
+        "$ref": "#/$defs/ByproductModel"
+      },
+      "title": "Byproducts",
+      "type": "array"
+    },
+    "coverage_scope": {
+      "items": {
+        "$ref": "#/$defs/ResearchScope"
+      },
+      "minItems": 1,
+      "title": "Coverage Scope",
+      "type": "array"
+    },
+    "evidence": {
+      "$ref": "#/$defs/EvidenceModel"
+    },
+    "ingredient": {
+      "$ref": "#/$defs/IngredientIdentityModel"
+    },
+    "regulatory_entries": {
+      "items": {
+        "$ref": "#/$defs/RegulatoryEntryModel"
+      },
+      "title": "Regulatory Entries",
+      "type": "array"
+    },
+    "research_metadata": {
+      "$ref": "#/$defs/ResearchMetadataModel"
+    },
+    "safety_thresholds": {
+      "items": {
+        "$ref": "#/$defs/SafetyThresholdModel"
+      },
+      "title": "Safety Thresholds",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/SourceModel"
+      },
+      "title": "Sources",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "ingredient",
+    "coverage_scope",
+    "research_metadata",
+    "evidence"
+  ],
+  "title": "IngredientResearchPacketModel",
+  "type": "object"
+}

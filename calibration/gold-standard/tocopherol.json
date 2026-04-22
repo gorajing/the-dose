@@ -1,0 +1,92 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "TOCOPHEROL",
+    "cas_number": "1406-66-2",
+    "common_names": ["Vitamin E", "alpha-Tocopherol", "mixed tocopherols"],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-16T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — TOCOPHEROL row: Finding=S (Safe), Citation=IJT 21 (S3):51-116, 2002; Final report 03/2014 available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-12537931",
+      "source_type": "pubmed_study",
+      "title": "Final report on the safety assessment of Tocopherol, Tocopheryl Acetate, Tocopheryl Linoleate, Tocopheryl Linoleate/Oleate, Tocopheryl Nicotinate, Tocopheryl Succinate, Dioleyl Tocopheryl Methylsilanol, Potassium Ascorbyl Tocopheryl Phosphate, and Tocophersolan",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12537931/",
+      "publication_date": "2002-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-30235959",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Tocopherols and Tocotrienols as Used in Cosmetics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30235959/",
+      "publication_date": "2018-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Tocopherol | S | | IJT 21 (S3):51-116, 2002; Final report 03/2014 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 133",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "d870fa760849ba1b"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["12537931", "30235959", "35150043", "23600381"],
+    "evidence_summary": "Tocopherol (vitamin E) has an extensive safety record in cosmetics. The CIR Expert Panel assessed tocopherol and related esters in 2002 (IJT 21(S3):51-116) and reaffirmed safety in a 2018 updated assessment, finding no evidence of toxicity, sensitization, or carcinogenicity at cosmetic use concentrations. Tocopherol is a potent lipid-soluble antioxidant widely used at 0.1–5% in leave-on and rinse-off formulations; it is well-tolerated across skin types including sensitive skin.",
+    "evidence_quality": "extensive",
+    "known_concerns": [
+      "Rare contact allergy reported in individuals with pre-existing tocopherol hypersensitivity",
+      "Tocopherol (free alcohol form) is biologically active and distinct from tocopheryl acetate (ester form) — the two should not be conflated in safety assessments"
+    ],
+    "known_benefits": [
+      "Potent lipid-soluble antioxidant protecting skin from oxidative stress",
+      "Skin conditioning and barrier support",
+      "Photoprotective synergy when combined with ascorbic acid",
+      "Anti-inflammatory properties in topical applications"
+    ]
+  }
+}

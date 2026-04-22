@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "brand": {
+    "name": "Test Brand",
+    "website": null
+  },
+  "product": {
+    "product_name": "Test Moisturizer",
+    "product_type": "leave_on",
+    "format": "cream",
+    "category": "moisturizer",
+    "subcategory": null,
+    "upc_barcode": null,
+    "price": 19.99,
+    "size": "2 oz"
+  },
+  "inci_string": "Water, Glycerin, Cetearyl Alcohol"
+}

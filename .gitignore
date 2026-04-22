@@ -45,3 +45,14 @@ uv.lock
 # Node (for Astro site)
 node_modules/
 site/dist/
+
+# Claude Code per-developer settings (commands/ and agents/ are tracked)
+.claude/settings.local.json
+
+# Research packets are untracked data — produced by /research-ingredient.
+# Class templates (research/templates/) are authoritative reference material
+# and ARE tracked — they're what make Sonnet-primary research consistent.
+# NOTE: git cannot re-include contents of an excluded directory, so exclude
+# packet files specifically rather than the whole research/ tree.
+research/*.json
+research/__pycache__/

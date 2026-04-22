@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "DIPROPYLENE GLYCOL",
+    "cas_number": "25265-71-8",
+    "common_names": [
+      "DPG",
+      "Di-1,2-propylene glycol",
+      "Dipropylene glycol (mixed isomers)"
+    ],
+    "chemical_formula": "C6H14O3",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": [
+    "cir"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Dipropylene Glycol row: Finding 'S' (Safe), Citation 'JACT 4(5):223-48, 1985 confirmed 02/04 IJT 25(S2), 2006'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-1985",
+      "source_type": "cir_report",
+      "title": "CIR Final Report on the Safety Assessment of Butylene Glycol, Hexylene Glycol, Ethoxydiglycol, and Dipropylene Glycol (J Am Coll Toxicol 4(5):223-48, 1985; reaffirmed 2004 and republished Int J Toxicol 25(Suppl 2):1-26, 2006)",
+      "url": "https://journals.sagepub.com/doi/10.3109/10915818509078692",
+      "publication_date": "1985-09-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2006-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Dipropylene Glycol | S | | JACT 4(5):223- 48, 1985 confirmed 02/04 IJT 25(S2), 2006",
+        "page_reference": "QRT-122017revised072018.pdf, p. 46",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp46diprglc1985"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "Dipropylene Glycol (DPG; CAS 25265-71-8; C6H14O3) is a mixture of propylene glycol dimer isomers used in cosmetic formulations as a humectant, solvent, and fragrance carrier. It is structurally a propylene glycol dimer — two propylene glycol units linked through an ether bond — and is not a simple diol, but is assessed alongside glycols in the CIR program. The Cosmetic Ingredient Review Expert Panel assessed dipropylene glycol together with butylene glycol, hexylene glycol, and ethoxydiglycol and concluded all four are safe as cosmetic ingredients in the present practices of use (J Am Coll Toxicol 4(5):223-48, 1985; reaffirmed without reopening the assessment in 2004, republished Int J Toxicol 25(Suppl 2):1-26, 2006). The QRT row carries Finding=S with no concentration conditions. DPG is widely used as a low-odor carrier solvent in fragrance applications and as a viscosity modifier in skin-care formulations.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "Mild skin and eye irritation reported in animal studies at high concentrations; not a clinical concern at typical cosmetic use levels (CIR 1985)",
+      "As a propylene glycol-derived ether dimer, it shares some physicochemical properties with propylene glycol but is a distinct molecule with a separate CIR assessment history — the two should not be conflated"
+    ],
+    "known_benefits": [
+      "Effective humectant that draws and retains moisture in the stratum corneum; widely used in lightweight hydrating formulations",
+      "Low-odor solvent and fragrance carrier; commonly used in perfumery and personal care as a diluent that extends fragrance without contributing its own scent",
+      "Good skin-feel and low viscosity make it useful as a spreadability enhancer in serums, toners, and emulsions",
+      "CIR Expert Panel concluded safe as used in cosmetics (JACT 4(5):223-48, 1985; reaffirmed 2004) — same assessment also clears butylene glycol, hexylene glycol, and ethoxydiglycol"
+    ]
+  }
+}

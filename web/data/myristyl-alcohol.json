@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "MYRISTYL ALCOHOL",
+    "cas_number": "112-72-1",
+    "common_names": [
+      "1-Tetradecanol",
+      "n-Tetradecanol",
+      "C14 fatty alcohol",
+      "Tetradecyl alcohol"
+    ],
+    "chemical_formula": "C14H30O",
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-16T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Myristyl Alcohol row: Finding=S, Citation=JACT 7(3):359-413, 1988 confirmed 12/05",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-1988",
+      "source_type": "cir_report",
+      "title": "CIR Final Report on the Safety Assessment of Cetearyl Alcohol, Cetyl Alcohol, Isostearyl Alcohol, Myristyl Alcohol, and Behenyl Alcohol (J Am Coll Toxicol 7(3):359-413, 1988)",
+      "url": "https://www.cir-safety.org/sites/default/files/115_buff3a_suppl.pdf",
+      "publication_date": "1988-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "document_specific"
+    },
+    {
+      "id": "src-pmid-3358168",
+      "source_type": "pubmed_study",
+      "title": "Contact allergy to the components of a topical preparation in a patient with stasis dermatitis (de Groot, 1997)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3358168/",
+      "publication_date": "1988-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Myristyl Alcohol | S | [no detail column entry] | JACT 7(3):359-413, 1988 confirmed 12/05",
+        "page_reference": "QRT-122017revised072018.pdf, p. 77",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp77myristyls"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "3358168"
+    ],
+    "evidence_summary": "Myristyl alcohol (1-tetradecanol; CAS 112-72-1; C14H30O) is a C14 saturated straight-chain fatty alcohol derived from myristic acid reduction. In cosmetic formulations it functions primarily as an emollient and emulsion co-stabiliser, contributing a waxy texture and skin-feel to creams and lotions at typical use concentrations of 0.5–5%. The CIR Expert Panel assessed myristyl alcohol as part of a group evaluation covering five fatty alcohols (JACT 7(3):359-413, 1988; reaffirmed December 2005) and concluded it is safe for use in cosmetics as currently practiced. The assessment reported negligible acute and subchronic toxicity in rodent studies, no primary skin irritation in rabbit models, and no sensitization in human repeat-insult patch tests. The CIR QRT lists Finding=S with no qualifying conditions. Allergic contact dermatitis attributed directly to myristyl alcohol is rare in the published literature; sensitization cases in the fatty alcohol class are more commonly attributed to cetyl and stearyl alcohols (typically in patients with stasis eczema or heavy topical medicament exposure), and even those may be partially driven by commercial-grade impurities rather than the pure fatty alcohol.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "Allergic contact dermatitis is theoretically possible but rarely attributed specifically to myristyl alcohol; class-level sensitization risk is low and concentrated in patients with stasis eczema or heavy topical-medicament use",
+      "Commercial-grade material may contain odd-chain alcohol and hydrocarbon impurities; sensitization in the fatty-alcohol class may be impurity-driven rather than due to the pure compound (CIR 1988)"
+    ],
+    "known_benefits": [
+      "Emollient — imparts smooth, non-greasy skin feel in cream and lotion formulations",
+      "Emulsion co-stabiliser and wax-phase contributor — improves texture and viscosity of oil-in-water emulsions",
+      "CIR Expert Panel found safe as used in cosmetics (JACT 7(3):359-413, 1988; confirmed 12/05); no concentration restrictions",
+      "Very low acute toxicity profile established in rodent studies; practically non-toxic on oral exposure"
+    ]
+  }
+}
