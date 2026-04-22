@@ -110,29 +110,29 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 109,Palmitic Acid,PALMITIC ACID,6,"La Roche-Posay Toleriane Double Repair Face Moisturizer; The Ordinary Natural Moisturizing Factors + HA; Kiehl's Ultra Facial Cream",fatty_acid,yes,pending
 110,Magnesium Sulfate,MAGNESIUM SULFATE,6,"La Roche-Posay Cicaplast Baume B5; Laneige Water Sleeping Mask; Nivea Creme",ph_buffer,yes,pending
 111,C13-14 Isoparaffin,C13-14 ISOPARAFFIN,6,"Neutrogena Hydro Boost Water Gel; Olay Regenerist Micro-Sculpting Cream; La Roche-Posay Pure Vitamin C10 Serum",other,yes,pending
-112,Dimethicone Crosspolymer,DIMETHICONE CROSSPOLYMER,6,"Neutrogena Hydro Boost Water Gel; Supergoop! Unseen Sunscreen SPF 40; Paula's Choice Clinical 1% Retinol Treatment",silicone,yes,pending
+112,Dimethicone Crosspolymer,DIMETHICONE CROSSPOLYMER,6,"Neutrogena Hydro Boost Water Gel; Supergoop! Unseen Sunscreen SPF 40; Paula's Choice Clinical 1% Retinol Treatment",silicone,yes,in_progress
 113,Laureth-7,LAURETH-7,6,"Neutrogena Hydro Boost Water Gel; Olay Regenerist Micro-Sculpting Cream; La Roche-Posay Pure Vitamin C10 Serum",nonionic_emulsifier,yes,pending
-114,Benzyl Alcohol,BENZYL ALCOHOL,6,"Cetaphil Moisturizing Cream; Olay Regenerist Micro-Sculpting Cream; The Ordinary Caffeine Solution 5% + EGCG",preservative,yes,pending
+114,Benzyl Alcohol,BENZYL ALCOHOL,6,"Cetaphil Moisturizing Cream; Olay Regenerist Micro-Sculpting Cream; The Ordinary Caffeine Solution 5% + EGCG",preservative,yes,in_progress
 115,Mica,MICA,6,"Olay Regenerist Micro-Sculpting Cream; Tatcha The Dewy Skin Cream; Tatcha The Water Cream",mineral_pigment,yes,pending
 116,Simmondsia Chinensis (Jojoba) Seed Oil,SIMMONDSIA CHINENSIS (JOJOBA) SEED OIL,6,"The Ordinary Retinol 0.5% in Squalane; Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Jurlique Skin Balancing Face Oil",plant_oil,yes,pending
-117,Glycolic Acid,GLYCOLIC ACID,6,"The Ordinary AHA 30% + BHA 2% Peeling Solution; RoC Retinol Correxion Deep Wrinkle Night Cream; COSRX AHA/BHA Clarifying Treatment Toner",exfoliating_acid,yes,pending
+117,Glycolic Acid,GLYCOLIC ACID,6,"The Ordinary AHA 30% + BHA 2% Peeling Solution; RoC Retinol Correxion Deep Wrinkle Night Cream; COSRX AHA/BHA Clarifying Treatment Toner",exfoliating_acid,yes,in_progress
 118,Glycine,GLYCINE,6,"The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream; Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30",amino_acid,yes,pending
 119,Proline,PROLINE,6,"The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream; Klairs Supple Preparation Facial Toner",amino_acid,yes,pending
 120,Trehalose,TREHALOSE,6,"The Ordinary Natural Moisturizing Factors + HA; Laneige Water Sleeping Mask; Beauty of Joseon Dynasty Cream",sugar_polyol,yes,pending
 121,Urea,UREA,6,"The Ordinary Natural Moisturizing Factors + HA; Eucerin Advanced Repair Lotion; CeraVe SA Smoothing Cream",skin_active,yes,pending
 122,Xylitol,XYLITOL,6,"Bioderma Sensibio H2O Micellar Water; Glossier Milky Jelly Cleanser; Biore UV Aqua Rich Watery Essence SPF 50+ PA++++",sugar_polyol,yes,pending
-123,Dicaprylyl Carbonate,DICAPRYLYL CARBONATE,6,"Drunk Elephant Protini Polypeptide Cream; Supergoop! Unseen Sunscreen SPF 40; La Roche-Posay Anthelios Clear Skin Dry Touch Sunscreen SPF 60",other,yes,pending
+123,Dicaprylyl Carbonate,DICAPRYLYL CARBONATE,6,"Drunk Elephant Protini Polypeptide Cream; Supergoop! Unseen Sunscreen SPF 40; La Roche-Posay Anthelios Clear Skin Dry Touch Sunscreen SPF 60",other,yes,in_progress
 124,Glycyrrhiza Glabra (Licorice) Root Extract,GLYCYRRHIZA GLABRA (LICORICE) ROOT EXTRACT,6,"Sunday Riley Good Genes All-In-One Lactic Acid Treatment; Drunk Elephant C-Firma Day Serum; Tatcha Luminous Dewy Skin Mist",botanical_extract,no,pending
 125,Rosmarinus Officinalis Leaf Extract,ROSMARINUS OFFICINALIS LEAF EXTRACT,6,"Kiehl's Ultra Facial Cream; Shani Darden Retinol Reform; Burt's Bees Beeswax Lip Balm",botanical_extract,yes,pending
-126,Sodium Phytate,SODIUM PHYTATE,6,"Coola Classic Face Organic Sunscreen Lotion SPF 30; Mad Hippie Vitamin C Serum; Sunday Riley A+ High Dose Retinoid Serum",other,yes,pending
+126,Sodium Phytate,SODIUM PHYTATE,6,"Coola Classic Face Organic Sunscreen Lotion SPF 30; Mad Hippie Vitamin C Serum; Sunday Riley A+ High Dose Retinoid Serum",other,yes,in_progress
 127,Hydroxyacetophenone,HYDROXYACETOPHENONE,6,"Supergoop! Play Everyday Lotion SPF 50; Medik8 Crystal Retinal 3; CeraVe SA Smoothing Cream",other,yes,pending
-128,Ferulic Acid,FERULIC ACID,6,"SkinCeuticals C E Ferulic; Drunk Elephant C-Firma Day Serum; Paula's Choice C15 Super Booster",other,yes,pending
+128,Ferulic Acid,FERULIC ACID,6,"SkinCeuticals C E Ferulic; Drunk Elephant C-Firma Day Serum; Paula's Choice C15 Super Booster",other,yes,in_progress
 129,Bisabolol,BISABOLOL,6,"Paula's Choice C15 Super Booster; The Ordinary Granactive Retinoid 2% Emulsion; Sunday Riley A+ High Dose Retinoid Serum",other,yes,pending
 130,Hydrolyzed Hyaluronic Acid,HYDROLYZED HYALURONIC ACID,6,"La Roche-Posay Pure Vitamin C10 Serum; CeraVe Moisturizing Lotion; Hada Labo Gokujyun Premium Hyaluronic Acid Lotion",other,yes,pending
 131,Parfum,PARFUM,6,"La Roche-Posay Pure Vitamin C10 Serum; Nivea Creme; Tatcha The Water Cream",fragrance,no,pending
 132,Calendula Officinalis Flower Extract,CALENDULA OFFICINALIS FLOWER EXTRACT,6,"Beauty of Joseon Dynasty Cream; Kiehl's Calendula Herbal Extract Toner; Weleda Skin Food",botanical_extract,no,pending
 133,Potassium Phosphate,POTASSIUM PHOSPHATE,5,"CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion",ph_buffer,yes,pending
-134,Acacia Senegal Gum,ACACIA SENEGAL GUM,5,"The Ordinary Niacinamide 10% + Zinc 1%; The Ordinary Granactive Retinoid 2% Emulsion; Biossance Squalane + Copper Peptide Rapid Plumping Serum",thickener_polymer,yes,pending
+134,Acacia Senegal Gum,ACACIA SENEGAL GUM,5,"The Ordinary Niacinamide 10% + Zinc 1%; The Ordinary Granactive Retinoid 2% Emulsion; Biossance Squalane + Copper Peptide Rapid Plumping Serum",thickener_polymer,yes,in_progress
 135,Isoceteth-20,ISOCETETH-20,5,"The Ordinary Hyaluronic Acid 2% + B5; The Ordinary Natural Moisturizing Factors + HA; Biore UV Aqua Rich Watery Essence SPF 50+ PA++++",other,yes,pending
 136,Ammonium Polyacryloyldimethyl Taurate,AMMONIUM POLYACRYLOYLDIMETHYL TAURATE,5,"La Roche-Posay Toleriane Double Repair Face Moisturizer; Glossier Milky Jelly Cleanser; La Roche-Posay Anthelios Clear Skin Dry Touch Sunscreen SPF 60",other,yes,pending
 137,Madecassoside,MADECASSOSIDE,5,"La Roche-Posay Cicaplast Baume B5; Purito Centella Green Level Unscented Sun SPF50+ PA++++; Sulwhasoo First Care Activating Serum",skin_active,yes,pending
@@ -142,15 +142,15 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 141,Alanine,ALANINE,5,"The Ordinary Natural Moisturizing Factors + HA; Eucerin Advanced Repair Lotion; Drunk Elephant Protini Polypeptide Cream",amino_acid,yes,pending
 142,Serine,SERINE,5,"The Ordinary Natural Moisturizing Factors + HA; Eucerin Advanced Repair Lotion; Drunk Elephant Protini Polypeptide Cream",amino_acid,yes,pending
 143,Threonine,THREONINE,5,"The Ordinary Natural Moisturizing Factors + HA; Eucerin Advanced Repair Lotion; Drunk Elephant Protini Polypeptide Cream",amino_acid,yes,pending
-144,Octyldodecanol,OCTYLDODECANOL,5,"Eucerin Advanced Repair Lotion; Nivea Creme; Lancome Advanced Genifique Youth Activating Serum",fatty_alcohol,yes,pending
-145,Benzoic Acid,BENZOIC ACID,5,"Glossier Milky Jelly Cleanser; Paula's Choice Clinical 1% Retinol Treatment; The Ordinary Granactive Retinoid 2% Emulsion",preservative,yes,pending
+144,Octyldodecanol,OCTYLDODECANOL,5,"Eucerin Advanced Repair Lotion; Nivea Creme; Lancome Advanced Genifique Youth Activating Serum",fatty_alcohol,yes,in_progress
+145,Benzoic Acid,BENZOIC ACID,5,"Glossier Milky Jelly Cleanser; Paula's Choice Clinical 1% Retinol Treatment; The Ordinary Granactive Retinoid 2% Emulsion",preservative,yes,in_progress
 146,Coconut Alkanes,COCONUT ALKANES,5,"Drunk Elephant Protini Polypeptide Cream; The Ordinary Vitamin C Suspension 23% + HA Spheres 2%; Drunk Elephant B-Hydra Intensive Hydration Serum",other,yes,pending
 147,Aloe Barbadensis Leaf Extract,ALOE BARBADENSIS LEAF EXTRACT,5,"Sunday Riley Good Genes All-In-One Lactic Acid Treatment; Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Klairs Supple Preparation Facial Toner",botanical_extract,yes,pending
 148,Chondrus Crispus Extract,CHONDRUS CRISPUS EXTRACT,5,"Tatcha The Dewy Skin Cream; Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Drunk Elephant C-Firma Day Serum",botanical_extract,no,pending
 149,Butyloctyl Salicylate,BUTYLOCTYL SALICYLATE,5,"La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60; Neutrogena Ultra Sheer Dry-Touch Sunscreen Broad Spectrum SPF 55; La Roche-Posay Anthelios Clear Skin Dry Touch Sunscreen SPF 60",other,yes,pending
 150,Alcohol Denat,ALCOHOL DENAT,5,"La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60; La Roche-Posay Pure Vitamin C10 Serum; Lancome Advanced Genifique Youth Activating Serum",other,yes,pending
 151,Isododecane,ISODODECANE,5,"Supergoop! Unseen Sunscreen SPF 40; Supergoop! Play Everyday Lotion SPF 50; Medik8 Crystal Retinal 3",other,yes,pending
-152,Polyglyceryl-3 Methylglucose Distearate,POLYGLYCERYL-3 METHYLGLUCOSE DISTEARATE,5,"Purito Centella Green Level Unscented Sun SPF50+ PA++++; Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+ PA++++; Laneige Water Sleeping Mask",emollient_ester,yes,pending
+152,Polyglyceryl-3 Methylglucose Distearate,POLYGLYCERYL-3 METHYLGLUCOSE DISTEARATE,5,"Purito Centella Green Level Unscented Sun SPF50+ PA++++; Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+ PA++++; Laneige Water Sleeping Mask",emollient_ester,yes,in_progress
 153,Polyacrylate Crosspolymer-6,POLYACRYLATE CROSSPOLYMER-6,5,"Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+ PA++++; Coola Classic Face Organic Sunscreen Lotion SPF 30; Biossance Squalane + Copper Peptide Rapid Plumping Serum",thickener_polymer,yes,pending
 154,Isodecyl Neopentanoate,ISODECYL NEOPENTANOATE,5,"Supergoop! Play Everyday Lotion SPF 50; The Ordinary Vitamin C Suspension 23% + HA Spheres 2%; RoC Retinol Correxion Deep Wrinkle Night Cream",other,yes,pending
 155,Eucalyptus Globulus Leaf Oil,EUCALYPTUS GLOBULUS LEAF OIL,5,"Supergoop! Play Everyday Lotion SPF 50; Klairs Supple Preparation Facial Toner; La Mer Creme de la Mer Moisturizing Cream",plant_oil,yes,pending
