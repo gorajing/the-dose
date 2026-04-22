@@ -6,9 +6,18 @@ support_specificity: class_specific
 matrix_classification: INADMISSIBLE_CLASS_SPECIFIC
 reviewer_suggestion: ADMISSIBLE
 created_at: 2026-04-17
+acknowledged_at: 2026-04-20
 ingredient: TITANIUM DIOXIDE
 jurisdiction: sccs
 ---
+
+> **Checkpoint #1 (2026-04-20):** Acknowledged as edge case, not yet a
+> matrix gap. The proposed amendment (`grade_specific` / `nano_form`
+> sub-scope) is structurally interesting but rests on a single packet so
+> far. Watch for similar grade-distinction cases in upcoming tranches
+> (zinc oxide, iron oxides, silica, other UV filters with nano forms).
+> If 2-3 more accumulate by checkpoint #4 (~packet 200), promote to a
+> matrix revision proposal at that checkpoint.
 
 ## Why the matrix outcome feels wrong
 

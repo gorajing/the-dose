@@ -6,10 +6,18 @@ support_specificity: ingredient_specific
 matrix_classification: ADMISSIBLE
 reviewer_suggestion: audit archive capture for captcha/gate pages
 created_at: 2026-04-19
+acknowledged_at: 2026-04-20
 ingredient: sorbitol
 jurisdiction: cir
 smoke_test: false
 ---
+
+> **Checkpoint #1 (2026-04-20):** Acknowledged as edge case, not a matrix
+> gap. Both bundled issues (captcha-class fetcher hardening + methylparaben
+> SCCS miscitation) are research-quality / fetch-pipeline concerns, not
+> admissibility-rule problems. Captcha detection is queued for the
+> pre-launch sprint; methylparaben re-source action remains open and
+> should be tracked in the research backlog.
 
 ## The observation
 
