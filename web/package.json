@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "sync-packets": "mkdir -p data && cp ../research/*.json data/",
+    "sync-packets": "bash scripts/sync-packets.sh",
     "dev": "next dev",
     "prebuild": "npm run sync-packets",
     "build": "next build",
