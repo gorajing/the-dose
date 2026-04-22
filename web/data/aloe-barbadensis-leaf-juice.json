@@ -1,0 +1,105 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ALOE BARBADENSIS LEAF JUICE",
+    "cas_number": null,
+    "common_names": [
+      "Aloe vera leaf juice",
+      "Aloe vera gel",
+      "Aloe vera inner leaf juice",
+      "Aloe vera"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Aloe Barbadensis Leaf Juice row: Finding=SQ, Citation=IJT 26(S2):1-50, 2007",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-ijt-2007",
+      "source_type": "pubmed_study",
+      "title": "Final report on the safety assessment of Aloe Barbadensis Leaf Juice and related Aloe-derived cosmetic ingredients (CIR Expert Panel, Int J Toxicol 26(Suppl 2):1-50, 2007, PMID 17613130)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17613130/",
+      "publication_date": "2007-01-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe as cosmetic ingredients in the practices of use and concentrations as described in this safety assessment, if anthraquinone levels in the ingredients do not exceed 50 ppm.",
+      "assessment_date": "2007-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Aloe Barbadensis Leaf Juice | SQ | safe as cosmetic ingredients in the practices of use and concentrations as described in this safety assessment, if anthraquinone levels in the ingredients do not exceed 50 ppm. | IJT 26(S2):1-50, 2007",
+        "page_reference": "QRT-122017revised072018.pdf, p. 4",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "aloebarblj2007sq50"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [
+    {
+      "byproduct_name": "anthraquinones (including aloin)",
+      "byproduct_cas": null,
+      "formation_process": "Anthraquinones (principally aloin/barbaloin) are naturally present in the aloe leaf rind and can appear as contaminants in leaf juice preparations. The CIR Expert Panel's 2007 safety assessment established that anthraquinone levels must not exceed 50 ppm in cosmetic-grade material. Cosmetic-grade Aloe Barbadensis Leaf Juice is decolorized and processed to remove anthraquinones to below this threshold. Anthraquinones have known phototoxic potential; however, clinical studies of cosmetic preparations from Aloe barbadensis demonstrated no phototoxicity, consistent with anthraquinone concentrations remaining well below levels sufficient to induce this effect. Oral aloe latex (a concentrated anthraquinone-rich fraction) is a distinct product with a separate, more serious safety profile (laxative at low doses, carcinogenic in rodents at high doses) and is not relevant to topical cosmetic use of properly processed leaf juice.",
+      "typical_contamination_level": "<= 50 ppm (cosmetic-grade processing spec per CIR 2007)",
+      "safety_threshold": 50.0,
+      "detectable_on_label": false,
+      "source_id": "src-cir-ijt-2007",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": [
+      "17613130"
+    ],
+    "evidence_summary": "The CIR Expert Panel conducted a comprehensive 2007 safety assessment (IJT 26(S2):1-50, PMID 17613130) covering 15 aloe-derived cosmetic ingredients including Aloe Barbadensis Leaf Juice. The Panel found the ingredient safe as used in cosmetics provided anthraquinone levels do not exceed 50 ppm \u2014 the industry standard for cosmetic-grade decolorized leaf juice. Anthraquinones (especially aloin/barbaloin from the leaf rind) have phototoxic potential, but multiple clinical studies of aloe-based cosmetic preparations showed no phototoxicity at use concentrations, consistent with compliant cosmetic-grade material. Oral aloe latex is a distinct preparation with a different safety profile and is not relevant to topical cosmetic leaf juice.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Anthraquinone contamination (principally aloin) from the leaf rind \u2014 cosmetic-grade material must be decolorized and processed to keep anthraquinone levels \u226450 ppm per CIR condition",
+      "Human case reports document occasional contact urticaria, acute eczema, and allergic contact dermatitis in sensitized individuals",
+      "Reproductive toxicity signal in rats: water-extracted Aloe barbadensis administered during early gestation was abortifacient and produced skeletal abnormalities (not relevant to topical use at cosmetic concentrations, but warrants note)",
+      "Whole-leaf aloe extract (distinct from inner-leaf juice) and aloe latex carry higher anthraquinone burden and separate safety concerns; should not be conflated with properly processed Aloe Barbadensis Leaf Juice"
+    ],
+    "known_benefits": [
+      "Well-established skin-soothing and hydrating active \u2014 widely used in after-sun, sensitive-skin, and post-procedure formulations",
+      "Inner-leaf gel polysaccharides (acemannan/glucomannans) contribute moisturization and a light skin-conditioning feel",
+      "Long history of cosmetic use with a favorable safety profile when anthraquinone content is controlled per CIR conditions",
+      "CIR Expert Panel found safe as used in cosmetics across the product categories and concentrations described in the 2007 assessment",
+      "Cosmetic-grade decolorized leaf juice is aloin-stripped and distinct from the whole-leaf extract or oral aloe latex, which carry different safety profiles"
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "BUTYROSPERMUM PARKII (SHEA) BUTTER",
+    "cas_number": "91080-23-8",
+    "common_names": [
+      "Shea Butter",
+      "Shea Fat",
+      "Vitellaria paradoxa butter",
+      "Karite Butter"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Butyrospermum Parkii (Shea) Butter row: Finding=SQ, Citation=IJT 36(Suppl. 3):51-129, 2017; Final report 09/2017 available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-38166445",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Butyrospermum parkii (Shea)-Derived Ingredients as Used in Cosmetics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38166445/",
+      "publication_date": "2024-01-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-38123238",
+      "source_type": "pubmed_study",
+      "title": "Contact allergy to Butyrospermum parkii butter in a patient with cheilitis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38123238/",
+      "publication_date": "2024-03-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-32385930",
+      "source_type": "pubmed_study",
+      "title": "Butyrospermum parkii butter increased the photostability and in vivo SPF of a molded sunscreen system",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32385930/",
+      "publication_date": "2020-12-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe when formulated to be non-sensitizing",
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Butyrospermum Parkii (Shea) Butter | SQ | safe when formulated to be non-sensitizing | IJT 36(Suppl. 3):51-129, 2017; Final report 09/2017 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 15",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a3f8d2c1e4b56790"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["38166445", "38123238", "32385930"],
+    "evidence_summary": "The CIR Expert Panel assessed thirteen shea-derived ingredients (including Butyrospermum Parkii Butter) as safe when formulated to be non-sensitizing, with a 2024 IJT paper confirming this finding. Clinical literature supports emollient and semi-occlusive properties with well-documented skin hydration benefits. Rare cases of contact allergy have been documented (cheilitis case report, 2024), though sensitization is considered uncommon.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Rare contact sensitization potential — at least one documented case of allergic cheilitis (PMID 38123238)",
+      "CIR conditions use on non-sensitizing formulation practices"
+    ],
+    "known_benefits": [
+      "Emollient and semi-occlusive — reduces TEWL and increases stratum corneum hydration",
+      "Photoprotection enhancement — increases in vivo SPF when used in sunscreen formulations",
+      "Good skin acceptability in atopic dermatitis and sensitive skin populations"
+    ]
+  }
+}

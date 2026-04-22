@@ -1,0 +1,122 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SODIUM LACTATE",
+    "cas_number": "72-17-3",
+    "common_names": [
+      "Sodium L-lactate",
+      "Lactic acid sodium salt",
+      "Sodium 2-hydroxypropanoate"
+    ],
+    "chemical_formula": "C3H5NaO3",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Sodium Lactate row: Finding=SQ, Citation=IJT 17(S1):1-242, 1998",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-15086563",
+      "source_type": "pubmed_study",
+      "title": "Relationship between NMF (lactate and potassium) content and the physical properties of the stratum corneum in healthy subjects (PMID 15086563, J Invest Dermatol, 2004)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15086563/",
+      "publication_date": "2004-01-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-22464763",
+      "source_type": "pubmed_study",
+      "title": "Decreased lactate and potassium levels in natural moisturizing factor from the stratum corneum of mild atopic dermatitis patients are involved with the reduced hydration state (PMID 22464763, J Dermatol Sci, 2012)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22464763/",
+      "publication_date": "2012-01-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": 10.0,
+      "conditions": "safe for use in cosmetic products at concentrations less than or equal to 10%, at final formulation pH greater than or equal to 3.5, when formulated to avoid increasing sun sensitivity or when directions for use include the daily use of sun protection. safe for use in salon products at concentrations less than or equal to 30%, at final formulation pH greater than or equal to 3.0, in products designed for brief, discontinuous use followed by thorough rinsing from the skin, when applied by trained professionals, and when application is accompanied by directions for the daily use of sun protection.",
+      "assessment_date": "1998-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Sodium Lactate SQ safe for use in cosmetic products at concentrations less than or equal to 10%, at final formulation pH greater than or equal to 3.5, when formulated to avoid increasing sun sensitivity or when directions for use include the daily use of sun protection. safe for use in salon products at concentrations less than or equal to 30%, at final formulation pH greater than or equal to 3.0, in products designed for brief, discontinuous use followed by thorough rinsing from the skin, when applied by trained professionals, and when application is accompanied by directions for the daily use of sun protection. IJT 17(S1):1-242, 1998",
+        "page_reference": "QRT-122017revised072018.pdf, p. 120",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "cirsodiuumlacsq1998"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 10.0,
+      "threshold_source": "CIR SQ finding: safe at <=10% at pH>=3.5, with sun-protection labelling",
+      "threshold_date": "1998-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    },
+    {
+      "product_type": "rinse_off",
+      "safe_concentration": 30.0,
+      "threshold_source": "CIR SQ finding: safe at <=30% at pH>=3.0 for salon/brief-contact use by trained professionals with sun-protection labelling",
+      "threshold_date": "1998-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "15086563",
+      "22464763"
+    ],
+    "evidence_summary": "Sodium Lactate (CAS 72-17-3) is the sodium salt of lactic acid and a primary endogenous component of the skin's Natural Moisturizing Factor (NMF). Peer-reviewed studies confirm that lactate levels in the stratum corneum correlate directly with hydration state, stiffness, and pH in healthy subjects (PMID 15086563), and that topical potassium lactate application restores hydration in atopic dermatitis patients with depleted NMF (PMID 22464763). At humectant-range concentrations typical in cosmetics (typically 1\u20135%), sodium lactate functions by binding water in the stratum corneum. At higher AHA-group concentrations (up to 10% leave-on, 30% salon), it shares the CIR group assessment for glycolic and lactic acid salts, which requires sun-sensitivity labelling and pH control.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "As a lactic acid salt assessed under the CIR AHA group (IJT 17(S1):1-242, 1998), sodium lactate carries the same sun-sensitivity labelling requirement as lactic acid at concentrations above the typical humectant range: formulations must either avoid increasing sun sensitivity or include directions for daily sun protection",
+      "The CIR SQ finding sets a 10% leave-on limit at pH>=3.5; at salon concentrations up to 30% (pH>=3.0), brief-contact use by trained professionals is required",
+      "At humectant-typical concentrations (1\u20135%), pH control is not typically a concern; the AHA restrictions become material at exfoliant-active concentrations"
+    ],
+    "known_benefits": [
+      "Primary endogenous NMF component: lactate and potassium are the only NMF constituents found to correlate significantly with stratum corneum hydration state, stiffness, and pH in healthy subjects (PMID 15086563)",
+      "Topical application of potassium/sodium lactate restores stratum corneum hydration depleted by NMF extraction or in mild atopic dermatitis (PMID 22464763)",
+      "Well-tolerated humectant with a long history of use across moisturisers, toners, and barrier-repair products; naturally occurring metabolite with no systemic toxicity at cosmetically relevant exposures",
+      "CIR group assessment (IJT 17(S1):1-242, 1998) covers lactic acid, glycolic acid, their common salts and simple esters \u2014 sodium lactate is directly named as a covered ingredient"
+    ]
+  }
+}

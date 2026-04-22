@@ -1,0 +1,84 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "TROMETHAMINE",
+    "cas_number": "77-86-1",
+    "common_names": [
+      "Tris",
+      "Trometamol",
+      "THAM",
+      "2-Amino-2-(hydroxymethyl)propane-1,3-diol"
+    ],
+    "chemical_formula": "C4H11NO3",
+    "ingredient_class": null
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Tromethamine row: Finding=S, Citation=Final report 09/2013 available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2018-ijt",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Tromethamine, Aminomethyl Propanediol, and Aminoethyl Propanediol as Used in Cosmetics (Becker et al., Int J Toxicol 37(1_suppl):5S-18S, 2018)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29761730/",
+      "publication_date": "2018-05-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2013-09-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Tromethamine | S | | Final report 09/2013 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 137",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "tromethamineqrtp137s"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["29761730"],
+    "evidence_summary": "Tromethamine (2-amino-2-(hydroxymethyl)propane-1,3-diol; CAS 77-86-1) is an organic amine used as a pH buffer and neutralizer in cosmetic formulations, often as an alternative to triethanolamine. The CIR Expert Panel assessed tromethamine together with aminomethyl propanediol and aminoethyl propanediol in their final report (09/2013) and confirmed safety in cosmetic use (QRT Finding: S). The 2018 CIR publication (Becker et al., Int J Toxicol 37(1_suppl):5S-18S, PMID 29761730) documents the panel's evaluation of animal and human safety data and concludes tromethamine is safe in cosmetics at practiced use concentrations. Unlike triethanolamine, tromethamine does not form N-nitroso compounds, which is a key safety advantage as a TEA substitute.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Eye irritation potential at high concentrations — typical cosmetic use as pH adjuster at low concentrations is considered safe",
+      "Alkaline pH (pKa ~8.1); formulations should be pH-adjusted to avoid irritation"
+    ],
+    "known_benefits": [
+      "pH buffer and neutralizer for cosmetic formulations; commonly used as a safer alternative to triethanolamine (TEA) because it does not form N-nitroso compounds",
+      "CIR Expert Panel concluded safe as used in cosmetics (Final report 09/2013; confirmed in Becker et al., IJT 2018, PMID 29761730)",
+      "Good buffering capacity in the physiologically relevant pH range (~7–9); effective neutralizer for carbomer and other polymeric thickeners"
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ETHYLHEXYL SALICYLATE",
+    "cas_number": "118-60-5",
+    "common_names": [
+      "Octisalate",
+      "2-Ethylhexyl salicylate",
+      "Ethylhexyl salicylate"
+    ],
+    "chemical_formula": "C15H22O3",
+    "ingredient_class": "uv_filter"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T23:30:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Ethylhexyl Salicylate row: Finding=SQ, Citation=IJT 22(3):1-108",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T23:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-31961417",
+      "source_type": "pubmed_study",
+      "title": "Matta MK et al., Effect of Sunscreen Application on Plasma Concentration of Sunscreen Active Ingredients: A Randomized Clinical Trial (PMID 31961417), JAMA, 2020",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31961417/",
+      "publication_date": "2020-01-21",
+      "retrieved_at": "2026-04-17T23:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-40208192",
+      "source_type": "pubmed_study",
+      "title": "Cohen SM et al., Mode of action approach supports a lack of carcinogenic potential of six organic UV filters (PMID 40208192), Regul Toxicol Pharmacol, 2025",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40208192/",
+      "publication_date": "2025-01-01",
+      "retrieved_at": "2026-04-17T23:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-18031898",
+      "source_type": "pubmed_study",
+      "title": "Lapczynski A et al., Fragrance material review on ethyl hexyl salicylate (PMID 18031898), Food Chem Toxicol, 2007",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18031898/",
+      "publication_date": "2007-01-01",
+      "retrieved_at": "2026-04-17T23:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe when formulated to avoid irritation and to avoid increasing sun sensitivity, or when increased sun sensitivity would be expected, directions for use include the daily use of sun protection.",
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Ethylhexyl Salicylate SQ safe when formulated to avoid irritation and to avoid increasing sun sensitivity, or when increased sun sensitivity would be expected, directions for use include the daily use of sun protection. IJT 22(3):1-108",
+        "page_reference": "QRT-122017revised072018.pdf, p. 50",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "ehs_cir_qrt_sq_p50"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 5.0,
+      "threshold_source": "CIR IJT 22(3):1-108: SQ — safe when formulated to avoid irritation and sun sensitivity; EU Annex VI entry 20 permits up to 5% as UV filter in leave-on sunscreens",
+      "threshold_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    },
+    {
+      "product_type": "rinse_off",
+      "safe_concentration": 5.0,
+      "threshold_source": "CIR IJT 22(3):1-108: SQ — safe when formulated to avoid irritation; EU Annex VI entry 20 permits up to 5% in rinse-off products",
+      "threshold_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "31961417",
+      "40208192",
+      "18031898"
+    ],
+    "evidence_summary": "Ethylhexyl salicylate (octisalate, CAS 118-60-5) is an organic UVB filter widely used in sunscreens. CIR assessed it as safe-qualified (SQ) in IJT 22(3):1-108, requiring formulations to avoid irritation and to include sun-protection directions when increased UV sensitivity is expected. A 2020 FDA-sponsored randomized clinical trial (PMID 31961417) detected measurable systemic absorption of octisalate after whole-body sunscreen application, with plasma concentrations exceeding the 0.5 ng/mL FDA threshold for waiving additional safety studies, triggering requests for further preclinical data. A 2025 mode-of-action analysis (PMID 40208192) concluded that octisalate and five other organic UV filters are not genotoxic and lack biologically relevant carcinogenic mechanisms, supporting continued safe use at approved concentrations. A 2007 fragrance safety review (PMID 18031898) provided a comprehensive toxicologic and dermatologic assessment of ethylhexyl salicylate as a fragrance ingredient. Evidence quality is moderate: systemic absorption is confirmed but margins of safety at typical use concentrations remain under active regulatory review.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Systemic absorption confirmed in humans at concentrations exceeding the FDA 0.5 ng/mL threshold (PMID 31961417); FDA has requested additional preclinical safety studies under the Sunscreen Innovation Act",
+      "CIR SQ qualification requires formulations to avoid irritation and to include daily sun protection directions when increased sun sensitivity is expected",
+      "EU Regulation (EC) No 1223/2009 Annex VI restricts use to maximum 5% as UV filter; no general use outside UV-filter function is addressed at this concentration",
+      "Potential photoallergy reactions reported in case literature, though sensitization rate is considered low at approved concentrations"
+    ],
+    "known_benefits": [
+      "Effective UVB absorber (absorption maximum ~310 nm); frequently combined with avobenzone or other UV filters to provide broad-spectrum protection",
+      "Low acute toxicity; well-established safety profile over decades of sunscreen use at concentrations up to 5%",
+      "Not genotoxic and no carcinogenic mode of action identified in mode-of-action analysis (PMID 40208192)",
+      "Good photostability and formulation compatibility; used as a solvent for other UV filters"
+    ]
+  }
+}

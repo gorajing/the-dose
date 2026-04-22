@@ -1,0 +1,92 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SODIUM HYALURONATE CROSSPOLYMER",
+    "cas_number": "105524-32-1",
+    "common_names": [
+      "Cross-linked sodium hyaluronate",
+      "Crosslinked hyaluronic acid sodium salt",
+      "HA crosspolymer"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-2024-priorities",
+      "source_type": "cir_report",
+      "title": "CIR 2024 Final Priority List (September 2023) — Sodium Hyaluronate Crosspolymer listed for new safety assessment, FOU=207, CAS 105524-32-1",
+      "url": "https://www.cir-safety.org/sites/default/files/2024_Final_Priorities.pdf",
+      "publication_date": "2023-09-15",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-lee2019",
+      "source_type": "pubmed_study",
+      "title": "Anti-aging and hydration efficacy of a cross-linked hyaluronic acid microstructure patch (Lee YJ et al., Dermatol Ther. 2019;32(3):e12888, PMID 30942947)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30942947/",
+      "publication_date": "2019-05-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    },
+    {
+      "id": "src-pubmed-sundaram2018",
+      "source_type": "pubmed_study",
+      "title": "Prospective, Randomized, Investigator-Blinded, Split-Face Evaluation of a Topical Crosslinked Hyaluronic Acid Serum for Post-Procedural Improvement of Skin Quality (Sundaram H et al., J Drugs Dermatol. 2018;17(4):442-450, PMID 29601621)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29601621/",
+      "publication_date": "2018-04-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-2024-priorities",
+      "support_origin": "regulatory_inference",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Sodium Hyaluronate Crosspolymer  FOU = 207\nDefinition:  Sodium Hyaluronate Crosspolymer is the sodium salt of a polymer of Hyaluronic Acid crosslinked with divinyl sulfone.\nReported Functions: Skin-Conditioning Agents - Humectant; Skin-Conditioning Agents - Miscellaneous\nNotes: (CAS No. 105524-32-1) These 3 ingredients share the same polyhyaluronate backbone and differ only by the crosslinker (diglycidyl ether for Sodium Hyaluronate Crosspolymer-2 and propylbisoxyamine for Sodium Hyaluronate Crosspolymer-3). (The Panel has recently addressed the safety of Sodium Hyaluronate.)",
+        "page_reference": "2024_Final_Priorities.pdf, p. 6",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "f3a9c1b7d2e84056"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["30942947", "29601621", "19636067"],
+    "evidence_summary": "Sodium Hyaluronate Crosspolymer (CAS 105524-32-1) is the sodium salt of a polymer of hyaluronic acid crosslinked with divinyl sulfone, forming a mesh structure with enhanced water-binding capacity. No CIR safety assessment has been completed for this INCI: the 2023 CIR Final Report on Hyaluronates explicitly excluded cross-linked HA ingredients, and this ingredient appears on the CIR 2024 Final Priority List (FOU=207) for a planned new safety assessment. PubMed literature on topical cross-linked HA as a class is limited: Lee et al. (2019, PMID 30942947) found cross-linked HA microstructure patches non-irritating and safe in a clinical study; Sundaram et al. (2018, PMID 29601621) found a topical crosslinked HA serum well-tolerated with statistically significant improvements in skin hydration. Neither study names Sodium Hyaluronate Crosspolymer by INCI and both address the broader crosslinked HA class.",
+    "evidence_quality": "limited",
+    "known_concerns": [],
+    "known_benefits": [
+      "Cross-linked mesh structure provides enhanced water-binding capacity relative to linear sodium hyaluronate",
+      "Non-irritating in primary skin irritation testing of cross-linked HA microstructure patches (Lee et al. 2019, PMID 30942947)",
+      "Topical crosslinked HA serum produced statistically significant improvements in skin hydration with no adverse effects in split-face RCT (Sundaram et al. 2018, PMID 29601621)"
+    ]
+  }
+}

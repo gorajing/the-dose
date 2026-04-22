@@ -1,0 +1,101 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "C12-15 ALKYL BENZOATE",
+    "cas_number": "68411-27-8",
+    "common_names": [
+      "Finsolv TN",
+      "C12-15 alkyl benzoate",
+      "alkyl benzoate (C12-15)"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — C12-15 ALKYL BENZOATE row: Finding=S, Citation=IJT 31(3):342-372 (2012)",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-23283706",
+      "source_type": "pubmed_study",
+      "title": "Safety assessment of alkyl benzoates as used in cosmetics (Becker et al., Int J Toxicol, 2012, PMID 23283706)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23283706/",
+      "publication_date": "2012-11-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-40504031",
+      "source_type": "pubmed_study",
+      "title": "Dermal absorption and metabolism of [14C]-C12 alkyl benzoate in Finsolv TN in human skin in vitro (Dawick et al., Toxicol Sci, 2025, PMID 40504031)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40504031/",
+      "publication_date": "2025-09-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2012-11-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "C12-15 Alkyl Benzoate | S | | IJT 31(3):342-372 (2012)",
+        "page_reference": "QRT-122017revised072018.pdf, p. 16",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "c1215alkylbenz16"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "23283706",
+      "40504031"
+    ],
+    "evidence_summary": "C12-15 ALKYL BENZOATE (CAS 68411-27-8; trade name Finsolv TN) is a UVCB mixture of benzoic acid esters with C12–C15 fatty alcohols. The CIR Expert Panel assessed alkyl benzoates as a group (IJT 31(6 Suppl):342S-372S, 2012; PMID 23283706) and found them safe in present practices of use and concentration, with no evidence of genotoxicity or carcinogenicity, yielding a clean Finding=S (no qualifying conditions) in the QRT. A 2025 human skin in vitro dermal absorption study (PMID 40504031) found absorbed dose of C12 alkyl benzoate to be low (~2.97%), with complete metabolic conversion within the skin to benzoic acid and aliphatic alcohols — supporting a favorable dermal safety profile and alignment with REACH principles for reducing animal testing. No comedogenicity flag is documented for C12-15 alkyl benzoate in peer literature (contrasting with the isopropyl ester sub-series), consistent with its dry-feel, non-occlusive emollient profile.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Metabolizes in skin to benzoic acid (>93% of absorbed dose per Dawick et al. 2025, PMID 40504031); benzoic acid is a known mild skin sensitizer at high concentrations, though systemic exposure from dermal route is low given the small absorbed dose (~2.97%)"
+    ],
+    "known_benefits": [
+      "Clean Finding=S (Safe, no conditions) from CIR 2012 group assessment — no concentration restrictions required",
+      "Lightweight, non-greasy emollient with excellent spreadability and dry-touch skin feel; widely used as an alternative to silicones and heavy mineral oils",
+      "Low dermal absorption (~2.97% absorbed dose in human skin in vitro, Dawick et al. 2025) supports favorable systemic exposure profile",
+      "No documented comedogenicity concern in peer literature, suitable for acne-prone formulations where heavier esters (e.g., isopropyl myristate) are avoided"
+    ]
+  }
+}

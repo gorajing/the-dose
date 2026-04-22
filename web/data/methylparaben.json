@@ -12,7 +12,11 @@
     "chemical_formula": "C8H8O3",
     "ingredient_class": "preservative"
   },
-  "coverage_scope": ["cir", "sccs", "pubmed"],
+  "coverage_scope": [
+    "cir",
+    "sccs",
+    "pubmed"
+  ],
   "research_metadata": {
     "last_researched_at": "2026-04-16T00:00:00Z",
     "claude_run": {
@@ -25,7 +29,7 @@
     {
       "id": "src-cir-qrt",
       "source_type": "cir_report",
-      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — METHYLPARABEN row: Finding=S, Citation=IJT 27(5):1-82, 2008",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 METHYLPARABEN row: Finding=S, Citation=IJT 27(S4):1-82, 2008",
       "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
       "publication_date": "2018-07-01",
       "retrieved_at": "2026-04-16T00:00:00Z",
@@ -37,7 +41,7 @@
     {
       "id": "src-sccs-1514",
       "source_type": "sccs_opinion",
-      "title": "SCCS/1514/13 — Revised Opinion on Parabens (10 December 2013): methylparaben-specific sections concluding safe at ≤0.4% for all consumers",
+      "title": "SCCS/1514/13 \u2014 Revised Opinion on Parabens (10 December 2013): methylparaben-specific sections concluding safe at \u22640.4% for all consumers",
       "url": "https://health.ec.europa.eu/publications/revised-opinion-parabens_en",
       "publication_date": "2013-12-10",
       "retrieved_at": "2026-04-16T00:00:00Z",
@@ -106,8 +110,8 @@
       "support_origin": "directly_stated",
       "support_specificity": "ingredient_specific",
       "support_excerpt": {
-        "excerpt_text": "Methylparaben | S | [no detail column entry] | IJT 27(5):1-82, 2008",
-        "page_reference": "QRT-122017revised072018.pdf, p. 84",
+        "excerpt_text": "Methylparaben | S | [no detail column entry] | IJT 27(S4):1-82, 2008",
+        "page_reference": "QRT-122017revised072018.pdf, p. 75",
         "extraction_method": "pdf_text",
         "excerpt_hash": "qrtp84methylpars"
       }
@@ -123,7 +127,7 @@
       "support_specificity": "ingredient_specific",
       "support_excerpt": {
         "excerpt_text": "SCCS/1514/13 (2013-12-10): Methylparaben safe for use as a preservative in cosmetic products up to a maximum concentration of 0.4% (as acid). No restriction for use in products for children under 3 years.",
-        "page_reference": "SCCS/1514/13, conclusions section — methylparaben",
+        "page_reference": "SCCS/1514/13, conclusions section \u2014 methylparaben",
         "extraction_method": "manual_read",
         "excerpt_hash": "sccs1514methpar13"
       }
@@ -138,17 +142,17 @@
       "15208741",
       "34921565"
     ],
-    "evidence_summary": "Methylparaben (methyl p-hydroxybenzoate; CAS 99-76-3; C8H8O3) is a short-chain paraben ester and one of the most extensively studied cosmetic preservatives. The 2008 CIR paraben re-review (IJT 27(5):1-82, 2008, PMID 19101832) assessed all short-chain parabens and concluded methylparaben 'safe as used' — an unconditional 'S' finding in the QRT with no detail-column conditions. The 2013 SCCS revised opinion (SCCS/1514/13) confirmed methylparaben safe at up to 0.4% (as acid) for all consumer groups including children under three years; the pediatric restrictions in that opinion apply only to propylparaben and butylparaben, not to methylparaben. Both CIR and SCCS explicitly evaluated estrogenic activity and concluded the potency is too low to produce systemic effects at cosmetic-use concentrations. The Darbre 2004 paper (PMID 15208741) detecting parabens in breast tissue generated significant public concern but has been evaluated by regulatory bodies and found insufficient to alter the safety conclusion for methylparaben. Patch-test contact allergy prevalence is low but documented.",
+    "evidence_summary": "Methylparaben (methyl p-hydroxybenzoate; CAS 99-76-3; C8H8O3) is a short-chain paraben ester and one of the most extensively studied cosmetic preservatives. The 2008 CIR paraben re-review (IJT 27(S4):1-82, 2008, PMID 19101832) assessed all short-chain parabens and concluded methylparaben 'safe as used' \u2014 an unconditional 'S' finding in the QRT with no detail-column conditions. The 2013 SCCS revised opinion (SCCS/1514/13) confirmed methylparaben safe at up to 0.4% (as acid) for all consumer groups including children under three years; the pediatric restrictions in that opinion apply only to propylparaben and butylparaben, not to methylparaben. Both CIR and SCCS explicitly evaluated estrogenic activity and concluded the potency is too low to produce systemic effects at cosmetic-use concentrations. The Darbre 2004 paper (PMID 15208741) detecting parabens in breast tissue generated significant public concern but has been evaluated by regulatory bodies and found insufficient to alter the safety conclusion for methylparaben. Patch-test contact allergy prevalence is low but documented.",
     "evidence_quality": "extensive",
     "known_concerns": [
-      "Endocrine disruption concern: parabens have weak estrogenic activity measurable in vitro; regulatory consensus (CIR 2008, SCCS 2013) is that methylparaben specifically does not produce systemic estrogenic effects at cosmetic-use concentrations — the concern applies more strongly to longer-chain parabens (propyl, butyl)",
+      "Endocrine disruption concern: parabens have weak estrogenic activity measurable in vitro; regulatory consensus (CIR 2008, SCCS 2013) is that methylparaben specifically does not produce systemic estrogenic effects at cosmetic-use concentrations \u2014 the concern applies more strongly to longer-chain parabens (propyl, butyl)",
       "Darbre 2004 (PMID 15208741) reported paraben detection in human breast tumour tissue; this finding has been widely discussed in consumer advocacy contexts; regulatory agencies evaluated it and concluded it does not establish causation or warrant restricting methylparaben",
       "Occasional contact allergy: patch-test prevalence is low but documented; affected individuals should check ingredient labels for paraben listings"
     ],
     "known_benefits": [
       "One of the most extensively studied cosmetic preservatives globally; long safety record across both CIR and SCCS frameworks",
       "Broad-spectrum antimicrobial activity particularly effective against molds and yeasts; water-soluble and compatible with a wide pH range",
-      "CIR unconditional 'S' finding (2008) and SCCS approved at 0.4% without pediatric restriction (2013) — among the most favourably assessed preservatives in both regulatory frameworks",
+      "CIR unconditional 'S' finding (2008) and SCCS approved at 0.4% without pediatric restriction (2013) \u2014 among the most favourably assessed preservatives in both regulatory frameworks",
       "Consumer-transparent: appears clearly on ingredient labels as 'methylparaben', enabling informed avoidance for those who choose paraben-free formulations"
     ]
   }

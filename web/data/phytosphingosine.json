@@ -1,0 +1,96 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PHYTOSPHINGOSINE",
+    "cas_number": "554-62-1",
+    "common_names": [
+      "4-Hydroxy-D-ribo-sphinganine",
+      "4-Hydroxysphinganine",
+      "Phytosphingosine"
+    ],
+    "chemical_formula": "C18H39NO3",
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T18:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-kim-2014",
+      "source_type": "pubmed_study",
+      "title": "Phytosphingosine derivatives ameliorate skin inflammation by inhibiting NF-kappaB and JAK/STAT signaling in keratinocytes and mice (Kim BH et al., J Invest Dermatol, 2014)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24177187/",
+      "publication_date": "2014-01-01",
+      "retrieved_at": "2026-04-17T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-choi-2017",
+      "source_type": "pubmed_study",
+      "title": "Phytosphingosine enhances moisture level in human skin barrier through stimulation of the filaggrin biosynthesis and degradation leading to NMF formation (Choi HK et al., Arch Dermatol Res, 2017)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28936777/",
+      "publication_date": "2017-12-01",
+      "retrieved_at": "2026-04-17T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-jang-2017",
+      "source_type": "pubmed_study",
+      "title": "Anti-melanogenic activity of phytosphingosine via the modulation of the microphthalmia-associated transcription factor signaling pathway (Jang EJ et al., J Dermatol Sci, 2017)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28390782/",
+      "publication_date": "2017-01-01",
+      "retrieved_at": "2026-04-17T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-lee-2012",
+      "source_type": "pubmed_study",
+      "title": "Phytosphingosine-1-phosphate represses the hydrogen peroxide-induced activation of c-Jun N-terminal kinase in human dermal fibroblasts through the phosphatidylinositol 3-kinase/Akt pathway (Lee JP et al., Arch Dermatol Res, 2012)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22566145/",
+      "publication_date": "2012-10-01",
+      "retrieved_at": "2026-04-17T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "24177187",
+      "28936777",
+      "28390782",
+      "22566145"
+    ],
+    "evidence_summary": "Phytosphingosine (CAS 554-62-1) is a naturally occurring sphingoid base found in the stratum corneum. It was not present in the CIR Quick Reference Table (2018), indicating no CIR safety assessment has been published. The available peer-reviewed literature supports a favorable skin safety and activity profile: Kim et al. (J Invest Dermatol 2014, PMID 24177187) demonstrated that phytosphingosine and its derivatives suppress TPA-induced skin inflammation via NF-κB, JAK/STAT, and MAPK inhibition in keratinocytes and murine models, with derivatives engineered for lower cytotoxicity than the parent compound — implying native phytosphingosine has notable cytotoxic potential at high concentrations. Choi et al. (Arch Dermatol Res 2017, PMID 28936777) showed phytosphingosine upregulates filaggrin, caspase-14, and bleomycin hydrolase in keratinocytes, promoting NMF production and skin barrier hydration. Jang et al. (J Dermatol Sci 2017, PMID 28390782) demonstrated anti-melanogenic activity through dual suppression of MITF expression and ERK-mediated MITF degradation. Lee et al. (Arch Dermatol Res 2012, PMID 22566145) showed phytosphingosine-1-phosphate (a metabolite) protects human dermal fibroblasts from oxidative stress via PI3K/Akt signaling.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "Kim et al. 2014 notes phytosphingosine derivatives were developed specifically to reduce toxicity relative to native phytosphingosine, suggesting concentration-dependent cytotoxicity is a concern at high doses",
+      "No formal CIR safety assessment exists as of the 2018 QRT; long-term leave-on safety data at cosmetically-relevant concentrations is not well characterized in the reviewed literature"
+    ],
+    "known_benefits": [
+      "Anti-inflammatory: suppresses NF-κB, JAK/STAT, and MAPK inflammatory pathways in keratinocytes and in vivo skin models (Kim et al. 2014)",
+      "Skin barrier and moisturization: stimulates filaggrin biosynthesis and degradation pathway, increasing NMF production and skin hydration (Choi et al. 2017)",
+      "Anti-melanogenic: inhibits melanin synthesis via dual MITF suppression mechanisms, potential skin-brightening active (Jang et al. 2017)",
+      "Endogenous sphingoid base found naturally in human stratum corneum; replenishes ceramide-pathway precursor pool"
+    ]
+  }
+}

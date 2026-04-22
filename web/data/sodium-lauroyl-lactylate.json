@@ -1,0 +1,95 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SODIUM LAUROYL LACTYLATE",
+    "cas_number": "13557-75-0",
+    "common_names": [
+      "Sodium lauroyl lactylate",
+      "SLL"
+    ],
+    "chemical_formula": "C18H31NaO6",
+    "ingredient_class": "surfactant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-alkanoyl-2024",
+      "source_type": "cir_report",
+      "title": "Safety Assessment of Alkanoyl Lactyl Lactate Salts as Used in Cosmetics — Johnson et al., Int J Toxicol, 43(4_suppl):108-129, 2024. Sodium Lauroyl Lactylate explicitly listed among 10 assessed ingredients. Finding: safe when formulated to be nonirritating and nonsensitizing.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39039928/",
+      "publication_date": "2024-10-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-gooran-2023",
+      "source_type": "pubmed_study",
+      "title": "Unraveling Membrane-Disruptive Properties of Sodium Lauroyl Lactylate and Its Hydrolytic Products: A QCM-D and EIS Study — Gooran et al., Int J Mol Sci, 24(11):9283, 2023. PMID 37298235.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37298235/",
+      "publication_date": "2023-05-25",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-fan-2022",
+      "source_type": "pubmed_study",
+      "title": "Study on the Properties of the Sodium Lauroyl Glycinate and Sodium Lauroyl Lactylate Composite System — Fan et al., Langmuir, 38(51):16112-16121, 2022. PMID 36512764.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36512764/",
+      "publication_date": "2022-12-27",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe in cosmetics in the present practices of use and concentration when formulated to be nonirritating and nonsensitizing",
+      "assessment_date": "2024-10-01",
+      "source_id": "src-cir-alkanoyl-2024",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Safety Assessment of Alkanoyl Lactyl Lactate Salts as Used in Cosmetics... Sodium Lauroyl Lactylate... safe in cosmetics in the present practices of use and concentration when formulated to be nonirritating and nonsensitizing",
+        "page_reference": "Int J Toxicol 43(4_suppl):108-129, 2024; PMID 39039928",
+        "extraction_method": "web_text",
+        "excerpt_hash": "cir2024sll108129ij"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["39039928", "37298235", "36512764"],
+    "evidence_summary": "Sodium Lauroyl Lactylate (CAS 13557-75-0; C18H31NaO6) is a mild anionic surfactant/emulsifier derived from coconut fatty acids and lactic acid. The CIR Expert Panel specifically assessed this ingredient as part of a 10-member group of alkanoyl lactyl lactate salts and concluded it is safe for cosmetic use at current concentrations when formulated to be nonirritating and nonsensitizing (IJT 2024, PMID 39039928). Biophysical studies confirm SLL has intermediate membrane-disrupting activity — less aggressive than sodium dodecyl sulfate, more so than its hydrolytic breakdown products (lauric acid + lactic acid) — supporting its low-irritancy profile at typical cosmetic concentrations (Gooran et al. 2023). Mixed-surfactant studies demonstrate favorable synergistic surface activity and preserved antimicrobial properties in composite systems (Fan et al. 2022).",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Intermediate membrane-disrupting activity: SLL is more potent than its hydrolytic breakdown products (lauric acid and lactic acid) but significantly less aggressive than sodium dodecyl sulfate; relevant mainly at high concentrations not used in typical cosmetics",
+      "CIR qualification requires formulation to be nonirritating and nonsensitizing; no unconditional approval"
+    ],
+    "known_benefits": [
+      "Mild anionic surfactant and emulsifier derived from renewable (coconut/lactic acid) feedstocks — positioned as a bio-friendly alternative to petrochemical-based amphiphiles",
+      "CIR Expert Panel specifically assessed and found safe in present practices of use and concentration when formulated to be nonirritating and nonsensitizing (IJT 2024)",
+      "Favorable biodegradation profile: hydrolytic breakdown products (lauric acid + lactic acid) cause less permanent membrane disruption than the intact molecule",
+      "Strong synergistic surface activity and foaming performance in composite surfactant systems (e.g., with sodium lauroyl glycinate)"
+    ]
+  }
+}

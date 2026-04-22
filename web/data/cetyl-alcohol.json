@@ -12,7 +12,10 @@
     "chemical_formula": "C16H34O",
     "ingredient_class": "emollient"
   },
-  "coverage_scope": ["cir", "pubmed"],
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
   "research_metadata": {
     "last_researched_at": "2026-04-16T00:00:00Z",
     "claude_run": {
@@ -25,7 +28,7 @@
     {
       "id": "src-cir-qrt",
       "source_type": "cir_report",
-      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Cetyl Alcohol row: Finding=S, Citation=JACT 7(3):359-413, 1988 confirmed 12/05",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Cetyl Alcohol row: Finding=S, Citation=JACT 7(3):359-413, 1988 confirmed 12/05",
       "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
       "publication_date": "2018-07-01",
       "retrieved_at": "2026-04-16T00:00:00Z",
@@ -71,7 +74,7 @@
       "support_specificity": "ingredient_specific",
       "support_excerpt": {
         "excerpt_text": "Cetyl Alcohol | S | [no detail column entry] | JACT 7(3):359-413, 1988 confirmed 12/05",
-        "page_reference": "QRT-122017revised072018.pdf, p. 27",
+        "page_reference": "QRT-122017revised072018.pdf, p. 25",
         "extraction_method": "pdf_text",
         "excerpt_hash": "4be1532f117ed7a6"
       }
@@ -84,7 +87,7 @@
       "21291645",
       "9034687"
     ],
-    "evidence_summary": "Cetyl alcohol (C16 straight-chain fatty alcohol, CAS 36653-82-4) is a widely used cosmetic emollient and emulsion stabiliser derived from palm oil or synthetic reduction of palmitic acid. The 1988 CIR Expert Panel assessed it as safe in cosmetics (JACT 7(3):359-413, 1988), a verdict confirmed without reopening in December 2005. Patch-test literature documents rare cases of allergic contact dermatitis; a 1997 case report (Komamura et al., PMID 9034687) found that pure saturated fatty alcohols tested negative individually, implicating unidentified trace impurities rather than cetyl alcohol itself as the sensitising agents — consistent with the class-wide CIR 1988 finding.",
+    "evidence_summary": "Cetyl alcohol (C16 straight-chain fatty alcohol, CAS 36653-82-4) is a widely used cosmetic emollient and emulsion stabiliser derived from palm oil or synthetic reduction of palmitic acid. The 1988 CIR Expert Panel assessed it as safe in cosmetics (JACT 7(3):359-413, 1988), a verdict confirmed without reopening in December 2005. Patch-test literature documents rare cases of allergic contact dermatitis; a 1997 case report (Komamura et al., PMID 9034687) found that pure saturated fatty alcohols tested negative individually, implicating unidentified trace impurities rather than cetyl alcohol itself as the sensitising agents \u2014 consistent with the class-wide CIR 1988 finding.",
     "evidence_quality": "limited",
     "known_concerns": [
       "Rare allergic contact dermatitis in sensitised individuals, with patch-test-confirmed cases reported in the dermatology literature (Aakhus & Warshaw 2011; Komamura et al. 1997)",

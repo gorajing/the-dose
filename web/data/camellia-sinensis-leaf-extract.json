@@ -1,0 +1,95 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CAMELLIA SINENSIS LEAF EXTRACT",
+    "cas_number": null,
+    "common_names": [
+      "Green Tea Leaf Extract",
+      "Tea Leaf Extract",
+      "Green Tea Extract"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Camellia Sinensis Leaf Extract row: Finding=SQ, Citation=Final report 09/2014 available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-31840549",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Camellia sinensis-Derived Ingredients As Used in Cosmetics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31840549/",
+      "publication_date": "2019-11-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-16387402",
+      "source_type": "pubmed_study",
+      "title": "Safety studies on epigallocatechin gallate (EGCG) preparations. Part 2: dermal, acute and short-term toxicity studies",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16387402/",
+      "publication_date": "2006-05-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe for use in cosmetics when formulated to be non-sensitizing",
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Camellia Sinensis Leaf Extract | SQ | safe for use in cosmetics when formulated to be non-sensitizing | Final report 09/2014 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 20",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "c7e3a1f9b2d84506"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["31840549", "16387402"],
+    "evidence_summary": "The CIR Expert Panel assessed Camellia sinensis-derived leaf ingredients as safe in current cosmetic use concentrations when formulated to be non-sensitizing (Final report 09/2014). A 2019 IJT re-review (PMID 31840549) confirmed this conclusion for leaf-derived ingredients, noting that systemic exposure from cosmetic applications is substantially lower than from beverage consumption. Topical EGCG (the primary bioactive catechin) showed minor dermal irritation in some animal models and moderate sensitizing potential in guinea pig maximization testing (PMID 16387402), supporting the CIR's non-sensitizing formulation condition.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Moderate sensitization potential of EGCG in guinea pig maximization test — supports CIR non-sensitizing condition",
+      "Cumulative sensitization risk when multiple botanicals with shared constituents (polyphenols, tannins) are co-formulated"
+    ],
+    "known_benefits": [
+      "Potent antioxidant activity via catechins (EGCG, ECG, EGC, EC) — scavenges reactive oxygen species",
+      "Skin-conditioning and anti-inflammatory properties documented in multiple in vitro and clinical studies",
+      "Substantially lower systemic exposure from cosmetic use than from oral tea consumption"
+    ]
+  }
+}
