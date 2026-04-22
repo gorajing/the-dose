@@ -368,6 +368,51 @@ class TestRegulatoryConsensus:
         assert result.label == "partial_consensus"
         assert result.score == 0.7
 
+    def test_prose_conditions_do_not_elevate_or_flag(self) -> None:
+        """F5E3 (2026-04-20): regulator copy in `conditions` is descriptive
+        prose, not a structural restriction. An approved entry with a
+        free-text `conditions` value MUST score the same as one without --
+        no flag, no score change. Tier elevation is gated on STRUCTURED
+        signals only (status != approved, max_concentration set, banned
+        somewhere). This regression test pins the rule so a future tweak
+        to assess_regulatory_consensus that starts reading `conditions`
+        will fail loudly here.
+        """
+        approved_clean = RegulatoryEntry(
+            ingredient_id="ing-001",
+            jurisdiction=Jurisdiction.cir,
+            status=RegulatoryStatus.approved,
+            max_concentration=None,
+            conditions=None,
+            assessment_date=None,
+            source_id="src-001",
+        )
+        approved_with_fluff = RegulatoryEntry(
+            ingredient_id="ing-001",
+            jurisdiction=Jurisdiction.cir,
+            status=RegulatoryStatus.approved,
+            max_concentration=None,
+            # The exact phrase Jin flagged in glycerin_research.json on
+            # 2026-04-20 -- regulator boilerplate masquerading as a constraint.
+            conditions="Safe as used in cosmetics",
+            assessment_date=None,
+            source_id="src-001",
+        )
+
+        ing_clean = _make_ingredient(regulatory_entries=[approved_clean])
+        ing_fluff = _make_ingredient(regulatory_entries=[approved_with_fluff])
+
+        result_clean = assess_regulatory_consensus(ing_clean)
+        result_fluff = assess_regulatory_consensus(ing_fluff)
+
+        # Same dimension outcome regardless of prose conditions
+        assert result_clean.label == result_fluff.label
+        assert result_clean.score == result_fluff.score
+        # No new flag class is emitted for the prose case
+        assert {f.flag_type for f in result_clean.flags} == {
+            f.flag_type for f in result_fluff.flags
+        }
+
 
 # =========================================================================== #
 # Dimension 4: Byproduct Risk

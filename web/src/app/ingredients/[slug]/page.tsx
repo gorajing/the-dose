@@ -120,14 +120,18 @@ function VerdictBlock({
       </p>
       <p className="text-base font-semibold leading-snug">{label}</p>
 
-      {entry.conditions && tier === "conditions" && (
+      {(entry.max_concentration != null || entry.conditions) && (
         <div className="mt-3 pt-3 border-t border-current/15 text-sm leading-relaxed">
-          <p className="font-medium mb-1">Conditions</p>
-          <p>{entry.conditions}</p>
           {entry.max_concentration != null && (
-            <p className="mt-1 font-medium">
+            <p className="font-medium">
               Use limit: {entry.max_concentration}%
             </p>
+          )}
+          {entry.conditions && (
+            <>
+              <p className="font-medium mt-1">Use note</p>
+              <p>{entry.conditions}</p>
+            </>
           )}
         </div>
       )}

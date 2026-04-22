@@ -14,6 +14,10 @@ export function getAllPackets(): Packet[] {
       const raw = fs.readFileSync(path.join(RESEARCH_DIR, f), "utf-8");
       return JSON.parse(raw) as Packet;
     })
+    // sync-packets copies everything in research/, including non-packet
+    // artifacts like slug_aliases.json. Filter to real packets to keep
+    // the build robust to whatever lands in research/.
+    .filter((p): p is Packet => Boolean(p?.ingredient?.inci_name))
     .sort((a, b) =>
       a.ingredient.inci_name.localeCompare(b.ingredient.inci_name)
     );
@@ -31,31 +35,37 @@ export function toSlug(inciName: string): string {
     .replace(/(^-|-$)/g, "");
 }
 
+// F5E3 (2026-04-20): Verdict tier is driven by STRUCTURED signals only --
+// `status` and `max_concentration`. Free-text `conditions` is descriptive
+// prose and never elevates tier on its own. Reasoning: regulator copy like
+// "Safe as used in cosmetics" or "safe when formulated to be non-irritating"
+// is fluff, not a use restriction; if it elevated tier, it would lie to
+// users about what's actually constrained. A real cap or non-approved
+// status is the only honest tier-elevator at the ingredient level.
 export function getVerdictLabel(entry: {
   status: string;
-  conditions: string | null;
+  max_concentration: number | null;
 }): string {
-  if (entry.status === "approved" && !entry.conditions) {
-    return "Safe as used in cosmetics";
+  if (entry.status === "banned") return "Banned";
+  if (entry.status === "restricted") return "Restricted";
+  if (entry.status === "approved" && entry.max_concentration != null) {
+    return "Safe within use limit";
   }
-  if (entry.status === "approved" && entry.conditions) {
-    return "Safe with conditions";
-  }
-  if (entry.status === "restricted") {
-    return "Restricted";
-  }
-  if (entry.status === "banned") {
-    return "Banned";
-  }
+  if (entry.status === "approved") return "Safe as used in cosmetics";
   return "Not assessed";
 }
 
 export function getVerdictTier(entry: {
   status: string;
-  conditions: string | null;
+  max_concentration: number | null;
 }): "safe" | "conditions" | "insufficient" {
-  if (entry.status === "approved" && !entry.conditions) return "safe";
-  if (entry.status === "approved" && entry.conditions) return "conditions";
+  if (entry.status === "banned" || entry.status === "restricted") {
+    return "conditions";
+  }
+  if (entry.status === "approved" && entry.max_concentration != null) {
+    return "conditions";
+  }
+  if (entry.status === "approved") return "safe";
   return "insufficient";
 }
 
