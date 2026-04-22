@@ -1,0 +1,190 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "BENZYL ALCOHOL",
+    "cas_number": "100-51-6",
+    "common_names": [
+      "Benzyl alcohol",
+      "Phenylmethanol",
+      "Phenylcarbinol",
+      "Alpha-hydroxytoluene",
+      "Benzenemethanol"
+    ],
+    "chemical_formula": "C7H8O",
+    "ingredient_class": "preservative"
+  },
+  "coverage_scope": [
+    "cir",
+    "cosing",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T18:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Benzyl Alcohol row: Finding=S (Safe), Citation=IJT 36(Suppl. 3):5-30, 2017; IJT 20(S3):23-50, 2001 (original report)",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-eu-annex-v",
+      "source_type": "cosing_entry",
+      "title": "EU Regulation 1223/2009 Annex V (Preservatives) \u2014 Entry 34: Benzyl Alcohol, CAS 100-51-6, max concentration 1,0%, no product-type restriction stated",
+      "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/V",
+      "publication_date": "2009-11-30",
+      "retrieved_at": "2026-04-22T18:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-eu-annex-iii",
+      "source_type": "cosing_entry",
+      "title": "EU Regulation 1223/2009 Annex III (Restricted Substances) \u2014 Entry 45: Benzyl Alcohol, CAS 100-51-6; fragrance allergen labeling required above 0,001% (leave-on) / 0,01% (rinse-off)",
+      "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+      "publication_date": "2009-11-30",
+      "retrieved_at": "2026-04-22T18:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2017",
+      "source_type": "cir_report",
+      "title": "Safety Assessment of Benzyl Alcohol, Benzoic Acid and its Salts, and Benzyl Benzoate (Johnson et al., Int J Toxicol 36(3_suppl):5S-30S, 2017)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29243541/",
+      "publication_date": "2017-01-01",
+      "retrieved_at": "2026-04-22T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2001",
+      "source_type": "pubmed_study",
+      "title": "Final Report on the Safety Assessment of Benzyl Alcohol, Benzoic Acid, and Sodium Benzoate (Nair B, Int J Toxicol 20(S3):23-50, 2001)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11766131/",
+      "publication_date": "2001-01-01",
+      "retrieved_at": "2026-04-22T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-rifm-2015",
+      "source_type": "pubmed_study",
+      "title": "RIFM Fragrance Ingredient Safety Assessment, Benzyl Alcohol, CAS 100-51-6 (Api AM et al., Food Chem Toxicol 84(Suppl):S1, 2015)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26364874/",
+      "publication_date": "2015-10-01",
+      "retrieved_at": "2026-04-22T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2017-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Benzyl Alcohol | S | | IJT 36(Suppl. 3):5-30, 2017; IJT 20(S3):23-50, 2001 (original report)",
+        "page_reference": "QRT-122017revised072018.pdf, Benzyl Alcohol row (B section)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "1e893f836e2a8e3f"
+      }
+    },
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": 1.0,
+      "conditions": "Annex V Entry 34: max 1.0% as preservative. Annex III Entry 45: must be declared on ingredient list when concentration exceeds 0.001% leave-on / 0.01% rinse-off (fragrance allergen).",
+      "assessment_date": "2009-11-30",
+      "source_id": "src-eu-annex-v",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Entry 34, Benzyl Alcohol, CAS 100-51-6, EC 202-859-9, max concentration 1,0 %",
+        "page_reference": "EU Reg 1223/2009 Annex V, Entry 34",
+        "extraction_method": "web_text",
+        "excerpt_hash": "4a9d8a845eede6fd"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 0.001,
+      "threshold_source": "EU Reg 1223/2009 Annex III Entry 45 \u2014 labeling declaration threshold for fragrance allergen in leave-on products",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,001 % in leave-on products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Entry 45",
+        "extraction_method": "web_text",
+        "excerpt_hash": "45b0269502977276"
+      }
+    },
+    {
+      "product_type": "rinse_off",
+      "safe_concentration": 0.01,
+      "threshold_source": "EU Reg 1223/2009 Annex III Entry 45 \u2014 labeling declaration threshold for fragrance allergen in rinse-off products",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,01 % in rinse-off products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Entry 45",
+        "extraction_method": "web_text",
+        "excerpt_hash": "45b0269502977276"
+      }
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "29243541",
+      "11766131",
+      "26364874"
+    ],
+    "evidence_summary": "Benzyl alcohol is a well-characterized aromatic alcohol used as a preservative, solvent, and fragrance ingredient in cosmetics. The 2017 CIR Expert Panel amended safety assessment (IJT 36(Suppl. 3):5S-30S) concluded that benzyl alcohol, benzoic acid and its salts, and benzyl benzoate 'are safe in the present practices of use and concentration described in this safety assessment,' superseding the 2001 original CIR report. Under EU Regulation 1223/2009, benzyl alcohol is permitted as a preservative at up to 1.0% (Annex V, Entry 34) and is simultaneously listed as a regulated fragrance allergen (Annex III, Entry 45) requiring label declaration when present above 0.001% in leave-on products or 0.01% in rinse-off products. RIFM (2015) assessed it as safe for use as a fragrance ingredient. The dual Annex V/III status is unusual and reflects distinct regulatory pathways: preservative use is concentration-capped; fragrance use triggers disclosure obligations rather than a hard cap.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Regulated EU fragrance allergen (Annex III Entry 45): must be declared on label above 0.001% (leave-on) or 0.01% (rinse-off) due to sensitization potential in susceptible individuals",
+      "Contraindicated for use in medicinal products for neonates and young infants due to risk of metabolic acidosis (noted in EU pharmaceutical guidance; not directly applicable to cosmetics but informs caution in baby-product formulations)",
+      "Mild primary irritant at high concentrations; animal inhalation studies flagged respiratory irritation at high vapor concentrations \u2014 relevant for spray-inhalation product categories"
+    ],
+    "known_benefits": [
+      "Broad-spectrum antimicrobial preservative effective against bacteria, yeasts, and molds",
+      "Natural occurrence in many essential oils (jasmine, hyacinth) makes it compatible with naturally-derived and fragrance formulations",
+      "Functions simultaneously as a solvent, fragrance ingredient, and preservative, allowing formulators to use a single ingredient across multiple roles",
+      "2017 CIR Expert Panel confirmed safety under current industry practices and concentrations (unqualified 'S' finding)"
+    ]
+  }
+}

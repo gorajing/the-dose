@@ -134,6 +134,115 @@ or a peeling agent with `leave-on=denied`), revisit the timing.
 
 ---
 
+## Update — 2026-04-22 (Tranche 2 sub-batch 1 surfaced TWO more cases AND a hard schema constraint)
+
+**The recommendation above (defer to pre-launch sprint) needs revisiting.**
+Tranche 2 sub-batch 1 hit a previously-undetected hard wall: the database
+schema enforces `UNIQUE(snapshot_id, ingredient_id, jurisdiction)` on
+`snapshot_regulatory_entries`. That means **at most one regulatory entry
+per (ingredient, jurisdiction) pair**.
+
+This blocks two patterns that emerged this morning:
+
+### Case 5: Benzoic Acid (per-product-type caps)
+
+EU Annex V Entry 1 imposes three different concentration caps depending
+on product type: **leave-on 0.5%, oral 1.7%, rinse-off (except oral) 2.5%**.
+The natural encoding (3 separate `cosing` regulatory_entries with
+different `max_concentration` values + `conditions` carrying the
+product-type label) is **rejected by the DB UNIQUE constraint**.
+
+**Tactical fix today:** collapsed to one `cosing` entry with the
+most-restrictive cap (`max_concentration: 0.5`, the leave-on cap).
+The variance is described in `conditions` text:
+> "Annex V Entry 1: max concentration depends on product type — leave-on:
+> 0.5%; oral (toothpaste, mouthwash): 1.7%; rinse-off (except oral): 2.5%.
+> Most-restrictive cap (leave-on) used as max_concentration; leave_on and
+> rinse_off caps detailed in safety_thresholds."
+
+Plus `safety_thresholds` rows for leave_on and rinse_off (oral dropped
+because `ProductType` enum doesn't include `oral` — that's a separate
+small enum addition needed).
+
+**Cost of compromise**: rinse-off products (where benzoic acid is
+permitted up to 2.5%) get evaluated against the 0.5% leave-on cap. That
+will produce false positive `exceeds_threshold` flags for legitimate
+rinse-off formulations using benzoic acid above 0.5%. Per scoring
+rules (CLAUDE.md), `exceeds_threshold` IS a tier driver. So this
+*will* misclassify some products until the schema enrichment lands.
+
+### Case 6: Benzyl Alcohol (multi-regime, same jurisdiction)
+
+EU regulation imposes TWO independent restrictions on benzyl alcohol:
+- **Annex V Entry 34**: 1.0% cap as preservative
+- **Annex III Entry 45**: must be declared on ingredient list when
+  concentration exceeds 0.001% leave-on / 0.01% rinse-off (fragrance allergen)
+
+Both originate in `cosing` jurisdiction but are different *regulatory
+regimes* (preservative cap vs allergen disclosure). Two `cosing`
+regulatory_entries are also rejected by the UNIQUE constraint.
+
+**Tactical fix today:** collapsed to one `cosing` entry with the
+preservative cap (`max_concentration: 1.0`); allergen disclosure
+captured in `conditions` text + `safety_thresholds` rows.
+
+**Cost of compromise**: the allergen-disclosure regime can't show as a
+distinct UI flag — it's buried inside the conditions prose. This is a
+real loss in the Show-Your-Work consumer experience.
+
+### What this changes in the proposal
+
+1. **Option A is no longer sufficient.** It only addresses the
+   product-type-restriction case (case 5). It doesn't help the
+   multi-regime case (case 6). Going to Option B (full constraint
+   discriminated union) is now strictly necessary if we want to encode
+   benzyl alcohol cleanly.
+
+2. **The schema-fix blocks more than display.** Pre-update, this was a
+   "verdict pill is too coarse" cosmetic issue. Post-update, it's a
+   "scoring engine produces false positives on rinse-off products
+   containing benzoic acid" correctness issue. That's a different
+   urgency tier.
+
+3. **A simpler intermediate option emerges**: drop the UNIQUE
+   constraint on `snapshot_regulatory_entries` (allow N entries per
+   `(ingredient, jurisdiction)` tuple) and let the tier engine
+   aggregate. This is structurally cleanest — it just admits that one
+   regulator may have multiple distinct restrictions on one ingredient,
+   which is how real regulation works.
+
+   - **Cost**: ~30 min — drop the unique index, add an Alembic
+     migration, update tier-engine aggregation logic to accept N
+     entries instead of assuming 1.
+   - **Pros**: Solves both case 5 and case 6 without a discriminated
+     union schema change. Preserves all the existing field semantics.
+   - **Cons**: Tier engine has to learn aggregation rules ("if multiple
+     restricted entries exist for same jurisdiction, take most-restrictive
+     cap; OR for context-dependent caps, defer to product context").
+
+4. **Affected ingredients are now 6, not 4.** And the two new cases
+   (Benzoic Acid frequency=5 in 144 product decks; Benzyl Alcohol
+   frequency=6) are MORE common than the original 4. Pre-launch sprint
+   timing no longer matches the cost-of-error.
+
+### Updated decision points for Jin
+
+1. ~~Option A or B?~~ → **Option B (or the simpler "drop UNIQUE
+   constraint" intermediate).** Option A doesn't solve case 6.
+2. ~~Pre-launch sprint or sooner?~~ → **Sooner.** False-positive
+   `exceeds_threshold` flags on real rinse-off products are not
+   acceptable for a "Show Your Work" trust thesis.
+3. **Method Freeze implication?** This touches the data shape, not the
+   admissibility matrix. Per `docs/ops/freeze_list.md` (need to verify),
+   schema additions/extensions should NOT be matrix-frozen. But adding
+   `oral` to `ProductType` and dropping the UNIQUE constraint is
+   non-trivial; needs a deliberate change-window.
+4. **Backfill or re-research the affected packets?** Backfill from prose
+   is cheap and sufficient — the data is already accurate, just
+   incompletely structured.
+
+---
+
 ## What this proposal does NOT touch
 
 - The admissibility matrix (frozen — separate process per

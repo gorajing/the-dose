@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-20T01:49:54.632190+00:00",
+  "verified_at": "2026-04-22T18:20:15.209855+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -4223,6 +4223,540 @@
         }
       ],
       "status": "verified_live"
+    },
+    "acacia-senegal-gum": {
+      "ingredient": "ACACIA SENEGAL GUM",
+      "file": "acacia-senegal-gum.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "archive",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-cir-2005": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16422266/",
+          "source_type": "cir_report",
+          "sha256": "1612457e73994948377ee78f246643371fd9755c7c9e0146af38cc194d9bd078",
+          "provenance": "archive",
+          "size_bytes": 130186,
+          "fetch_status": "ok"
+        },
+        "src-pmid-16804326": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16804326/",
+          "source_type": "pubmed_study",
+          "sha256": "7c0bce3b19a12c79bed8527e3bc8a68eac770188236575af8771718295bcf5be",
+          "provenance": "archive",
+          "size_bytes": 166178,
+          "fetch_status": "ok"
+        },
+        "src-pmid-9860236": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9860236/",
+          "source_type": "pubmed_study",
+          "sha256": "95c778e66bf49493c132ac1bb4741261239e5759d97c30906d8cc5ebfae47cd6",
+          "provenance": "archive",
+          "size_bytes": 175139,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Acacia Senegal Gum | S | | IJT 24(S3):75-118, 2005",
+          "page_reference": "QRT-122017revised072018.pdf, p. 2",
+          "old_hash": "a1b2c3d4e5f60001",
+          "content_hash": "4013de68ca98e24a",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
+    "octyldodecanol": {
+      "ingredient": "OCTYLDODECANOL",
+      "file": "octyldodecanol.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "archive",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-9165214": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9165214/",
+          "source_type": "pubmed_study",
+          "sha256": "a9fdc94d471136cbf859499ded55ec7473f4b669a8934756759836909186cbed",
+          "provenance": "archive",
+          "size_bytes": 143410,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-12653724": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12653724/",
+          "source_type": "pubmed_study",
+          "sha256": "8833442fa75de254791918535c94e7be01cb257b53ad6918ca8e31a675b5617a",
+          "provenance": "archive",
+          "size_bytes": 118522,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-17441857": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17441857/",
+          "source_type": "pubmed_study",
+          "sha256": "24c348404d5d2306232f755c457c1670a51c31bd47d83697d078fe7565e8cd87",
+          "provenance": "archive",
+          "size_bytes": 137884,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-16880631": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16880631/",
+          "source_type": "pubmed_study",
+          "sha256": "363c6f752ae31de88a10b7b8ce2df3d8dc69c7122bffa2cfda5fc39c16882122",
+          "provenance": "archive",
+          "size_bytes": 158351,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Octyldodecanol | S | [no detail column entry] | JACT 4(5):1-29, 1985 confirmed 03/04; IJT 25(S2), 20\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 79",
+          "old_hash": "bc63777de3682261",
+          "content_hash": "e6c2aa9f67b0b9b3",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
+    "benzoic-acid": {
+      "ingredient": "BENZOIC ACID",
+      "file": "benzoic-acid.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "archive",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-eu-annex-v": {
+          "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/V",
+          "source_type": "cosing_entry",
+          "sha256": "22dae09baaa2e64308087589e76a5ba83bcd7da5bf14ce437f61251476d472d9",
+          "provenance": "archive",
+          "size_bytes": 146093,
+          "fetch_status": "ok"
+        },
+        "src-johnson-2017": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29243541/",
+          "source_type": "pubmed_study",
+          "sha256": "9abbb45eebd7d945111db4f9928145f7115e35f701c75585daa75ff8690aa581",
+          "provenance": "archive",
+          "size_bytes": 150139,
+          "fetch_status": "ok"
+        },
+        "src-nair-2001": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11766131/",
+          "source_type": "pubmed_study",
+          "sha256": "847c48e7431f61b35e04d9398df82b8d11fcf73880083820fa7d6ca153692cdc",
+          "provenance": "archive",
+          "size_bytes": 169855,
+          "fetch_status": "ok"
+        },
+        "src-lahti-1995": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8565459/",
+          "source_type": "pubmed_study",
+          "sha256": "ee8b23e26b15931722eab2600baf8ff83188eea52519ebfc9cbb886914caa2b5",
+          "provenance": "archive",
+          "size_bytes": 134205,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Benzoic Acid | S | | IJT 36(Suppl. 3):5-30, 2017; original IJT 20(S3):23-50, 2001",
+          "page_reference": "QRT-122017revised072018.pdf, p. 11",
+          "old_hash": "ba8f3c1d9a2e4b7f",
+          "content_hash": "605ba07c5600788d",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_archived"
+          }
+        },
+        {
+          "source_id": "src-eu-annex-v",
+          "excerpt_text": "Reference number 1: Benzoic acid and its sodium salt \u2014 (a) Rinse-off products, except oral products:\u2026",
+          "page_reference": "Regulation (EC) No 1223/2009, Annex V, Entry 1(a)",
+          "old_hash": "c3a7f1b8d2e9045e",
+          "content_hash": "2ee05b42136bedd3",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        },
+        {
+          "source_id": "src-eu-annex-v",
+          "excerpt_text": "Reference number 1: Benzoic acid and its sodium salt \u2014 (b) Oral products: 1,7 % (acid)",
+          "page_reference": "Regulation (EC) No 1223/2009, Annex V, Entry 1(b)",
+          "old_hash": "e5b2d8a1c4f7031a",
+          "content_hash": "37e992159ee4e495",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        },
+        {
+          "source_id": "src-eu-annex-v",
+          "excerpt_text": "Reference number 1: Benzoic acid and its sodium salt \u2014 (c) Leave-on products: 0,5 % (acid)",
+          "page_reference": "Regulation (EC) No 1223/2009, Annex V, Entry 1(c)",
+          "old_hash": "7f3a9c2b0e4d5816",
+          "content_hash": "0db23b278f339979",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "benzyl-alcohol": {
+      "ingredient": "BENZYL ALCOHOL",
+      "file": "benzyl-alcohol.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "archive",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-eu-annex-v": {
+          "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/V",
+          "source_type": "cosing_entry",
+          "sha256": "22dae09baaa2e64308087589e76a5ba83bcd7da5bf14ce437f61251476d472d9",
+          "provenance": "archive",
+          "size_bytes": 146093,
+          "fetch_status": "ok"
+        },
+        "src-eu-annex-iii": {
+          "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+          "source_type": "cosing_entry",
+          "sha256": "32c2a9b5fa088fbacf5e8dc8730ff7bd42c7e804f6051b817ddc38b55c78d63b",
+          "provenance": "archive",
+          "size_bytes": 892246,
+          "fetch_status": "ok"
+        },
+        "src-cir-2017": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29243541/",
+          "source_type": "cir_report",
+          "sha256": "bc352eaa50ace8b8c6e45a0a599412b30e1b2a9bec7ee6d01d8b28db2bf0ec7c",
+          "provenance": "archive",
+          "size_bytes": 150139,
+          "fetch_status": "ok"
+        },
+        "src-cir-2001": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11766131/",
+          "source_type": "pubmed_study",
+          "sha256": "228271611c4c6038169e8ac86f20201fa3065b970d605df8024bc43b0707ba55",
+          "provenance": "archive",
+          "size_bytes": 169855,
+          "fetch_status": "ok"
+        },
+        "src-rifm-2015": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26364874/",
+          "source_type": "pubmed_study",
+          "sha256": "083b4d3da9111ec184cff03b79a640722ab9485bb20daaf93586890a338a30d1",
+          "provenance": "archive",
+          "size_bytes": 165108,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Benzyl Alcohol | S | | IJT 36(Suppl. 3):5-30, 2017; IJT 20(S3):23-50, 2001 (original report)",
+          "page_reference": "QRT-122017revised072018.pdf, Benzyl Alcohol row (B section)",
+          "old_hash": "1e893f836e2a8e3f",
+          "content_hash": "1e893f836e2a8e3f",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_document",
+            "reason": "page_ref_descriptive"
+          }
+        },
+        {
+          "source_id": "src-eu-annex-v",
+          "excerpt_text": "Entry 34, Benzyl Alcohol, CAS 100-51-6, EC 202-859-9, max concentration 1,0 %",
+          "page_reference": "EU Reg 1223/2009 Annex V, Entry 34",
+          "old_hash": "4a9d8a845eede6fd",
+          "content_hash": "4a9d8a845eede6fd",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        },
+        {
+          "source_id": "src-eu-annex-iii",
+          "excerpt_text": "Entry 45, Benzyl Alcohol, CAS 100-51-6, EC 202-859-9; must be indicated in ingredient list per Art 1\u2026",
+          "page_reference": "EU Reg 1223/2009 Annex III, Entry 45",
+          "old_hash": "45b0269502977276",
+          "content_hash": "45b0269502977276",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "sodium-phytate": {
+      "ingredient": "SODIUM PHYTATE",
+      "file": "sodium-phytate.json",
+      "sources": {
+        "src-cir-preprint": {
+          "url": "https://www.cir-safety.org/sites/default/files/phytic122017rep.pdf",
+          "source_type": "cir_report",
+          "sha256": "4ca31aac4d3e3944b6db328ea7b615ca35885b81948ccac0a40a8463dfd7c761",
+          "provenance": "archive",
+          "size_bytes": 421466,
+          "fetch_status": "ok"
+        },
+        "src-cir-final": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39046084/",
+          "source_type": "cir_report",
+          "sha256": "6118104ee0ee0327040fdb6c0c21db687708accc92d614dd75a1203deaa12c9e",
+          "provenance": "archive",
+          "size_bytes": 147419,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-38549196": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38549196/",
+          "source_type": "pubmed_abstract",
+          "sha256": "c82d5e7816231a023cffe29c2af413528f2d18754a794954ac511b7fedda02db",
+          "provenance": "archive",
+          "size_bytes": 195194,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-final",
+          "excerpt_text": "Sodium Phytate, Phytic Acid, Phytin, and Trisodium Inositol Triphosphate are safe in cosmetics in th\u2026",
+          "page_reference": "Int J Toxicol 43(4_suppl):78-107, 2024 \u2014 abstract conclusion (PMID 39046084)",
+          "old_hash": "42134f167582dff3",
+          "content_hash": "60e54db00d9c42c6",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "ferulic-acid": {
+      "ingredient": "FERULIC ACID",
+      "file": "ferulic-acid.json",
+      "sources": {
+        "src-zhang-2010": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20692328/",
+          "source_type": "pubmed_study",
+          "sha256": "9fff5176aa1328d79ea48051d494847eefc30d5f7cab4454430d9a2a577eb7a3",
+          "provenance": "archive",
+          "size_bytes": 168433,
+          "fetch_status": "ok"
+        },
+        "src-peres-2018": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29864725/",
+          "source_type": "pubmed_study",
+          "sha256": "c1823f1e6152487c021377dfdb1ae95dfca1d8e735e880c27275c64acaeeb209",
+          "provenance": "archive",
+          "size_bytes": 153559,
+          "fetch_status": "ok"
+        },
+        "src-johnson-2022": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35290149/",
+          "source_type": "pubmed_study",
+          "sha256": "5a6b81163c6b575e8df34f737c2a45b91de4b3a7b5992a3c5b649180e715849d",
+          "provenance": "archive",
+          "size_bytes": 150523,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
+    },
+    "dimethicone-crosspolymer": {
+      "ingredient": "DIMETHICONE CROSSPOLYMER",
+      "file": "dimethicone-crosspolymer.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "archive",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24861370": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24861370/",
+          "source_type": "pubmed_study",
+          "sha256": "6569d932a5def0340ba3a3efc71113d1ad19dd8504718d4310caf4769b5cf1a3",
+          "provenance": "archive",
+          "size_bytes": 111352,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Dimethicone Crosspolymer | S | | IJT 33 (S2): 65-115, 2014",
+          "page_reference": "QRT-122017revised072018.pdf, p. 44",
+          "old_hash": "11709e31b0665f5f",
+          "content_hash": "fdbf4c37a315c618",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
+    "polyglyceryl-3-methylglucose-distearate": {
+      "ingredient": "POLYGLYCERYL-3 METHYLGLUCOSE DISTEARATE",
+      "file": "polyglyceryl-3-methylglucose-distearate.json",
+      "sources": {},
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
+    },
+    "dicaprylyl-carbonate": {
+      "ingredient": "DICAPRYLYL CARBONATE",
+      "file": "dicaprylyl-carbonate.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "archive",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
+    },
+    "glycolic-acid": {
+      "ingredient": "GLYCOLIC ACID",
+      "file": "glycolic-acid.json",
+      "sources": {
+        "src-cir-qrt-glycolic-acid": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+          "source_type": "cir_report",
+          "sha256": "2ca1b4a008b0e1b184d4dd8f80f3e8f48076fca36f6870dbc049f405ceeca98f",
+          "provenance": "archive",
+          "size_bytes": 2220010,
+          "fetch_status": "ok"
+        },
+        "src-sccnfp-0370-00": {
+          "url": "https://ec.europa.eu/health/ph_risk/committees/sccp/documents/out121_en.pdf",
+          "source_type": "sccs_opinion",
+          "sha256": "c2fc440fcdecbb1a781dc884943482802ef056c7eae2cb2f0a0826667b950600",
+          "provenance": "archive",
+          "size_bytes": 84898,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-39050562": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39050562/",
+          "source_type": "pubmed_study",
+          "sha256": "62c9c374289bbce52d836dbed4cd60f5cb72a41c00c7e4afbed6b7f3a127e2d0",
+          "provenance": "archive",
+          "size_bytes": 121791,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-33864274": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33864274/",
+          "source_type": "pubmed_study",
+          "sha256": "a033b3bbaedbdca12f5ef645df1e955ff445ce35dab6e84f88738c72a55878f7",
+          "provenance": "archive",
+          "size_bytes": 155637,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-38710400": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38710400/",
+          "source_type": "pubmed_study",
+          "sha256": "c5f8554c9a2224bc4eb42ad68f39b858e3b10f4b422630d38d93ba462e67aba6",
+          "provenance": "archive",
+          "size_bytes": 144612,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt-glycolic-acid",
+          "excerpt_text": "Based on the available information included in this report, the CIR Expert Panel concludes that Glyc\u2026",
+          "page_reference": "QRT-Update-100824_0.pdf, Glycolic Acid row (Conclusion column), p. 18",
+          "old_hash": "cirglycolcacid2017",
+          "content_hash": "ff9ce31396847381",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_archived"
+          }
+        },
+        {
+          "source_id": "src-sccnfp-0370-00",
+          "excerpt_text": "glycolic acid may be used safely at a level of up to 4% and a pH >= 3.8\nlactic acid up to a maximum \u2026",
+          "page_reference": "SCCNFP/0370/00 final, p. 8 (Discussion section)",
+          "old_hash": "sccnfp0370glycolic4pct",
+          "content_hash": "63f647eb39abd5e5",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
     }
   }
 }
