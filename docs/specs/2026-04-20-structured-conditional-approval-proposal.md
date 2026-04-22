@@ -36,16 +36,19 @@ That's correct for ~95% of the corpus. The gap is the residual ~5%
 where the regulator's conclusion *is* qualified, but in a way that
 can't be captured by a single number. Today on disk:
 
-| Ingredient | CIR conditions text | Reality |
+| Ingredient | Regulator conditions text | Reality |
 |---|---|---|
-| Sodium Hydroxide | "safe in hair straighteners and depilatories under conditions of recommended use" | Substantive — product-type restriction |
-| Acrylates/C10-30 Alkyl Acrylate Crosspolymer | "safe in the present practices of use and concentration when not polymerized in benzene" | Substantive — manufacturing-process restriction |
-| Isopropyl Myristate | "safe for use in cosmetics when formulated to be non-irritating" | Fluff — boilerplate |
-| Polysorbate 20 | "safe as used when formulated to be non-irritating" | Fluff — boilerplate |
+| Sodium Hydroxide | CIR: "safe in hair straighteners and depilatories under conditions of recommended use" | Substantive — product-type *allowlist* |
+| Acrylates/C10-30 Alkyl Acrylate Crosspolymer | CIR: "safe in the present practices of use and concentration when not polymerized in benzene" | Substantive — manufacturing-process restriction |
+| Benzoic Acid *(added 2026-04-22, Tranche 2 sub-batch 1)* | EU Annex V Entry 1: "leave-on 0.5%; oral 1.7%; rinse-off (except oral) 2.5%" | Substantive — per-product-type **concentration caps** (distinct shape from NaOH's allowlist); freq=5 across 144 product decks. Packet tactically collapsed to one `cosing` entry at the most-restrictive 0.5% cap + `safety_thresholds` rows — see update section below. |
+| Isopropyl Myristate | CIR: "safe for use in cosmetics when formulated to be non-irritating" | Fluff — boilerplate |
+| Polysorbate 20 | CIR: "safe as used when formulated to be non-irritating" | Fluff — boilerplate |
 
-Today all 4 of these render the same way: green "Safe" pill + Use-note
-footnote with the prose. The first two should arguably be marked
-differently from the second two.
+Of the 5 rows: the first 3 are substantive but in different shapes
+(allowlist, process-constraint, per-type cap); the last 2 are prose
+fluff. Today all 5 would render the same way under Option C — green
+"Safe" pill + Use-note footnote — except benzoic acid, which already
+renders "Restricted" (at the wrong, over-conservative 0.5% cap).
 
 ---
 
@@ -131,6 +134,15 @@ Glycerin even though they're meaningfully different.
 If a Tranche surfaces a high-frequency ingredient with a substantive
 conditional approval before then (e.g., a UV filter with `spray=denied`
 or a peeling agent with `leave-on=denied`), revisit the timing.
+
+> **2026-04-22 — threshold crossed.** Tranche 2 sub-batch 1 surfaced
+> Benzoic Acid (per-product-type caps, freq=5 / 144 decks) and Benzyl
+> Alcohol (multi-regime, freq=6). Both are higher-frequency than any
+> of the original 4 cases, and benzoic acid's tactical collapse to
+> the 0.5% leave-on cap introduces *correctness* risk (false-positive
+> `exceeds_threshold` flags on legitimate rinse-off formulations up
+> to 2.5%), not just display coarseness. See the dated update section
+> below for the revised recommendation.
 
 ---
 
