@@ -135,14 +135,23 @@ If a Tranche surfaces a high-frequency ingredient with a substantive
 conditional approval before then (e.g., a UV filter with `spray=denied`
 or a peeling agent with `leave-on=denied`), revisit the timing.
 
-> **2026-04-22 — threshold crossed.** Tranche 2 sub-batch 1 surfaced
-> Benzoic Acid (per-product-type caps, freq=5 / 144 decks) and Benzyl
-> Alcohol (multi-regime, freq=6). Both are higher-frequency than any
-> of the original 4 cases, and benzoic acid's tactical collapse to
-> the 0.5% leave-on cap introduces *correctness* risk (false-positive
-> `exceeds_threshold` flags on legitimate rinse-off formulations up
-> to 2.5%), not just display coarseness. See the dated update section
-> below for the revised recommendation.
+> **2026-04-22 — threshold crossed (revised).** Tranche 2 sub-batch 1
+> surfaced Benzoic Acid (per-product-type caps, freq=5 / 144 decks) and
+> Benzyl Alcohol (multi-regime, freq=6). Both are higher-frequency than
+> any of the original 4 cases. **An earlier draft of this callout claimed
+> benzoic acid's tactical collapse causes false-positive `exceeds_threshold`
+> flags — that was wrong.** Dose scoring (`assess_dose_safety` in
+> `src/thedose/domain/scoring/dimensions.py:128`) reads the per-product-type
+> `safety_thresholds`, NOT `regulatory_entries.max_concentration`. The
+> packet correctly carries `rinse_off=2.5%` and `leave_on=0.5%` thresholds,
+> so dose scoring stays correct. The compromise's actual cost is at the
+> *display* layer (regulatory_entries.max_concentration is "wrong" for
+> non-leave-on products, but nothing scores against it) and at the *UX*
+> layer for benzyl alcohol (allergen-disclosure regime is buried in
+> conditions text). Real remaining gap: `oral` is missing from the
+> `ProductType` enum, so oral hygiene products with benzoic acid score as
+> "unassessable" rather than against the 1.7% oral cap. See the dated
+> update section below for the revised recommendation.
 
 ---
 
@@ -176,12 +185,20 @@ Plus `safety_thresholds` rows for leave_on and rinse_off (oral dropped
 because `ProductType` enum doesn't include `oral` — that's a separate
 small enum addition needed).
 
-**Cost of compromise**: rinse-off products (where benzoic acid is
-permitted up to 2.5%) get evaluated against the 0.5% leave-on cap. That
-will produce false positive `exceeds_threshold` flags for legitimate
-rinse-off formulations using benzoic acid above 0.5%. Per scoring
-rules (CLAUDE.md), `exceeds_threshold` IS a tier driver. So this
-*will* misclassify some products until the schema enrichment lands.
+**Cost of compromise (corrected after audit)**: the regulatory_entries
+layer now misrepresents non-leave-on caps (rinse-off and oral products
+shown against the 0.5% leave-on figure on the ingredient page). However
+**dose scoring is unaffected** — `assess_dose_safety`
+(`src/thedose/domain/scoring/dimensions.py:128`) reads the per-product-type
+`safety_thresholds` rows, not `regulatory_entries.max_concentration`. The
+packet correctly carries `rinse_off=2.5%` and `leave_on=0.5%` thresholds,
+so a rinse-off product with benzoic acid at 2.0% scores correctly (within
+the 2.5% cap), not as `exceeds_threshold`. Two real residual concerns:
+(a) `oral` is missing from the `ProductType` enum — oral hygiene products
+with benzoic acid score "unassessable" rather than against the 1.7% cap;
+(b) the ingredient page's verdict prose looks over-conservative for
+rinse-off products. Both are display/data-shape issues, not scoring
+correctness issues.
 
 ### Case 6: Benzyl Alcohol (multi-regime, same jurisdiction)
 
@@ -210,11 +227,16 @@ real loss in the Show-Your-Work consumer experience.
    discriminated union) is now strictly necessary if we want to encode
    benzyl alcohol cleanly.
 
-2. **The schema-fix blocks more than display.** Pre-update, this was a
-   "verdict pill is too coarse" cosmetic issue. Post-update, it's a
-   "scoring engine produces false positives on rinse-off products
-   containing benzoic acid" correctness issue. That's a different
-   urgency tier.
+2. **The schema-fix is mostly display + data-shape, not scoring
+   correctness.** The earlier draft of this point claimed scoring
+   was producing false positives on rinse-off products. That was
+   wrong — see corrected "Cost of compromise" above. The real issues
+   are: (i) regulatory_entries layer misrepresents non-leave-on caps
+   on the ingredient page; (ii) benzyl alcohol's allergen-disclosure
+   regime is buried in conditions prose, no distinct UI flag;
+   (iii) `oral` ProductType missing means oral hygiene products score
+   benzoic acid as unassessable. Urgency = "soon, before more cases
+   accumulate," not "production fire."
 
 3. **A simpler intermediate option emerges**: drop the UNIQUE
    constraint on `snapshot_regulatory_entries` (allow N entries per
@@ -241,9 +263,13 @@ real loss in the Show-Your-Work consumer experience.
 
 1. ~~Option A or B?~~ → **Option B (or the simpler "drop UNIQUE
    constraint" intermediate).** Option A doesn't solve case 6.
-2. ~~Pre-launch sprint or sooner?~~ → **Sooner.** False-positive
-   `exceeds_threshold` flags on real rinse-off products are not
-   acceptable for a "Show Your Work" trust thesis.
+2. ~~Pre-launch sprint or sooner?~~ → **Sooner, but not emergency.**
+   The compromise's actual costs are display-layer (regulatory_entries
+   misrepresentation) and data-shape (oral cap loss for oral hygiene
+   products). Scoring stays correct. Recommendation: do the
+   intermediate "drop UNIQUE constraint + aggregate in tier engine"
+   fix BEFORE a tranche heavy with multi-regime or multi-cap
+   ingredients (UV filters in particular are likely to surface more).
 3. **Method Freeze implication?** This touches the data shape, not the
    admissibility matrix. Per `docs/ops/freeze_list.md` (need to verify),
    schema additions/extensions should NOT be matrix-frozen. But adding
