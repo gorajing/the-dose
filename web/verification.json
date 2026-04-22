@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-22T18:20:15.209855+00:00",
+  "verified_at": "2026-04-22T23:34:08.689248+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -1342,7 +1342,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
           "source_type": "cir_report",
           "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
-          "provenance": "cache",
+          "provenance": "archive",
           "size_bytes": 545461,
           "fetch_status": "ok"
         }
@@ -1351,18 +1351,18 @@
         {
           "source_id": "src-cir-qrt",
           "excerpt_text": "Dimethicone/Vinyl Dimethicone Crosspolymer | S | | IJT 33 (S2): 65-115, 2014",
-          "page_reference": "QRT-122017revised072018.pdf, p. 13",
+          "page_reference": "QRT-122017revised072018.pdf, p. 44",
           "old_hash": "qrtp45dvdcs2014safe",
           "content_hash": "6297cb1631b47948",
           "verification": {
             "ingredient_found": true,
             "finding_found": true,
             "citation_found": true,
-            "status": "verified_live"
+            "status": "verified_archived"
           }
         }
       ],
-      "status": "verified_live"
+      "status": "verified_archived"
     },
     "dimethicone": {
       "ingredient": "DIMETHICONE",
