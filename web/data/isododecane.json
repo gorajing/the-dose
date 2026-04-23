@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ISODODECANE",
+    "cas_number": "31807-55-3",
+    "common_names": ["Isododecane", "2,2,4,6,6-Pentamethylheptane"],
+    "chemical_formula": "C12H26",
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — ISODODECANE row: Finding=SQ, Citation=IJT 31(S3): 269-295 (2012)",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe when formulated to be non-irritating",
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Isododecane\tSQ\tsafe when formulated to be non- irritating\tIJT 31(S3): 269-295 (2012)",
+        "page_reference": "QRT-122017revised072018.pdf, p. 64",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "42b26455b227a7af"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["19557607"],
+    "evidence_summary": "Isododecane is a volatile branched C12 alkane assessed by the CIR Expert Panel in a group review of isoparaffins (IJT 2012), concluding it is safe for cosmetic use when formulated to be non-irritating. Percutaneous absorption is negligible: a 2009 skin absorption study found only 0.09% of applied isododecane was absorbed, with the remainder lost to evaporation, consistent with its highly volatile character. No genotoxicity or reproductive toxicity concerns were identified in the CIR isoparaffins assessment.",
+    "evidence_quality": "moderate",
+    "known_concerns": [],
+    "known_benefits": [
+      "Highly volatile emollient and solvent — leaves no greasy residue",
+      "Non-comedogenic",
+      "Widely used as a volatile silicone alternative in long-wear makeup and sunscreens"
+    ]
+  }
+}

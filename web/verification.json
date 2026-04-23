@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-23T07:52:19.879031+00:00",
+  "verified_at": "2026-04-23T08:07:54.526536+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -5151,6 +5151,376 @@
         }
       ],
       "status": "verified_live"
+    },
+    "threonine": {
+      "ingredient": "THREONINE",
+      "file": "threonine.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24335967": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24335967/",
+          "source_type": "pubmed_study",
+          "sha256": "c21e3c2a5d41649cec064468ad7043c5e5580da56a444bba69e4c966192b58ba",
+          "provenance": "live",
+          "archive": "c21e3c2a5d41649c.html",
+          "size_bytes": 116468,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-40419835": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40419835/",
+          "source_type": "pubmed_study",
+          "sha256": "34ad5173676ae6cb211f5fce4a0e11e47707c9021d9d5e1a8cd17b2b540ae83a",
+          "provenance": "live",
+          "archive": "34ad5173676ae6cb.html",
+          "size_bytes": 162633,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Threonine | S | | IJT 32(S4):41-64, 2013",
+          "page_reference": "QRT-122017revised072018.pdf, p. 133",
+          "old_hash": "threonineqrtp133s2013",
+          "content_hash": "128c0f3064db678d",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "hydroxyacetophenone": {
+      "ingredient": "HYDROXYACETOPHENONE",
+      "file": "hydroxyacetophenone.json",
+      "sources": {
+        "src-cir-fr-2022": {
+          "url": "https://www.cir-safety.org/sites/default/files/FR_Hydroxyacetophenone_092022.pdf",
+          "source_type": "cir_report",
+          "sha256": "b4a73aa16a707b60f5a51e4242a055ee1d5120e6d186d45799ddc71483890ab8",
+          "provenance": "live",
+          "archive": "b4a73aa16a707b60.pdf",
+          "size_bytes": 340332,
+          "fetch_status": "ok"
+        },
+        "src-pmid-29341188": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29341188/",
+          "source_type": "pubmed_study",
+          "sha256": "9271099140b04a13d62f9181322f22ee6663afb1db3ca15a73583978a5394fd7",
+          "provenance": "live",
+          "archive": "9271099140b04a13.html",
+          "size_bytes": 128936,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-fr-2022",
+          "excerpt_text": "The Expert Panel for Cosmetic Ingredient Safety concluded that Hydroxyacetophenone is safe in cosmet\u2026",
+          "page_reference": "FR_Hydroxyacetophenone_092022.pdf, CONCLUSION section",
+          "old_hash": "7b3998fdfdb43384",
+          "content_hash": "6dd62d74c7940a74",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "page_ref_descriptive"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "hydrogenated-lecithin": {
+      "ingredient": "HYDROGENATED LECITHIN",
+      "file": "hydrogenated-lecithin.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "archive",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-cir-2001": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11358109/",
+          "source_type": "cir_report",
+          "sha256": "1a0aeea94811486a5e086c7969af830794384bf6df8e7f26d83c35532f498988",
+          "provenance": "archive",
+          "size_bytes": 148765,
+          "fetch_status": "ok"
+        },
+        "src-cir-2020": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32975152/",
+          "source_type": "cir_report",
+          "sha256": "3395290166aee22cc4085aaa14cd80d393cc471c5b5619515f2ef36f9d18e89a",
+          "provenance": "archive",
+          "size_bytes": 142436,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Hydrogenated Lecithin | S | | IJT 20(S1):21-45, 2001; Final report 03/2015 available from CIR",
+          "page_reference": "QRT-122017revised072018.pdf, p. 58",
+          "old_hash": "9386df02e4d47fea",
+          "content_hash": "9386df02e4d47fea",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
+    "isoceteth-20": {
+      "ingredient": "ISOCETETH-20",
+      "file": "isoceteth-20.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-16011869": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16011869/",
+          "source_type": "pubmed_study",
+          "sha256": "d35583663614c90e4f24eb623a075d3c64ec65f2aa8cf40c41505c7ae071c433",
+          "provenance": "live",
+          "archive": "d35583663614c90e.html",
+          "size_bytes": 123633,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-35023806": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35023806/",
+          "source_type": "pubmed_study",
+          "sha256": "aa0209fc224f2def162745b2a29c90200ec8e400fe2fc914c507548671ba732c",
+          "provenance": "live",
+          "archive": "aa0209fc224f2def.html",
+          "size_bytes": 119325,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Isoceteth-20 | SQ | safe for use in cosmetics when formulated to be non- irritating | IJT 31(S2):169\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 63",
+          "old_hash": "bf7d4abea8f5daee",
+          "content_hash": "bf7d4abea8f5daee",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "isododecane": {
+      "ingredient": "ISODODECANE",
+      "file": "isododecane.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Isododecane\tSQ\tsafe when formulated to be non- irritating\tIJT 31(S3): 269-295 (2012)",
+          "page_reference": "QRT-122017revised072018.pdf, p. 64",
+          "old_hash": "42b26455b227a7af",
+          "content_hash": "42b26455b227a7af",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "butyloctyl-salicylate": {
+      "ingredient": "BUTYLOCTYL SALICYLATE",
+      "file": "butyloctyl-salicylate.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "archive",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-14617432": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14617432/",
+          "source_type": "pubmed_study",
+          "sha256": "13fc7400769c89c42e70c7e8932a8b72a502ad7d1571ff7779716b333c0a0686",
+          "provenance": "archive",
+          "size_bytes": 136680,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-41243163": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41243163/",
+          "source_type": "pubmed_study",
+          "sha256": "39485bb08461a9acf2cba18d184c5747ed422467e779c158ed89b10a0a91f3e9",
+          "provenance": "archive",
+          "size_bytes": 149501,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-38539266": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38539266/",
+          "source_type": "pubmed_study",
+          "sha256": "9ccc34ac2ff06e8a71a2bd02470d189885d7328225e7d97db917346958ac46cc",
+          "provenance": "archive",
+          "size_bytes": 152403,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Butyloctyl Salicylate SQ safe when formulated to avoid irritation and to avoid increasing sun sensit\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 15",
+          "old_hash": "a3f1c8b2e9d47f05",
+          "content_hash": "9f5007f896dfec0e",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
+    "palmitic-acid": {
+      "ingredient": "PALMITIC ACID",
+      "file": "palmitic-acid.json",
+      "sources": {
+        "src-cir-group-1987": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "archive",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-31751645": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31751645/",
+          "source_type": "literature",
+          "sha256": "16f340922c994c9cb4f62320fb5dfc23893fe15665ec2bd2493e5ae0c879d7e8",
+          "provenance": "archive",
+          "size_bytes": 186268,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-group-1987",
+          "excerpt_text": "Oleic Acid | S | [no detail] | JACT 6(3):321-401, 1987 confirmed 06/05 IJT 25(S2), 2006",
+          "page_reference": "QRT-122017revised072018.pdf, p. 98",
+          "old_hash": "qrtp80oleic1987",
+          "content_hash": "2a58f3500d08194c",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
+    "tetrahexyldecyl-ascorbate": {
+      "ingredient": "TETRAHEXYLDECYL ASCORBATE",
+      "file": "tetrahexyldecyl-ascorbate.json",
+      "sources": {
+        "src-cir-qrt-dec2025": {
+          "url": "https://cir-safety.org/sites/default/files/QRT-Update-Dec2025.pdf",
+          "source_type": "cir_report",
+          "sha256": "5f5ef0f3a992db9a984181928e200764d2d0358db5d2328cc48b3eafa2a0c7fb",
+          "provenance": "live",
+          "archive": "5f5ef0f3a992db9a.pdf",
+          "size_bytes": 8462583,
+          "fetch_status": "ok"
+        },
+        "src-pmid-34445461": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34445461/",
+          "source_type": "pubmed_study",
+          "sha256": "d62f145299a58e15377d0d1d38fa8f18296594dc63703947e484197f3f454878",
+          "provenance": "archive",
+          "size_bytes": 185086,
+          "fetch_status": "ok"
+        },
+        "src-pmid-35194790": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35194790/",
+          "source_type": "pubmed_study",
+          "sha256": "cd9ff28c5f90399f09d959150814bcf88c2e4020c5407caa348ed9c1e56a1168",
+          "provenance": "archive",
+          "size_bytes": 116570,
+          "fetch_status": "ok"
+        },
+        "src-pmid-38634176": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38634176/",
+          "source_type": "pubmed_study",
+          "sha256": "c12d8ee4587f10a9b7d39919a3f91fc523eb01fb4d2f08f5da81c93cb28256f8",
+          "provenance": "archive",
+          "size_bytes": 169946,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt-dec2025",
+          "excerpt_text": "Tetrahexyldecyl Ascorbate | S | IJT 41(S2):57S-75S, 2022",
+          "page_reference": "QRT-Update-Dec2025.pdf, p. 454",
+          "old_hash": "qrt2025thda454s",
+          "content_hash": "ee5b635ae4e1aa5e",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "coconut-alkanes": {
+      "ingredient": "COCONUT ALKANES",
+      "file": "coconut-alkanes.json",
+      "sources": {},
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
     }
   }
 }

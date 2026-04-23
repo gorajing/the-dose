@@ -1,0 +1,115 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ISOCETETH-20",
+    "cas_number": "69364-63-2",
+    "common_names": [
+      "PEG-20 isocetyl ether",
+      "POE(20) isocetyl alcohol",
+      "Polyethylene glycol (20) isocetyl ether"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "surfactant"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Isoceteth-20 row: Finding=SQ, Citation=IJT 31(S2):169-244, 2012",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-16011869",
+      "source_type": "pubmed_study",
+      "title": "Safety assessment on polyethylene glycols (PEGs) and their derivatives as used in cosmetic products (Fruijtier-Polloth C, 2005)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16011869/",
+      "publication_date": "2005-01-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    },
+    {
+      "id": "src-pubmed-35023806",
+      "source_type": "pubmed_study",
+      "title": "In vivo effects of 1,4-dioxane on genotoxic parameters and behavioral alterations in Drosophila melanogaster (Turna Demir F, 2022)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35023806/",
+      "publication_date": "2022-05-19",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe for use in cosmetics when formulated to be non-irritating",
+      "assessment_date": "2012-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Isoceteth-20 | SQ | safe for use in cosmetics when formulated to be non- irritating | IJT 31(S2):169-244, 2012",
+        "page_reference": "QRT-122017revised072018.pdf, p. 63",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "bf7d4abea8f5daee"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [
+    {
+      "byproduct_name": "1,4-Dioxane",
+      "byproduct_cas": "123-91-1",
+      "formation_process": "Trace impurity generated during the ethoxylation reaction used to synthesize Isoceteth-20. Ethylene oxide is reacted with isocetyl alcohol (branched C16 fatty alcohol) in the presence of a catalyst to build the 20-unit polyethylene glycol chain; cyclization of ethylene oxide units produces 1,4-dioxane as an unavoidable side reaction. It is not intentionally added and is not detectable on the ingredient label. Modern manufacturing applies vacuum stripping to reduce residual levels.",
+      "typical_contamination_level": "Trace; industry practice and SCCS guidance target below 10 ppm in finished cosmetic products",
+      "safety_threshold": null,
+      "detectable_on_label": false,
+      "source_id": "src-pubmed-16011869",
+      "support_origin": "directly_stated",
+      "support_specificity": "class_specific"
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": [
+      "16011869",
+      "35023806"
+    ],
+    "evidence_summary": "Isoceteth-20 is a nonionic O/W emulsifier and surfactant produced by ethoxylation of isocetyl alcohol (branched C16) with approximately 20 ethylene oxide units. The CIR Expert Panel assessed the full Isoceteth series (IJT 31(S2):169-244, 2012) and found Isoceteth-20 safe qualified (SQ): safe for use in cosmetics when formulated to be non-irritating. No ingredient-specific peer-reviewed safety studies were identified in PubMed. The principal safety concern for all ethoxylated ingredients is trace 1,4-dioxane contamination from the ethoxylation manufacturing process; a 2005 peer-reviewed review of PEGs and their derivatives (Fruijtier-Polloth, PMID 16011869) covers this concern for the ethoxylated alcohol class, and a 2022 Drosophila study (Turna Demir, PMID 35023806) documented genotoxic effects of 1,4-dioxane at sub-toxic concentrations, underscoring continued concern about residual levels in ethoxylated cosmetic ingredients.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "1,4-Dioxane is an unavoidable trace byproduct of the ethoxylation process used to manufacture Isoceteth-20; it is not listed on the label. Industry standard and SCCS guidance recommend finished product levels below 10 ppm, achievable by vacuum stripping during manufacturing (Fruijtier-Polloth 2005, PMID 16011869).",
+      "A 2022 Drosophila in vivo study (PMID 35023806) found 1,4-dioxane induced genotoxic and mutagenic effects at non-toxic concentrations, underscoring continued concern about 1,4-dioxane residuals as a manufacturing impurity across all ethoxylated cosmetic ingredients.",
+      "CIR qualified approval (SQ): must be formulated to be non-irritating; irritancy potential noted for the class at higher use concentrations."
+    ],
+    "known_benefits": [
+      "Nonionic O/W emulsifier and solubilizer; used to stabilize emulsions and solubilize fragrances and oils in aqueous cosmetic systems",
+      "High ethylene oxide count (20 EO units) confers good water solubility and hydrophilic character, enabling fine-droplet emulsification",
+      "Non-ionic character provides broad compatibility with anionic, cationic, and amphoteric co-ingredients",
+      "CIR Expert Panel assessed the full Isoceteth series as safe qualified (SQ) for cosmetic use when formulated to be non-irritating"
+    ]
+  }
+}
