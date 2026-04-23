@@ -303,7 +303,19 @@ def normalize_for_match(s: str) -> str:
 
 
 def norm_citation(s: str) -> str:
-    """Normalize citation text for fuzzy matching against PDF extraction."""
+    """Normalize citation text for fuzzy matching against PDF extraction.
+
+    Unifies Unicode dash variants (U+2010 hyphen, U+2011 non-breaking
+    hyphen, U+2013 en-dash, U+2014 em-dash, U+2015 horizontal bar,
+    U+2212 minus) to ASCII hyphen — necessary because CIR QRT PDFs
+    inconsistently use en-dashes vs hyphens in citation page ranges
+    (e.g., "1‐50" vs "1-50"). Without this, agents have to manually
+    carry the exact dash variant in their excerpt, which is brittle
+    and a recurring authoring error (surfaced by Aloe Barbadensis Leaf
+    Extract agent in Tranche 2 sub-batch 4).
+    """
+    # Unify all dash-like characters to ASCII hyphen FIRST
+    s = re.sub(r"[\u2010-\u2015\u2212]", "-", s)
     s = re.sub(r"[\s:;.]+", " ", s)
     s = re.sub(r"\s*-\s*", "-", s)
     s = re.sub(r"\s*\(\s*", "(", s)
