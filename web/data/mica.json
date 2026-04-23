@@ -1,0 +1,92 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "MICA",
+    "cas_number": "12001-26-2",
+    "common_names": [
+      "Mica",
+      "Muscovite mica",
+      "CI 77019",
+      "Potassium aluminum silicate"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "colorant"
+  },
+  "coverage_scope": [
+    "fda",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-fda-cfr-73-2496",
+      "source_type": "fda_listing",
+      "title": "21 CFR \u00a7 73.2496 \u2014 Mica (Color Additives Exempt from Certification, Subpart C: Cosmetics)",
+      "url": "https://www.law.cornell.edu/cfr/text/21/73.2496",
+      "publication_date": "1977-07-29",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-40951932",
+      "source_type": "pubmed_study",
+      "title": "Hayatullah et al. Toxicological Safety, Antimicrobial Efficacy, and Sensory Evaluation of River Sand-Derived Mica From Bangladesh: A Comprehensive Assessment for Cosmetic Applications (PMID 40951932), J Cosmet Dermatol, 2025",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40951932/",
+      "publication_date": "2025-09-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "fda",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "1977-07-29",
+      "source_id": "src-fda-cfr-73-2496",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Mica is safe for use in coloring cosmetics generally, including cosmetics applied to the area of the eye, in amounts consistent with good manufacturing practice.",
+        "page_reference": "21 CFR \u00a7 73.2496(b)",
+        "extraction_method": "web_text",
+        "excerpt_hash": "cfr73d2496b006e4a2f"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "40951932"
+    ],
+    "evidence_summary": "Mica (CI 77019; CAS 12001-26-2) is a naturally occurring potassium aluminum silicate mineral with a long history of safe cosmetic use. The FDA explicitly approves it as a color additive for all cosmetics, including eye-area products, exempt from batch certification (21 CFR 73.2496). A 2025 peer-reviewed safety study (PMID 40951932) confirmed that cosmetic-grade mica samples yielded a Primary Irritation Index of 0.00 (non-irritant), with heavy metal levels below internationally accepted thresholds, and non-carcinogenic risk indices well within acceptable ranges for both adults and children. The CIR Expert Panel has not issued a standalone assessment of Mica; it is absent from all reviewed QRT versions (Sept 2022, Sept 2020). Inhalation of mica dust in occupational settings is a known concern distinct from dermal cosmetic use; no EU restriction on mica as a cosmetic colorant exists.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Occupational inhalation of mica dust has been associated with pneumoconiosis (mica pneumoconiosis); this is an industrial exposure concern distinct from normal cosmetic use",
+      "Mica as a raw material may contain trace impurities (quartz, feldspar, heavy metals) that are controlled by the FDA's specifications in 21 CFR 73.1496(b): lead \u2264 20 ppm, arsenic \u2264 3 ppm, mercury \u2264 1 ppm",
+      "Ethical sourcing concerns (child labor in mica mining in India and Madagascar) are a supply chain and social responsibility issue, not a cosmetic safety regulatory concern, and are outside the scope of this safety assessment"
+    ],
+    "known_benefits": [
+      "Provides pearlescent shimmer, sparkle, and optical brightening in color cosmetics (eyeshadow, highlighter, bronzer, blush, lipstick)",
+      "Inert mineral with negligible dermal absorption; does not penetrate viable skin layers under normal cosmetic use conditions",
+      "Approved for eye-area use under FDA 21 CFR 73.2496, making it one of the few colorants permitted in all cosmetic categories including around eyes",
+      "Non-sensitizing and non-irritating in cosmetic concentrations; Primary Irritation Index of 0.00 confirmed in peer-reviewed testing (PMID 40951932)",
+      "Functions as anticaking agent and bulking agent in addition to colorant function, improving texture and skin adhesion of powder formulations"
+    ]
+  }
+}

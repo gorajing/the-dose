@@ -75,7 +75,13 @@ from thedose.domain.content.entities import (
 # Source
 # =========================================================================== #
 class TestSourceType:
-    """SourceType enum with exactly 10 members."""
+    """SourceType enum with exactly 11 members.
+
+    `fda_listing` was added 2026-04-23 to support FDA color-additive
+    listings (21 CFR Part 73/74), OTC drug monographs (21 CFR Part 347),
+    and similar regulatory documents — distinct from fda_caers (adverse
+    event reports). Surfaced by Mica and Petrolatum in Tranche 2 sub-batch 5.
+    """
 
     EXPECTED = {
         "cir_report",
@@ -83,6 +89,7 @@ class TestSourceType:
         "pubmed_study",
         "prop65_listing",
         "cosing_entry",
+        "fda_listing",
         "fda_caers",
         "ewg_page",
         "brand_website",
@@ -94,7 +101,7 @@ class TestSourceType:
         assert {m.name for m in SourceType} == self.EXPECTED
 
     def test_count(self) -> None:
-        assert len(SourceType) == 10
+        assert len(SourceType) == 11
 
 
 class TestAuthorityLevel:

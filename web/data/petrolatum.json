@@ -1,0 +1,205 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PETROLATUM",
+    "cas_number": "8009-03-8",
+    "common_names": [
+      "Petroleum Jelly",
+      "Vaseline",
+      "White Petrolatum",
+      "Yellow Petrolatum",
+      "Paraffinum Molle",
+      "Soft Paraffin"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": [
+    "cir",
+    "fda",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T23:30:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-deferred",
+      "source_type": "cir_report",
+      "title": "CIR Ingredient Status: Petrolatum \u2014 CIR deferred evaluation to FDA per CIR Procedures (as reported on cosmeticsinfo.org, sourced from CIR program)",
+      "url": "https://www.cosmeticsinfo.org/ingredient/petrolatum/",
+      "publication_date": null,
+      "retrieved_at": "2026-04-22T23:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-fda-21cfr347",
+      "source_type": "fda_listing",
+      "title": "21 CFR \u00a7 347.10 \u2014 Skin Protectant Active Ingredients: Petrolatum, 30 to 100 percent",
+      "url": "https://www.law.cornell.edu/cfr/text/21/347.10",
+      "publication_date": "2003-06-04",
+      "retrieved_at": "2026-04-22T23:30:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-eu-annex2-904",
+      "source_type": "cosing_entry",
+      "title": "EU Cosmetics Regulation 1223/2009, Annex II Entry 904: Petrolatum (CAS 8009-03-8) \u2014 prohibited except if full refining history is known and non-carcinogenicity is demonstrated",
+      "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/II",
+      "publication_date": "2009-11-30",
+      "retrieved_at": "2026-04-22T23:30:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-kamrani-2024",
+      "source_type": "pubmed_study",
+      "title": "Petroleum jelly: A comprehensive review of its history, uses, and safety (Kamrani P, Hedrick J, Marks JG, Zaenglein AL; J Am Acad Dermatol. 2024 Apr;90(4):807-813)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37315800/",
+      "publication_date": "2024-04-01",
+      "retrieved_at": "2026-04-22T23:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-chuberre-2019",
+      "source_type": "pubmed_study",
+      "title": "Mineral oils and waxes in cosmetics: an overview mainly based on the current European regulations (Chuberre B, Araviiskaia E, Bieber T, Barbaud A; J Eur Acad Dermatol Venereol. 2019 Dec;33 Suppl 7:2-9)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31588613/",
+      "publication_date": "2019-12-01",
+      "retrieved_at": "2026-04-22T23:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-ghali-2025",
+      "source_type": "pubmed_study",
+      "title": "Safety of Petroleum-Based Emollients in Pediatric Atopic Dermatitis (Ghali H, Krenitsky A, Albers SE; Clin Pediatr (Phila). 2025 Oct;64(10):1166-1174. Epub 2025 Apr 1)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40170321/",
+      "publication_date": "2025-04-01",
+      "retrieved_at": "2026-04-22T23:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-ghadially-1992",
+      "source_type": "pubmed_study",
+      "title": "Effects of petrolatum on stratum corneum structure and function (Ghadially R, Halkier-Sorensen L, Elias PM; J Am Acad Dermatol. 1992 Mar;26(3 Pt 2):387-96)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1564142/",
+      "publication_date": "1992-03-01",
+      "retrieved_at": "2026-04-22T23:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "not_assessed",
+      "max_concentration": null,
+      "conditions": "CIR deferred evaluation to FDA per CIR Procedures; no independent CIR safety assessment conducted. FDA has assessed petrolatum as a safe and effective OTC skin protectant active ingredient (21 CFR Part 347).",
+      "assessment_date": null,
+      "source_id": "src-cir-deferred",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "CIR deferred evaluation of Petrolatum because the safety has been assessed by FDA, in accordance with CIR Procedures.",
+        "page_reference": "cosmeticsinfo.org/ingredient/petrolatum/ \u2014 ingredient safety section",
+        "extraction_method": "web_text",
+        "excerpt_hash": "23d6a3401166d175"
+      }
+    },
+    {
+      "jurisdiction": "fda",
+      "status": "approved",
+      "max_concentration": 100.0,
+      "conditions": null,
+      "assessment_date": "2003-06-04",
+      "source_id": "src-fda-21cfr347",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "(m) Petrolatum, 30 to 100 percent.",
+        "page_reference": "21 CFR \u00a7 347.10(m)",
+        "extraction_method": "web_text",
+        "excerpt_hash": "d69c43f038881f0b"
+      }
+    },
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "Prohibited unless: (1) the full refining history is known, AND (2) it can be demonstrated that the substance from which it is produced is not a carcinogen. Refined petrolatum meeting IP 346 test (<3% DMSO extractables) and with documented full refining history qualifies for this exemption under Annex II Entry 904 of EU Regulation 1223/2009.",
+      "assessment_date": "2009-11-30",
+      "source_id": "src-eu-annex2-904",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Petrolatum, except if the full refining history is known and it can be shown that the substance from which it is produced is not a carcinogen",
+        "page_reference": "EU Regulation 1223/2009, Annex II, Entry 904 (CAS 8009-03-8, EC 232-373-2)",
+        "extraction_method": "web_text",
+        "excerpt_hash": "13b1d702a9b35c4a"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [
+    {
+      "byproduct_name": "Polycyclic Aromatic Hydrocarbons (PAHs)",
+      "byproduct_cas": null,
+      "formation_process": "Present as trace impurities in inadequately refined petroleum-derived petrolatum; not formed in situ but carried over from crude petroleum source material if full refining (distillation, solvent extraction, hydrotreatment) is incomplete.",
+      "detectable_on_label": false,
+      "safety_threshold": null,
+      "typical_contamination_level": null,
+      "source_id": "src-chuberre-2019",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": [
+      "37315800",
+      "31588613",
+      "40170321",
+      "1564142"
+    ],
+    "evidence_summary": "Petrolatum (petroleum jelly, CAS 8009-03-8) is a purified semi-solid mixture of hydrocarbons derived from petroleum, used as an occlusive emollient and skin protectant. FDA classifies petrolatum as a safe and effective OTC skin protectant active ingredient at 30\u2013100% under 21 CFR \u00a7 347.10(m), the most rigorous US regulatory determination for a cosmetic ingredient (OTC drug status). CIR formally deferred its own evaluation because FDA's assessment was already authoritative. A comprehensive 2024 JAAD review (Kamrani et al., PMID 37315800) confirmed petrolatum's favorable safety profile, addressing and dispelling misconceptions about allergenicity, comedogenicity, and flammability risk. Ghadially et al. (JAAD 1992, PMID 1564142) demonstrated that petrolatum penetrates the stratum corneum interstices and accelerates barrier recovery rather than acting as a simple surface occludent. Chuberre et al. (JEADV 2019, PMID 31588613) confirmed mineral oils/waxes including petrolatum are non-allergenic, do not penetrate systemically, and comply with EU PAH purity requirements when properly refined. Ghali et al. (Clin Pediatr 2025, PMID 40170321) reviewed petroleum-based emollients in pediatric atopic dermatitis and confirmed safety for pediatric use. The EU regulatory restriction (Annex II Entry 904) is a conditional prohibition based on PAH carcinogenicity concerns for unrefined petroleum: cosmetic-grade petrolatum with documented full refining history is permissible. The key safety variable is refining quality \u2014 USP/pharmaceutical-grade petrolatum has an established safety record; the primary concern applies only to inadequately refined grades.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "PAH (polycyclic aromatic hydrocarbon) contamination in inadequately refined petrolatum \u2014 mitigated by pharmaceutical/cosmetic grade specifications and EU Annex II refining history requirement",
+      "EU Annex II Entry 904 conditional prohibition: petrolatum is listed as prohibited unless full refining history is documented and non-carcinogenicity of source material is demonstrated",
+      "Potential for product contamination during manufacturing if non-cosmetic-grade petrolatum is used",
+      "Possible occlusion of acne in acne-prone individuals at high concentrations, though JAAD 2024 review characterizes comedogenicity risk as overstated in consumer literature"
+    ],
+    "known_benefits": [
+      "Highly effective occlusive emollient \u2014 prevents transepidermal water loss (TEWL) and supports skin barrier function (Ghadially 1992; JAAD 2024 review)",
+      "FDA-approved OTC skin protectant active ingredient for minor cuts, scrapes, burns, chapped skin, and wound care (21 CFR Part 347)",
+      "Non-allergenic: highly stable, not susceptible to oxidation or rancidity; extremely low sensitization potential (Chuberre 2019; JAAD 2024)",
+      "Excellent tolerability in pediatric populations including atopic dermatitis (Ghali et al. 2025 review)",
+      "Does not penetrate systemic circulation \u2014 remains in stratum corneum interstices; no systemic bioavailability concern (Chuberre 2019)",
+      "Cost-effective, widely available, long-established safety and efficacy record in dermatology (JAAD 2024)",
+      "Useful as patch test vehicle, medicated ointment base, and wound care occlusive dressing (JAAD 2024)"
+    ]
+  }
+}
