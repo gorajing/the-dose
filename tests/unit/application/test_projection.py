@@ -180,3 +180,152 @@ class TestProjectAcceptedFromSnapshot:
         proj = project_accepted_from_snapshot(snapshot, "ing-001")
 
         assert proj.regulatory_entries[0].conditions == "Max 10% in leave-on"
+
+
+# =========================================================================== #
+# Multi-entry-per-jurisdiction aggregation (added 2026-04-23)
+#
+# Snapshot may contain multiple regulatory entries per (ingredient,
+# jurisdiction) since the UNIQUE constraint was dropped (migration
+# 6b89edce0875). The projection layer enforces ONE entry per
+# (ingredient, jurisdiction), so _aggregate_regulatory_entries
+# collapses multiples using the most-restrictive aggregation rule.
+# =========================================================================== #
+class TestMultiEntryAggregation:
+    """Aggregation rules per docs/specs/2026-04-22-schema-fix-decision-doc.md."""
+
+    def _reg(
+        self,
+        *,
+        id_: str,
+        jurisdiction: str = "cosing",
+        status: str = "approved",
+        max_concentration: float | None = None,
+        restriction_text: str | None = None,
+        admissible: bool = True,
+    ) -> SnapshotRegulatoryEntry:
+        e = _reg_entry(jurisdiction=jurisdiction, admissible=admissible)
+        e.id = id_
+        e.status = status
+        e.max_concentration = max_concentration
+        e.restriction_text = restriction_text
+        return e
+
+    def test_single_entry_passes_through_unchanged(self) -> None:
+        """The 1-entry-per-jurisdiction case (most ingredients) is unchanged."""
+        entry = self._reg(id_="r1", status="approved", max_concentration=10.0)
+        snapshot = _make_snapshot(
+            regulatory=[entry], declared_scope=["cosing"],
+        )
+        proj = project_accepted_from_snapshot(snapshot, "ing-001")
+        assert len(proj.regulatory_entries) == 1
+        result = proj.regulatory_entries[0]
+        assert result.status.value == "approved"
+        assert result.max_concentration == 10.0
+
+    def test_two_entries_same_jurisdiction_collapse_to_one(self) -> None:
+        """Benzyl alcohol case: 2 cosing entries (preservative + allergen)."""
+        e1 = self._reg(
+            id_="r1", status="restricted", max_concentration=1.0,
+            restriction_text="Annex V Entry 34: max 1.0% as preservative.",
+        )
+        e2 = self._reg(
+            id_="r2", status="restricted", max_concentration=None,
+            restriction_text="Annex III Entry 45: fragrance allergen disclosure required.",
+        )
+        snapshot = _make_snapshot(
+            regulatory=[e1, e2], declared_scope=["cosing"],
+        )
+        proj = project_accepted_from_snapshot(snapshot, "ing-001")
+        assert len(proj.regulatory_entries) == 1
+        result = proj.regulatory_entries[0]
+        assert result.status.value == "restricted"
+        assert result.max_concentration == 1.0  # min of {1.0, None}
+        # Both restriction_text values join into conditions.
+        assert "Annex V" in result.conditions
+        assert "Annex III" in result.conditions
+
+    def test_three_entries_min_cap_wins(self) -> None:
+        """Benzoic acid case: 3 cosing entries (per-product-type caps)."""
+        e1 = self._reg(
+            id_="r1", status="restricted", max_concentration=2.5,
+            restriction_text="Rinse-off cap.",
+        )
+        e2 = self._reg(
+            id_="r2", status="restricted", max_concentration=1.7,
+            restriction_text="Oral cap.",
+        )
+        e3 = self._reg(
+            id_="r3", status="restricted", max_concentration=0.5,
+            restriction_text="Leave-on cap.",
+        )
+        snapshot = _make_snapshot(
+            regulatory=[e1, e2, e3], declared_scope=["cosing"],
+        )
+        proj = project_accepted_from_snapshot(snapshot, "ing-001")
+        assert len(proj.regulatory_entries) == 1
+        result = proj.regulatory_entries[0]
+        assert result.status.value == "restricted"
+        assert result.max_concentration == 0.5  # min of all three
+
+    def test_most_restrictive_status_wins(self) -> None:
+        """Mixed statuses: banned > restricted > approved > not_assessed."""
+        e_approved = self._reg(id_="r1", status="approved", max_concentration=5.0)
+        e_restricted = self._reg(id_="r2", status="restricted", max_concentration=2.0)
+        snapshot = _make_snapshot(
+            regulatory=[e_approved, e_restricted], declared_scope=["cosing"],
+        )
+        proj = project_accepted_from_snapshot(snapshot, "ing-001")
+        assert len(proj.regulatory_entries) == 1
+        # restricted wins over approved.
+        assert proj.regulatory_entries[0].status.value == "restricted"
+        # min cap from non-null values.
+        assert proj.regulatory_entries[0].max_concentration == 2.0
+
+    def test_banned_beats_restricted(self) -> None:
+        e_restricted = self._reg(id_="r1", status="restricted", max_concentration=1.0)
+        e_banned = self._reg(id_="r2", status="banned", max_concentration=None)
+        snapshot = _make_snapshot(
+            regulatory=[e_restricted, e_banned], declared_scope=["cosing"],
+        )
+        proj = project_accepted_from_snapshot(snapshot, "ing-001")
+        assert proj.regulatory_entries[0].status.value == "banned"
+
+    def test_separate_jurisdictions_stay_separate(self) -> None:
+        """Aggregation is within-jurisdiction; cross-jurisdiction stays separate."""
+        e_cir = self._reg(id_="r1", jurisdiction="cir", status="approved")
+        e_cos = self._reg(id_="r2", jurisdiction="cosing", status="restricted",
+                          max_concentration=1.0)
+        snapshot = _make_snapshot(
+            regulatory=[e_cir, e_cos], declared_scope=["cir", "cosing"],
+        )
+        proj = project_accepted_from_snapshot(snapshot, "ing-001")
+        assert len(proj.regulatory_entries) == 2
+        by_jur = {e.jurisdiction.value: e for e in proj.regulatory_entries}
+        assert by_jur["cir"].status.value == "approved"
+        assert by_jur["cosing"].status.value == "restricted"
+
+    def test_all_null_caps_yields_null_aggregate(self) -> None:
+        e1 = self._reg(id_="r1", status="restricted", max_concentration=None)
+        e2 = self._reg(id_="r2", status="restricted", max_concentration=None)
+        snapshot = _make_snapshot(
+            regulatory=[e1, e2], declared_scope=["cosing"],
+        )
+        proj = project_accepted_from_snapshot(snapshot, "ing-001")
+        assert proj.regulatory_entries[0].max_concentration is None
+
+    def test_inadmissible_entries_excluded_before_aggregation(self) -> None:
+        """Inadmissible entries don't contribute to the aggregate."""
+        e_admissible = self._reg(
+            id_="r1", status="restricted", max_concentration=2.0,
+        )
+        e_inadmissible = self._reg(
+            id_="r2", status="restricted", max_concentration=0.1,
+            admissible=False,  # gets filtered out before aggregation
+        )
+        snapshot = _make_snapshot(
+            regulatory=[e_admissible, e_inadmissible], declared_scope=["cosing"],
+        )
+        proj = project_accepted_from_snapshot(snapshot, "ing-001")
+        # Only the admissible entry contributes; the 0.1 cap was filtered.
+        assert proj.regulatory_entries[0].max_concentration == 2.0

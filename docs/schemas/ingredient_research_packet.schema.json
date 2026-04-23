@@ -254,7 +254,8 @@
         "lip",
         "eye",
         "baby",
-        "spray_inhalation"
+        "spray_inhalation",
+        "oral"
       ],
       "title": "ProductType",
       "type": "string"

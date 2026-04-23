@@ -107,8 +107,40 @@
     {
       "jurisdiction": "cosing",
       "status": "restricted",
+      "max_concentration": 2.5,
+      "conditions": "Rinse-off products, except oral products (EU Annex V Entry 1(a))",
+      "assessment_date": "2009-11-30",
+      "source_id": "src-eu-annex-v",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Reference number 1: Benzoic acid and its sodium salt \u2014 (a) Rinse-off products, except oral products: 2,5 % (acid)",
+        "page_reference": "Regulation (EC) No 1223/2009, Annex V, Entry 1(a)",
+        "extraction_method": "web_text",
+        "excerpt_hash": "c3a7f1b8d2e9045e"
+      }
+    },
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": 1.7,
+      "conditions": "Oral products (toothpaste, mouthwash) (EU Annex V Entry 1(b))",
+      "assessment_date": "2009-11-30",
+      "source_id": "src-eu-annex-v",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Reference number 1: Benzoic acid and its sodium salt \u2014 (b) Oral products: 1,7 % (acid)",
+        "page_reference": "Regulation (EC) No 1223/2009, Annex V, Entry 1(b)",
+        "extraction_method": "web_text",
+        "excerpt_hash": "e5b2d8a1c4f7031a"
+      }
+    },
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
       "max_concentration": 0.5,
-      "conditions": "Annex V Entry 1: max concentration depends on product type \u2014 leave-on: 0.5%; oral (toothpaste, mouthwash): 1.7%; rinse-off (except oral): 2.5%. Most-restrictive cap (leave-on) used as max_concentration; leave_on and rinse_off caps detailed in safety_thresholds.",
+      "conditions": "Leave-on products (EU Annex V Entry 1(c))",
       "assessment_date": "2009-11-30",
       "source_id": "src-eu-annex-v",
       "support_origin": "directly_stated",
@@ -150,6 +182,21 @@
         "page_reference": "Regulation (EC) No 1223/2009, Annex V, Entry 1",
         "extraction_method": "web_text",
         "excerpt_hash": "benzoic-leave_on-cap"
+      }
+    },
+    {
+      "product_type": "oral",
+      "safe_concentration": 1.7,
+      "threshold_source": "EU Cosmetics Regulation (EC) No 1223/2009, Annex V, Entry 1(b)",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-v",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "(b) Oral products: 1,7 % (acid)",
+        "page_reference": "Regulation (EC) No 1223/2009, Annex V, Entry 1(b)",
+        "extraction_method": "web_text",
+        "excerpt_hash": "benzoic-oral-cap"
       }
     }
   ],

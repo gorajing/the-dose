@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-23T00:42:54.334752+00:00",
+  "verified_at": "2026-04-23T07:52:19.879031+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -4531,7 +4531,7 @@
           "excerpt_text": "Entry 45, Benzyl Alcohol, CAS 100-51-6, EC 202-859-9; must be indicated in ingredient list per Art 1\u2026",
           "page_reference": "EU Reg 1223/2009 Annex III, Entry 45",
           "old_hash": "45b0269502977276",
-          "content_hash": "45b0269502977276",
+          "content_hash": "bb9b13d414b573cc",
           "verification": {
             "ingredient_found": true,
             "finding_found": null,
