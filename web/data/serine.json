@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SERINE",
+    "cas_number": "56-45-1",
+    "common_names": [
+      "Serine",
+      "L-Serine",
+      "2-Amino-3-hydroxypropanoic acid"
+    ],
+    "chemical_formula": "C3H7NO3",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T20:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Serine row: Finding=S, Citation=IJT 32(S4):41-64, 2013",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T20:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-24335967",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of α-Amino Acids as Used in Cosmetics (Burnett et al., Int J Toxicol 32(6 Suppl):41S-64S, 2013)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24335967/",
+      "publication_date": "2013-11-01",
+      "retrieved_at": "2026-04-22T20:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-29243811",
+      "source_type": "pubmed_study",
+      "title": "Decrease of superficial serine and lactate in the stratum corneum due to repetitive frictional trauma (Wong et al., Int J Dermatol 57(3):299-305, 2018)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29243811/",
+      "publication_date": "2018-03-01",
+      "retrieved_at": "2026-04-22T20:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2013-11-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Serine | S | | IJT 32(S4):41-64, 2013",
+        "page_reference": "QRT-122017revised072018.pdf, p. 116",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "serineqrtp116s2013"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["24335967", "29243811"],
+    "evidence_summary": "Serine (CAS 56-45-1) is a proteinogenic α-amino acid bearing a hydroxyl group on its side chain (C3H7NO3), which distinguishes it from glycine and alanine and underlies its water-binding capacity. The CIR Expert Panel assessed all 21 α-amino acids as a group (Burnett et al., IJT 32(6 Suppl):41S-64S, 2013; PMID 24335967), concluding they are safe as cosmetic ingredients in the practices of use and concentration of the assessment; the QRT records Serine with Finding=S (Safe), no qualifying conditions, citation IJT 32(S4):41-64, 2013. Serine is an endogenous component of the stratum corneum's natural moisturizing factor (NMF); repetitive frictional trauma was shown to deplete serine from the superficial stratum corneum, elevating transepidermal water loss (Wong et al., PMID 29243811), confirming its role in maintaining skin hydration and barrier function. With 334 reported cosmetic uses at up to 2% concentration (Table 4, Burnett 2013), Serine is the most heavily used α-amino acid in this sub-batch.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "No known sensitization or irritation at cosmetic use concentrations",
+      "NMF depletion studies show that external removal of serine from the stratum corneum (e.g., via repetitive friction) can transiently compromise barrier function, but this is a physical stripping effect, not ingredient toxicity"
+    ],
+    "known_benefits": [
+      "Proteinogenic α-amino acid with a hydroxyl side chain (–CH2OH); the hydroxyl group enables strong hydrogen bonding with water molecules, contributing to humectant activity",
+      "Endogenous NMF component: free serine is an abundant constituent of the stratum corneum that maintains skin hydration and plasticity; topical application replenishes depleted NMF",
+      "Phospholipid precursor: serine is a biosynthetic precursor to phosphatidylserine, a key phospholipid in cell membranes, supporting skin cell membrane integrity",
+      "Highest cosmetic usage among the α-amino acids in this sub-batch: 334 total reported uses at concentrations up to 2% (Burnett et al., 2013 Table 4)",
+      "Skin-conditioning and humectant agent: attracts and retains moisture in formulations; used in leave-on and rinse-off products",
+      "CIR Expert Panel concluded Serine is safe as used in cosmetics in the present practices of use and concentration (IJT 32(S4):41-64, 2013; QRT Finding=S)"
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ALANINE",
+    "cas_number": "56-41-7",
+    "common_names": [
+      "Alanine",
+      "L-Alanine",
+      "2-Aminopropanoic acid"
+    ],
+    "chemical_formula": "C3H7NO2",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T19:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Alanine row: Finding=S, Citation=IJT 32(S4):41-64, 2013",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T19:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-24335967",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of α-Amino Acids as Used in Cosmetics (Burnett et al., Int J Toxicol 32(6 Suppl):41S-64S, 2013)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24335967/",
+      "publication_date": "2013-11-01",
+      "retrieved_at": "2026-04-22T19:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2013-11-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Alanine | S | | IJT 32(S4):41-64, 2013",
+        "page_reference": "QRT-122017revised072018.pdf, p. 3",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "06fda87f7ae90136"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["24335967"],
+    "evidence_summary": "Alanine (CAS 56-41-7; L-Alanine, the simplest chiral α-amino acid with a methyl side chain) is used in cosmetics as a skin- and hair-conditioning humectant. The CIR Expert Panel assessed all 21 α-amino acids and their simple salts in cosmetics (Burnett et al., IJT 32(6 Suppl):41S-64S, 2013; PMID 24335967) and concluded they are safe in the present practices of use and concentration; Alanine is explicitly named in the assessment. The QRT records Alanine with Finding=S (Safe), no qualifying conditions, citing IJT 32(S4):41-64, 2013. Cosmetic usage data from Table 4 of the CIR assessment reported 19 total uses for Alanine at concentrations up to 0.4%, which is substantially lower usage frequency than Glycine, Proline, or Serine in the same assessment.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "No known sensitization concerns identified in the CIR group assessment",
+      "Usage concentrations are low (up to 0.4% per Table 4 of the CIR assessment); no irritation or sensitization signals at reported use levels"
+    ],
+    "known_benefits": [
+      "Simplest chiral α-amino acid: single methyl side chain distinguishes it from glycine; L-stereoisomer is proteinogenic and endogenous to all living tissues",
+      "Natural moisturizing factor (NMF) component: free amino acids including alanine are endogenous constituents of the stratum corneum that contribute to skin hydration",
+      "Skin- and hair-conditioning humectant: attracts and binds water; used at concentrations up to 0.4% in cosmetic formulations (19 reported uses, lower frequency than glycine/proline/serine in the same CIR group assessment)",
+      "CIR Expert Panel concluded alanine is safe as used in cosmetics in the practices of use and concentration of the 2013 safety assessment (IJT 32(S4):41-64, 2013; QRT Finding=S)"
+    ]
+  }
+}

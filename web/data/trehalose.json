@@ -1,0 +1,129 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "TREHALOSE",
+    "cas_number": "99-20-7",
+    "common_names": [
+      "Trehalose",
+      "Mycose",
+      "Tremalose",
+      "alpha,alpha-trehalose",
+      "alpha-D-glucopyranosyl-alpha-D-glucopyranoside"
+    ],
+    "chemical_formula": "C12H22O11",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Trehalose row: Finding=S (Safe), Citation='Final report 03/2014 available from CIR'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-fr-2014",
+      "source_type": "cir_report",
+      "title": "CIR Final Report: Safety Assessment of Monosaccharides, Disaccharides, and Related Ingredients as Used in Cosmetics (April 2014; published IJT 38(1_suppl):5S-38S, 2019)",
+      "url": "https://www.cir-safety.org/sites/default/files/monsac032014FR.pdf",
+      "publication_date": "2014-04-04",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "document_specific"
+    },
+    {
+      "id": "src-fiume-2019",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Monosaccharides, Disaccharides, and Related Ingredients as Used in Cosmetics (Fiume MM, Bergfeld WF, Belsito DV, et al., Int J Toxicol 38(1_suppl):5S-38S, 2019)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31170840/",
+      "publication_date": "2019-05-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    },
+    {
+      "id": "src-muto-2023",
+      "source_type": "pubmed_study",
+      "title": "Highly concentrated trehalose induces prohealing senescence-like state in fibroblasts via CDKN1A/p21 (Muto J, Fukuda S, Watanabe K, et al., Commun Biol 6:31, 2023)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36609486/",
+      "publication_date": "2023-01-06",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-chmielewski-2024",
+      "source_type": "pubmed_study",
+      "title": "Mitigating Glycation and Oxidative Stress in Aesthetic Medicine: Hyaluronic Acid and Trehalose Synergy for Anti-AGEs Action in Skin Aging Treatment (Chmielewski R, Lesiak A, Clin Cosmet Investig Dermatol 17:2573-2584, 2024)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39624066/",
+      "publication_date": "2024-11-28",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2014-04-04",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Trehalose | S | | Final report 03/2014 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 134",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrt133trehalosS"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "31170840",
+      "36609486",
+      "39624066"
+    ],
+    "evidence_summary": "Trehalose (CAS 99-20-7) is a non-reducing disaccharide composed of two alpha-D-glucose units linked α(1→1), functioning as a humectant and skin conditioning agent. The CIR Expert Panel's 2014 group safety assessment (published IJT 38(1_suppl):5S-38S, 2019; PMID 31170840) explicitly concluded trehalose is 'safe in the present practices of use and concentration in cosmetics.' The assessment noted 474 VCRP-reported cosmetic uses for trehalose, second only to sucrose among the 25 saccharide ingredients reviewed. The Panel assessed trehalose as not genotoxic in vitro; genotoxic potential was also evaluated in vivo with negative results, making it one of the few ingredients in the group for which both in vitro and in vivo genotoxicity data were available and negative. Because trehalose is listed in the Food Chemical Codex and is a common dietary sugar metabolized by intestinal trehalase, the Panel focused safety review on dermal effects; no dermal irritation or sensitization concerns were identified. Recent literature adds mechanistic context: Muto et al. (Commun Biol 2023; PMID 36609486) showed highly concentrated trehalose (100 mg/mL) promotes epidermal spread in engineered skin models without deleterious effects and accelerates wound healing via a CDKN1A/p21 prohealing senescence-like state in fibroblasts — a notable cryoprotective mechanism relevant to its biological reputation. Chmielewski and Lesiak (Clin Cosmet Investig Dermatol 2024; PMID 39624066) reviewed trehalose's role in mitigating glycation and oxidative stress in skin aging, noting anti-AGE and photoprotective effects when combined with hyaluronic acid.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Group (class-level) safety assessment: trehalose was included as one of 25 saccharide ingredients; dedicated individual CIR report does not exist as of the QRT date (2018). Evidence basis is robust for the class but trehalose-specific dermal data are limited.",
+      "Trehalose is listed in the Food Chemical Codex but is NOT listed as a GRAS food substance under 21 CFR 184 at the time of the 2014 CIR assessment (lacks '#' designation in the CIR FR); a subsequent GRAS Notice (GRN 912) was filed for food use but does not constitute a cosmetic regulatory determination.",
+      "The biological mechanism of cellular cryoprotection (vitrification, desiccation tolerance) is well established for trehalose but is an efficacy mechanism, not a safety concern; no adverse effects associated with this mechanism were identified in the cosmetic concentration range."
+    ],
+    "known_benefits": [
+      "Humectant: attracts and retains water in the stratum corneum through its multiple hydroxyl groups and hygroscopic α,α-1,1-glycosidic structure (CIR 2014; 474 reported cosmetic uses in VCRP data).",
+      "Unique cryoprotective/desiccation-tolerance mechanism: trehalose forms an amorphous glass ('vitrification') that stabilizes cell membranes and proteins against desiccation stress — the basis for its widespread use in dried/lyophilized cosmetic and pharmaceutical formulations.",
+      "Pro-healing: highly concentrated trehalose promotes wound closure and neo-vascularization in mouse models via a transient CDKN1A/p21-mediated senescence-like state in dermal fibroblasts without cytotoxicity (Muto et al. 2023, PMID 36609486).",
+      "Anti-glycation and photoprotective: trehalose inhibits formation of advanced glycation end-products (AGEs) and provides UVB photoprotection in skin models, with synergistic anti-aging effects when combined with hyaluronic acid (Chmielewski & Lesiak 2024, PMID 39624066).",
+      "Genotoxicity: negative in both in vitro and in vivo assays — one of few saccharides in the 2014 CIR group assessment with both test types completed (CIR FR 2014).",
+      "Long history of food and cosmetic use; metabolized endogenously by intestinal trehalase to glucose."
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-22T23:34:08.689248+00:00",
+  "verified_at": "2026-04-23T00:42:54.334752+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -4757,6 +4757,400 @@
         }
       ],
       "status": "verified_archived"
+    },
+    "glycine": {
+      "ingredient": "GLYCINE",
+      "file": "glycine.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "archive",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24335967": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24335967/",
+          "source_type": "pubmed_study",
+          "sha256": "8f15987207aa6fccd17e577f200b2892091d5744531420f293dfb55c098677d8",
+          "provenance": "archive",
+          "size_bytes": 116468,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-34694692": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34694692/",
+          "source_type": "pubmed_study",
+          "sha256": "ce8ff76b450a1446bd4077814496955798ae5f7cdffade8911f0d0ac6f5b8d08",
+          "provenance": "archive",
+          "size_bytes": 144362,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Glycine | S | | IJT 32(S4):41-64, 2013",
+          "page_reference": "QRT-122017revised072018.pdf, p. 54",
+          "old_hash": "glycineqrtp54s2013",
+          "content_hash": "226b3dce29170ba9",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
+    "alanine": {
+      "ingredient": "ALANINE",
+      "file": "alanine.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24335967": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24335967/",
+          "source_type": "pubmed_study",
+          "sha256": "508713b68f0d4ebb1156a1fe085dd440e14402fa1c988cad7fb76e512c170224",
+          "provenance": "live",
+          "archive": "508713b68f0d4ebb.html",
+          "size_bytes": 116468,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Alanine | S | | IJT 32(S4):41-64, 2013",
+          "page_reference": "QRT-122017revised072018.pdf, p. 3",
+          "old_hash": "06fda87f7ae90136",
+          "content_hash": "06fda87f7ae90136",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "proline": {
+      "ingredient": "PROLINE",
+      "file": "proline.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24335967": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24335967/",
+          "source_type": "pubmed_study",
+          "sha256": "0fcb04ee4624d506992c80bdf432919d05259ee426ae9c671eeeff8a911b233a",
+          "provenance": "live",
+          "archive": "0fcb04ee4624d506.html",
+          "size_bytes": 116468,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-38534748": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38534748/",
+          "source_type": "pubmed_study",
+          "sha256": "a870177bec813a32cd93236d431126f0cdfb920b35d0b8664c2f919e2acd8c99",
+          "provenance": "live",
+          "archive": "a870177bec813a32.html",
+          "size_bytes": 152618,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Proline | S | | IJT 32(S4):41-64, 2013",
+          "page_reference": "QRT-122017revised072018.pdf, p. 112",
+          "old_hash": "7c05f927faa36ad7",
+          "content_hash": "7c05f927faa36ad7",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "serine": {
+      "ingredient": "SERINE",
+      "file": "serine.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24335967": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24335967/",
+          "source_type": "pubmed_study",
+          "sha256": "c1a5b6aadd03ee1aa6dad15e7a0e6907da55a1f614c82197a3bfa090809d13c6",
+          "provenance": "live",
+          "archive": "c1a5b6aadd03ee1a.html",
+          "size_bytes": 116468,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-29243811": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29243811/",
+          "source_type": "pubmed_study",
+          "sha256": "88d3ae3bbc7e47811bc57e1cc40d781764d1be613f727e8517c28f12ef1f7b04",
+          "provenance": "live",
+          "archive": "88d3ae3bbc7e4781.html",
+          "size_bytes": 153359,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Serine | S | | IJT 32(S4):41-64, 2013",
+          "page_reference": "QRT-122017revised072018.pdf, p. 116",
+          "old_hash": "serineqrtp116s2013",
+          "content_hash": "9852616ad7949e00",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "hydrolyzed-hyaluronic-acid": {
+      "ingredient": "HYDROLYZED HYALURONIC ACID",
+      "file": "hydrolyzed-hyaluronic-acid.json",
+      "sources": {
+        "src-cir-fr-2023": {
+          "url": "https://www.cir-safety.org/sites/default/files/FR_Hyaluronates_062023.pdf",
+          "source_type": "cir_report",
+          "sha256": "428c7f0eecf027fc415a050ac52bb0816223365b984f5663460ed40f170be11b",
+          "provenance": "live",
+          "archive": "428c7f0eecf027fc.pdf",
+          "size_bytes": 770140,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-fr-2023",
+          "excerpt_text": "The Expert Panel concluded that the 7 following hyaluronate ingredients are safe in cosmetics in the\u2026",
+          "page_reference": "FR_Hyaluronates_062023.pdf, p. 13",
+          "old_hash": "a3f1c9e82b5d0741",
+          "content_hash": "22c34038d7975e4b",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "xylitol": {
+      "ingredient": "XYLITOL",
+      "file": "xylitol.json",
+      "sources": {
+        "src-cir-2025-msx": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39555956/",
+          "source_type": "cir_report",
+          "sha256": "14329b9ed3361b3c1de5f7c680ea63fcb0a5fbc042aea287df062c02733458c9",
+          "provenance": "live",
+          "archive": "14329b9ed3361b3c.html",
+          "size_bytes": 154948,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-26370610": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26370610/",
+          "source_type": "pubmed_study",
+          "sha256": "090f2e6eac1355bce8a33769f04c6b9256271ff9aab4526332f3cfaceed82384",
+          "provenance": "live",
+          "archive": "090f2e6eac1355bc.html",
+          "size_bytes": 195176,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-21569743": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21569743/",
+          "source_type": "pubmed_study",
+          "sha256": "9b23dedd4aedebcffbd8bcd7f76282fd56da776158f35c70e66f0352c2bed2b1",
+          "provenance": "live",
+          "archive": "9b23dedd4aedebcf.html",
+          "size_bytes": 157612,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-2025-msx",
+          "excerpt_text": "The CIR Expert Panel concluded that Mannitol, Sorbitol, and Xylitol are safe in cosmetics in the pre\u2026",
+          "page_reference": "Safety Assessment of Mannitol, Sorbitol, and Xylitol as Used in Cosmetics, Final Report, January 24, 2020; published Int J Toxicol 44(1_suppl):22S-43S, 2025; PMID 39555956; Conclusion section",
+          "old_hash": "cir2020xylitolconc",
+          "content_hash": "d35a5e7343245648",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "trehalose": {
+      "ingredient": "TREHALOSE",
+      "file": "trehalose.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "archive",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-cir-fr-2014": {
+          "url": "https://www.cir-safety.org/sites/default/files/monsac032014FR.pdf",
+          "source_type": "cir_report",
+          "sha256": "648a7e58d70e0ad7d171a8fd04a062889a83d569584d32bf64ee04b6fef954c7",
+          "provenance": "archive",
+          "size_bytes": 600416,
+          "fetch_status": "ok"
+        },
+        "src-fiume-2019": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31170840/",
+          "source_type": "pubmed_study",
+          "sha256": "469477cd13dd8beb8d196237dc5c76a55f30356f667cd65863079a1676456b36",
+          "provenance": "archive",
+          "size_bytes": 154773,
+          "fetch_status": "ok"
+        },
+        "src-muto-2023": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36609486/",
+          "source_type": "pubmed_study",
+          "sha256": "b7978a404525f4429e144b05b4df92616a0e87c751441d652af9616acff12398",
+          "provenance": "archive",
+          "size_bytes": 206201,
+          "fetch_status": "ok"
+        },
+        "src-chmielewski-2024": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39624066/",
+          "source_type": "pubmed_study",
+          "sha256": "02e8b64e55d92db65290742865fc7a723482c02e60020c080f2ec6a1c199af8b",
+          "provenance": "archive",
+          "size_bytes": 132428,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Trehalose | S | | Final report 03/2014 available from CIR",
+          "page_reference": "QRT-122017revised072018.pdf, p. 134",
+          "old_hash": "qrt133trehalosS",
+          "content_hash": "e1530c394547a9dc",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
+    "urea": {
+      "ingredient": "UREA",
+      "file": "urea.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-cir-2005-fr": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16422263/",
+          "source_type": "cir_report",
+          "sha256": "ed0acc747dbd812c8568c0178cc9de011c24f570ae7b259bfc4aaee8c7d61be7",
+          "provenance": "live",
+          "archive": "ed0acc747dbd812c.html",
+          "size_bytes": 131197,
+          "fetch_status": "ok"
+        },
+        "src-piquero-2021": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34596890/",
+          "source_type": "pubmed_study",
+          "sha256": "1e8a7b43e98b8ca929d24f38ba95882272ff6479a47c61c5a2b4f6519bc538e3",
+          "provenance": "live",
+          "archive": "1e8a7b43e98b8ca9.html",
+          "size_bytes": 125478,
+          "fetch_status": "ok"
+        },
+        "src-friedman-2016": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27168272/",
+          "source_type": "pubmed_study",
+          "sha256": "b60a0e7606daecdf2daea7e074f7bf132921e2e2f12cb59e51a123d8cb34b339",
+          "provenance": "live",
+          "archive": "b60a0e7606daecdf.html",
+          "size_bytes": 132695,
+          "fetch_status": "ok"
+        },
+        "src-dalloglio-2020": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33249708/",
+          "source_type": "pubmed_study",
+          "sha256": "e9816493564ffb366d5156399532b36060a733c43ec0ad4db5e606deed50a630",
+          "provenance": "live",
+          "archive": "e9816493564ffb36.html",
+          "size_bytes": 110459,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Urea | S | | IJT 24(S3):1-56, 2005",
+          "page_reference": "QRT-122017revised072018.pdf, p. 137",
+          "old_hash": "qrtp137ureas2005",
+          "content_hash": "e6cec97f81726d72",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
     }
   }
 }

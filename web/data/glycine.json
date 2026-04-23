@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "GLYCINE",
+    "cas_number": "56-40-6",
+    "common_names": [
+      "Glycine",
+      "Aminoacetic acid",
+      "2-Aminoacetic acid"
+    ],
+    "chemical_formula": "C2H5NO2",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T18:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Glycine row: Finding=S, Citation=IJT 32(S4):41-64, 2013",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-24335967",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of α-Amino Acids as Used in Cosmetics (Burnett et al., Int J Toxicol 32(6 Suppl):41S-64S, 2013)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24335967/",
+      "publication_date": "2013-11-01",
+      "retrieved_at": "2026-04-22T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-34694692",
+      "source_type": "pubmed_study",
+      "title": "Amino acid complex (AAComplex) benefits in cosmetic products: In vitro and in vivo clinical studies (Diaz et al., J Cosmet Dermatol 2022)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34694692/",
+      "publication_date": "2022-07-01",
+      "retrieved_at": "2026-04-22T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2013-11-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Glycine | S | | IJT 32(S4):41-64, 2013",
+        "page_reference": "QRT-122017revised072018.pdf, p. 54",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "glycineqrtp54s2013"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["24335967", "34694692"],
+    "evidence_summary": "Glycine (CAS 56-40-6; the only achiral, α-unsubstituted proteinogenic amino acid) is used in cosmetics as a skin- and hair-conditioning humectant and pH adjuster. The CIR Expert Panel assessed all 21 α-amino acids and their simple salts in cosmetics (Burnett et al., IJT 32(6 Suppl):41S-64S, 2013; PMID 24335967); the Panel's conclusion explicitly names Glycine as safe in the present practices of use and concentration, supported by dermal and ocular irritation/sensitization data at up to 7.5% in cosmetic products showing no adverse effects. The QRT records Glycine with Finding=S (Safe), no qualifying conditions. A clinical study (Diaz et al., PMID 34694692) found a glycine-containing amino acid complex increased skin hydration by 39% in 24 hours with no adverse events in 37 subjects, corroborating cosmetic tolerability.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "At concentrations above 2% applied to the eye area, in vitro HET-CAM and BCOP models indicate mild to weak ocular irritant potential; human usage studies at 7.5% in pencil eyeliner showed no eye irritation over 14 days",
+      "No known sensitization — multiple HRIPTs at 1–2.784% showed no dermal irritation or sensitization"
+    ],
+    "known_benefits": [
+      "Proteinogenic α-amino acid: the simplest, smallest, and the only achiral amino acid; widely distributed in all living tissues",
+      "Natural moisturizing factor (NMF) component: free amino acids including glycine are endogenous constituents of the stratum corneum that maintain skin hydration and plasticity",
+      "Humectant and skin-conditioning agent: attracts and binds water; used at concentrations of 0.0005–4% in leave-on formulations and 0.0005–4% in rinse-off products",
+      "pH adjuster and buffering agent: used as an alternative to traditional alkaline buffers in cosmetic formulations",
+      "CIR Expert Panel concluded glycine is safe as used in cosmetics in the practices of use and concentration of the 2012 safety assessment (IJT 32(S4):41-64, 2013; QRT Finding=S)",
+      "FDA GRAS status (no stereocenter, not subject to L/D labeling requirements for food additives)",
+      "Low molecular weight (75.03 g/mol) facilitates skin penetration for conditioning effects"
+    ]
+  }
+}
