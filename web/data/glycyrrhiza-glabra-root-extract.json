@@ -1,0 +1,97 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "GLYCYRRHIZA GLABRA (LICORICE) ROOT EXTRACT",
+    "cas_number": "84775-66-6",
+    "common_names": [
+      "Licorice Root Extract",
+      "Licorice Extract",
+      "Glycyrrhiza Root Extract"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — Glycyrrhiza Glabra (Licorice) Root Extract row: Finding=S, Citation=Final report 09/08 available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-9870547",
+      "source_type": "pubmed_study",
+      "title": "The inhibitory effect of glabridin from licorice extracts on melanogenesis and inflammation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9870547/",
+      "publication_date": "1998-12-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-31874059",
+      "source_type": "pubmed_study",
+      "title": "A Review of the Pharmacological Efficacy and Safety of Licorice Root from Corroborative Clinical Trial Findings",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31874059/",
+      "publication_date": "2020-01-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Glycyrrhiza Glabra (Licorice) Root Extract | S | | Final report 09/08 available from CIR",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, Glycyrrhiza section",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "50a3dc0c100aea93"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["9870547", "31874059"],
+    "evidence_summary": "The CIR Expert Panel assessed Glycyrrhiza glabra (licorice) root extract as Safe (Finding=S, no conditions) in cosmetic use, citing the Final Report 09/2008. The assessment covered the whole Glycyrrhiza glabra group including Root Extract specifically by name, concluding that cosmetic exposure to licorice constituents is far lower than dietary exposure and dermal penetration is limited. Glabridin, an isoflavane from G. glabra root, is the primary active constituent responsible for melanogenesis inhibition (via tyrosinase suppression) and anti-inflammatory effects (superoxide anion and COX inhibition) demonstrated at 0.1–1.0 µg/mL in vitro (PMID 9870547). A 2020 clinical review (PMID 31874059) confirmed the strong anti-inflammatory, antioxidative, and anti-allergenic profile of licorice root; chronic systemic toxicity (hypokalemia, hypertension from glycyrrhizin) is not relevant at topical cosmetic use levels.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Glycyrrhizin systemic toxicity (hypokalemia, hypertension) documented at oral doses; not relevant at cosmetic topical concentrations given low dermal penetration",
+      "Rare reports of contact allergy to licorice derivatives — very low incidence in cosmetic use"
+    ],
+    "known_benefits": [
+      "Skin brightening / anti-melanogenic: glabridin inhibits tyrosinase isozymes T1 and T3; reduces UVB-induced pigmentation at 0.5% in animal models",
+      "Anti-inflammatory: glabridin suppresses superoxide anion production and cyclooxygenase activity; glycyrrhizin provides anti-inflammatory comparable to 1% hydrocortisone acetate in UV-erythema tests",
+      "Soothing / antioxidant: whole extract scavenges reactive oxygen species; used in sensitive-skin and redness-reduction formulations",
+      "Botanical complexity: extract contains dozens of compounds (glycyrrhizin/glycyrrhizic acid, glabridin, liquiritin, isoliquiritin, flavonoids) — CIR assessed the whole extract, not isolated constituents",
+      "Plant: Glycyrrhiza glabra L., family Fabaceae; principal active constituents are glycyrrhizin (triterpene saponin) and glabridin (isoflavan)"
+    ]
+  }
+}

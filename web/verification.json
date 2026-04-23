@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-23T08:07:54.526536+00:00",
+  "verified_at": "2026-04-23T08:28:17.324560+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -5521,6 +5521,329 @@
       "sources": {},
       "excerpt_checks": [],
       "status": "unverifiable_legacy"
+    },
+    "glycyrrhiza-glabra-root-extract": {
+      "ingredient": "GLYCYRRHIZA GLABRA (LICORICE) ROOT EXTRACT",
+      "file": "glycyrrhiza-glabra-root-extract.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "archive",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-9870547": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9870547/",
+          "source_type": "pubmed_study",
+          "sha256": "24e35d1b71c44b0d75488f852c340650afb718a0ec4578b55bf2c58c0386ab3d",
+          "provenance": "archive",
+          "size_bytes": 169874,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-31874059": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31874059/",
+          "source_type": "pubmed_study",
+          "sha256": "4209a659c0c21a6a640597c478568ac564847cbcc9232e7dfcb29e0284efa259",
+          "provenance": "archive",
+          "size_bytes": 149522,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Glycyrrhiza Glabra (Licorice) Root Extract | S | | Final report 09/08 available from CIR",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, Glycyrrhiza section",
+          "old_hash": "50a3dc0c100aea93",
+          "content_hash": "50a3dc0c100aea93",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "page_ref_descriptive"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "ceramide-ap": {
+      "ingredient": "CERAMIDE AP",
+      "file": "ceramide-ap.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-sahle-2013": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23135817/",
+          "source_type": "pubmed_study",
+          "sha256": "47fcd2f9674299d3062a6a06070f8e8b407c9ab08f1862a6c2b0133d896a3057",
+          "provenance": "live",
+          "archive": "47fcd2f9674299d3.html",
+          "size_bytes": 141628,
+          "fetch_status": "ok"
+        },
+        "src-badhe-2020": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32583227/",
+          "source_type": "pubmed_study",
+          "sha256": "704f5e21dcb0818526088d68fb32acba6aff9f6f1ed5d864064fd253849aa408",
+          "provenance": "live",
+          "archive": "704f5e21dcb08185.html",
+          "size_bytes": 134249,
+          "fetch_status": "ok"
+        },
+        "src-samoylova-2019": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30825421/",
+          "source_type": "pubmed_study",
+          "sha256": "ea7d1809330c7736213d534961bfd907a4251f729c3267062f1bd70fc15b31de",
+          "provenance": "live",
+          "archive": "ea7d1809330c7736.html",
+          "size_bytes": 138277,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Ceramide AP | S | | Final report 03/2015 available from CIR",
+          "page_reference": "QRT-122017revised072018.pdf, p. 22",
+          "old_hash": "qrtp22ceramidaps",
+          "content_hash": "a86cac97138c58a6",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "ceramide-eop": {
+      "ingredient": "CERAMIDE EOP",
+      "file": "ceramide-eop.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-burnett-2020": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33203269/",
+          "source_type": "cir_report",
+          "sha256": "8b0ebcbfbcc065e1bd38f125b94e83f25d55cdf8f12a3cc48a807528267c8511",
+          "provenance": "live",
+          "archive": "8b0ebcbfbcc065e1.html",
+          "size_bytes": 146287,
+          "fetch_status": "ok"
+        },
+        "src-vyumvuhore-2018": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30286269/",
+          "source_type": "pubmed_study",
+          "sha256": "38df6b3e357352d3f2709e3cca3041f6af84fc4ebb7a36f7501731999cea91b2",
+          "provenance": "live",
+          "archive": "38df6b3e357352d3.html",
+          "size_bytes": 132101,
+          "fetch_status": "ok"
+        },
+        "src-rawlings-2022": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35141910/",
+          "source_type": "pubmed_study",
+          "sha256": "b4f12b8ae49d9bdcb3d4f3f20be5537a1640ebf983f0ad29d6e0c8f29994c3a0",
+          "provenance": "live",
+          "archive": "b4f12b8ae49d9bdc.html",
+          "size_bytes": 155038,
+          "fetch_status": "ok"
+        },
+        "src-kessner-2010": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19900430/",
+          "source_type": "pubmed_study",
+          "sha256": "89f4a98451800e2b1328a3e6cf8e093ae5ef10877e9cfdd4803e9f01b3e5f01d",
+          "provenance": "live",
+          "archive": "89f4a98451800e2b.html",
+          "size_bytes": 123660,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Ceramide EOP | S | | Final report 03/2015 available from CIR",
+          "page_reference": "QRT-122017revised072018.pdf, p. 22",
+          "old_hash": "05332623338f368a",
+          "content_hash": "05332623338f368a",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "bisabolol": {
+      "ingredient": "BISABOLOL",
+      "file": "bisabolol.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24894548": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24894548/",
+          "source_type": "pubmed_study",
+          "sha256": "913ce4305bc0fb1fd7dee947534744bacc8e5420b9e7ac24be4545b0a6184b0b",
+          "provenance": "live",
+          "archive": "913ce4305bc0fb1f.html",
+          "size_bytes": 182275,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-29025339": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29025339/",
+          "source_type": "pubmed_study",
+          "sha256": "e968f7a973076cd82eb8ada3832267e77d72a261603bbb331cbd124aec623098",
+          "provenance": "live",
+          "archive": "e968f7a973076cd8.html",
+          "size_bytes": 121665,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-38433250": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38433250/",
+          "source_type": "pubmed_study",
+          "sha256": "264471ebf9bfd9212f203f8f628a26dc60035d6874746741705330c9ae0b5a6a",
+          "provenance": "live",
+          "archive": "264471ebf9bfd921.html",
+          "size_bytes": 157364,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Bisabolol S  IJT 18(S3):33-40, 1999",
+          "page_reference": "QRT-122017revised072018.pdf, p. 13",
+          "old_hash": "a3f2c8e1d94b7051",
+          "content_hash": "a4167390d73b84dc",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "aloe-barbadensis-leaf-extract": {
+      "ingredient": "ALOE BARBADENSIS LEAF EXTRACT",
+      "file": "aloe-barbadensis-leaf-extract.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "archive",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-cir-ijt-2007": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17613130/",
+          "source_type": "pubmed_study",
+          "sha256": "a184d4fde5e2396956456ee378b88fdd4e0e0f0a4f0f9b05de445b7862cd2d3e",
+          "provenance": "archive",
+          "size_bytes": 134286,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-26986231": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26986231/",
+          "source_type": "pubmed_study",
+          "sha256": "a9ce439a023e90156974a5a24351dff055e0e7aa5ade0db5e77e242bca368ef6",
+          "provenance": "archive",
+          "size_bytes": 151972,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Aloe Barbadensis Leaf Extract | SQ | safe as cosmetic ingredients in the practices of use and concen\u2026",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 22",
+          "old_hash": "f5f55cfa5ed9ea2d",
+          "content_hash": "f5f55cfa5ed9ea2d",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
+    "rosmarinus-officinalis-leaf-extract": {
+      "ingredient": "ROSMARINUS OFFICINALIS (ROSEMARY) LEAF EXTRACT",
+      "file": "rosmarinus-officinalis-leaf-extract.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "archive",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-22957812": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22957812/",
+          "source_type": "pubmed_study",
+          "sha256": "fa939a08c2b242b21fabb1d7070ae33e72e1c9707e34feb6274200a7a3e92ff7",
+          "provenance": "archive",
+          "size_bytes": 162792,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-36477988": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36477988/",
+          "source_type": "pubmed_study",
+          "sha256": "96c53427dcb7724579e9b93f4dfa7fd84dbd564128e5787be0829203248936bd",
+          "provenance": "archive",
+          "size_bytes": 123544,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Rosmarinus Officinalis (Rosemary) Leaf Extract | SQ | The CIR Expert Panel concluded that the follow\u2026",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, Rosmarinus Officinalis section",
+          "old_hash": "a6d400f39f28f5ee",
+          "content_hash": "aa624e81a5708e78",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "page_ref_descriptive"
+          }
+        }
+      ],
+      "status": "verified_document"
     }
   }
 }
