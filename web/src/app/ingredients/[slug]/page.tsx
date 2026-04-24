@@ -46,18 +46,42 @@ export default async function IngredientPage({
 
   const verification = getPacketVerification(slug);
 
-  const primaryEntry = packet.regulatory_entries[0] as
-    | RegulatoryEntry
-    | undefined;
-  const tier = primaryEntry
-    ? getVerdictTier(primaryEntry)
+  // Group regulatory entries by jurisdiction so each jurisdiction renders
+  // its own verdict card. This is essential after the 2026-04-23 schema
+  // fix that allows multiple entries per (ingredient, jurisdiction) — a
+  // single packet can have 4+ entries (e.g., benzoic acid: 1 CIR + 3 EU
+  // per-product-type caps; petrolatum: CIR + FDA + EU). Showing only the
+  // first entry would hide the most informative regulations on exactly
+  // the most architecturally interesting packets.
+  const entriesByJurisdiction = groupByJurisdiction(packet.regulatory_entries);
+  const orderedJurisdictions = orderJurisdictionsByInformativeness(
+    entriesByJurisdiction,
+  );
+  const hasAnyEntry = packet.regulatory_entries.length > 0;
+
+  // For the page-level "tier" passed to EvidenceProfile, use the most
+  // informative entry across all jurisdictions (not just first).
+  const tier = hasAnyEntry
+    ? getMostInformativeTier(packet.regulatory_entries)
     : "insufficient";
 
   return (
     <article>
       <IngredientHeader packet={packet} />
-      {primaryEntry && <VerdictBlock entry={primaryEntry} packet={packet} />}
-      {!primaryEntry && <InsufficientBlock />}
+      {hasAnyEntry ? (
+        <div className="mb-10 space-y-3">
+          {orderedJurisdictions.map((j) => (
+            <JurisdictionVerdict
+              key={j}
+              jurisdiction={j}
+              entries={entriesByJurisdiction[j]}
+              packet={packet}
+            />
+          ))}
+        </div>
+      ) : (
+        <InsufficientBlock />
+      )}
       <WhatToKnow packet={packet} />
       <Concerns packet={packet} />
       {packet.byproducts.length > 0 && <Byproducts packet={packet} />}
@@ -66,6 +90,59 @@ export default async function IngredientPage({
       <FreshnessFooter packet={packet} verification={verification} />
     </article>
   );
+}
+
+/* ── Jurisdiction grouping helpers ──────────────────── */
+
+// Status restrictiveness rank: higher = more informative/binding.
+// banned > restricted > approved-with-cap > approved > not_assessed
+function statusRank(entry: RegulatoryEntry): number {
+  if (entry.status === "banned") return 4;
+  if (entry.status === "restricted") return 3;
+  if (entry.status === "approved" && entry.max_concentration != null) return 2;
+  if (entry.status === "approved") return 1;
+  return 0; // not_assessed
+}
+
+function groupByJurisdiction(
+  entries: RegulatoryEntry[],
+): Record<string, RegulatoryEntry[]> {
+  const grouped: Record<string, RegulatoryEntry[]> = {};
+  for (const e of entries) {
+    if (!grouped[e.jurisdiction]) grouped[e.jurisdiction] = [];
+    grouped[e.jurisdiction].push(e);
+  }
+  return grouped;
+}
+
+function orderJurisdictionsByInformativeness(
+  grouped: Record<string, RegulatoryEntry[]>,
+): string[] {
+  // Order: jurisdictions with the most informative (highest-rank) entries
+  // first. So Petrolatum shows FDA approved + EU restricted before CIR
+  // not_assessed. Within ties, alphabetical.
+  return Object.keys(grouped).sort((a, b) => {
+    const aMaxRank = Math.max(...grouped[a].map(statusRank));
+    const bMaxRank = Math.max(...grouped[b].map(statusRank));
+    if (aMaxRank !== bMaxRank) return bMaxRank - aMaxRank;
+    return a.localeCompare(b);
+  });
+}
+
+function getMostInformativeTier(
+  entries: RegulatoryEntry[],
+): "safe" | "conditions" | "insufficient" {
+  // Page-level tier is the most-restrictive across all entries.
+  let best: RegulatoryEntry | undefined;
+  let bestRank = -1;
+  for (const e of entries) {
+    const r = statusRank(e);
+    if (r > bestRank) {
+      bestRank = r;
+      best = e;
+    }
+  }
+  return best ? getVerdictTier(best) : "insufficient";
 }
 
 /* ── Header ─────────────────────────────────────────── */
@@ -93,58 +170,107 @@ function IngredientHeader({ packet }: { packet: Packet }) {
   );
 }
 
-/* ── Verdict ────────────────────────────────────────── */
+/* ── Verdict (per-jurisdiction) ─────────────────────── */
 
-function VerdictBlock({
-  entry,
+const TIER_STYLES = {
+  safe: "bg-safe-bg border-safe-border text-safe",
+  conditions: "bg-conditions-bg border-conditions-border text-conditions",
+  insufficient:
+    "bg-insufficient-bg border-insufficient-border text-insufficient",
+} as const;
+
+function JurisdictionVerdict({
+  jurisdiction,
+  entries,
   packet,
 }: {
-  entry: RegulatoryEntry;
+  jurisdiction: string;
+  entries: RegulatoryEntry[];
   packet: Packet;
 }) {
-  const tier = getVerdictTier(entry);
-  const label = getVerdictLabel(entry);
-  const jurisdiction = getJurisdictionLabel(entry.jurisdiction);
+  // Pick the headline entry for this jurisdiction: most-restrictive wins.
+  // For the typical 1-entry case, this is just that single entry.
+  const headline = [...entries].sort((a, b) => statusRank(b) - statusRank(a))[0];
+  const tier = getVerdictTier(headline);
+  const jurisdictionLabel = getJurisdictionLabel(jurisdiction);
 
-  const tierStyles = {
-    safe: "bg-safe-bg border-safe-border text-safe",
-    conditions: "bg-conditions-bg border-conditions-border text-conditions",
-    insufficient:
-      "bg-insufficient-bg border-insufficient-border text-insufficient",
-  };
+  // Multiple entries within one jurisdiction (benzoic acid: 3 EU per-product
+  // caps; benzyl alcohol: 2 EU regimes — preservative + allergen) → render
+  // as a structured list rather than overwriting one with another.
+  const isMulti = entries.length > 1;
+  const headlineLabel = isMulti
+    ? multiEntryHeadline(entries)
+    : getVerdictLabel(headline);
 
   return (
-    <section className={`border rounded-md p-5 mb-10 ${tierStyles[tier]}`}>
+    <section className={`border rounded-md p-5 ${TIER_STYLES[tier]}`}>
       <p className="text-xs font-medium uppercase tracking-wide mb-2 opacity-70">
-        {jurisdiction} says
+        {jurisdictionLabel} says
       </p>
-      <p className="text-base font-semibold leading-snug">{label}</p>
+      <p className="text-base font-semibold leading-snug">{headlineLabel}</p>
 
-      {(entry.max_concentration != null || entry.conditions) && (
+      {/* Single-entry detail: original layout (Use limit + Use note) */}
+      {!isMulti && (headline.max_concentration != null || headline.conditions) && (
         <div className="mt-3 pt-3 border-t border-current/15 text-sm leading-relaxed">
-          {entry.max_concentration != null && (
+          {headline.max_concentration != null && (
             <p className="font-medium">
-              Use limit: {entry.max_concentration}%
+              Use limit: {headline.max_concentration}%
             </p>
           )}
-          {entry.conditions && (
+          {headline.conditions && (
             <>
               <p className="font-medium mt-1">Use note</p>
-              <p>{entry.conditions}</p>
+              <p>{headline.conditions}</p>
             </>
           )}
         </div>
       )}
 
-      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs opacity-60">
-        <span>{packet.sources.length} sources</span>
-        <span>{packet.evidence.evidence_quality} evidence</span>
-        <span>
-          Verified {formatDateShort(packet.research_metadata.last_researched_at)}
-        </span>
-      </div>
+      {/* Multi-entry detail: list each entry with its cap + condition. */}
+      {isMulti && (
+        <div className="mt-3 pt-3 border-t border-current/15 text-sm leading-relaxed">
+          <p className="font-medium mb-1">Use limits by context:</p>
+          <ul className="space-y-1.5">
+            {entries.map((e, i) => (
+              <li key={i} className="flex gap-2">
+                <span className="opacity-60 shrink-0">·</span>
+                <span>
+                  {e.max_concentration != null && (
+                    <span className="font-medium">{e.max_concentration}% — </span>
+                  )}
+                  {e.conditions ?? "(no condition specified)"}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* Foot metadata: only show on the FIRST verdict card to avoid
+          repetition across multiple jurisdiction cards. */}
+      {jurisdiction === packet.regulatory_entries[0]?.jurisdiction && (
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs opacity-60">
+          <span>{packet.sources.length} sources</span>
+          <span>{packet.evidence.evidence_quality} evidence</span>
+          <span>
+            Verified {formatDateShort(packet.research_metadata.last_researched_at)}
+          </span>
+        </div>
+      )}
     </section>
   );
+}
+
+// For multi-entry-per-jurisdiction cases, the headline label conveys that
+// the regulator's verdict varies by context rather than a single label.
+function multiEntryHeadline(entries: RegulatoryEntry[]): string {
+  const statuses = new Set(entries.map((e) => e.status));
+  if (statuses.has("banned")) return "Banned in some uses";
+  if (statuses.has("restricted")) return "Restricted — limits vary by context";
+  if (statuses.size === 1 && statuses.has("approved")) {
+    return "Safe — multiple cited assessments";
+  }
+  return "Multiple regulatory views";
 }
 
 function InsufficientBlock() {
