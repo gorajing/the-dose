@@ -8,7 +8,7 @@
       "magnesium sulphate"
     ],
     "chemical_formula": "MgSO4",
-    "ingredient_class": null
+    "ingredient_class": "ph_buffer"
   },
   "coverage_scope": [
     "cir",

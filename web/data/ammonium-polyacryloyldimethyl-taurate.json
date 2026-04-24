@@ -10,9 +10,11 @@
       "Hostacerin AMPS"
     ],
     "chemical_formula": null,
-    "ingredient_class": null
+    "ingredient_class": "thickener_polymer"
   },
-  "coverage_scope": ["cir"],
+  "coverage_scope": [
+    "cir"
+  ],
   "research_metadata": {
     "last_researched_at": "2026-04-22T00:00:00Z",
     "claude_run": {
@@ -25,7 +27,7 @@
     {
       "id": "src-cir-qrt",
       "source_type": "cir_report",
-      "title": "CIR Quick Reference Table (September 2022) — Ammonium Polyacryloyldimethyl Taurate row: Finding=S, Citation=Final Report 4/2017 Available from CIR",
+      "title": "CIR Quick Reference Table (September 2022) \u2014 Ammonium Polyacryloyldimethyl Taurate row: Finding=S, Citation=Final Report 4/2017 Available from CIR",
       "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
       "publication_date": "2022-09-01",
       "retrieved_at": "2026-04-22T00:00:00Z",
@@ -60,7 +62,7 @@
     "evidence_summary": "Ammonium Polyacryloyldimethyl Taurate is a homopolymer of the acryloyldimethyltaurate monomer (where the counterion is ammonium), used as a rheology modifier, viscosity controller, and emulsion stabilizer in cosmetic products including serums and sunscreens. The Cosmetic Ingredient Review Expert Panel assessed the safety of 21 acryloyldimethyltaurate polymers as a group in a Final Report finalized April 2017, concluding that these ingredients are safe in cosmetics in the present practices of use and concentration described in that safety assessment. The CIR panel expressed concern about residual impurities including acrylamide and methacrylamidolauric acid monomers and stressed that cGMPs should be applied to limit such impurities. No ingredient-specific PubMed literature was identified for this homopolymer by name.",
     "evidence_quality": "limited",
     "known_concerns": [
-      "Potential residual acrylamide monomer impurity from polymerization synthesis — CIR assessment addressed class-level impurity concerns and recommended cGMP limits"
+      "Potential residual acrylamide monomer impurity from polymerization synthesis \u2014 CIR assessment addressed class-level impurity concerns and recommended cGMP limits"
     ],
     "known_benefits": [
       "Effective rheology modifier and viscosity-builder for aqueous cosmetic systems including serums and sunscreens",

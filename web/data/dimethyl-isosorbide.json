@@ -10,9 +10,11 @@
       "1,4:3,6-Dianhydro-2,5-di-O-methyl-D-glucitol"
     ],
     "chemical_formula": "C8H14O4",
-    "ingredient_class": null
+    "ingredient_class": "solvent"
   },
-  "coverage_scope": ["pubmed"],
+  "coverage_scope": [
+    "pubmed"
+  ],
   "research_metadata": {
     "last_researched_at": "2026-04-22T00:00:00Z",
     "claude_run": {

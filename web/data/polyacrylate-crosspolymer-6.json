@@ -9,7 +9,7 @@
       "ammonium AMPS/dimethylacrylamide/lauryl methacrylate/laureth-4 methacrylate crosspolymer"
     ],
     "chemical_formula": null,
-    "ingredient_class": null
+    "ingredient_class": "thickener_polymer"
   },
   "coverage_scope": [
     "pubmed"

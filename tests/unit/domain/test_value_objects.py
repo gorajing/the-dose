@@ -146,7 +146,13 @@ class TestINCIName:
 # IngredientClass
 # =========================================================================== #
 class TestIngredientClass:
-    """Enum with exactly 8 members."""
+    """Enum with exactly 12 members.
+
+    Extended 2026-04-23 with solvent / ph_buffer / thickener_polymer /
+    mineral_pigment after Tranche 2 surfaced packets where none of the
+    original 8 enum values fit cleanly (Dimethyl Isosorbide, Magnesium
+    Sulfate, Sodium Polyacrylate, Mica respectively).
+    """
 
     EXPECTED_MEMBERS = {
         "preservative",
@@ -157,6 +163,10 @@ class TestIngredientClass:
         "fragrance",
         "colorant",
         "active",
+        "solvent",
+        "ph_buffer",
+        "thickener_polymer",
+        "mineral_pigment",
     }
 
     def test_all_members_exist(self) -> None:
@@ -164,7 +174,7 @@ class TestIngredientClass:
         assert actual == self.EXPECTED_MEMBERS
 
     def test_member_count(self) -> None:
-        assert len(IngredientClass) == 8
+        assert len(IngredientClass) == 12
 
     def test_access_by_name(self) -> None:
         assert IngredientClass["preservative"] is IngredientClass.preservative

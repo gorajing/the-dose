@@ -89,7 +89,24 @@ class INCIName:
 # IngredientClass
 # --------------------------------------------------------------------------- #
 class IngredientClass(Enum):
-    """Functional classification of a cosmetic ingredient."""
+    """Functional classification of a cosmetic ingredient.
+
+    Extended 2026-04-23 with 4 new members (solvent, ph_buffer,
+    thickener_polymer, mineral_pigment) after Tranche 2 surfaced packets
+    where none of the original 8 enum values fit cleanly:
+
+    - solvent: Dimethyl Isosorbide, Alcohol Denat, propylene glycol
+      (penetration enhancer / solubilizer functions)
+    - ph_buffer: Magnesium Sulfate, Potassium Phosphate, Citric Acid,
+      Sodium Hydroxide (pH-adjustment ingredients with no other
+      functional class)
+    - thickener_polymer: Sodium Polyacrylate, Polyacrylamide, Carbomer,
+      Xanthan Gum (rheology modifiers / synthetic + natural polymers)
+    - mineral_pigment: Mica, Titanium Dioxide (when used as colorant),
+      Iron Oxides (mineral colorants distinct from organic dyes; the
+      `colorant` class is general enough but mineral_pigment is more
+      precise for inorganic pigments)
+    """
 
     preservative = "preservative"
     surfactant = "surfactant"
@@ -99,6 +116,10 @@ class IngredientClass(Enum):
     fragrance = "fragrance"
     colorant = "colorant"
     active = "active"
+    solvent = "solvent"
+    ph_buffer = "ph_buffer"
+    thickener_polymer = "thickener_polymer"
+    mineral_pigment = "mineral_pigment"
 
 
 # --------------------------------------------------------------------------- #

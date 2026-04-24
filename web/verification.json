@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-23T08:41:49.711532+00:00",
+  "verified_at": "2026-04-24T02:57:51.096215+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -1918,31 +1918,31 @@
       "ingredient": "HYALURONIC ACID",
       "file": "hyaluronic-acid.json",
       "sources": {
-        "src-cir-qrt": {
-          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+        "src-cir-fr-2023": {
+          "url": "https://www.cir-safety.org/sites/default/files/FR_Hyaluronates_062023.pdf",
           "source_type": "cir_report",
-          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
-          "provenance": "cache",
-          "size_bytes": 545461,
+          "sha256": "428c7f0eecf027fc415a050ac52bb0816223365b984f5663460ed40f170be11b",
+          "provenance": "archive",
+          "size_bytes": 770140,
           "fetch_status": "ok"
         }
       },
       "excerpt_checks": [
         {
-          "source_id": "src-cir-qrt",
-          "excerpt_text": "Hyaluronic Acid | S | | IJT 28 (1): 5-67, 2009",
-          "page_reference": "QRT-122017revised072018.pdf, p. 57",
-          "old_hash": "215aa4709f09e5aa",
-          "content_hash": "215aa4709f09e5aa",
+          "source_id": "src-cir-fr-2023",
+          "excerpt_text": "The Expert Panel concluded that the 7 following hyaluronate ingredients are safe in cosmetics in the\u2026",
+          "page_reference": "FR_Hyaluronates_062023.pdf, p. 13",
+          "old_hash": "a3f1c9e82b5d0741",
+          "content_hash": "22c34038d7975e4b",
           "verification": {
             "ingredient_found": true,
-            "finding_found": true,
-            "citation_found": true,
-            "status": "verified_live"
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_archived"
           }
         }
       ],
-      "status": "verified_live"
+      "status": "verified_archived"
     },
     "hydroxyethyl-acrylate-sodium-acryloyldimethyl-taurate-copolymer": {
       "ingredient": "HYDROXYETHYL ACRYLATE/SODIUM ACRYLOYLDIMETHYL TAURATE COPOLYMER",
@@ -3448,31 +3448,31 @@
       "ingredient": "SODIUM HYALURONATE",
       "file": "sodium-hyaluronate.json",
       "sources": {
-        "src-cir-qrt": {
-          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+        "src-cir-fr-2023": {
+          "url": "https://www.cir-safety.org/sites/default/files/FR_Hyaluronates_062023.pdf",
           "source_type": "cir_report",
-          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
-          "provenance": "cache",
-          "size_bytes": 545461,
+          "sha256": "428c7f0eecf027fc415a050ac52bb0816223365b984f5663460ed40f170be11b",
+          "provenance": "archive",
+          "size_bytes": 770140,
           "fetch_status": "ok"
         }
       },
       "excerpt_checks": [
         {
-          "source_id": "src-cir-qrt",
-          "excerpt_text": "Sodium Hyaluronate | S | [no detail column entry] | IJT 28(1):5-67, 2009",
-          "page_reference": "QRT-122017revised072018.pdf, p. 120",
-          "old_hash": "qrtp120sodhyalurs",
-          "content_hash": "32a119738e8dbc23",
+          "source_id": "src-cir-fr-2023",
+          "excerpt_text": "The Expert Panel concluded that the 7 following hyaluronate ingredients are safe in cosmetics in the\u2026",
+          "page_reference": "FR_Hyaluronates_062023.pdf, p. 13",
+          "old_hash": "a3f1c9e82b5d0741",
+          "content_hash": "22c34038d7975e4b",
           "verification": {
             "ingredient_found": true,
-            "finding_found": true,
-            "citation_found": true,
-            "status": "verified_live"
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_archived"
           }
         }
       ],
-      "status": "verified_live"
+      "status": "verified_archived"
     },
     "sodium-hydroxide": {
       "ingredient": "SODIUM HYDROXIDE",

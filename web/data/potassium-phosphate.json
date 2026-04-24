@@ -3,11 +3,19 @@
   "ingredient": {
     "inci_name": "POTASSIUM PHOSPHATE",
     "cas_number": "7778-77-0",
-    "common_names": ["Monopotassium Phosphate", "Potassium Dihydrogen Phosphate", "MKP", "KH2PO4"],
+    "common_names": [
+      "Monopotassium Phosphate",
+      "Potassium Dihydrogen Phosphate",
+      "MKP",
+      "KH2PO4"
+    ],
     "chemical_formula": "H2KO4P",
-    "ingredient_class": null
+    "ingredient_class": "ph_buffer"
   },
-  "coverage_scope": ["cir", "pubmed"],
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
   "research_metadata": {
     "last_researched_at": "2026-04-22T00:00:00Z",
     "claude_run": {
@@ -20,7 +28,7 @@
     {
       "id": "src-cir-qrt-2022",
       "source_type": "cir_report",
-      "title": "CIR Quick Reference Table (September 2022) — POTASSIUM PHOSPHATE row: Finding=SQ, Citation=IJT 40(S1):34-85;2021",
+      "title": "CIR Quick Reference Table (September 2022) \u2014 POTASSIUM PHOSPHATE row: Finding=SQ, Citation=IJT 40(S1):34-85;2021",
       "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
       "publication_date": "2022-09-01",
       "retrieved_at": "2026-04-22T00:00:00Z",
@@ -63,10 +71,18 @@
   "safety_thresholds": [],
   "byproducts": [],
   "evidence": {
-    "pubmed_pmids": ["34259064"],
+    "pubmed_pmids": [
+      "34259064"
+    ],
     "evidence_summary": "The CIR Expert Panel assessed Phosphoric Acid and its salts (31 ingredients, including Potassium Phosphate) and concluded they are safe in present cosmetic practices when formulated to be non-irritating. Potassium Phosphate (monobasic, KH2PO4, CAS 7778-77-0) functions primarily as a pH buffering agent and is distinct from the dibasic (K2HPO4) and tribasic (K3PO4) potassium phosphate variants, all of which are assessed in the same group report. The evidence base is limited to this group CIR assessment; independent ingredient-specific toxicology studies in cosmetic contexts are sparse.",
     "evidence_quality": "limited",
-    "known_concerns": ["Must be formulated to be non-irritating; concentrated phosphate solutions can cause irritation at high pH"],
-    "known_benefits": ["Effective pH buffer in cosmetic formulations", "Stabilizes emulsion systems", "Mineral salt with established safety record in food and pharmaceutical applications"]
+    "known_concerns": [
+      "Must be formulated to be non-irritating; concentrated phosphate solutions can cause irritation at high pH"
+    ],
+    "known_benefits": [
+      "Effective pH buffer in cosmetic formulations",
+      "Stabilizes emulsion systems",
+      "Mineral salt with established safety record in food and pharmaceutical applications"
+    ]
   }
 }
