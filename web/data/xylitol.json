@@ -1,0 +1,106 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "XYLITOL",
+    "cas_number": "87-99-0",
+    "common_names": [
+      "Xylite",
+      "Birch Sugar",
+      "D-Xylitol",
+      "Xylit",
+      "Pentitol"
+    ],
+    "chemical_formula": "C5H12O5",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-2025-msx",
+      "source_type": "cir_report",
+      "title": "Safety Assessment of Mannitol, Sorbitol, and Xylitol as Used in Cosmetics (Cherian, Bergfeld, Belsito et al., Int J Toxicol 44(1_suppl):22S-43S, 2025)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39555956/",
+      "publication_date": "2025-02-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-26370610",
+      "source_type": "pubmed_study",
+      "title": "Anti-irritant and anti-inflammatory effects of glycerol and xylitol in sodium lauryl sulphate-induced acute irritation (Szél et al., J Eur Acad Dermatol Venereol 29(12):2333-41, 2015)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26370610/",
+      "publication_date": "2015-12-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-21569743",
+      "source_type": "pubmed_study",
+      "title": "Antiirritant properties of polyols and amino acids (Korponyai et al., Dermatitis 22(3):141-6, 2011)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21569743/",
+      "publication_date": "2011-06-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2025-02-01",
+      "source_id": "src-cir-2025-msx",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The CIR Expert Panel concluded that Mannitol, Sorbitol, and Xylitol are safe in cosmetics in the present practices of use and concentration described in this safety assessment.",
+        "page_reference": "Safety Assessment of Mannitol, Sorbitol, and Xylitol as Used in Cosmetics, Final Report, January 24, 2020; published Int J Toxicol 44(1_suppl):22S-43S, 2025; PMID 39555956; Conclusion section",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "cir2020xylitolconc"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "39555956",
+      "26370610",
+      "21569743"
+    ],
+    "evidence_summary": "Xylitol (CAS 87-99-0; C5H12O5; MW 152.15) is a five-carbon sugar alcohol (pentitol) occurring naturally in many plants including birch, oats, and berries, most commonly produced industrially by hydrogenation of xylose. In cosmetics it functions as a humectant and skin-conditioning agent (up to 14% in rinse-off and 2% in leave-on products per 2019 VCRP data). The CIR Expert Panel assessed xylitol jointly with mannitol and sorbitol in a final report (January 2020, published IJT 2025, PMID 39555956) and concluded these ingredients are safe in cosmetics in the present practices of use and concentration, with no concentration limits or conditions imposed. EU regulatory data (cited in the CIR report) confirms xylitol is not restricted under EU cosmetic product rules. Human studies confirm xylitol suppresses SLS-induced skin irritation and reduces transepidermal water loss at concentrations lower than glycerol (PMID 26370610; PMID 21569743). The well-known canine acute xylitol toxicity (insulin spike at low oral doses) appears nowhere in the CIR cosmetics assessment and is a food-ingestion concern irrelevant to topical cosmetic use.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "No dermal safety concerns at cosmetic use concentrations; CIR Expert Panel imposed no concentration limits or conditions",
+      "A phototoxicity study in guinea pigs using 10% xylitol gel/cream showed moderate phototoxic potential, but the CIR Panel concluded this was incorrectly attributed to xylitol (xylitol lacks a UV-absorbing chromophore and cannot directly trigger phototoxicity); two additional negative phototoxicity results with mannitol (same class) supported this conclusion",
+      "Oral ingestion at high doses produces osmotic diarrhea — not relevant to topical cosmetic use",
+      "Canine xylitol toxicity (acute hypoglycemia via insulin release at low oral doses in dogs) is a food/ingestion phenomenon not addressed in cosmetic regulatory frameworks"
+    ],
+    "known_benefits": [
+      "Effective humectant: attracts and retains moisture in the stratum corneum via five hydroxyl groups",
+      "Anti-irritant: inhibits SLS-induced TEWL elevation at lower concentrations than glycerol (PMID 26370610)",
+      "Anti-inflammatory: reduces MPO activity and lymphocyte infiltration in irritated skin (PMID 26370610)",
+      "Cariostatic activity (inhibits Streptococcus mutans) supports use in oral care cosmetics such as mouthwash and toothpaste",
+      "FDA-approved as a direct food additive (21CFR172.395); long, extensive human safety history across food, pharmaceutical, and personal care applications",
+      "Not restricted under EU cosmetic product regulations"
+    ]
+  }
+}

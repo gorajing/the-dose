@@ -146,7 +146,13 @@ class TestINCIName:
 # IngredientClass
 # =========================================================================== #
 class TestIngredientClass:
-    """Enum with exactly 8 members."""
+    """Enum with exactly 12 members.
+
+    Extended 2026-04-23 with solvent / ph_buffer / thickener_polymer /
+    mineral_pigment after Tranche 2 surfaced packets where none of the
+    original 8 enum values fit cleanly (Dimethyl Isosorbide, Magnesium
+    Sulfate, Sodium Polyacrylate, Mica respectively).
+    """
 
     EXPECTED_MEMBERS = {
         "preservative",
@@ -157,6 +163,10 @@ class TestIngredientClass:
         "fragrance",
         "colorant",
         "active",
+        "solvent",
+        "ph_buffer",
+        "thickener_polymer",
+        "mineral_pigment",
     }
 
     def test_all_members_exist(self) -> None:
@@ -164,7 +174,7 @@ class TestIngredientClass:
         assert actual == self.EXPECTED_MEMBERS
 
     def test_member_count(self) -> None:
-        assert len(IngredientClass) == 8
+        assert len(IngredientClass) == 12
 
     def test_access_by_name(self) -> None:
         assert IngredientClass["preservative"] is IngredientClass.preservative
@@ -285,7 +295,13 @@ class TestConcentrationRange:
 # ProductType
 # =========================================================================== #
 class TestProductType:
-    """Enum with exactly 6 members."""
+    """Enum with exactly 7 members.
+
+    `oral` was added 2026-04-23 to support EU Annex V's distinct cap
+    for oral products (toothpaste, mouthwash) — relevant for benzoic
+    acid (1.7% oral vs 0.5% leave-on vs 2.5% rinse-off). See
+    docs/specs/2026-04-22-schema-fix-decision-doc.md.
+    """
 
     EXPECTED_MEMBERS = {
         "leave_on",
@@ -294,6 +310,7 @@ class TestProductType:
         "eye",
         "baby",
         "spray_inhalation",
+        "oral",
     }
 
     def test_all_members_exist(self) -> None:
@@ -301,7 +318,7 @@ class TestProductType:
         assert actual == self.EXPECTED_MEMBERS
 
     def test_member_count(self) -> None:
-        assert len(ProductType) == 6
+        assert len(ProductType) == 7
 
 
 # =========================================================================== #

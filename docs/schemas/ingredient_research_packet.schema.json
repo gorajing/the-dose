@@ -164,7 +164,7 @@
       "type": "string"
     },
     "IngredientClass": {
-      "description": "Functional classification of a cosmetic ingredient.",
+      "description": "Functional classification of a cosmetic ingredient.\n\nExtended 2026-04-23 with 4 new members (solvent, ph_buffer,\nthickener_polymer, mineral_pigment) after Tranche 2 surfaced packets\nwhere none of the original 8 enum values fit cleanly:\n\n- solvent: Dimethyl Isosorbide, Alcohol Denat, propylene glycol\n  (penetration enhancer / solubilizer functions)\n- ph_buffer: Magnesium Sulfate, Potassium Phosphate, Citric Acid,\n  Sodium Hydroxide (pH-adjustment ingredients with no other\n  functional class)\n- thickener_polymer: Sodium Polyacrylate, Polyacrylamide, Carbomer,\n  Xanthan Gum (rheology modifiers / synthetic + natural polymers)\n- mineral_pigment: Mica, Titanium Dioxide (when used as colorant),\n  Iron Oxides (mineral colorants distinct from organic dyes; the\n  `colorant` class is general enough but mineral_pigment is more\n  precise for inorganic pigments)",
       "enum": [
         "preservative",
         "surfactant",
@@ -173,7 +173,11 @@
         "uv_filter",
         "fragrance",
         "colorant",
-        "active"
+        "active",
+        "solvent",
+        "ph_buffer",
+        "thickener_polymer",
+        "mineral_pigment"
       ],
       "title": "IngredientClass",
       "type": "string"
@@ -254,7 +258,8 @@
         "lip",
         "eye",
         "baby",
-        "spray_inhalation"
+        "spray_inhalation",
+        "oral"
       ],
       "title": "ProductType",
       "type": "string"
@@ -469,6 +474,7 @@
         "pubmed_study",
         "prop65_listing",
         "cosing_entry",
+        "fda_listing",
         "fda_caers",
         "ewg_page",
         "brand_website",

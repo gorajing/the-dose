@@ -1,0 +1,87 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PALMITIC ACID",
+    "cas_number": "57-10-3",
+    "common_names": [
+      "Hexadecanoic acid",
+      "n-Hexadecanoic acid",
+      "Cetylic acid",
+      "C16:0 fatty acid"
+    ],
+    "chemical_formula": "C16H32O2",
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-group-1987",
+      "source_type": "cir_report",
+      "title": "CIR Final Report on the Safety Assessment of Oleic Acid, Lauric Acid, Palmitic Acid, Myristic Acid, and Stearic Acid (J Am Coll Toxicol 6(3):321-401, 1987; reaffirmed June 2005, republished Int J Toxicol 25(Suppl 2), 2006)",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "1987-09-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-31751645",
+      "source_type": "pubmed_study",
+      "title": "RIFM fragrance ingredient safety assessment, palmitic acid, CAS Registry Number 57-10-3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31751645/",
+      "publication_date": "2019-12-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2006-01-01",
+      "source_id": "src-cir-group-1987",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Oleic Acid | S | [no detail] | JACT 6(3):321-401, 1987 confirmed 06/05 IJT 25(S2), 2006",
+        "page_reference": "QRT-122017revised072018.pdf, p. 98",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp80oleic1987"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "31751645"
+    ],
+    "evidence_summary": "Palmitic Acid (hexadecanoic acid; CAS 57-10-3; C16H32O2) is a saturated C16 fatty acid naturally abundant in palm oil, dairy fat, and human sebum. The CIR Expert Panel assessed it as part of a group safety review covering five saturated/unsaturated fatty acids (Oleic, Lauric, Palmitic, Myristic, and Stearic acids), concluding all are safe as used in cosmetics (JACT 6(3):321-401, 1987; reaffirmed June 2005, republished IJT 25(S2), 2006). A 2019 RIFM safety assessment (PMID 31751645) evaluated palmitic acid specifically as a fragrance ingredient across genotoxicity, skin sensitization, repeated-dose, reproductive, and environmental endpoints and found it safe for consumer product use. No concentration limits or conditions appear in the CIR assessment.",
+    "evidence_quality": "moderate",
+    "known_concerns": [],
+    "known_benefits": [
+      "Emollient and skin-barrier component \u2014 naturally present in human sebum and stratum corneum lipids",
+      "CIR Expert Panel concluded safe as used in cosmetics in a group assessment covering palmitic, oleic, lauric, myristic, and stearic acids (JACT 6(3):321-401, 1987; reaffirmed 2005)",
+      "RIFM 2019 ingredient-specific safety assessment confirms safety across toxicological endpoints (PMID 31751645)",
+      "Used as emulsifier, opacifier, and co-emollient in creams, soaps, and lotions; forms sodium palmitate (soap) upon saponification"
+    ]
+  }
+}

@@ -12,9 +12,11 @@
     "chemical_formula": null,
     "ingredient_class": "humectant"
   },
-  "coverage_scope": ["cir"],
+  "coverage_scope": [
+    "cir"
+  ],
   "research_metadata": {
-    "last_researched_at": "2026-04-12T18:30:00Z",
+    "last_researched_at": "2026-04-23T00:00:00Z",
     "claude_run": {
       "model": "claude-opus-4-6",
       "session_id": null,
@@ -23,12 +25,12 @@
   },
   "sources": [
     {
-      "id": "src-cir-qrt",
+      "id": "src-cir-fr-2023",
       "source_type": "cir_report",
-      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Sodium Hyaluronate row: Finding 'S' (Safe), Citation 'IJT 28(1):5-67, 2009'",
-      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
-      "publication_date": "2018-07-01",
-      "retrieved_at": "2026-04-12T18:30:00Z",
+      "title": "CIR Safety Assessment of Hyaluronates as Used in Cosmetics (Final Report, July 7, 2023) \u2014 Sodium Hyaluronate named directly in scope and Conclusion",
+      "url": "https://www.cir-safety.org/sites/default/files/FR_Hyaluronates_062023.pdf",
+      "publication_date": "2023-07-07",
+      "retrieved_at": "2026-04-23T00:00:00Z",
       "authority_level": "peer_reviewed",
       "retrieval_method": "pdf_text",
       "verification_method": "pdf_text",
@@ -41,15 +43,15 @@
       "status": "approved",
       "max_concentration": null,
       "conditions": null,
-      "assessment_date": "2009-01-01",
-      "source_id": "src-cir-qrt",
+      "assessment_date": "2023-07-07",
+      "source_id": "src-cir-fr-2023",
       "support_origin": "directly_stated",
       "support_specificity": "ingredient_specific",
       "support_excerpt": {
-        "excerpt_text": "Sodium Hyaluronate | S | [no detail column entry] | IJT 28(1):5-67, 2009",
-        "page_reference": "QRT-122017revised072018.pdf, p. 120",
+        "excerpt_text": "The Expert Panel concluded that the 7 following hyaluronate ingredients are safe in cosmetics in the present practices of use and concentration described in the safety assessment: Hyaluronic Acid, Hydrolyzed Calcium Hyaluronate, Hydrolyzed Hyaluronic Acid, Hydrolyzed Sodium Hyaluronate, Potassium Hyaluronate, Sodium Acetylated Hyaluronate, Sodium Hyaluronate",
+        "page_reference": "FR_Hyaluronates_062023.pdf, p. 13",
         "extraction_method": "pdf_text",
-        "excerpt_hash": "qrtp120sodhyalurs"
+        "excerpt_hash": "a3f1c9e82b5d0741"
       }
     }
   ],

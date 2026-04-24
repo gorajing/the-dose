@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SODIUM POLYACRYLATE",
+    "cas_number": "9003-04-7",
+    "common_names": [
+      "Sodium polyacrylate",
+      "Poly(sodium acrylate)",
+      "Acrylic acid, sodium salt polymer",
+      "Sodium salt of polyacrylic acid"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "thickener_polymer"
+  },
+  "coverage_scope": [
+    "cir"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt-sept2022",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) \u2014 SODIUM POLYACRYLATE row: Finding=SQ, Citation=IJT 21(Suppl 3):1-50, 2002; Final Report 12/2018 Available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "Safe in cosmetics in the present practices of use and concentration when formulated to be non-irritating.",
+      "assessment_date": "2018-12-01",
+      "source_id": "src-cir-qrt-sept2022",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Sodium Polyacrylate | SQ | The CIR Expert Panel concluded that the following 126 acrylates copolymers are safe in cosmetics in the present practices of use and concentration described in the safety assessment when formulated to be non-irritating..Sodium Polyacrylate... | IJT 21(Suppl 3):1-50, 2002;Final Report 12/2018 Available from CIR",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 524",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "sept2022qrtp527sodpoly"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "Sodium Polyacrylate is the sodium salt of polyacrylic acid, a high-molecular-weight synthetic polymer used as a thickener, viscosity-increasing agent, and emulsion stabilizer in cosmetics. The CIR Expert Panel assessed Sodium Polyacrylate as part of the 126 acrylates copolymers group (IJT 21(Suppl 3):1-50, 2002), concluding it is safe in cosmetics at present practices of use and concentration when formulated to be non-irritating; the conclusion was updated in the December 2018 Final Report. The polymer's large molecular weight (~1,000\u20135,000+ kDa) precludes significant dermal absorption, making systemic toxicity at cosmetic use levels negligible.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "Potential skin irritation if formulated at high concentration or with incompatible pH; SQ qualification requires non-irritating formulation"
+    ],
+    "known_benefits": [
+      "Effective thickener and viscosity modifier at low use concentrations",
+      "High molecular weight prevents dermal penetration; systemic exposure at topical cosmetic use is negligible",
+      "CIR Expert Panel concluded safe in cosmetics when formulated to be non-irritating (IJT 21(Suppl 3):1-50, 2002; Final Report 12/2018)"
+    ]
+  }
+}

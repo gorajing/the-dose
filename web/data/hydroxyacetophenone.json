@@ -1,0 +1,94 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "HYDROXYACETOPHENONE",
+    "cas_number": "99-93-4",
+    "common_names": [
+      "4-hydroxyacetophenone",
+      "4'-hydroxyacetophenone",
+      "p-hydroxyacetophenone",
+      "Piceol",
+      "SymSave H"
+    ],
+    "chemical_formula": "C8H8O2",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T20:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-fr-2022",
+      "source_type": "cir_report",
+      "title": "Safety Assessment of Hydroxyacetophenone as Used in Cosmetics — CIR Final Report, Release Date October 11, 2022 (Panel Meeting September 26-27, 2022). Conclusion: safe in cosmetics in the present practices of use and concentration.",
+      "url": "https://www.cir-safety.org/sites/default/files/FR_Hydroxyacetophenone_092022.pdf",
+      "publication_date": "2022-10-11",
+      "retrieved_at": "2026-04-22T20:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-29341188",
+      "source_type": "pubmed_study",
+      "title": "Sanz-Sanchez T, Garrido R, Cid P, Diaz-Diaz R. Allergic contact dermatitis caused by hydroxyacetophenone in a face cream. Contact Dermatitis. 2018;78:174-175. PMID 29341188.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29341188/",
+      "publication_date": "2018-02-01",
+      "retrieved_at": "2026-04-22T20:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2022-10-11",
+      "source_id": "src-cir-fr-2022",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The Expert Panel for Cosmetic Ingredient Safety concluded that Hydroxyacetophenone is safe in cosmetics in the present practices of use and concentration described in this safety assessment.",
+        "page_reference": "FR_Hydroxyacetophenone_092022.pdf, CONCLUSION section",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "7b3998fdfdb43384"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "29341188"
+    ],
+    "evidence_summary": "Hydroxyacetophenone (CAS 99-93-4; 4-hydroxyacetophenone, piceol) is a phenolic ketone used in cosmetics as an antioxidant and skin-conditioning agent, and marketed commercially as a preservative booster (SymSave H). The CIR Expert Panel reviewed available safety data and in October 2022 concluded it is safe in cosmetics at present practices of use and concentration (up to 5% in non-spray night products per 2020 survey data). It was not a dermal irritant or sensitizer when tested at 5% in guinea pig maximization and human repeated insult patch tests. One published case report describes allergic contact dermatitis from 0.6% aqueous hydroxyacetophenone in a facial cream (PMID 29341188), confirmed by positive patch test. Hydroxyacetophenone is not restricted under EU Cosmetics Regulation No. 1223/2009 (it is not Annex-listed). Genotoxicity studies showed it is non-genotoxic in bacterial reverse mutation assays; results in mammalian gene mutation assays were ambiguous at very high, cytotoxic concentrations only. Ocular irritation was observed in rabbit studies using undiluted material; the Panel noted manufacturers should ensure near-eye formulations are non-irritating.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Severe ocular irritant in rabbits under undiluted test conditions (Draize score 63 unrinsed); the CIR Panel specifically noted that manufacturers should ensure near-eye products are non-irritating — used in eye lotions and makeup removers at up to 0.23%",
+      "One published case report of allergic contact dermatitis (PMID 29341188) with positive patch test at 0.6% aqueous concentration in a 79-year-old male; 10 control subjects were negative, suggesting individual sensitization rather than population-level risk",
+      "Mammalian gene mutation assays (L5178Y mouse lymphoma cells) showed ambiguous genotoxicity signals in absence of metabolic activation at very high concentrations approaching cytotoxicity; three bacterial reverse mutation assays were uniformly negative",
+      "Used in 7 baby products per 2022 VCRP data; concentration of use not reported for that product type"
+    ],
+    "known_benefits": [
+      "CIR Expert Panel (2022) concluded safe in cosmetics at present practices of use and concentration — no numeric concentration cap imposed",
+      "Not a dermal irritant or sensitizer at 5% (maximum reported concentration of use) in both guinea pig maximization test and a 104-subject human repeated insult patch test",
+      "FEMA GRAS designation (FEMA No. 4330) as flavoring agent; JECFA also noted no safety concerns at dietary exposure levels",
+      "Functions as antioxidant and skin-conditioning agent per wINCi Dictionary; widely marketed as preservative booster (SymSave H) to enable paraben-reduction in formulations",
+      "Not restricted under EU Cosmetics Regulation No. 1223/2009 — not Annex V listed, confirming general-inventory (unrestricted) status in EU"
+    ]
+  }
+}

@@ -132,17 +132,20 @@ class SnapshotSourceModel(Base, TimestampMixin):
 # SnapshotRegulatoryEntryModel
 # --------------------------------------------------------------------------- #
 class SnapshotRegulatoryEntryModel(Base, TimestampMixin):
-    """Structured regulatory claim + support metadata + admissibility decision."""
+    """Structured regulatory claim + support metadata + admissibility decision.
+
+    Note (2026-04-23): the natural-key UNIQUE constraint on
+    (snapshot_id, ingredient_id, jurisdiction) was DROPPED to support
+    multi-entry-per-jurisdiction cases like benzyl alcohol (preservative
+    cap + allergen disclosure both on `cosing`) and benzoic acid (per-
+    product-type caps). The promote-to-projection step in
+    ``application/admissibility.py`` now aggregates these multi-entries
+    into a single projection row using the most-restrictive aggregation
+    rule, preserving the projection-layer one-per-jurisdiction contract.
+    See docs/specs/2026-04-22-schema-fix-decision-doc.md for rationale.
+    """
 
     __tablename__ = "snapshot_regulatory_entries"
-    __table_args__ = (
-        UniqueConstraint(
-            "snapshot_id",
-            "ingredient_id",
-            "jurisdiction",
-            name="uq_snapshot_regulatory_entries_natural",
-        ),
-    )
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
     snapshot_id: Mapped[str] = mapped_column(

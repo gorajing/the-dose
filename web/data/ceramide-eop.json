@@ -1,0 +1,129 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CERAMIDE EOP",
+    "cas_number": "627881-96-3",
+    "common_names": [
+      "Ceramide 1",
+      "Ceramide 1A",
+      "CER[EOP]",
+      "omega-O-acylceramide (phytosphingosine)"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Ceramide EOP row: Finding=S, Citation=Final report 03/2015 available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-burnett-2020",
+      "source_type": "cir_report",
+      "title": "Safety Assessment of Ceramides as Used in Cosmetics (Burnett CL et al., Int J Toxicol 39(3_suppl):5S-25S, 2020) PMID 33203269",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33203269/",
+      "publication_date": "2020-01-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    },
+    {
+      "id": "src-vyumvuhore-2018",
+      "source_type": "pubmed_study",
+      "title": "Lipid organization in xerosis: the key of the problem? (Vyumvuhore R et al., Int J Cosmet Sci 40(6):549-554, 2018) PMID 30286269",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30286269/",
+      "publication_date": "2018-12-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-rawlings-2022",
+      "source_type": "pubmed_study",
+      "title": "Changes in levels of omega-O-acylceramides and related processing enzymes of sun-exposed and sun-protected facial stratum corneum in differently pigmented ethnic groups (Rawlings AV et al., Int J Cosmet Sci 44(2):166-176, 2022) PMID 35141910",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35141910/",
+      "publication_date": "2022-04-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-kessner-2010",
+      "source_type": "pubmed_study",
+      "title": "Impact of the long chain omega-acylceramides on the stratum corneum lipid nanostructure. Part 1: CER[EOS] and CER[EOP] (Kessner D et al., Chem Phys Lipids 163(1):42-50, 2010) PMID 19900430",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19900430/",
+      "publication_date": "2010-01-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2015-03-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Ceramide EOP | S | | Final report 03/2015 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 22",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "05332623338f368a"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "33203269",
+      "30286269",
+      "35141910",
+      "19900430"
+    ],
+    "evidence_summary": "Ceramide EOP (formerly Ceramide 1 / Ceramide 1A; CAS 627881-96-3) is a long-chain omega-O-acylceramide built on a phytosphingosine backbone, one of the structurally essential lipids of the stratum corneum. The CIR Expert Panel concluded ceramides \u2014 including Ceramide EOP by name \u2014 are safe as used in cosmetics, provided they are not derived from bovine central nervous system tissue (Burnett et al. 2020, IJT 39(3_suppl):5S-25S). Biophysical research confirms CER[EOP] forms the long-periodicity phase critical to skin barrier integrity even in the dry state (Kessner et al. 2010, Chem Phys Lipids). Vyumvuhore et al. (2018, Int J Cosmet Sci) found EOP sub-class ceramides are significantly depleted in xerotic skin, supporting its role as a skin-barrier-relevant cosmetic active. Rawlings et al. (2022) directly measured CER EOP levels in human stratum corneum across ethnic groups, finding elevated EOP levels associated with altered barrier behaviour in Albino African subjects.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "CIR safety conclusion is conditioned on ingredient not being derived from bovine central nervous system tissue (BSE risk); synthetically produced or plant-derived forms are not subject to this concern",
+      "Elevated omega-O-acylceramide levels (including EOP) may be associated with altered barrier behaviour in some populations, though this reflects endogenous dysregulation rather than cosmetic safety risk (Rawlings et al. 2022)"
+    ],
+    "known_benefits": [
+      "Endogenous stratum corneum lipid \u2014 one of three principal ceramide sub-classes (EOP, NS, NdS) that decline significantly in xerosis (Vyumvuhore et al. 2018)",
+      "Forms the long-periodicity lamellar phase essential to skin barrier function; CER[EOP] achieves this in dry state without hydration requirement (Kessner et al. 2010)",
+      "Approved safe as used by the CIR Expert Panel across cosmetic product types (CIR Final Report 03/2015; Burnett et al. 2020)",
+      "Formerly labelled Ceramide 1 / Ceramide 1A; INCI modernised to Ceramide EOP in 2014 \u2014 well-established safety record under legacy nomenclature"
+    ]
+  }
+}

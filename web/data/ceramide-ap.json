@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CERAMIDE AP",
+    "cas_number": "100403-19-8",
+    "common_names": [
+      "Ceramide 6 II",
+      "CER[AP]",
+      "N-(alpha-hydroxy fatty acyl) phytosphingosine"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Ceramide AP row: Finding=S, Citation=Final report 03/2015 available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-sahle-2013",
+      "source_type": "pubmed_study",
+      "title": "Lecithin-based microemulsions for targeted delivery of ceramide AP into the stratum corneum: formulation, characterizations, and in vitro release and penetration studies (Sahle FF et al., Pharm Res 30(2):538-51, 2013)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23135817/",
+      "publication_date": "2013-02-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-badhe-2020",
+      "source_type": "pubmed_study",
+      "title": "Development and application of coarse-grained MARTINI model of skin lipid ceramide [AP] (Badhe Y, Gupta R, Rai B, J Mol Model 26(7):182, 2020)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32583227/",
+      "publication_date": "2020-06-25",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-samoylova-2019",
+      "source_type": "pubmed_study",
+      "title": "Effect of DMSO, urea and ethanol on hydration of stratum corneum model membrane based on short-chain length ceramide [AP] (Samoylova NY, Kiselev MA, Hauß T, Chem Phys Lipids 221:1-7, 2019)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30825421/",
+      "publication_date": "2019-07-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2015-03-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Ceramide AP | S | | Final report 03/2015 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 22",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp22ceramidaps"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "23135817",
+      "32583227",
+      "30825421"
+    ],
+    "evidence_summary": "Ceramide AP (formerly Ceramide 6 II; CAS 100403-19-8) is a synthetic N-acylated sphingolipid comprising a phytosphingosine backbone linked to an alpha-hydroxy fatty acid. It is a naturally-occurring ceramide subclass in the stratum corneum and contributes to skin barrier integrity. The CIR Expert Panel assessed ceramides including Ceramide AP in its March 2015 Final Report and found them safe as used in cosmetics. Research literature focuses primarily on biophysical characterisation: Sahle et al. (2013, PMID 23135817) developed lecithin microemulsions achieving targeted delivery of Ceramide AP into the stratum corneum with excellent two-year thermodynamic stability, supporting its use as a barrier-repair active; Badhe et al. (2020, PMID 32583227) built a validated coarse-grained molecular model of Ceramide AP confirming its structural role in intercellular lipid lamellae; Samoylova et al. (2019, PMID 30825421) characterised the hydration behaviour of Ceramide AP-based model membranes under common cosmetic co-solvents, showing structural resilience to urea and DMSO at typical use concentrations.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "No primary safety concerns identified at cosmetically-relevant concentrations; the CIR Final Report (03/2015) found the ceramide class, including Ceramide AP, safe as used",
+      "Derived from bovine central nervous system tissue sources is not permitted; synthetic or plant-derived sources are standard in commercial cosmetics"
+    ],
+    "known_benefits": [
+      "Naturally-occurring stratum corneum ceramide subclass (CER[AP]); replenishes depleted ceramide levels in dry, compromised, or aged skin",
+      "Alpha-hydroxy fatty acid head group may confer mild exfoliating properties alongside barrier-reinforcing activity",
+      "Targeted delivery into stratum corneum achievable via optimised microemulsion formulations (Sahle et al. 2013)",
+      "Structural role confirmed in intercellular lipid bilayer lamellae by molecular modelling (Badhe et al. 2020)"
+    ]
+  }
+}

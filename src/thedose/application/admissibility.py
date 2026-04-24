@@ -257,22 +257,18 @@ def project_accepted_from_snapshot(
     ]
 
     # Convert snapshot claims → accepted-truth domain entities.
-    accepted_reg = [
-        RegulatoryEntry(
-            ingredient_id=ingredient_id,
-            jurisdiction=Jurisdiction(r.jurisdiction),
-            status=RegulatoryStatus(r.status),
-            max_concentration=r.max_concentration,
-            conditions=r.restriction_text,
-            assessment_date=r.assessment_date,
-            source_id=r.source_id,
-            inferred_authoritative=(
-                r.support_origin == "regulatory_inference"
-                and r.support_specificity == "ingredient_specific"
-            ),
-        )
-        for r in admissible_reg
-    ]
+    # Snapshot may contain MULTIPLE regulatory entries per (ingredient,
+    # jurisdiction) since the UNIQUE constraint was dropped 2026-04-23
+    # (see migration 6b89edce0875). The projection layer enforces ONE
+    # entry per (ingredient, jurisdiction) via composite PK, so we
+    # aggregate here using the most-restrictive rule:
+    #   - status: rank banned > restricted > approved > not_assessed
+    #   - max_concentration: min of non-null caps
+    #   - conditions: '; '-joined non-empty restriction_text values
+    #   - source_id, assessment_date: from the entry that wins on status
+    accepted_reg = _aggregate_regulatory_entries(
+        admissible_reg, ingredient_id
+    )
     accepted_thresh = [
         SafetyThreshold(
             ingredient_id=ingredient_id,
@@ -319,6 +315,128 @@ def project_accepted_from_snapshot(
         byproducts=accepted_byp,
         coverage_scope=accepted_scope,
     )
+
+
+# --------------------------------------------------------------------------- #
+# _aggregate_regulatory_entries — collapse N snapshot entries → 1 projection
+#                                  entry per (ingredient, jurisdiction)
+# --------------------------------------------------------------------------- #
+# Most-restrictive ranking. Higher rank = more restrictive (wins).
+_STATUS_RESTRICTIVENESS_RANK: dict[str, int] = {
+    "not_assessed": 0,
+    "approved": 1,
+    "restricted": 2,
+    "banned": 3,
+}
+
+
+def _aggregate_regulatory_entries(
+    admissible_reg: list,  # list[SnapshotRegulatoryEntry] — typed loosely to
+                           # avoid an infrastructure import in this domain-
+                           # adjacent module
+    ingredient_id: str,
+) -> list[RegulatoryEntry]:
+    """Collapse multiple admissible snapshot regulatory entries per
+    (ingredient, jurisdiction) into a single projection RegulatoryEntry
+    using the most-restrictive aggregation rule.
+
+    Aggregation rules (per docs/specs/2026-04-22-schema-fix-decision-doc.md
+    Decision 2):
+
+    - **status**: most-restrictive wins (banned > restricted > approved >
+      not_assessed). Ties go to the first seen.
+    - **max_concentration**: min of non-null caps (most-restrictive cap
+      survives). All-null → None.
+    - **conditions**: '; '-joined non-empty restriction_text values across
+      all entries for the jurisdiction. Lets per-product-type or per-
+      regime nuance survive aggregation as prose, even though the
+      structured fields are flattened.
+    - **source_id, assessment_date**: from the entry that won on status
+      (the most-restrictive). Maintains traceability to the binding
+      regulatory action.
+    - **inferred_authoritative**: True iff ANY contributing entry was
+      inferred-authoritative (conservative: any inference upgrade
+      propagates).
+
+    The single-entry case (1 snapshot entry per jurisdiction) is the
+    degenerate path of this function and produces an output identical
+    to the previous direct-conversion code.
+    """
+    # Group by jurisdiction. Preserve first-seen ordering for stable output.
+    from collections import OrderedDict
+    by_jurisdiction: OrderedDict[str, list] = OrderedDict()
+    for r in admissible_reg:
+        by_jurisdiction.setdefault(r.jurisdiction, []).append(r)
+
+    aggregated: list[RegulatoryEntry] = []
+    for jurisdiction, entries in by_jurisdiction.items():
+        # Pick winner with a fully-deterministic compound key:
+        #   1. Status restrictiveness (most-restrictive wins) — primary.
+        #   2. Most-restrictive non-null max_concentration (smallest cap wins;
+        #      None compares as +infinity so any cap beats no-cap on ties).
+        #   3. source_id alphabetical — pure tiebreaker, no semantic weight.
+        #
+        # Codex P2 (PR #4): without (3), Python's `max` returns the
+        # first equal element when keys tie, but DB-loaded snapshot child
+        # ordering isn't guaranteed stable. That meant identical input
+        # data could produce different `source_id` / `assessment_date` on
+        # the projection between runs. Adding source_id as a final
+        # tiebreaker makes promoted-truth lineage stable.
+        def _rank_key(r):  # noqa: ANN001 — typed loosely (snapshot DTO)
+            cap_rank = (
+                r.max_concentration
+                if r.max_concentration is not None
+                else float("inf")
+            )
+            return (
+                _STATUS_RESTRICTIVENESS_RANK.get(r.status, -1),
+                -cap_rank,  # smaller cap wins → negate for "max" semantics
+                # Negate-for-min via reversed string sort would be ugly; instead
+                # just use the lexical source_id directly with `min`-style logic
+                # below.
+            )
+
+        # max() with the rank key picks status+cap winner; if multiple still tie,
+        # break by source_id alphabetical (smallest = winner) for determinism.
+        max_rank = max(_rank_key(r) for r in entries)
+        winner_candidates = [r for r in entries if _rank_key(r) == max_rank]
+        winner = min(winner_candidates, key=lambda r: r.source_id or "")
+
+        # Aggregate max_concentration: min of non-null caps.
+        non_null_caps = [
+            r.max_concentration for r in entries
+            if r.max_concentration is not None
+        ]
+        agg_max = min(non_null_caps) if non_null_caps else None
+
+        # Aggregate conditions: '; '-join non-empty restriction_text values.
+        non_empty_texts = [
+            r.restriction_text for r in entries
+            if r.restriction_text and r.restriction_text.strip()
+        ]
+        agg_conditions = "; ".join(non_empty_texts) if non_empty_texts else None
+
+        # Inferred-authoritative: any contributing entry was inferred.
+        any_inferred = any(
+            r.support_origin == "regulatory_inference"
+            and r.support_specificity == "ingredient_specific"
+            for r in entries
+        )
+
+        aggregated.append(
+            RegulatoryEntry(
+                ingredient_id=ingredient_id,
+                jurisdiction=Jurisdiction(jurisdiction),
+                status=RegulatoryStatus(winner.status),
+                max_concentration=agg_max,
+                conditions=agg_conditions,
+                assessment_date=winner.assessment_date,
+                source_id=winner.source_id,
+                inferred_authoritative=any_inferred,
+            )
+        )
+
+    return aggregated
 
 
 # --------------------------------------------------------------------------- #

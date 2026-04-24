@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ALOE BARBADENSIS LEAF EXTRACT",
+    "cas_number": null,
+    "common_names": [
+      "Aloe vera leaf extract",
+      "Aloe vera extract",
+      "Aloe barbadensis extract"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — Aloe Barbadensis Leaf Extract row: Finding=SQ, Citation=IJT 26(Suppl. 2):1-50, 2007",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-ijt-2007",
+      "source_type": "pubmed_study",
+      "title": "Final report on the safety assessment of Aloe Andongensis Extract, Aloe Andongensis Leaf Juice, Aloe Arborescens Leaf Extract, Aloe Arborescens Leaf Juice, Aloe Arborescens Leaf Protoplasts, Aloe Barbadensis Flower Extract, Aloe Barbadensis Leaf, Aloe Barbadensis Leaf Extract, Aloe Barbadensis Leaf Juice, Aloe Barbadensis Leaf Polysaccharides, Aloe Barbadensis Leaf Water, Aloe Ferox Leaf Extract, Aloe Ferox Leaf Juice, and Aloe Ferox Leaf Juice Extract",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17613130/",
+      "publication_date": "2007-01-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-26986231",
+      "source_type": "pubmed_study",
+      "title": "Aloe vera: A review of toxicity and adverse clinical effects",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26986231/",
+      "publication_date": "2016-01-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe as cosmetic ingredients in the practices of use and concentrations as described in this safety assessment, if anthraquinone levels in the ingredients do not exceed 50 ppm",
+      "assessment_date": "2007-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Aloe Barbadensis Leaf Extract | SQ | safe as cosmetic ingredients in the practices of use and concentrations as described in this safety assessment, if anthraquinone levels in the ingredients do not exceed 50 ppm. | IJT 26(Suppl. 2):1\u201050, 2007",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 22",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "f5f55cfa5ed9ea2d"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [
+    {
+      "byproduct_name": "anthraquinones (including aloin/barbaloin)",
+      "byproduct_cas": null,
+      "formation_process": "Anthraquinones (principally aloin/barbaloin) are naturally present in the aloe leaf rind and can appear as contaminants in leaf extract preparations. The CIR Expert Panel's 2007 safety assessment established that anthraquinone levels must not exceed 50 ppm in all Aloe Barbadensis-derived cosmetic ingredients, including Leaf Extract. Cosmetic-grade Aloe Barbadensis Leaf Extract is processed to remove anthraquinones below this threshold. The 2016 toxicity review (Guo & Mei, PMID 26986231) notes that whole-leaf aloe extract showed carcinogenic activity in rats and was classified as a possible human carcinogen (IARC Group 2B); this concern is attributed to the anthraquinone fraction and is not relevant to properly processed, anthraquinone-controlled cosmetic-grade extract.",
+      "typical_contamination_level": "<= 50 ppm (cosmetic-grade processing spec per CIR 2007)",
+      "safety_threshold": 50.0,
+      "detectable_on_label": false,
+      "source_id": "src-cir-ijt-2007",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": ["17613130", "26986231"],
+    "evidence_summary": "The CIR Expert Panel's 2007 comprehensive safety assessment (IJT 26(Suppl. 2):1-50, PMID 17613130) explicitly covers Aloe Barbadensis Leaf Extract as a distinct INCI from Aloe Barbadensis Leaf Juice. Both received the same SQ finding — safe in cosmetics provided anthraquinone levels do not exceed 50 ppm. The assessment addressed reproductive toxicity signals, genotoxicity data, and phototoxicity studies, concluding that properly decolorized, anthraquinone-controlled cosmetic-grade extract is safe as used. A 2016 independent toxicity review (PMID 26986231) confirmed that the carcinogenicity concern (IARC Group 2B) relates specifically to whole-leaf extract with intact anthraquinone burden, and is not applicable to cosmetic-grade material meeting the 50 ppm cap.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Anthraquinone contamination (principally aloin/barbaloin from the leaf rind) — cosmetic-grade material must be processed to keep anthraquinone levels ≤50 ppm per CIR condition",
+      "Whole-leaf aloe extract (with intact anthraquinones) showed clear carcinogenic activity in rats and is classified IARC Group 2B (possible human carcinogen); this concern is NOT applicable to cosmetic-grade Leaf Extract meeting the 50 ppm cap",
+      "Occasional contact urticaria, allergic contact dermatitis, and contact allergy reported in sensitized individuals",
+      "Aloe Barbadensis Leaf Extract is a distinct INCI from Aloe Barbadensis Leaf Juice — extract is a broader preparation form; both share the same CIR 2007 assessment and the same SQ finding and 50 ppm anthraquinone condition"
+    ],
+    "known_benefits": [
+      "Skin-soothing, moisturizing, and anti-inflammatory active derived from Aloe barbadensis Mill. (Aloe vera); widely used in after-sun, sensitive-skin, and wound-care formulations",
+      "Polysaccharides (acemannan/glucomannans) and phenolic compounds contribute humectant, film-forming, and antioxidant properties",
+      "Extract form provides a broader range of bioactive constituents than leaf juice alone; used in higher-potency formulations requiring more concentrated aloe actives",
+      "CIR Expert Panel found Aloe Barbadensis Leaf Extract safe as used in the concentrations described in the 2007 assessment — the same positive verdict as Leaf Juice",
+      "Long history of cosmetic use with favorable safety profile when anthraquinone content is controlled to ≤50 ppm per CIR conditions"
+    ]
+  }
+}

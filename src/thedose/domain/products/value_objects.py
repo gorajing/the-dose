@@ -68,6 +68,11 @@ class ProductType(Enum):
     eye = "eye"
     baby = "baby"
     spray_inhalation = "spray_inhalation"
+    # Added 2026-04-23: oral hygiene products (toothpaste, mouthwash). EU Annex V
+    # gives benzoic acid a distinct 1.7% cap for oral products vs. 0.5% leave-on
+    # and 2.5% rinse-off. Without an `oral` enum value, oral products containing
+    # such ingredients score as "unassessable" rather than against the proper cap.
+    oral = "oral"
 
 
 # --------------------------------------------------------------------------- #

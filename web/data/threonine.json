@@ -1,0 +1,97 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "THREONINE",
+    "cas_number": "72-19-5",
+    "common_names": [
+      "Threonine",
+      "L-Threonine",
+      "2-Amino-3-hydroxybutanoic acid"
+    ],
+    "chemical_formula": "C4H9NO3",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T22:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Threonine row: Finding=S, Citation=IJT 32(S4):41-64, 2013",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-24335967",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of α-Amino Acids as Used in Cosmetics (Burnett et al., Int J Toxicol 32(6 Suppl):41S-64S, 2013)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24335967/",
+      "publication_date": "2013-11-01",
+      "retrieved_at": "2026-04-22T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-40419835",
+      "source_type": "pubmed_study",
+      "title": "Evaluation of safe utilization of L-threonine for supplementation in healthy adults: a randomized double blind controlled trial (Matsumoto et al., Amino Acids 57(1):30, 2025)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40419835/",
+      "publication_date": "2025-01-01",
+      "retrieved_at": "2026-04-22T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2013-11-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Threonine | S | | IJT 32(S4):41-64, 2013",
+        "page_reference": "QRT-122017revised072018.pdf, p. 133",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "threonineqrtp133s2013"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["24335967", "40419835"],
+    "evidence_summary": "Threonine (CAS 72-19-5; C4H9NO3) is a proteinogenic α-amino acid bearing a hydroxyl group on its side chain (β-carbon), making it a polar, water-binding humectant used in cosmetics as a skin- and hair-conditioning agent. The CIR Expert Panel assessed all 21 α-amino acids as a group (Burnett et al., IJT 32(6 Suppl):41S-64S, 2013; PMID 24335967), naming Threonine explicitly in the study scope and concluding these amino acids are safe as cosmetic ingredients in the present practices of use and concentration; the QRT records Threonine with Finding=S (Safe), no qualifying conditions, citation IJT 32(S4):41-64, 2013. Table 4 of the same assessment lists Threonine at 170 reported cosmetic uses at concentrations up to 0.05%. A 2025 randomized controlled trial (Matsumoto et al., PMID 40419835) established an oral NOAEL of 12 g/day for L-threonine in healthy adults, corroborating its broad biological tolerability; the cosmetic topical exposures at ≤0.05% are orders of magnitude below any systemic concern threshold.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "No known sensitization or irritation at cosmetic use concentrations — the CIR panel found no adverse dermal or ocular signals for α-amino acids as a class",
+      "Oral NOAEL is 12 g/day (Matsumoto et al., 2025); topical cosmetic exposures at ≤0.05% are not a systemic concern"
+    ],
+    "known_benefits": [
+      "Proteinogenic α-amino acid with a hydroxyl group on the β-carbon side chain (–CH(OH)–CH3); the hydroxyl group enables strong hydrogen bonding with water molecules, contributing to humectant and skin-conditioning activity",
+      "Endogenous natural moisturizing factor (NMF) component: free amino acids including threonine are constituents of the stratum corneum that maintain skin hydration and plasticity; topical application replenishes NMF",
+      "Hydroxyl side chain is biochemically significant: threonine is one of only three standard amino acids with a hydroxyl-bearing side chain (alongside serine and tyrosine), which also makes it a site for O-linked glycosylation in proteins",
+      "CIR Expert Panel concluded threonine is safe as used in cosmetics in the present practices of use and concentration (IJT 32(S4):41-64, 2013; QRT Finding=S); reported at 170 cosmetic uses up to 0.05% concentration (Burnett et al., 2013 Table 4)",
+      "Broad tolerability confirmed by randomized controlled trial: oral NOAEL of 12 g/day in healthy adults (Matsumoto et al., 2025)"
+    ]
+  }
+}

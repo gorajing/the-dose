@@ -21,6 +21,12 @@ class SourceType(Enum):
     pubmed_study = "pubmed_study"
     prop65_listing = "prop65_listing"
     cosing_entry = "cosing_entry"
+    # Added 2026-04-23: FDA color-additive listings (21 CFR Part 73/74), OTC
+    # drug monographs (21 CFR Part 347), GRAS notices, and similar regulatory
+    # documents. Distinct from fda_caers (adverse-event reports). Surfaced by
+    # Mica (color additive 21 CFR § 73.2496) and Petrolatum (skin protectant
+    # 21 CFR § 347.10) in Tranche 2 sub-batch 5.
+    fda_listing = "fda_listing"
     fda_caers = "fda_caers"
     ewg_page = "ewg_page"
     brand_website = "brand_website"

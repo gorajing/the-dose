@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "POLYACRYLAMIDE",
+    "cas_number": "9003-05-8",
+    "common_names": [
+      "Polyacrylamide",
+      "Acrylamide polymer",
+      "Poly(acrylamide)"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "thickener_polymer"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T21:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) \u2014 Polyacrylamide row: Finding=SQ, Citation=JACT 10(1):193-203, 1991; IJT 24(Suppl. 2):21-50, 2005",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-22T21:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2005",
+      "source_type": "cir_report",
+      "title": "Amended Final Report on the Safety Assessment of Polyacrylamide and Acrylamide Residues in Cosmetics (IJT 24(Suppl. 2):21-50, 2005)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16154914/",
+      "publication_date": "2005-01-01",
+      "retrieved_at": "2026-04-22T21:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "Safe if the level of acrylamide monomer in formulation is not greater than 5 ppm",
+      "assessment_date": "2005-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Polyacrylamide | SQ | The CIR Expert Panel concluded that Polyacrylamide is safe as a cosmetic ingredient in the practices of use and concentrations described in this safety assessment, if the level of acrylamide monomer in formulation is not greater than 5 ppm. | JACT 10(1):193-203, 1991; IJT 24(Suppl. 2):21-50, 2005",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 403",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a7c3f4e812b09d5e"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [
+    {
+      "byproduct_name": "Acrylamide",
+      "byproduct_cas": "79-06-1",
+      "formation_process": "Residual unreacted monomer from polyacrylamide synthesis. Acrylamide is the building-block monomer of polyacrylamide and remains present at trace levels in the finished polymer depending on manufacturing process and purification. The CIR Expert Panel (IJT 24(Suppl. 2):21-50, 2005) explicitly conditions polyacrylamide safety approval on limiting acrylamide monomer to no greater than 5 ppm in cosmetic formulations. Acrylamide monomer is classified as IARC Group 2A (probably carcinogenic to humans) and is a demonstrated neurotoxin; it penetrates skin readily unlike the large-molecular-weight polymer.",
+      "typical_contamination_level": "Average 0.02-0.03% (200-300 ppm) in polyacrylamide raw material as supplied; CIR requires formulation level \u22645 ppm. Proper dilution during formulation typically achieves the 5 ppm limit.",
+      "safety_threshold": 0.0005,
+      "detectable_on_label": false,
+      "source_id": "src-cir-2005",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The Expert Panel recommended limiting acrylamide to 5 ppm in cosmetic formulations, acknowledging carcinogenicity data while noting neurotoxic levels could not be attained by use of cosmetics.",
+        "page_reference": "PMID 16154914, IJT 24(Suppl. 2):21-50, 2005",
+        "extraction_method": "web_text",
+        "excerpt_hash": "b8d2a6f039c17e4a"
+      }
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": [
+      "16154914"
+    ],
+    "evidence_summary": "Polyacrylamide is a high-molecular-weight synthetic polymer that does not penetrate skin and shows low acute toxicity. The main safety concern is residual acrylamide monomer, an IARC Group 2A probable human carcinogen and neurotoxin that does penetrate skin. The CIR Expert Panel (1991, amended 2005) concluded polyacrylamide is safe in cosmetics provided acrylamide monomer levels in finished formulations do not exceed 5 ppm. This 5 ppm limit has become the industry standard applied across acrylamide-polymer safety assessments.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Residual acrylamide monomer (CAS 79-06-1) in raw material \u2014 IARC Group 2A probable human carcinogen and demonstrated neurotoxin; penetrates skin unlike the polymer itself",
+      "CIR SQ finding: approval is conditional on acrylamide monomer \u22645 ppm in finished cosmetic formulation",
+      "Raw polyacrylamide ingredient as supplied may contain 0.02-0.03% acrylamide (200-300 ppm), requiring proper dilution to meet the 5 ppm limit",
+      "No independent EU CosIng verification possible \u2014 general-inventory JS-SPA blocks retrieval; cosing scope dropped"
+    ],
+    "known_benefits": [
+      "Large polymer size (high MW) prevents skin penetration \u2014 the polymer itself poses minimal systemic exposure risk",
+      "Functions as effective film-former, binder, and rheology modifier in diverse cosmetic product types (moisturizers, sunscreens, self-tanners, makeup)",
+      "Low direct toxicity: single oral doses of 4.0 g/kg well-tolerated in animal studies; no significant adverse effects in chronic studies"
+    ]
+  }
+}

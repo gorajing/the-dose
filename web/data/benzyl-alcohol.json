@@ -121,7 +121,7 @@
       "jurisdiction": "cosing",
       "status": "restricted",
       "max_concentration": 1.0,
-      "conditions": "Annex V Entry 34: max 1.0% as preservative. Annex III Entry 45: must be declared on ingredient list when concentration exceeds 0.001% leave-on / 0.01% rinse-off (fragrance allergen).",
+      "conditions": "Annex V Entry 34: max 1.0% as preservative",
       "assessment_date": "2009-11-30",
       "source_id": "src-eu-annex-v",
       "support_origin": "directly_stated",
@@ -131,6 +131,22 @@
         "page_reference": "EU Reg 1223/2009 Annex V, Entry 34",
         "extraction_method": "web_text",
         "excerpt_hash": "4a9d8a845eede6fd"
+      }
+    },
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "Annex III Entry 45: fragrance-allergen disclosure required (>0.001% leave-on / >0.01% rinse-off)",
+      "assessment_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Entry 45, Benzyl Alcohol, CAS 100-51-6, EC 202-859-9; must be indicated in ingredient list per Art 19(1)(g) when concentration exceeds 0,001% in leave-on products or 0,01% in rinse-off products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Entry 45",
+        "extraction_method": "web_text",
+        "excerpt_hash": "45b0269502977276"
       }
     }
   ],

@@ -1,0 +1,60 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "POLYACRYLATE CROSSPOLYMER-6",
+    "cas_number": null,
+    "common_names": [
+      "Polyacrylate Crosspolymer-6",
+      "GelMaker PH",
+      "ammonium AMPS/dimethylacrylamide/lauryl methacrylate/laureth-4 methacrylate crosspolymer"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "thickener_polymer"
+  },
+  "coverage_scope": [
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-slr-2025",
+      "source_type": "cir_report",
+      "title": "CIR Scientific Literature Review for Public Comment \u2014 Safety Assessment of Polyacrylate Crosspolymer-6 as Used in Cosmetics (Release Date: November 13, 2025; Earliest Possible Review: March 12-13, 2026). Status: pre-decisional SLR; no Expert Panel conclusion issued. Literature search conducted through September 2025.",
+      "url": "https://www.cir-safety.org/sites/default/files/SLR_Polyacrylate%20Crosspolymer-6.pdf",
+      "publication_date": "2025-11-13",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "Polyacrylate Crosspolymer-6 is a vinyl-type crosslinked copolymer comprising ammonium AMPS (2-acrylamido-2-methylpropane sulfonic acid), dimethylacrylamide, lauryl methacrylate, and laureth-4 methacrylate, crosslinked with trimethylolpropane triacrylate. It functions as an emulsion stabilizer and viscosity increasing agent (aqueous). According to RLD submitted to CIR in 2024, it is used in 1,515 formulations, predominantly leave-on, with the highest reported maximum concentration of 5% in mascaras. CIR released a Scientific Literature Review for public comment on November 13, 2025 (earliest Expert Panel review: March 12-13, 2026); no final safety conclusion has been issued. Safety data reviewed in the SLR includes: negative Ames test (OECD TG 471); non-irritating at >90% in rabbit dermal irritation (OECD TG 404); non-sensitizing and non-irritating at ~5% in a human repeated-insult patch test (HRIPT); predicted non-ocular irritant at 2% in vitro (HET-CAM); however, slightly irritating to the eye at unstated concentration in 3 rabbits (OECD TG 405, grade 2 chemosis and conjunctival redness resolving by days 6-7). No PubMed-indexed peer-reviewed literature specific to this ingredient was identified. CAS number is not publicly disclosed (exempt from publication under the NICNAS/AIIC scheme). CIR has not yet issued a QRT entry; the ingredient is absent from all three QRT versions (December 2017/July 2018, September 2022, and December 2025) because final assessment is pending.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "Slight ocular irritation observed in rabbit in vivo study (3 rabbits; chemosis grade 2 and conjunctival redness grade 1, resolving by days 6-7) \u2014 in vitro HET-CAM was non-irritating at 2% but in vivo data suggest some ocular irritation potential at product-relevant concentrations",
+      "Used in products applied near the eye (mascaras up to 5%) and in sprays (up to 0.89% in cologne/toilet waters) \u2014 inhalation exposure concern noted but CIR Panel considers most droplets non-respirable in practice",
+      "CIR final safety conclusion pending as of March 2026 \u2014 no Expert Panel determination has been issued; the SLR is pre-decisional and information sought includes chemical properties data, manufacturing/impurities data, dermal toxicity data, and additional genotoxicity data",
+      "CAS number not publicly disclosed \u2014 assessed under Australian NICNAS scheme (PLC977) but CAS data claimed exempt from publication"
+    ],
+    "known_benefits": [
+      "Emulsion stabilizer and viscosity increasing agent \u2014 functions as a rheology modifier for aqueous and emulsion systems, enabling stable textures at low use concentrations",
+      "Non-mutagenic in Ames bacterial reverse mutation test (OECD TG 471) \u2014 negative result at concentrations tested",
+      "Non-irritating to skin at >90% in rabbit dermal irritation study and non-sensitizing at ~5% in human HRIPT",
+      "High-molecular-weight crosslinked polymer (>10,000 Da) \u2014 large molecule size consistent with low skin penetration potential",
+      "Reported to be used in 1,515 cosmetic formulations as of 2024 RLD, indicating broad industry adoption with no post-market safety signals surfaced in the CIR SLR"
+    ]
+  }
+}
