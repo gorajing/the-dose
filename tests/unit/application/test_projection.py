@@ -329,3 +329,77 @@ class TestMultiEntryAggregation:
         proj = project_accepted_from_snapshot(snapshot, "ing-001")
         # Only the admissible entry contributes; the 0.1 cap was filtered.
         assert proj.regulatory_entries[0].max_concentration == 2.0
+
+    def test_tiebreak_is_deterministic_on_source_id(self) -> None:
+        """Codex P2 (PR #4): when entries tie on status + cap, winner must
+        be deterministic. Tiebreak is source_id alphabetical. Snapshot
+        child ordering from the DB is not guaranteed stable, so the same
+        input data must produce the same projection lineage regardless
+        of which entry happens to be loaded first.
+        """
+        # Two cosing entries with identical status (restricted) AND identical
+        # max_concentration (1.0). The only structural difference is source_id.
+        # Whichever entry is "first" in the snapshot input, the winner picked
+        # for source_id/assessment_date should be the alphabetically-smaller
+        # source_id ("src-aaaa" < "src-bbbb").
+        e_b = self._reg(
+            id_="r1", status="restricted", max_concentration=1.0,
+            restriction_text="entry B",
+        )
+        e_b.source_id = "src-bbbb"
+        e_b.assessment_date = date(2020, 1, 1)
+
+        e_a = self._reg(
+            id_="r2", status="restricted", max_concentration=1.0,
+            restriction_text="entry A",
+        )
+        e_a.source_id = "src-aaaa"
+        e_a.assessment_date = date(2010, 1, 1)
+
+        # Order #1: A first, then B.
+        snap1 = _make_snapshot(
+            regulatory=[e_a, e_b], declared_scope=["cosing"],
+        )
+        proj1 = project_accepted_from_snapshot(snap1, "ing-001")
+
+        # Order #2: B first, then A (simulates DB returning rows in different
+        # order on a different run).
+        snap2 = _make_snapshot(
+            regulatory=[e_b, e_a], declared_scope=["cosing"],
+        )
+        proj2 = project_accepted_from_snapshot(snap2, "ing-001")
+
+        # Both runs should pick the SAME winner: src-aaaa (alphabetically first).
+        assert proj1.regulatory_entries[0].source_id == "src-aaaa"
+        assert proj2.regulatory_entries[0].source_id == "src-aaaa"
+
+        # And the assessment_date that comes with src-aaaa, not src-bbbb.
+        assert proj1.regulatory_entries[0].assessment_date == date(2010, 1, 1)
+        assert proj2.regulatory_entries[0].assessment_date == date(2010, 1, 1)
+
+    def test_tiebreak_prefers_entry_with_cap_over_no_cap(self) -> None:
+        """When two entries tie on status (e.g., both `restricted`), but one
+        has a max_concentration and the other doesn't, the one WITH a cap
+        is more informative — should win the tiebreak before falling through
+        to source_id. Models the benzyl-alcohol case: Annex V (1.0% cap) +
+        Annex III (no cap, allergen disclosure) — Annex V should drive the
+        winner since it's the binding numeric constraint.
+        """
+        e_with_cap = self._reg(
+            id_="r1", status="restricted", max_concentration=1.0,
+        )
+        e_with_cap.source_id = "src-zzzz"  # alphabetically LAST
+
+        e_no_cap = self._reg(
+            id_="r2", status="restricted", max_concentration=None,
+        )
+        e_no_cap.source_id = "src-aaaa"  # alphabetically FIRST
+
+        snap = _make_snapshot(
+            regulatory=[e_with_cap, e_no_cap], declared_scope=["cosing"],
+        )
+        proj = project_accepted_from_snapshot(snap, "ing-001")
+
+        # The entry WITH the cap should win even though its source_id sorts
+        # last — cap-presence is a stronger signal than alphabetical order.
+        assert proj.regulatory_entries[0].source_id == "src-zzzz"

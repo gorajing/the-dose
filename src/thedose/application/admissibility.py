@@ -370,11 +370,37 @@ def _aggregate_regulatory_entries(
 
     aggregated: list[RegulatoryEntry] = []
     for jurisdiction, entries in by_jurisdiction.items():
-        # Pick winner on status restrictiveness; ties → first seen.
-        winner = max(
-            entries,
-            key=lambda r: _STATUS_RESTRICTIVENESS_RANK.get(r.status, -1),
-        )
+        # Pick winner with a fully-deterministic compound key:
+        #   1. Status restrictiveness (most-restrictive wins) — primary.
+        #   2. Most-restrictive non-null max_concentration (smallest cap wins;
+        #      None compares as +infinity so any cap beats no-cap on ties).
+        #   3. source_id alphabetical — pure tiebreaker, no semantic weight.
+        #
+        # Codex P2 (PR #4): without (3), Python's `max` returns the
+        # first equal element when keys tie, but DB-loaded snapshot child
+        # ordering isn't guaranteed stable. That meant identical input
+        # data could produce different `source_id` / `assessment_date` on
+        # the projection between runs. Adding source_id as a final
+        # tiebreaker makes promoted-truth lineage stable.
+        def _rank_key(r):  # noqa: ANN001 — typed loosely (snapshot DTO)
+            cap_rank = (
+                r.max_concentration
+                if r.max_concentration is not None
+                else float("inf")
+            )
+            return (
+                _STATUS_RESTRICTIVENESS_RANK.get(r.status, -1),
+                -cap_rank,  # smaller cap wins → negate for "max" semantics
+                # Negate-for-min via reversed string sort would be ugly; instead
+                # just use the lexical source_id directly with `min`-style logic
+                # below.
+            )
+
+        # max() with the rank key picks status+cap winner; if multiple still tie,
+        # break by source_id alphabetical (smallest = winner) for determinism.
+        max_rank = max(_rank_key(r) for r in entries)
+        winner_candidates = [r for r in entries if _rank_key(r) == max_rank]
+        winner = min(winner_candidates, key=lambda r: r.source_id or "")
 
         # Aggregate max_concentration: min of non-null caps.
         non_null_caps = [
