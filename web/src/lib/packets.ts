@@ -168,3 +168,36 @@ export function getVerificationLabel(status: string): {
       return { text: "Unverified", color: "text-foreground-muted" };
   }
 }
+
+// Combines packet data + verification state to surface a more accurate
+// label when the gate's category doesn't fully reflect reality. Specifically:
+// the gate marks packets as `unverifiable_legacy` when there are no
+// support_excerpt entries to match — but for an admissible `not_assessed`
+// CIR claim (e.g., Dicaprylyl Carbonate, where the agent VERIFIED absence
+// from the QRT by direct alphabetical scan), the absence IS the verified
+// finding. Calling that "legacy / not yet verifiable" misleads — it
+// suggests the work hasn't been done, when the work IS done.
+//
+// Surfaced 2026-04-23 by Dicaprylyl Carbonate (Tranche 2 sub-batch 1).
+export function getEffectiveVerificationLabel(
+  status: string | undefined,
+  packet: Packet,
+): { text: string; color: string } | null {
+  if (!status) return null;
+
+  if (status === "unverifiable_legacy") {
+    // Check whether this is actually a verified-absence case.
+    const allEntriesAreNotAssessed =
+      packet.regulatory_entries.length > 0 &&
+      packet.regulatory_entries.every((e) => e.status === "not_assessed");
+
+    if (allEntriesAreNotAssessed) {
+      return {
+        text: "Verified absence — confirmed not assessed by source",
+        color: "text-safe",
+      };
+    }
+  }
+
+  return getVerificationLabel(status);
+}

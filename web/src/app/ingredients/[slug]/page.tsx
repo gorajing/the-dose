@@ -4,7 +4,7 @@ import {
   getAllPackets,
   getPacketBySlug,
   getPacketVerification,
-  getVerificationLabel,
+  getEffectiveVerificationLabel,
   getVerificationReport,
   toSlug,
   getVerdictLabel,
@@ -376,7 +376,7 @@ function SourcesReceipts({
   if (packet.sources.length === 0) return null;
 
   const vLabel = verification
-    ? getVerificationLabel(verification.status)
+    ? getEffectiveVerificationLabel(verification.status, packet)
     : null;
 
   return (
@@ -529,7 +529,9 @@ function FreshnessFooter({
 }) {
   const researched = formatDate(packet.research_metadata.last_researched_at);
   const vStatus = verification?.status;
-  const vLabel = vStatus ? getVerificationLabel(vStatus) : null;
+  const vLabel = vStatus
+    ? getEffectiveVerificationLabel(vStatus, packet)
+    : null;
 
   return (
     <footer className="pt-6 mt-10 border-t border-border text-xs text-foreground-muted">
