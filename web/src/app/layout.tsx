@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Geist_Mono } from "next/font/google";
+import { Inter, Geist_Mono, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -14,10 +14,17 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+const sourceSerif = Source_Serif_4({
+  variable: "--font-source-serif",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "The Dose — Ingredient Safety Directory",
+  title: "TheDose — Science-based skincare safety",
   description:
-    "Evidence-based cosmetic ingredient safety. Every claim traced to its source.",
+    "A science-based directory of skincare ingredient safety. Every claim traced to its source. No scores. No sponsors.",
 };
 
 export default function RootLayout({
@@ -26,24 +33,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${geistMono.variable}`}>
-      <body className="min-h-dvh bg-background text-foreground font-sans antialiased">
-        <header className="border-b border-border">
-          <div className="max-w-2xl mx-auto px-5 py-4">
-            <a href="/" className="text-foreground no-underline">
-              <span className="font-semibold tracking-tight text-lg">
-                The Dose
-              </span>
-            </a>
-          </div>
-        </header>
-        <main className="max-w-2xl mx-auto px-5 py-8 flex-1">{children}</main>
-        <footer className="border-t border-border mt-16">
-          <div className="max-w-2xl mx-auto px-5 py-6 text-sm text-foreground-muted">
-            Every claim traced to its source. No scores. No sponsors.
-          </div>
-        </footer>
-      </body>
+    <html
+      lang="en"
+      className={`${inter.variable} ${geistMono.variable} ${sourceSerif.variable}`}
+    >
+      <body className="min-h-dvh">{children}</body>
     </html>
   );
 }

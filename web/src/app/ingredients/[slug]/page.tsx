@@ -5,16 +5,24 @@ import {
   getPacketBySlug,
   getPacketVerification,
   getEffectiveVerificationLabel,
-  getVerificationReport,
   toSlug,
   getVerdictLabel,
   getVerdictTier,
   getJurisdictionLabel,
   formatDate,
-  formatDateShort,
 } from "@/lib/packets";
-import type { Packet, RegulatoryEntry, Source } from "@/lib/types";
-import type { PacketVerification } from "@/lib/packets";
+import type { Packet, RegulatoryEntry } from "@/lib/types";
+import {
+  MastheadNav,
+  TierChip,
+  CoverageScope,
+  EvidenceProfile,
+  FreshnessStamp,
+  SourceCard,
+  FooterNav,
+  type Tier,
+  type ReceiptSource,
+} from "@/components/site";
 
 export async function generateStaticParams() {
   return getAllPackets().map((p) => ({ slug: toSlug(p.ingredient.inci_name) }));
@@ -28,12 +36,19 @@ export async function generateMetadata({
   const { slug } = await params;
   const packet = getPacketBySlug(slug);
   if (!packet) return { title: "Not Found" };
-  const name = packet.ingredient.inci_name;
+  const name = titleCase(packet.ingredient.inci_name);
   return {
-    title: `${titleCase(name)} — The Dose`,
-    description: `Safety assessment for ${titleCase(name)}. Every claim traced to its source.`,
+    title: `${name} — TheDose`,
+    description: `Safety assessment for ${name}. Every claim traced to its source.`,
   };
 }
+
+const STATUS_RANK: Record<string, number> = {
+  banned: 4,
+  restricted: 3,
+  approved: 2,
+  not_assessed: 1,
+};
 
 export default async function IngredientPage({
   params,
@@ -45,510 +60,592 @@ export default async function IngredientPage({
   if (!packet) notFound();
 
   const verification = getPacketVerification(slug);
+  const tier = packetTier(packet);
+  const headlineEntry = mostInformativeEntry(packet.regulatory_entries);
+  const groupedRegulatory = groupRegulatoryByJurisdiction(packet.regulatory_entries);
 
-  // Group regulatory entries by jurisdiction so each jurisdiction renders
-  // its own verdict card. This is essential after the 2026-04-23 schema
-  // fix that allows multiple entries per (ingredient, jurisdiction) — a
-  // single packet can have 4+ entries (e.g., benzoic acid: 1 CIR + 3 EU
-  // per-product-type caps; petrolatum: CIR + FDA + EU). Showing only the
-  // first entry would hide the most informative regulations on exactly
-  // the most architecturally interesting packets.
-  const entriesByJurisdiction = groupByJurisdiction(packet.regulatory_entries);
-  const orderedJurisdictions = orderJurisdictionsByInformativeness(
-    entriesByJurisdiction,
-  );
-  const hasAnyEntry = packet.regulatory_entries.length > 0;
-
-  // For the page-level "tier" passed to EvidenceProfile, use the most
-  // informative entry across all jurisdictions (not just first).
-  const tier = hasAnyEntry
-    ? getMostInformativeTier(packet.regulatory_entries)
-    : "insufficient";
-
-  return (
-    <article>
-      <IngredientHeader packet={packet} />
-      {hasAnyEntry ? (
-        <div className="mb-10 space-y-3">
-          {orderedJurisdictions.map((j) => (
-            <JurisdictionVerdict
-              key={j}
-              jurisdiction={j}
-              entries={entriesByJurisdiction[j]}
-              packet={packet}
-            />
-          ))}
-        </div>
-      ) : (
-        <InsufficientBlock />
-      )}
-      <WhatToKnow packet={packet} />
-      <Concerns packet={packet} />
-      {packet.byproducts.length > 0 && <Byproducts packet={packet} />}
-      <SourcesReceipts packet={packet} verification={verification} />
-      <EvidenceProfile packet={packet} tier={tier} />
-      <FreshnessFooter packet={packet} verification={verification} />
-    </article>
-  );
-}
-
-/* ── Jurisdiction grouping helpers ──────────────────── */
-
-// Status restrictiveness rank: higher = more informative/binding.
-// banned > restricted > approved-with-cap > approved > not_assessed
-function statusRank(entry: RegulatoryEntry): number {
-  if (entry.status === "banned") return 4;
-  if (entry.status === "restricted") return 3;
-  if (entry.status === "approved" && entry.max_concentration != null) return 2;
-  if (entry.status === "approved") return 1;
-  return 0; // not_assessed
-}
-
-function groupByJurisdiction(
-  entries: RegulatoryEntry[],
-): Record<string, RegulatoryEntry[]> {
-  const grouped: Record<string, RegulatoryEntry[]> = {};
-  for (const e of entries) {
-    if (!grouped[e.jurisdiction]) grouped[e.jurisdiction] = [];
-    grouped[e.jurisdiction].push(e);
-  }
-  return grouped;
-}
-
-function orderJurisdictionsByInformativeness(
-  grouped: Record<string, RegulatoryEntry[]>,
-): string[] {
-  // Order: jurisdictions with the most informative (highest-rank) entries
-  // first. So Petrolatum shows FDA approved + EU restricted before CIR
-  // not_assessed. Within ties, alphabetical.
-  return Object.keys(grouped).sort((a, b) => {
-    const aMaxRank = Math.max(...grouped[a].map(statusRank));
-    const bMaxRank = Math.max(...grouped[b].map(statusRank));
-    if (aMaxRank !== bMaxRank) return bMaxRank - aMaxRank;
-    return a.localeCompare(b);
+  // Build the receipts band: number sources in order of appearance.
+  const receipts: ReceiptSource[] = packet.sources.map((s, i) => {
+    // Find the regulatory entry (if any) that cites this source for an excerpt.
+    const matching = packet.regulatory_entries.find((e) => e.source_id === s.id);
+    const excerpt = matching?.support_excerpt;
+    return {
+      n: i + 1,
+      authority: authorityFromSource(s.source_type),
+      date: s.publication_date ? formatDate(s.publication_date) : null,
+      title: shortTitle(s.title),
+      excerpt: excerpt?.excerpt_text ?? "",
+      pageRef: excerpt?.page_reference ?? null,
+      verification: s.verification_method ?? "—",
+      url: s.url,
+      isPubmed: s.source_type === "pubmed_study",
+    };
   });
-}
-
-function getMostInformativeTier(
-  entries: RegulatoryEntry[],
-): "safe" | "conditions" | "insufficient" {
-  // Page-level tier is the most-restrictive across all entries.
-  let best: RegulatoryEntry | undefined;
-  let bestRank = -1;
-  for (const e of entries) {
-    const r = statusRank(e);
-    if (r > bestRank) {
-      bestRank = r;
-      best = e;
-    }
-  }
-  return best ? getVerdictTier(best) : "insufficient";
-}
-
-/* ── Header ─────────────────────────────────────────── */
-
-function IngredientHeader({ packet }: { packet: Packet }) {
-  const { inci_name, cas_number, common_names, ingredient_class } =
-    packet.ingredient;
-  const subtitle = [
-    common_names[0],
-    cas_number ? `CAS ${cas_number}` : null,
-    ingredient_class ? formatClass(ingredient_class) : null,
-  ]
-    .filter(Boolean)
-    .join(" · ");
-
-  return (
-    <header className="mb-8">
-      <h1 className="text-2xl font-semibold tracking-tight mb-1">
-        {titleCase(inci_name)}
-      </h1>
-      {subtitle && (
-        <p className="text-foreground-muted text-sm">{subtitle}</p>
-      )}
-    </header>
-  );
-}
-
-/* ── Verdict (per-jurisdiction) ─────────────────────── */
-
-const TIER_STYLES = {
-  safe: "bg-safe-bg border-safe-border text-safe",
-  conditions: "bg-conditions-bg border-conditions-border text-conditions",
-  insufficient:
-    "bg-insufficient-bg border-insufficient-border text-insufficient",
-} as const;
-
-function JurisdictionVerdict({
-  jurisdiction,
-  entries,
-  packet,
-}: {
-  jurisdiction: string;
-  entries: RegulatoryEntry[];
-  packet: Packet;
-}) {
-  // Pick the headline entry for this jurisdiction: most-restrictive wins.
-  // For the typical 1-entry case, this is just that single entry.
-  const headline = [...entries].sort((a, b) => statusRank(b) - statusRank(a))[0];
-  const tier = getVerdictTier(headline);
-  const jurisdictionLabel = getJurisdictionLabel(jurisdiction);
-
-  // Multiple entries within one jurisdiction (benzoic acid: 3 EU per-product
-  // caps; benzyl alcohol: 2 EU regimes — preservative + allergen) → render
-  // as a structured list rather than overwriting one with another.
-  const isMulti = entries.length > 1;
-  const headlineLabel = isMulti
-    ? multiEntryHeadline(entries)
-    : getVerdictLabel(headline);
-
-  return (
-    <section className={`border rounded-md p-5 ${TIER_STYLES[tier]}`}>
-      <p className="text-xs font-medium uppercase tracking-wide mb-2 opacity-70">
-        {jurisdictionLabel} says
-      </p>
-      <p className="text-base font-semibold leading-snug">{headlineLabel}</p>
-
-      {/* Single-entry detail: original layout (Use limit + Use note) */}
-      {!isMulti && (headline.max_concentration != null || headline.conditions) && (
-        <div className="mt-3 pt-3 border-t border-current/15 text-sm leading-relaxed">
-          {headline.max_concentration != null && (
-            <p className="font-medium">
-              Use limit: {headline.max_concentration}%
-            </p>
-          )}
-          {headline.conditions && (
-            <>
-              <p className="font-medium mt-1">Use note</p>
-              <p>{headline.conditions}</p>
-            </>
-          )}
-        </div>
-      )}
-
-      {/* Multi-entry detail: list each entry with its cap + condition. */}
-      {isMulti && (
-        <div className="mt-3 pt-3 border-t border-current/15 text-sm leading-relaxed">
-          <p className="font-medium mb-1">Use limits by context:</p>
-          <ul className="space-y-1.5">
-            {entries.map((e, i) => (
-              <li key={i} className="flex gap-2">
-                <span className="opacity-60 shrink-0">·</span>
-                <span>
-                  {e.max_concentration != null && (
-                    <span className="font-medium">{e.max_concentration}% — </span>
-                  )}
-                  {e.conditions ?? "(no condition specified)"}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {/* Foot metadata: only show on the FIRST verdict card to avoid
-          repetition across multiple jurisdiction cards. */}
-      {jurisdiction === packet.regulatory_entries[0]?.jurisdiction && (
-        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs opacity-60">
-          <span>{packet.sources.length} sources</span>
-          <span>{packet.evidence.evidence_quality} evidence</span>
-          <span>
-            Verified {formatDateShort(packet.research_metadata.last_researched_at)}
-          </span>
-        </div>
-      )}
-    </section>
-  );
-}
-
-// For multi-entry-per-jurisdiction cases, the headline label conveys that
-// the regulator's verdict varies by context rather than a single label.
-function multiEntryHeadline(entries: RegulatoryEntry[]): string {
-  const statuses = new Set(entries.map((e) => e.status));
-  if (statuses.has("banned")) return "Banned in some uses";
-  if (statuses.has("restricted")) return "Restricted — limits vary by context";
-  if (statuses.size === 1 && statuses.has("approved")) {
-    return "Safe — multiple cited assessments";
-  }
-  return "Multiple regulatory views";
-}
-
-function InsufficientBlock() {
-  return (
-    <section className="border border-insufficient-border bg-insufficient-bg rounded-md p-5 mb-10 text-insufficient">
-      <p className="text-xs font-medium uppercase tracking-wide mb-2 opacity-70">
-        Evidence status
-      </p>
-      <p className="text-base font-semibold">Insufficient data</p>
-      <p className="text-sm mt-2 opacity-80">
-        No regulatory assessment found for this ingredient.
-      </p>
-    </section>
-  );
-}
-
-/* ── What to know ───────────────────────────────────── */
-
-function WhatToKnow({ packet }: { packet: Packet }) {
-  const benefits = packet.evidence.known_benefits;
-  if (benefits.length === 0) return null;
-
-  return (
-    <section className="mb-10">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-foreground-muted mb-3">
-        What to know
-      </h2>
-      <ul className="space-y-2">
-        {benefits.map((b, i) => (
-          <li key={i} className="text-sm leading-relaxed pl-4 relative">
-            <span className="absolute left-0 text-foreground-muted">·</span>
-            {truncateBenefit(b)}
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-/* ── Concerns ───────────────────────────────────────── */
-
-function Concerns({ packet }: { packet: Packet }) {
-  const concerns = packet.evidence.known_concerns;
-  if (concerns.length === 0) return null;
-
-  return (
-    <section className="mb-10">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-foreground-muted mb-3">
-        Concerns
-      </h2>
-      <ul className="space-y-2">
-        {concerns.map((c, i) => (
-          <li key={i} className="text-sm leading-relaxed pl-4 relative">
-            <span className="absolute left-0 text-foreground-muted">·</span>
-            {truncateBenefit(c)}
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-/* ── Byproducts ─────────────────────────────────────── */
-
-function Byproducts({ packet }: { packet: Packet }) {
-  return (
-    <section className="mb-10">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-foreground-muted mb-3">
-        Known byproducts
-      </h2>
-      {packet.byproducts.map((bp, i) => (
-        <div key={i} className="text-sm leading-relaxed mb-3">
-          <p className="font-medium">
-            {bp.byproduct_name}
-            {bp.byproduct_cas && (
-              <span className="text-foreground-muted font-normal">
-                {" "}
-                · CAS {bp.byproduct_cas}
-              </span>
-            )}
-          </p>
-          <p className="mt-1 text-foreground-muted">{bp.formation_process}</p>
-          {bp.typical_contamination_level && (
-            <p className="mt-1 text-foreground-muted">
-              Typical level: {bp.typical_contamination_level}
-            </p>
-          )}
-        </div>
-      ))}
-    </section>
-  );
-}
-
-/* ── Sources & Receipts ─────────────────────────────── */
-
-function SourcesReceipts({
-  packet,
-  verification,
-}: {
-  packet: Packet;
-  verification: PacketVerification | null;
-}) {
-  if (packet.sources.length === 0) return null;
 
   const vLabel = verification
     ? getEffectiveVerificationLabel(verification.status, packet)
     : null;
 
   return (
-    <section className="mb-10 bg-receipts-bg rounded-md p-5 -mx-1">
-      <div className="flex items-baseline justify-between mb-4">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-foreground-muted">
-          Our sources
-        </h2>
-        {vLabel && (
-          <span className={`text-xs ${vLabel.color}`}>{vLabel.text}</span>
+    <article>
+      <div className="site">
+        <MastheadNav current="home" />
+      </div>
+
+      {/* ————— Header ————— */}
+      <section className="site" style={{ padding: "3rem 2rem 0" }}>
+        <div className="doc">
+          <aside className="col-byline">
+            <div className="smallcaps" style={{ marginBottom: "0.35rem" }}>
+              Ingredient
+            </div>
+            {packet.ingredient.cas_number && (
+              <div style={{ fontFamily: "var(--mono)", fontSize: "0.78rem" }}>
+                CAS {packet.ingredient.cas_number}
+              </div>
+            )}
+            {packet.ingredient.chemical_formula && (
+              <div
+                style={{
+                  fontFamily: "var(--mono)",
+                  fontSize: "0.78rem",
+                  marginTop: "0.3rem",
+                }}
+              >
+                {packet.ingredient.chemical_formula}
+              </div>
+            )}
+          </aside>
+          <div className="col-main">
+            <nav
+              style={{
+                marginBottom: "1.25rem",
+                fontSize: "0.85rem",
+                color: "var(--foreground-muted)",
+              }}
+            >
+              <a href="/" className="link-internal">Directory</a>
+              {packet.ingredient.ingredient_class && (
+                <>
+                  <span style={{ margin: "0 0.5rem" }}>/</span>
+                  <span>{formatClass(packet.ingredient.ingredient_class)}</span>
+                </>
+              )}
+            </nav>
+            <h1 style={{ marginBottom: "0.6rem" }}>
+              {titleCase(packet.ingredient.inci_name)}
+            </h1>
+            {packet.ingredient.common_names.length > 0 && (
+              <p
+                style={{
+                  color: "var(--foreground-muted)",
+                  fontSize: "1.05rem",
+                  marginBottom: "1.5rem",
+                }}
+              >
+                Also known as {packet.ingredient.common_names.join(", ")}
+              </p>
+            )}
+            {packet.coverage_scope.length > 0 && (
+              <CoverageScope scope={packet.coverage_scope} />
+            )}
+          </div>
+        </div>
+      </section>
+
+      <hr className="rule" style={{ maxWidth: 1240, margin: "2.5rem auto" }} />
+
+      {/* ————— Verdict (typographic, left-rule) ————— */}
+      <section className="site" style={{ padding: "0 2rem" }}>
+        {headlineEntry ? (
+          <div className="doc">
+            <aside className="col-byline">
+              <div className="smallcaps">Verdict by</div>
+              <div
+                style={{
+                  marginTop: "0.35rem",
+                  color: "var(--foreground)",
+                  fontWeight: 500,
+                  fontSize: "0.92rem",
+                }}
+              >
+                {getJurisdictionLabel(headlineEntry.jurisdiction)}
+              </div>
+              {packet.coverage_scope.length > 1 && (
+                <div
+                  style={{
+                    marginTop: "0.25rem",
+                    fontSize: "0.78rem",
+                    color: "var(--foreground-muted)",
+                    lineHeight: 1.4,
+                  }}
+                >
+                  Synthesized across {packet.coverage_scope.length} regulatory + scientific sources
+                </div>
+              )}
+            </aside>
+            <div className="col-main">
+              <div
+                style={{
+                  borderLeft: `2px solid var(--${tier})`,
+                  paddingLeft: "1.5rem",
+                }}
+              >
+                <TierChip tier={tier} />
+                <p
+                  style={{
+                    fontFamily: "var(--serif)",
+                    fontSize: "2rem",
+                    lineHeight: 1.2,
+                    letterSpacing: "-0.012em",
+                    margin: "1rem 0 0",
+                    color: "var(--foreground)",
+                    fontWeight: 400,
+                  }}
+                >
+                  &ldquo;{getJurisdictionLabel(headlineEntry.jurisdiction)} says: {getVerdictLabel(headlineEntry).toLowerCase()}.&rdquo;
+                </p>
+              </div>
+              {packet.evidence.evidence_summary && (
+                <p
+                  style={{
+                    marginTop: "2rem",
+                    fontSize: "1.08rem",
+                    lineHeight: 1.65,
+                    maxWidth: "60ch",
+                  }}
+                >
+                  {packet.evidence.evidence_summary}
+                </p>
+              )}
+            </div>
+          </div>
+        ) : (
+          <InsufficientHeadline />
+        )}
+      </section>
+
+      <hr className="rule" style={{ maxWidth: 1240, margin: "3rem auto" }} />
+
+      {/* ————— What to know + Concerns ————— */}
+      {(packet.evidence.known_benefits.length > 0 ||
+        packet.evidence.known_concerns.length > 0 ||
+        packet.byproducts.length > 0) && (
+        <section className="site" style={{ padding: "0 2rem" }}>
+          <div className="doc">
+            <aside className="col-byline">
+              <div className="smallcaps">What to know</div>
+            </aside>
+            <div className="col-main">
+              {packet.evidence.known_benefits.length > 0 && (
+                <div style={{ display: "grid", gap: "1.25rem" }}>
+                  {packet.evidence.known_benefits.map((b, i) => (
+                    <p
+                      key={i}
+                      style={{
+                        fontSize: "1.02rem",
+                        lineHeight: 1.65,
+                        margin: 0,
+                      }}
+                    >
+                      {cleanCitations(b)}
+                    </p>
+                  ))}
+                </div>
+              )}
+
+              {packet.evidence.known_concerns.length > 0 && (
+                <>
+                  <hr className="rule-short" style={{ marginTop: "2.75rem" }} />
+                  <div className="eyebrow">Concerns</div>
+                  <div style={{ display: "grid", gap: "1.25rem", marginTop: "0.5rem" }}>
+                    {packet.evidence.known_concerns.map((c, i) => (
+                      <p
+                        key={i}
+                        style={{
+                          fontSize: "1.02rem",
+                          lineHeight: 1.65,
+                          margin: 0,
+                        }}
+                      >
+                        {cleanCitations(c)}
+                      </p>
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {/* Byproducts — marginalia style */}
+              {packet.byproducts.map((bp, i) => (
+                <aside key={i} className="marginalia" style={{ marginTop: "2.5rem" }}>
+                  <div className="label">Manufacturing note — not the ingredient itself</div>
+                  <h3 style={{ fontSize: "1.05rem", marginBottom: "0.5rem" }}>
+                    {bp.byproduct_name}
+                    {bp.byproduct_cas && (
+                      <span
+                        style={{
+                          color: "var(--foreground-muted)",
+                          fontWeight: 400,
+                          fontSize: "0.9rem",
+                          marginLeft: "0.5rem",
+                        }}
+                      >
+                        · CAS {bp.byproduct_cas}
+                      </span>
+                    )}
+                  </h3>
+                  <p style={{ marginBottom: "0.5rem", fontSize: "0.95rem" }}>
+                    {bp.formation_process}
+                  </p>
+                  {bp.typical_contamination_level && (
+                    <p
+                      style={{
+                        marginBottom: 0,
+                        fontSize: "0.9rem",
+                        color: "var(--foreground-muted)",
+                      }}
+                    >
+                      Typical level: {bp.typical_contamination_level}
+                    </p>
+                  )}
+                </aside>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {packet.regulatory_entries.length > 0 && (
+        <>
+          <hr className="rule" style={{ maxWidth: 1240, margin: "3rem auto" }} />
+
+          {/* ————— Regulatory table ————— */}
+          <section className="site" style={{ padding: "0 2rem" }}>
+            <div className="doc">
+              <aside className="col-byline">
+                <div className="smallcaps">Regulatory</div>
+                <div
+                  style={{
+                    marginTop: "0.4rem",
+                    fontSize: "0.82rem",
+                    color: "var(--foreground-muted)",
+                    lineHeight: 1.45,
+                  }}
+                >
+                  Status across jurisdictions we track.
+                </div>
+              </aside>
+              <div className="col-main">
+                <div style={{ borderTop: "1px solid var(--border)" }}>
+                  {Object.entries(groupedRegulatory).map(([jur, entries]) => (
+                    <RegulatoryRow key={jur} jurisdiction={jur} entries={entries} />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
+      {/* ————— Receipts band ————— */}
+      {receipts.length > 0 && (
+        <section className="site" style={{ padding: "0 2rem" }}>
+          <div className="receipts-band">
+            <div className="doc">
+              <aside className="col-byline">
+                <div className="smallcaps">Our sources</div>
+                <div
+                  style={{
+                    marginTop: "0.45rem",
+                    fontSize: "0.82rem",
+                    color: "var(--foreground-muted)",
+                    lineHeight: 1.45,
+                  }}
+                >
+                  Every claim above is tied to a specific source here. Excerpts are quoted verbatim.
+                </div>
+                {vLabel && (
+                  <div
+                    style={{
+                      marginTop: "0.6rem",
+                      fontSize: "0.78rem",
+                    }}
+                    className={vLabel.color}
+                  >
+                    {vLabel.text}
+                  </div>
+                )}
+              </aside>
+              <div className="col-main">
+                <div style={{ display: "grid", gap: "1rem" }}>
+                  {receipts.map((s) => (
+                    <SourceCard key={s.n} source={s} />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ————— Evidence profile + freshness ————— */}
+      <section className="site" style={{ padding: "3rem 2rem 5rem" }}>
+        <div className="doc">
+          <aside className="col-byline">
+            <div className="smallcaps">Evidence profile</div>
+          </aside>
+          <div className="col-main">
+            <EvidenceProfile
+              sourceCount={packet.sources.length}
+              pubmedCount={packet.evidence.pubmed_pmids.length}
+              quality={packet.evidence.evidence_quality}
+            />
+            <div
+              style={{
+                marginTop: "2rem",
+                display: "flex",
+                gap: "1rem",
+                flexWrap: "wrap",
+                alignItems: "center",
+              }}
+            >
+              <FreshnessStamp
+                date={formatDate(packet.research_metadata.last_researched_at)}
+              />
+              <span style={{ fontSize: "0.85rem", color: "var(--foreground-muted)" }}>
+                Re-reviewed when a new CIR / SCCS opinion publishes.
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <FooterNav
+        left={{ href: "/", label: "← Back to directory" }}
+        right={{ href: "/methodology", label: "How we score →" }}
+      />
+    </article>
+  );
+}
+
+/* ————— Subcomponents ————— */
+
+function InsufficientHeadline() {
+  return (
+    <div className="doc">
+      <aside className="col-byline">
+        <div className="smallcaps">Evidence status</div>
+      </aside>
+      <div className="col-main">
+        <div
+          style={{
+            borderLeft: "2px solid var(--insufficient)",
+            paddingLeft: "1.5rem",
+          }}
+        >
+          <TierChip tier="insufficient" />
+          <p
+            style={{
+              fontFamily: "var(--serif)",
+              fontSize: "2rem",
+              lineHeight: 1.2,
+              letterSpacing: "-0.012em",
+              margin: "1rem 0 0",
+              color: "var(--foreground)",
+              fontWeight: 400,
+            }}
+          >
+            &ldquo;Insufficient data — no regulatory assessment found for this ingredient.&rdquo;
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function RegulatoryRow({
+  jurisdiction,
+  entries,
+}: {
+  jurisdiction: string;
+  entries: RegulatoryEntry[];
+}) {
+  const isMulti = entries.length > 1;
+  const headline = entries.reduce((best, e) =>
+    (STATUS_RANK[e.status] ?? 0) > (STATUS_RANK[best.status] ?? 0) ? e : best,
+    entries[0],
+  );
+
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "140px 1fr",
+        gap: "1.25rem",
+        padding: "1rem 0",
+        borderBottom: "1px solid var(--border)",
+        alignItems: "baseline",
+      }}
+    >
+      <div
+        style={{
+          fontFamily: "var(--mono)",
+          fontSize: "0.82rem",
+          color: "var(--foreground-muted)",
+          letterSpacing: "0.02em",
+        }}
+      >
+        {getJurisdictionLabel(jurisdiction)}
+      </div>
+      <div>
+        <div style={{ fontWeight: 500, marginBottom: "0.15rem" }}>
+          {isMulti ? "Restricted — limits vary by context" : statusLabel(headline)}
+        </div>
+        {isMulti ? (
+          <ul
+            style={{
+              margin: "0.4rem 0 0",
+              padding: 0,
+              listStyle: "none",
+              fontSize: "0.9rem",
+              color: "var(--foreground-muted)",
+              lineHeight: 1.55,
+            }}
+          >
+            {entries.map((e, i) => (
+              <li key={i} style={{ paddingLeft: "1rem", textIndent: "-1rem" }}>
+                · {e.max_concentration != null && (
+                  <span style={{ fontFamily: "var(--mono)", color: "var(--foreground)" }}>
+                    {e.max_concentration}%
+                  </span>
+                )}{" "}
+                {e.conditions ?? "(no condition specified)"}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <>
+            {headline.max_concentration != null && (
+              <div
+                style={{
+                  fontSize: "0.9rem",
+                  color: "var(--foreground-muted)",
+                  marginBottom: "0.2rem",
+                }}
+              >
+                Use limit:{" "}
+                <span style={{ fontFamily: "var(--mono)", color: "var(--foreground)" }}>
+                  {headline.max_concentration}%
+                </span>
+              </div>
+            )}
+            {headline.conditions && (
+              <div
+                style={{
+                  fontSize: "0.9rem",
+                  color: "var(--foreground-muted)",
+                  lineHeight: 1.45,
+                }}
+              >
+                {headline.conditions}
+              </div>
+            )}
+          </>
         )}
       </div>
-      <ol className="space-y-5">
-        {packet.sources.map((source, i) => (
-          <SourceCard
-            key={source.id}
-            source={source}
-            index={i}
-            packet={packet}
-            verification={verification}
-          />
-        ))}
-      </ol>
-    </section>
+    </div>
   );
 }
 
-function SourceCard({
-  source,
-  index,
-  packet,
-  verification,
-}: {
-  source: Source;
-  index: number;
-  packet: Packet;
-  verification: PacketVerification | null;
-}) {
-  const excerpt = packet.regulatory_entries.find(
-    (e) => e.source_id === source.id
-  )?.support_excerpt;
+/* ————— Helpers ————— */
 
-  // Per-source verification state
-  const sourceV = verification?.sources?.[source.id];
-  const sourceHash = sourceV?.sha256;
-  const sourceProvenance = sourceV?.provenance;
-
-  return (
-    <li className="text-sm">
-      <div className="flex items-baseline gap-2">
-        <span className="text-foreground-muted font-mono text-xs shrink-0">
-          {index + 1}.
-        </span>
-        <div className="min-w-0">
-          <p className="font-medium leading-snug">{shortTitle(source.title)}</p>
-          <p className="text-foreground-muted text-xs mt-0.5">
-            {[
-              source.publication_date
-                ? formatDateShort(source.publication_date)
-                : null,
-              source.verification_method
-                ? `verified via ${source.verification_method}`
-                : null,
-              sourceHash
-                ? `sha256:${sourceHash.slice(0, 12)}…`
-                : null,
-            ]
-              .filter(Boolean)
-              .join(" · ")}
-          </p>
-
-          {excerpt && (
-            <blockquote className="mt-2 border-l-2 border-foreground-muted/30 pl-3 text-xs leading-relaxed text-foreground-muted font-mono">
-              &ldquo;{excerpt.excerpt_text}&rdquo;
-              {excerpt.page_reference && (
-                <span className="block mt-0.5 not-italic">
-                  — {excerpt.page_reference}
-                </span>
-              )}
-            </blockquote>
-          )}
-
-          <a
-            href={source.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block mt-2 text-xs text-accent hover:text-accent-hover underline underline-offset-2"
-          >
-            {source.source_type === "pubmed_study"
-              ? "View on PubMed ↗"
-              : "View source ↗"}
-          </a>
-        </div>
-      </div>
-    </li>
-  );
+function packetTier(packet: Packet): Tier {
+  if (packet.regulatory_entries.length === 0) return "insufficient";
+  let bestTier: Tier = "insufficient";
+  const rank: Record<Tier, number> = { safe: 1, conditions: 2, concerns: 3, insufficient: 0 };
+  for (const e of packet.regulatory_entries) {
+    const t = getVerdictTier(e);
+    if (rank[t] > rank[bestTier]) bestTier = t;
+  }
+  return bestTier;
 }
 
-/* ── Evidence Profile ───────────────────────────────── */
-
-function EvidenceProfile({
-  packet,
-  tier,
-}: {
-  packet: Packet;
-  tier: "safe" | "conditions" | "insufficient";
-}) {
-  const entry = packet.regulatory_entries[0];
-  return (
-    <section className="mb-10">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-foreground-muted mb-3">
-        Evidence profile
-      </h2>
-      <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
-        <div>
-          <span className="text-foreground-muted">Sources</span>
-          <span className="block font-medium">{packet.sources.length}</span>
-        </div>
-        <div>
-          <span className="text-foreground-muted">Evidence quality</span>
-          <span className="block font-medium capitalize">
-            {packet.evidence.evidence_quality}
-          </span>
-        </div>
-        <div>
-          <span className="text-foreground-muted">Regulatory basis</span>
-          <span className="block font-medium">
-            {entry ? getJurisdictionLabel(entry.jurisdiction) : "None"}
-          </span>
-        </div>
-        <div>
-          <span className="text-foreground-muted">PubMed citations</span>
-          <span className="block font-medium">
-            {packet.evidence.pubmed_pmids.length}
-          </span>
-        </div>
-      </div>
-    </section>
-  );
+function mostInformativeEntry(
+  entries: RegulatoryEntry[],
+): RegulatoryEntry | undefined {
+  let best: RegulatoryEntry | undefined;
+  let bestRank = -1;
+  for (const e of entries) {
+    const r = STATUS_RANK[e.status] ?? 0;
+    if (r > bestRank) {
+      bestRank = r;
+      best = e;
+    }
+  }
+  return best;
 }
 
-/* ── Freshness Footer ───────────────────────────────── */
-
-function FreshnessFooter({
-  packet,
-  verification,
-}: {
-  packet: Packet;
-  verification: PacketVerification | null;
-}) {
-  const researched = formatDate(packet.research_metadata.last_researched_at);
-  const vStatus = verification?.status;
-  const vLabel = vStatus
-    ? getEffectiveVerificationLabel(vStatus, packet)
-    : null;
-
-  return (
-    <footer className="pt-6 mt-10 border-t border-border text-xs text-foreground-muted">
-      <p>
-        Last researched: {researched}
-      </p>
-      {vLabel && (
-        <p className={`mt-1 ${vLabel.color}`}>
-          {vStatus?.startsWith("verified") ? "✓ " : ""}
-          {vLabel.text}
-        </p>
-      )}
-    </footer>
-  );
+function groupRegulatoryByJurisdiction(
+  entries: RegulatoryEntry[],
+): Record<string, RegulatoryEntry[]> {
+  const out: Record<string, RegulatoryEntry[]> = {};
+  for (const e of entries) {
+    (out[e.jurisdiction] ??= []).push(e);
+  }
+  // Sort jurisdictions: most-informative first.
+  const ordered = Object.keys(out).sort((a, b) => {
+    const aMax = Math.max(...out[a].map((e) => STATUS_RANK[e.status] ?? 0));
+    const bMax = Math.max(...out[b].map((e) => STATUS_RANK[e.status] ?? 0));
+    if (aMax !== bMax) return bMax - aMax;
+    return a.localeCompare(b);
+  });
+  const result: Record<string, RegulatoryEntry[]> = {};
+  for (const k of ordered) result[k] = out[k];
+  return result;
 }
 
-/* ── Helpers ────────────────────────────────────────── */
+function statusLabel(e: RegulatoryEntry): string {
+  if (e.status === "banned") return "Banned";
+  if (e.status === "restricted") {
+    return e.max_concentration != null
+      ? `Restricted (max ${e.max_concentration}%)`
+      : "Restricted";
+  }
+  if (e.status === "approved" && e.max_concentration != null) {
+    return `Approved up to ${e.max_concentration}%`;
+  }
+  if (e.status === "approved") return "Approved";
+  return "Not assessed";
+}
+
+function authorityFromSource(sourceType: string): string {
+  const labels: Record<string, string> = {
+    cir_report: "CIR Expert Panel",
+    sccs_opinion: "EU SCCS",
+    pubmed_study: "Peer-reviewed (PubMed)",
+    cosing_entry: "EU CosIng",
+    fda_listing: "US FDA",
+    fda_caers: "FDA CAERS",
+    prop65_listing: "California Prop 65",
+    ewg_page: "EWG",
+    brand_website: "Brand site",
+    retailer_page: "Retailer",
+    lab_report: "Independent lab",
+  };
+  return labels[sourceType] ?? sourceType;
+}
+
+function shortTitle(title: string): string {
+  if (title.length > 140) return title.slice(0, 137) + "…";
+  return title;
+}
+
+function cleanCitations(text: string): string {
+  return text
+    .replace(/\s*\(PMID\s+\d+\)/g, "")
+    .replace(/\s*\(JACT\s+[^)]+\)/g, "")
+    .replace(/\s*\(IJT\s+[^)]+\)/g, "");
+}
 
 function titleCase(s: string): string {
   return s
@@ -559,26 +656,9 @@ function titleCase(s: string): string {
       return w.charAt(0).toUpperCase() + w.slice(1);
     })
     .join(" ")
-    .replace(/ C10-30 /, " C10-30 ")
-    .replace(/^acrylates/i, "Acrylates");
+    .replace(/\(([a-z])/g, (_, c: string) => `(${c.toUpperCase()}`);
 }
 
 function formatClass(c: string): string {
   return c.replace(/_/g, " ");
-}
-
-function shortTitle(title: string): string {
-  // Strip the long parenthetical descriptions from source titles
-  const dash = title.indexOf(" - ");
-  if (dash > 0 && dash < 120) return title.slice(0, dash);
-  if (title.length > 120) return title.slice(0, 117) + "…";
-  return title;
-}
-
-function truncateBenefit(text: string): string {
-  // Strip CIR citation noise for consumer readability
-  return text
-    .replace(/\s*\(PMID \d+\)/g, "")
-    .replace(/\s*\(JACT [^)]+\)/g, "")
-    .replace(/\s*\(IJT [^)]+\)/g, "");
 }
