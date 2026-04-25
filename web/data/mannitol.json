@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "MANNITOL",
+    "cas_number": "69-65-8",
+    "common_names": [
+      "D-Mannitol",
+      "Manna Sugar",
+      "Mannite",
+      "D-Mannite",
+      "Mannitol"
+    ],
+    "chemical_formula": "C6H14O6",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt-oct2024",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (October 2024) — MANNITOL row: Finding=S, Citation=Final Report 9/2019 Available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+      "publication_date": "2024-10-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2025-msx",
+      "source_type": "cir_report",
+      "title": "Safety Assessment of Mannitol, Sorbitol, and Xylitol as Used in Cosmetics (Cherian, Bergfeld, Belsito et al., Int J Toxicol 44(1_suppl):22S-43S, 2025)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39555956/",
+      "publication_date": "2025-02-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-28027572",
+      "source_type": "pubmed_study",
+      "title": "Free radical scavenging properties of mannitol and its role as a constituent of hyaluronic acid fillers: a literature review (André and Villain, Int J Cosmet Sci 39(4):355-360, 2017)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28027572/",
+      "publication_date": "2017-08-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-40997110",
+      "source_type": "pubmed_study",
+      "title": "Effectiveness and Safety of a Cross-linked Hyaluronic Acid Plus Mannitol Filler for the Correction of Nasolabial Folds in Chinese Subjects: A Randomized, Blinded, Controlled Study (Wu et al., Aesthet Surg J 46(5):466-477, 2026)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40997110/",
+      "publication_date": "2026-04-07",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2024-10-01",
+      "source_id": "src-cir-qrt-oct2024",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Mannitol S Final Report 9/2019 Available from CIR",
+        "page_reference": "QRT-Update-100824_0.pdf, p. 162",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "cir2024mannitolqrts"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "39555956",
+      "28027572",
+      "40997110"
+    ],
+    "evidence_summary": "Mannitol (CAS 69-65-8; C6H14O6; MW 182.17) is a six-carbon sugar alcohol (hexitol) occurring naturally in brown seaweed, fruits, and vegetables, most commonly produced industrially by hydrogenation of fructose. In cosmetics it functions as a humectant and skin-conditioning agent. The CIR Expert Panel assessed mannitol jointly with sorbitol and xylitol in a final report (September 2019, published IJT 2025, PMID 39555956) and concluded these ingredients are safe in cosmetics in the present practices of use and concentration, with no concentration limits or conditions imposed. The October 2024 CIR Quick Reference Table lists Mannitol with Finding=S (Safe) referencing the 9/2019 Final Report. Human clinical data confirm mannitol is well tolerated in dermal filler formulations (PMID 40997110); its free radical scavenging properties make it a useful antioxidant stabilizer in HA-based products (PMID 28027572), supported by a long safety record in food and pharmaceutical applications.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "No dermal safety concerns at cosmetic use concentrations; CIR Expert Panel imposed no concentration limits or conditions",
+      "Oral ingestion at high doses produces osmotic diarrhea — not relevant to topical cosmetic use",
+      "Intravenous mannitol can cause hyperosmolarity in clinical settings — not relevant to topical cosmetic use"
+    ],
+    "known_benefits": [
+      "Effective humectant: attracts and retains moisture in the stratum corneum via six hydroxyl groups",
+      "Free radical scavenger: antioxidant properties help protect HA fillers from degradation and reduce post-injection inflammation (PMID 28027572)",
+      "Long, extensive human safety history across food, pharmaceutical, and personal care applications",
+      "FDA-approved as a direct food additive; GRAS status",
+      "Not restricted under EU cosmetic product regulations"
+    ]
+  }
+}

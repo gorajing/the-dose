@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-25T17:56:13.142758+00:00",
+  "verified_at": "2026-04-25T18:20:29.752109+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -6685,6 +6685,441 @@
         }
       ],
       "status": "verified_live"
+    },
+    "leuconostoc-radish-root-ferment-filtrate": {
+      "ingredient": "LEUCONOSTOC/RADISH ROOT FERMENT FILTRATE",
+      "file": "leuconostoc-radish-root-ferment-filtrate.json",
+      "sources": {
+        "src-cir-qrt-2024": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+          "source_type": "cir_report",
+          "sha256": "2ca1b4a008b0e1b184d4dd8f80f3e8f48076fca36f6870dbc049f405ceeca98f",
+          "provenance": "archive",
+          "size_bytes": 2220010,
+          "fetch_status": "ok"
+        },
+        "src-cir-assessment-2022": {
+          "url": "https://www.cir-safety.org/sites/default/files/TR_RadishRoot_122021.pdf",
+          "source_type": "cir_report",
+          "sha256": "4f93436f09066379866b3e077515c9830c9cfecfdc4ea6ebb264b90310809dd8",
+          "provenance": "archive",
+          "size_bytes": 398906,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-25779084": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25779084/",
+          "source_type": "pubmed_study",
+          "sha256": "20ba5ff415c89fcaf36768b2d6dc8e87c9839521fc6b62284432cb50a4d6b5cb",
+          "provenance": "archive",
+          "size_bytes": 152112,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-assessment-2022",
+          "excerpt_text": "The Expert Panel for Cosmetic Ingredient Safety concluded that the following 7 radish root-derived i\u2026",
+          "page_reference": "TR_RadishRoot_122021.pdf, p. 3",
+          "old_hash": "c5f59fb198734ed5",
+          "content_hash": "51e856e3a1e4de32",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
+    "bifida-ferment-lysate": {
+      "ingredient": "BIFIDA FERMENT LYSATE",
+      "file": "bifida-ferment-lysate.json",
+      "sources": {
+        "src-pubmed-37218728": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37218728/",
+          "source_type": "pubmed_study",
+          "sha256": "ee757a67d069917631d03f0d3c6d83ce486a0d3a82c9b12a60643cb03f2b3289",
+          "provenance": "live",
+          "archive": "ee757a67d0699176.html",
+          "size_bytes": 139929,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-19624730": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19624730/",
+          "source_type": "pubmed_study",
+          "sha256": "85a3dbfac468f025e61355d73e344e66b8e00977db0ec4bc50f605eb8365fd30",
+          "provenance": "live",
+          "archive": "85a3dbfac468f025.html",
+          "size_bytes": 188156,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
+    },
+    "ceramide-3": {
+      "ingredient": "CERAMIDE 3",
+      "file": "ceramide-3.json",
+      "sources": {
+        "src-cir-qrt-2024": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+          "source_type": "cir_report",
+          "sha256": "2ca1b4a008b0e1b184d4dd8f80f3e8f48076fca36f6870dbc049f405ceeca98f",
+          "provenance": "live",
+          "archive": "2ca1b4a008b0e1b1.pdf",
+          "size_bytes": 2220010,
+          "fetch_status": "ok"
+        },
+        "src-choi-2015": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26206496/",
+          "source_type": "pubmed_study",
+          "sha256": "4dbcbfd42fd2c8e276de70b8e8c22cb9c60557470387612feb7c4d95008dc8ea",
+          "provenance": "live",
+          "archive": "4dbcbfd42fd2c8e2.html",
+          "size_bytes": 162442,
+          "fetch_status": "ok"
+        },
+        "src-huang-2008": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18717861/",
+          "source_type": "pubmed_study",
+          "sha256": "6d8a17dde403e13838db54d4933a5caa5657f55d88f6e22380860890f7cf63e7",
+          "provenance": "live",
+          "archive": "6d8a17dde403e138.html",
+          "size_bytes": 155545,
+          "fetch_status": "ok"
+        },
+        "src-kucharekova-2002": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12190621/",
+          "source_type": "pubmed_study",
+          "sha256": "1f95983e721f170090bc125c0635187dee74d293bc82394de0ef1618b13fdba0",
+          "provenance": "live",
+          "archive": "1f95983e721f1700.html",
+          "size_bytes": 177420,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt-2024",
+          "excerpt_text": "Ceramide 3 | S | | IJT 39(S3):5-25,2020",
+          "page_reference": "QRT-Update-100824_0.pdf, p. 56",
+          "old_hash": "qrt2024p56cer3s",
+          "content_hash": "30386d814273cd13",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "myristic-acid": {
+      "ingredient": "MYRISTIC ACID",
+      "file": "myristic-acid.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-20634506": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20634506/",
+          "source_type": "pubmed_study",
+          "sha256": "21c3c1346b31b3ed81cad0f1ce76c34d008341148141666762b9f8788c113e38",
+          "provenance": "live",
+          "archive": "21c3c1346b31b3ed.html",
+          "size_bytes": 127788,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-41352625": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41352625/",
+          "source_type": "pubmed_study",
+          "sha256": "e020879c494fe4d22faa4c4c49ef869ae685f4d1d1003cd06eb0485d15760a06",
+          "provenance": "live",
+          "archive": "e020879c494fe4d2.html",
+          "size_bytes": 178935,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Myristic Acid | S | | JACT 6(3):321-401, 1987 confirmed 06/05 IJT 25(S2), 2006; IJT 29 (S3): 162-186\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 77",
+          "old_hash": "qrtp77myristic1987",
+          "content_hash": "4bce7d4a6ccf7acb",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "sodium-citrate": {
+      "ingredient": "SODIUM CITRATE",
+      "file": "sodium-citrate.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-fiume-2014": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24861367/",
+          "source_type": "pubmed_study",
+          "sha256": "2d0bdf1edc8e063ac9c84f65543618fa4e94d51b45aa40aea3c5c3482adfe825",
+          "provenance": "live",
+          "archive": "2d0bdf1edc8e063a.html",
+          "size_bytes": 113589,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Sodium Citrate | S | | IJT 33 (S2): 16-46, 2014",
+          "page_reference": "QRT-122017revised072018.pdf, p. 119",
+          "old_hash": "8614a23b58b3d090",
+          "content_hash": "8614a23b58b3d090",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "sucrose": {
+      "ingredient": "SUCROSE",
+      "file": "sucrose.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-cir-fr-2014": {
+          "url": "https://www.cir-safety.org/sites/default/files/monsac032014FR.pdf",
+          "source_type": "cir_report",
+          "sha256": "648a7e58d70e0ad7d171a8fd04a062889a83d569584d32bf64ee04b6fef954c7",
+          "provenance": "live",
+          "archive": "648a7e58d70e0ad7.pdf",
+          "size_bytes": 600416,
+          "fetch_status": "ok"
+        },
+        "src-fiume-2019": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31170840/",
+          "source_type": "pubmed_study",
+          "sha256": "90af5d793aefadeba0a80aea62e4c8f1f3bca41be92e3d50a87ee39a17d308a1",
+          "provenance": "live",
+          "archive": "90af5d793aefadeb.html",
+          "size_bytes": 154773,
+          "fetch_status": "ok"
+        },
+        "src-feng-2016": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27108771/",
+          "source_type": "pubmed_study",
+          "sha256": "aa1a13f7358b56b31207b899187482e55005816c42c147ddeea8d3639fdb62ad",
+          "provenance": "live",
+          "archive": "aa1a13f7358b56b3.html",
+          "size_bytes": 130792,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Sucrose | S | | Final report 03/2014 available from CIR",
+          "page_reference": "QRT-122017revised072018.pdf, p. 128",
+          "old_hash": "ccff4cd5710a435f",
+          "content_hash": "ccff4cd5710a435f",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "mannitol": {
+      "ingredient": "MANNITOL",
+      "file": "mannitol.json",
+      "sources": {
+        "src-cir-qrt-oct2024": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+          "source_type": "cir_report",
+          "sha256": "2ca1b4a008b0e1b184d4dd8f80f3e8f48076fca36f6870dbc049f405ceeca98f",
+          "provenance": "live",
+          "archive": "2ca1b4a008b0e1b1.pdf",
+          "size_bytes": 2220010,
+          "fetch_status": "ok"
+        },
+        "src-cir-2025-msx": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39555956/",
+          "source_type": "cir_report",
+          "sha256": "7a4535b5c2be3dbdeb0bae3afcd44fc1caf355f8acf254b77b34c1628d6d0ae2",
+          "provenance": "live",
+          "archive": "7a4535b5c2be3dbd.html",
+          "size_bytes": 154948,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-28027572": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28027572/",
+          "source_type": "pubmed_study",
+          "sha256": "428adf3c6f6a23c15fbdca2352e1cece75dcb67d23a43125052e2d064686d6ee",
+          "provenance": "live",
+          "archive": "428adf3c6f6a23c1.html",
+          "size_bytes": 128038,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-40997110": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40997110/",
+          "source_type": "pubmed_study",
+          "sha256": "65efdff3a23ea94d31821a5bf3398880625538d9775d2f890eb06e1961459b48",
+          "provenance": "live",
+          "archive": "65efdff3a23ea94d.html",
+          "size_bytes": 205773,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt-oct2024",
+          "excerpt_text": "Mannitol S Final Report 9/2019 Available from CIR",
+          "page_reference": "QRT-Update-100824_0.pdf, p. 162",
+          "old_hash": "cir2024mannitolqrts",
+          "content_hash": "ccf9ad050b0f8d16",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "prunus-amygdalus-dulcis-oil": {
+      "ingredient": "PRUNUS AMYGDALUS DULCIS (SWEET ALMOND) OIL",
+      "file": "prunus-amygdalus-dulcis-oil.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "archive",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-34957578": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34957578/",
+          "source_type": "pubmed_study",
+          "sha256": "a1013fcb627cb6a1253c3e1e267946d36cea5d29c25f864ed1e90ed37b498cc3",
+          "provenance": "archive",
+          "size_bytes": 130974,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-20129403": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20129403/",
+          "source_type": "pubmed_study",
+          "sha256": "3da39b173ca6652d00efe923de975032ffc9366859e235faffc3e5311a70453a",
+          "provenance": "archive",
+          "size_bytes": 127402,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Prunus\u00a0Amygdalus\u00a0Dulcis\u00a0(Sweet\u00a0Almond)\u00a0Oil\nS\nJACT\u00a02(5):85\u201099,\u00a01983\u00a0;IJT\u00a024(Suppl.\u00a01):1\u2010102,\u00a02005;IJT\u2026",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 481",
+          "old_hash": "777d9ba2216f6968",
+          "content_hash": "777d9ba2216f6968",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": true,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
+    "linoleic-acid": {
+      "ingredient": "LINOLEIC ACID",
+      "file": "linoleic-acid.json",
+      "sources": {
+        "src-cir-qrt-2024": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+          "source_type": "cir_report",
+          "sha256": "2ca1b4a008b0e1b184d4dd8f80f3e8f48076fca36f6870dbc049f405ceeca98f",
+          "provenance": "archive",
+          "size_bytes": 2220010,
+          "fetch_status": "ok"
+        },
+        "src-cir-facids-2019": {
+          "url": "https://www.cir-safety.org/sites/default/files/facids042019finalrep.pdf",
+          "source_type": "cir_report",
+          "sha256": "14b6daf93d2be8c6344f866256a6c7070f9249a438150241fec1f758ac084ebc",
+          "provenance": "archive",
+          "size_bytes": 1973459,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-39796110": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39796110/",
+          "source_type": "pubmed_study",
+          "sha256": "2fbb0c63615cfb60a1ffe830f3834dd36038d035cde7ca51950d14dbda6cd34b",
+          "provenance": "archive",
+          "size_bytes": 143170,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-32869931": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32869931/",
+          "source_type": "pubmed_study",
+          "sha256": "608586a720e491aeced971a20bd4008e5f1c5951931dd941895594cd9a4e2e5a",
+          "provenance": "archive",
+          "size_bytes": 181091,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt-2024",
+          "excerpt_text": "Linoleic Acid | SQ | The CIR Expert Panel concluded that the following ingredients are safe in the p\u2026",
+          "page_reference": "QRT-Update-100824_0.pdf, p. 97",
+          "old_hash": "linoleicacidsq2024",
+          "content_hash": "5fe53c15ddb74bd3",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
     }
   }
 }

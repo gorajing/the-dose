@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CERAMIDE 3",
+    "cas_number": "178436-06-1",
+    "common_names": [
+      "Ceramide NP",
+      "N-stearoyl phytosphingosine",
+      "N-(1,3,4-trihydroxyoctadecyl)stearamide"
+    ],
+    "chemical_formula": "C36H73NO4",
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt-2024",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (October 2024) — Ceramide 3 row: Finding=S, Citation=IJT 39(S3):5-25,2020",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+      "publication_date": "2024-10-09",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-choi-2015",
+      "source_type": "pubmed_study",
+      "title": "Safety and risk assessment of ceramide 3 in cosmetic products (Choi SM, Lee BM, Food Chem Toxicol 84:8-17, 2015)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26206496/",
+      "publication_date": "2015-10-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-huang-2008",
+      "source_type": "pubmed_study",
+      "title": "Ceramide 1 and ceramide 3 act synergistically on skin hydration and the transepidermal water loss of sodium lauryl sulfate-irritated skin (Huang HC, Chang TM, Int J Dermatol 47(8):812-9, 2008)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18717861/",
+      "publication_date": "2008-08-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-kucharekova-2002",
+      "source_type": "pubmed_study",
+      "title": "Effect of a lipid-rich emollient containing ceramide 3 in experimentally induced skin barrier dysfunction (Kucharekova M et al., Contact Dermatitis 46(6):331-8, 2002)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12190621/",
+      "publication_date": "2002-06-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2020-01-01",
+      "source_id": "src-cir-qrt-2024",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Ceramide 3 | S | | IJT 39(S3):5-25,2020",
+        "page_reference": "QRT-Update-100824_0.pdf, p. 56",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrt2024p56cer3s"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "26206496",
+      "18717861",
+      "12190621"
+    ],
+    "evidence_summary": "Ceramide 3 (legacy INCI; current INCI: Ceramide NP; CAS 178436-06-1) is a naturally-occurring stratum corneum ceramide used as a skin-conditioning emollient and barrier-repair active. The CIR Expert Panel found ceramides including Ceramide 3 safe in its 2015 Final Report, reconfirmed in 2020 (IJT 39(S3):5-25). Choi and Lee (Food Chem Toxicol 2015, PMID 26206496) performed a margin-of-safety analysis across cosmetic product types and confirmed no safety concerns at concentrations up to 10% in lipsticks (MOS=4111) and up to 1% in rinse-off products. Huang and Chang (Int J Dermatol 2008, PMID 18717861) demonstrated synergistic improvement in skin hydration (+22% vs +9% control) and TEWL reduction (-37% vs -5% control) when ceramides 1 and 3 were co-applied to irritated skin. Kucharekova et al. (Contact Dermatitis 2002, PMID 12190621) showed a ceramide 3-containing emollient significantly reduced erythema (p<0.03) in tape-stripping barrier disruption models.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "No primary safety concerns identified at cosmetically-relevant concentrations; MOS values are large across all product types assessed (Choi & Lee 2015)",
+      "The legacy INCI name 'Ceramide 3' was marked [retired] in the 2017 CIR QRT but the [retired] notation was dropped in the October 2024 QRT, where both Ceramide 3 and Ceramide NP are listed as separate active entries with Finding=S"
+    ],
+    "known_benefits": [
+      "Key endogenous stratum corneum lipid; replenishes depleted ceramide levels in dry, sensitive, or compromised skin (Choi & Lee 2015)",
+      "Synergistic improvement in skin hydration and TEWL reduction when combined with other ceramides (Huang & Chang 2008)",
+      "Reduces erythema and supports barrier recovery following mechanical disruption (Kucharekova et al. 2002)",
+      "Broad safety profile confirmed across leave-on, rinse-off, and lip product types with large MOS values (Choi & Lee 2015; CIR 2015/2020)"
+    ]
+  }
+}

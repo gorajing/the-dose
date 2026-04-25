@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "MYRISTIC ACID",
+    "cas_number": "544-63-8",
+    "common_names": [
+      "Tetradecanoic acid",
+      "n-Tetradecanoic acid",
+      "C14:0 fatty acid",
+      "Crodacid"
+    ],
+    "chemical_formula": "C14H28O2",
+    "ingredient_class": null
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — MYRISTIC ACID row: Finding=S, Citation=JACT 6(3):321-401, 1987 confirmed 06/05 IJT 25(S2), 2006; IJT 29 (S3): 162-186, 2010",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-20634506",
+      "source_type": "pubmed_study",
+      "title": "Final report of the amended safety assessment of myristic acid and its salts and esters as used in cosmetics (IJT 29(4 Suppl):162S-186S, 2010)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20634506/",
+      "publication_date": "2010-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-41352625",
+      "source_type": "pubmed_study",
+      "title": "Update to RIFM fragrance ingredient safety assessment, myristic acid, CAS Registry Number 544-63-8 (Food Chem Toxicol 210 Suppl 1:115888, 2026)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41352625/",
+      "publication_date": "2026-04-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2010-07-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Myristic Acid | S | | JACT 6(3):321-401, 1987 confirmed 06/05 IJT 25(S2), 2006; IJT 29 (S3): 162-186, 2010",
+        "page_reference": "QRT-122017revised072018.pdf, p. 77",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp77myristic1987"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "20634506",
+      "41352625"
+    ],
+    "evidence_summary": "Myristic Acid (tetradecanoic acid; CAS 544-63-8; C14H28O2) is a saturated C14 fatty acid naturally occurring in palm kernel oil, coconut oil, butterfat, and human sebum. The CIR Expert Panel assessed it as part of the fatty acids group (Oleic, Lauric, Palmitic, Myristic, Stearic acids) in JACT 6(3):321-401, 1987, finding it safe as used in cosmetics; this was confirmed in 06/2005 and republished in IJT 25(S2), 2006. A 2010 amended CIR safety assessment specifically for myristic acid and its salts and esters (PMID 20634506; IJT 29(4 Suppl):162S-186S) concluded all are safe in current practices of use and concentration. A 2026 RIFM fragrance ingredient safety update (PMID 41352625) found no genotoxicity concerns and confirmed exposures remain below the threshold of toxicological concern across repeated dose, reproductive, and environmental endpoints.",
+    "evidence_quality": "moderate",
+    "known_concerns": [],
+    "known_benefits": [
+      "Saturated C14 fatty acid naturally present in coconut and palm kernel oil, and in human sebum and stratum corneum lipids",
+      "CIR Expert Panel concluded safe as used in cosmetics in the group fatty acids assessment (JACT 6(3):321-401, 1987; reaffirmed 2005); amended ingredient-specific assessment also safe (IJT 29(S3):162-186, 2010)",
+      "RIFM 2026 safety update confirms no genotoxicity and no concerns across toxicological endpoints (PMID 41352625)",
+      "Functions as emollient, skin-conditioning agent, opacifier, and surfactant in creams, cleansers, soaps, and color cosmetics"
+    ]
+  }
+}

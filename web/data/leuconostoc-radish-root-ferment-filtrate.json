@@ -1,0 +1,95 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "LEUCONOSTOC/RADISH ROOT FERMENT FILTRATE",
+    "cas_number": null,
+    "common_names": ["Leucidal Liquid", "Leuconostoc/Radish Root Ferment Filtrate"],
+    "chemical_formula": null,
+    "ingredient_class": "preservative"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-25T18:04:54Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt-2024",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (10/2024) — LEUCONOSTOC/RADISH ROOT FERMENT FILTRATE row: Finding=SQ (Safe Qualified), Citation=Final Report Available from CIR 06/2022",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+      "publication_date": "2024-10-01",
+      "retrieved_at": "2026-04-25T18:04:54Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-assessment-2022",
+      "source_type": "cir_report",
+      "title": "CIR Safety Assessment of Radish Root-Derived Ingredients as Used in Cosmetics (TR_RadishRoot_122021, finalized 06/2022)",
+      "url": "https://www.cir-safety.org/sites/default/files/TR_RadishRoot_122021.pdf",
+      "publication_date": "2022-06-01",
+      "retrieved_at": "2026-04-25T18:04:54Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-25779084",
+      "source_type": "pubmed_study",
+      "title": "Identification of didecyldimethylammonium salts and salicylic acid as antimicrobial compounds in commercial fermented radish kimchi (Li et al., J Agric Food Chem, 2015)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25779084/",
+      "publication_date": "2015-03-25",
+      "retrieved_at": "2026-04-25T18:04:54Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe when formulated to be non-sensitizing",
+      "assessment_date": "2022-06-01",
+      "source_id": "src-cir-assessment-2022",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The Expert Panel for Cosmetic Ingredient Safety concluded that the following 7 radish root-derived ingredients are safe in cosmetics in the present practices of use and concentration described in the safety assessment when formulated to be nonsensitizing: Leuconostoc/Radish Root Ferment Filtrate",
+        "page_reference": "TR_RadishRoot_122021.pdf, p. 3",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "c5f59fb198734ed5"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["25779084"],
+    "evidence_summary": "Leuconostoc/Radish Root Ferment Filtrate is produced by Leuconostoc bacteria fermenting Raphanus sativus (radish) root substrate; after fermentation, bacterial cells are removed to yield a filtrate containing water, proteins, phenolics, and bacteriocins. Though widely marketed as a natural preservative producing antimicrobial peptides, Li et al. (2015, PMID 25779084) identified the primary antimicrobial agents as salicylic acid (active against Gram-negative bacteria) and a didecyldimethylammonium salt (active against Gram-positive bacteria), with no evidence of fermentation-derived peptides by radiocarbon dating. The CIR Expert Panel assessed all 7 radish root-derived ferment variants — including this filtrate — as safe in cosmetics at present use concentrations (up to 1.1% in rinse-off; 0.03% in leave-on sprays) when formulated to be non-sensitizing; genotoxicity (Ames test negative), dermal irritation (reconstructed epidermis non-irritating), sensitization (HRIPT and in vitro assays non-sensitizing), and phototoxicity studies all returned favorable results.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Primary antimicrobial agents identified as salicylic acid and didecyldimethylammonium salts rather than fermentation-derived peptides as commonly marketed",
+      "SQ qualification: must be formulated to be non-sensitizing",
+      "Sensitization potential flagged in CIR review — requires formulation-level verification"
+    ],
+    "known_benefits": [
+      "Antimicrobial/preservative activity against bacteria and fungi across typical cosmetic use concentrations",
+      "Non-genotoxic in Ames test (Salmonella typhimurium TA98, TA100, TA1535, TA1537, E. coli WP2 uvrA)",
+      "Non-irritating in EpiDerm reconstructed epidermis model at ≤1% concentration",
+      "Non-sensitizing at use concentrations in HRIPT and in vitro sensitization assays",
+      "Not a photoirritant at cosmetic concentrations in 3T3 neutral red uptake phototoxicity assay",
+      "Consumer-preferred label position as a 'natural' or 'ferment-derived' preservative"
+    ]
+  }
+}

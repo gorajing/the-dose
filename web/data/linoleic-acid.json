@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "LINOLEIC ACID",
+    "cas_number": "60-33-3",
+    "common_names": [
+      "Linoleic acid",
+      "cis,cis-9,12-Octadecadienoic acid",
+      "C18:2 fatty acid",
+      "Omega-6 fatty acid",
+      "9,12-Octadecadienoic acid"
+    ],
+    "chemical_formula": "C18H32O2",
+    "ingredient_class": null
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt-2024",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table Update October 2024 — Linoleic Acid row: Finding=SQ, Conclusion='...safe in the present practices of use and concentration...when formulated to be non-irritating and non-sensitizing, which may be based on a QRA...Linoleic Acid...', Citation='Final Report 04/2019 Available from CIR'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+      "publication_date": "2024-10-08",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-facids-2019",
+      "source_type": "cir_report",
+      "title": "CIR Final Report on the Safety Assessment of Fatty Acids and Fatty Acid Salts (Int J Toxicol 38(Suppl 1):5-102, 2019)",
+      "url": "https://www.cir-safety.org/sites/default/files/facids042019finalrep.pdf",
+      "publication_date": "2019-04-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-39796110",
+      "source_type": "pubmed_study",
+      "title": "Linoleic acid and skin barrier function: clinical and mechanistic evidence",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39796110/",
+      "publication_date": "2025-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-32869931",
+      "source_type": "pubmed_study",
+      "title": "Linoleic acid and skin barrier: mechanisms, benefits and risks",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32869931/",
+      "publication_date": "2020-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "Safe when formulated to be non-irritating and non-sensitizing; non-irritancy and non-sensitization may be determined based on a quantitative risk assessment (QRA).",
+      "assessment_date": "2019-04-01",
+      "source_id": "src-cir-qrt-2024",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Linoleic Acid | SQ | The CIR Expert Panel concluded that the following ingredients are safe in the present practices of use andconcentration described in the safety assessment when formulated to be non-irritating and non-sensitizing, which may be basedon a QRA...Linoleic Acid... | Final Report 04/2019 Available from CIR",
+        "page_reference": "QRT-Update-100824_0.pdf, p. 97",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "linoleicacidsq2024"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "39796110",
+      "32869931",
+      "7373078"
+    ],
+    "evidence_summary": "Linoleic Acid (cis,cis-9,12-octadecadienoic acid; CAS 60-33-3; C18H32O2) is a polyunsaturated C18 omega-6 essential fatty acid abundant in plant oils (sunflower, safflower, corn, soybean) and a natural component of human sebum and stratum corneum ceramides. The CIR Expert Panel assessed it as part of the 2019 'Safety Assessment of Fatty Acids and Fatty Acid Salts' (Int J Toxicol 38(Suppl 1):5-102, 2019) and concluded it is safe when formulated to be non-irritating and non-sensitizing — an SQ finding reflecting the Panel's concern that polyunsaturated fatty acids can undergo oxidation during formulation and storage to produce oxidation products that may act as dermal sensitizers. Sensitization evidence included a positive DPRA and a weak response in the LLNA:DAE assay at 25%. Genotoxicity studies (Ames test) were negative. PubMed literature supports its role as an essential component of lamellar body lipids and skin barrier ceramide synthesis, with deficiency linked to impaired barrier function and ichthyosis.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Polyunsaturated fatty acid subject to oxidation during formulation and storage; oxidation products may be dermal sensitizers — the basis for the CIR SQ (qualified safety) finding",
+      "Weak skin sensitizer signal: positive DPRA assay and weak LLNA:DAE response at 25% concentration reported in the 2019 CIR assessment",
+      "CIR recommends formulation be evaluated for non-irritancy and non-sensitization, potentially via quantitative risk assessment (QRA)"
+    ],
+    "known_benefits": [
+      "Essential omega-6 fatty acid and natural component of human sebum, stratum corneum ceramides, and lamellar body lipids — plays a critical role in skin barrier function",
+      "CIR Expert Panel concluded safe in cosmetics in the present practices of use and concentration when formulated to be non-irritating and non-sensitizing (Int J Toxicol 38(Suppl 1):5-102, 2019)",
+      "Used as emollient, hair conditioning agent, skin-conditioning agent, fragrance ingredient, and surfactant-cleansing agent in 681 cosmetic product uses (up to 21.8% rinse-off, up to 3.4% leave-on per CIR assessment)",
+      "Deficiency in linoleic acid impairs lamellar body secretion and stratum corneum barrier integrity; topical application can restore barrier function in essential fatty acid deficiency models",
+      "Negative genotoxicity profile: non-mutagenic in Ames test (Ref 63 of CIR 2019 report)"
+    ]
+  }
+}
