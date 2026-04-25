@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ANHYDROXYLITOL",
+    "cas_number": "53448-53-6",
+    "common_names": [
+      "1,4-Anhydroxylitol",
+      "Anhydro-D-xylitol",
+      "Cyclic xylitol"
+    ],
+    "chemical_formula": "C5H10O4",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-2025-saccharides",
+      "source_type": "cir_report",
+      "title": "Safety Assessment of Anhydrogalactose, Anhydroglucitol, Anhydroxylitol, Arabinose, Psicose, Saccharide Hydrolysate, and Saccharide Isomerate as Used in Cosmetics (Johnson W Jr et al., Int J Toxicol 44(4 Suppl):93S-120S, 2025; PMID 41243164)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41243164/",
+      "publication_date": "2025-11-16",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-36541033",
+      "source_type": "pubmed_study",
+      "title": "Evaluation of a new connected portable camera for the analysis of skin microrelief and the assessment of the effect of skin moisturisers (Gougeon et al., Skin Res Technol 29(1):e13263, 2023)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36541033/",
+      "publication_date": "2023-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    },
+    {
+      "id": "src-pubmed-19250164",
+      "source_type": "pubmed_study",
+      "title": "Hydrating effects of moisturizer active compounds incorporated into hydrogels: in vivo assessment and comparison between devices (Leite e Silva et al., J Cosmet Dermatol 8(1):32-39, 2009)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19250164/",
+      "publication_date": "2009-03-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2025-11-16",
+      "source_id": "src-cir-2025-saccharides",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Anhydrogalactose, Anhydroglucitol, Anhydroxylitol, Arabinose, Psicose, Saccharide Hydrolysate, and Saccharide Isomerate are safe in cosmetics in the present practices of use and concentration described in this safety assessment.",
+        "page_reference": "Int J Toxicol 44(4 Suppl):93S-120S, 2025; PMID 41243164; abstract/conclusion",
+        "extraction_method": "web_text",
+        "excerpt_hash": "48cf2d44a6456281"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "41243164",
+      "36541033",
+      "19250164"
+    ],
+    "evidence_summary": "Anhydroxylitol (CAS 53448-53-6) is a cyclic dehydration product of xylitol formed by intramolecular etherification. The CIR Expert Panel for Cosmetic Ingredient Safety assessed it in a 2025 final report alongside six related saccharide ingredients and concluded it is safe in cosmetics at present practices of use and concentration, with no concentration limits or conditions (IJT 44(4 Suppl):93S-120S, PMID 41243164). Anhydroxylitol is a component of the commercial humectant blend Aquaxyl (xylitylglucoside-anhydroxylitol-xylitol); two in vivo skin hydration studies (PMIDs 36541033, 19250164) show significant moisturizing efficacy for the blend, though anhydroxylitol is not isolated as a standalone test substance in those studies. No safety concerns were identified at cosmetic use concentrations.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "No dermal safety concerns at cosmetic use concentrations; CIR Expert Panel imposed no concentration limits or conditions",
+      "In high concentrations, slight eye irritation has been reported; not a concern at typical cosmetic use levels"
+    ],
+    "known_benefits": [
+      "Humectant: draws and retains moisture in the stratum corneum",
+      "Component of Aquaxyl blend shown to reduce skin roughness (Ra) and improve skin microrelief in vivo (PMID 36541033)",
+      "Water-soluble and highly hygroscopic; well-suited for aqueous cosmetic formulations",
+      "Structurally derived from xylitol; shares favorable tolerability profile of sugar alcohol class"
+    ]
+  }
+}

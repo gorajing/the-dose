@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-25T19:08:47.439506+00:00",
+  "verified_at": "2026-04-25T19:23:48.853485+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -8444,6 +8444,525 @@
       "sources": {},
       "excerpt_checks": [],
       "status": "unverifiable_legacy"
+    },
+    "anhydroxylitol": {
+      "ingredient": "ANHYDROXYLITOL",
+      "file": "anhydroxylitol.json",
+      "sources": {
+        "src-cir-2025-saccharides": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41243164/",
+          "source_type": "cir_report",
+          "sha256": "3f838aecc23ff3bf95fab58298ca47e79da72725ec247271df838e486dbfa278",
+          "provenance": "live",
+          "archive": "3f838aecc23ff3bf.html",
+          "size_bytes": 179694,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-36541033": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36541033/",
+          "source_type": "pubmed_study",
+          "sha256": "c0225679c0215dc9b6453a14c9d71ba7635c8d8dc65cc661e70b279c4cbc4d84",
+          "provenance": "live",
+          "archive": "c0225679c0215dc9.html",
+          "size_bytes": 156338,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-19250164": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19250164/",
+          "source_type": "pubmed_study",
+          "sha256": "a6c69d18332f33badac4a01f569da76d198079971a9f725f1006299f1a916e35",
+          "provenance": "live",
+          "archive": "a6c69d18332f33ba.html",
+          "size_bytes": 162962,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-2025-saccharides",
+          "excerpt_text": "Anhydrogalactose, Anhydroglucitol, Anhydroxylitol, Arabinose, Psicose, Saccharide Hydrolysate, and S\u2026",
+          "page_reference": "Int J Toxicol 44(4 Suppl):93S-120S, 2025; PMID 41243164; abstract/conclusion",
+          "old_hash": "48cf2d44a6456281",
+          "content_hash": "d687aeb026054cb7",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "glucose": {
+      "ingredient": "GLUCOSE",
+      "file": "glucose.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-cir-fr-2014": {
+          "url": "https://www.cir-safety.org/sites/default/files/monsac032014FR.pdf",
+          "source_type": "cir_report",
+          "sha256": "648a7e58d70e0ad7d171a8fd04a062889a83d569584d32bf64ee04b6fef954c7",
+          "provenance": "live",
+          "archive": "648a7e58d70e0ad7.pdf",
+          "size_bytes": 600416,
+          "fetch_status": "ok"
+        },
+        "src-fiume-2019": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31170840/",
+          "source_type": "pubmed_study",
+          "sha256": "691fc6262c829cdd77da8f70bf1e49bb19cb8df8cdafbbedd443ede9de79c367",
+          "provenance": "live",
+          "archive": "691fc6262c829cdd.html",
+          "size_bytes": 154773,
+          "fetch_status": "ok"
+        },
+        "src-kum-2020": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32138354/",
+          "source_type": "pubmed_study",
+          "sha256": "de79ff2709eb8241e62891d9c3c72311ffadeb13b4eab8a934800ad1493856dd",
+          "provenance": "live",
+          "archive": "de79ff2709eb8241.html",
+          "size_bytes": 181002,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Glucose | S | | Final report 03/2014 available from CIR",
+          "page_reference": "QRT-122017revised072018.pdf, p. 51",
+          "old_hash": "a3f1b8c247e95d02",
+          "content_hash": "a6467167c6c1d7f7",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "saccharomyces-camellia-sinensis-leaf-cladosiphon-okamuranus-rice-ferment-filtrate": {
+      "ingredient": "SACCHAROMYCES/CAMELLIA SINENSIS LEAF/CLADOSIPHON OKAMURANUS/RICE FERMENT FILTRATE",
+      "file": "saccharomyces-camellia-sinensis-leaf-cladosiphon-okamuranus-rice-ferment-filtrate.json",
+      "sources": {
+        "src-pubmed-40989892": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40989892/",
+          "source_type": "pubmed_study",
+          "sha256": "98ac970d629a86fcb05145d2eaf97a9abb802fa2e2f725623a45a61a04fb5608",
+          "provenance": "live",
+          "archive": "98ac970d629a86fc.html",
+          "size_bytes": 206945,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-38140115": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38140115/",
+          "source_type": "pubmed_study",
+          "sha256": "5fd8ac6ae295840a553a674da3ac6301fc6854c2bdafb4e5b7e560dd83bbadbf",
+          "provenance": "live",
+          "archive": "5fd8ac6ae295840a.html",
+          "size_bytes": 126368,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-31840549": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31840549/",
+          "source_type": "pubmed_study",
+          "sha256": "23fb3dbe904c07bb4d1f0edef266d8f329d243bc83e78110972ebacef46dca3c",
+          "provenance": "live",
+          "archive": "23fb3dbe904c07bb.html",
+          "size_bytes": 137756,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
+    },
+    "methylpropanediol": {
+      "ingredient": "METHYLPROPANEDIOL",
+      "file": "methylpropanediol.json",
+      "sources": {
+        "src-cir-adiols-2017tr": {
+          "url": "https://www.cir-safety.org/sites/default/files/ADIOLS042017TR.pdf",
+          "source_type": "cir_report",
+          "sha256": "a1ba29ec0dc29bf639e7d505441806bb7dfd5434fd47b90979cd004868640f2f",
+          "provenance": "archive",
+          "size_bytes": 1772900,
+          "fetch_status": "ok"
+        },
+        "src-scott-2024": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38174390/",
+          "source_type": "pubmed_study",
+          "sha256": "f723ad37720ae05ca729cf7ca19accee977715749b83267a8a7e82964496bff8",
+          "provenance": "archive",
+          "size_bytes": 130185,
+          "fetch_status": "ok"
+        },
+        "src-fowles-2017": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29097239/",
+          "source_type": "pubmed_study",
+          "sha256": "deef3bd4fe0cb2c67f7af4929eb748c5426fe2b24426cab77594995f5c0a701a",
+          "provenance": "archive",
+          "size_bytes": 133938,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-adiols-2017tr",
+          "excerpt_text": "Methylpropanediol (2-Methyl-1,3-Propanediol)",
+          "page_reference": "ADIOLS042017TR.pdf, p. 17",
+          "old_hash": "f8457c1f6099accc",
+          "content_hash": "99c2529ade3f4af4",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
+    "diethylamino-hydroxybenzoyl-hexyl-benzoate": {
+      "ingredient": "DIETHYLAMINO HYDROXYBENZOYL HEXYL BENZOATE",
+      "file": "diethylamino-hydroxybenzoyl-hexyl-benzoate.json",
+      "sources": {
+        "src-eu-annex-vi": {
+          "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/VI",
+          "source_type": "cosing_entry",
+          "sha256": "909b1ff386744aea9ce8dac8037de06f45ed1b9e6c20ab822543e82cdcc8863f",
+          "provenance": "archive",
+          "size_bytes": 101219,
+          "fetch_status": "ok"
+        },
+        "src-sccs-1678-25": {
+          "url": "https://health.ec.europa.eu/publications/sccs-scientific-advice-safety-diethylamino-hydroxybenzoyl-hexyl-benzoate-dhhb-s83_en",
+          "source_type": "sccs_opinion",
+          "sha256": "02d802896382beab7d95a52e8b56490be5c6fa04bc3e6b1b1cd81113381a841b",
+          "provenance": "archive",
+          "size_bytes": 68716,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-37068670": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37068670/",
+          "source_type": "pubmed_study",
+          "sha256": "8aa2ba9a832a3c5ecd35cd49e487388fbc82bc9bc0ef1cb0363261ea071fe384",
+          "provenance": "archive",
+          "size_bytes": 149502,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-28042100": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28042100/",
+          "source_type": "pubmed_study",
+          "sha256": "3d89bd216b80a0b09a6945dad5caa17225bab9cf8e2cf3d827acf09aa959909a",
+          "provenance": "archive",
+          "size_bytes": 152314,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-sccs-1678-25",
+          "excerpt_text": "DHHB has been authorised for use in cosmetic products as a UV-filter (entry 28 of Annex VI to the Co\u2026",
+          "page_reference": "SCCS/1678/25, p. 6, section 2 Mandate from the European Commission \u2014 Background",
+          "old_hash": "b5d9e1c3a7f42018",
+          "content_hash": "f2790e2e519fea56",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        },
+        {
+          "source_id": "src-sccs-1678-25",
+          "excerpt_text": "the fraction of DnHexP in DHHB when used as sunscreen ingredient should not exceed 0.026% (260 ppm),\u2026",
+          "page_reference": "SCCS/1678/25, p. 20, section 3.6 Discussion \u2014 Maximum concentration considered as safe",
+          "old_hash": "e8b3c5a7f1d20964",
+          "content_hash": "f4e47ef52286722f",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "dmdm-hydantoin": {
+      "ingredient": "DMDM HYDANTOIN",
+      "file": "dmdm-hydantoin.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-lv-2015": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25704726/",
+          "source_type": "pubmed_study",
+          "sha256": "d760a82681fed5bedfced342f6362e82ed430ca731bf556b3d3312d407a9a4b9",
+          "provenance": "live",
+          "archive": "d760a82681fed5be.html",
+          "size_bytes": 121930,
+          "fetch_status": "ok"
+        },
+        "src-degroot-2010": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20136875/",
+          "source_type": "pubmed_study",
+          "sha256": "003e6b965e722785180323b024b73604a3754b5a906d6f25072901bf755d9a8d",
+          "provenance": "live",
+          "archive": "003e6b965e722785.html",
+          "size_bytes": 195283,
+          "fetch_status": "ok"
+        },
+        "src-patch-1988": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3378426/",
+          "source_type": "pubmed_study",
+          "sha256": "82f4823bb68220a2ed3ed6c677294af8ceb08cf23d2ec7685405296f5805f445",
+          "provenance": "live",
+          "archive": "82f4823bb68220a2.html",
+          "size_bytes": 144433,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "DMDM Hydantoin | S | [no Detail entry] | JACT 7(3):245-77, 1988 confirmed 09/05",
+          "page_reference": "QRT-122017revised072018.pdf, p. 41",
+          "old_hash": "c05c8070aefb0652",
+          "content_hash": "c05c8070aefb0652",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "ethylhexyl-triazone": {
+      "ingredient": "ETHYLHEXYL TRIAZONE",
+      "file": "ethylhexyl-triazone.json",
+      "sources": {
+        "src-eu-annex-vi": {
+          "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/VI",
+          "source_type": "cosing_entry",
+          "sha256": "909b1ff386744aea9ce8dac8037de06f45ed1b9e6c20ab822543e82cdcc8863f",
+          "provenance": "archive",
+          "size_bytes": 101219,
+          "fetch_status": "ok"
+        },
+        "src-scc-1997": {
+          "url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/opinions/sccnfp_opinions_97_04/sccp_out04_en.htm",
+          "source_type": "sccs_opinion",
+          "sha256": "370b45023a525f63b3fca111ae9ba69a2837ff60e1f5f5cf4df1e11be4df2c2a",
+          "provenance": "archive",
+          "size_bytes": 57188,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-28216167": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28216167/",
+          "source_type": "pubmed_study",
+          "sha256": "cdf5856f4d6632418199213383d13a90ccb456a3ab9870516fcf7454b768d622",
+          "provenance": "archive",
+          "size_bytes": 155461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-25130261": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25130261/",
+          "source_type": "pubmed_study",
+          "sha256": "527d0662c359fc9612291356e0e2e21c1972a645aab4b7f78ab245647341b5c9",
+          "provenance": "archive",
+          "size_bytes": 126814,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-26159738": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26159738/",
+          "source_type": "pubmed_study",
+          "sha256": "cb9d8d99bfc8f286a7052b03718d9e37f721c28d170d6eb8620297a37bcfa6ee",
+          "provenance": "archive",
+          "size_bytes": 181072,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-eu-annex-vi",
+          "excerpt_text": "Ethylhexyl Triazone 88122-99-0 402-070-1 5 %",
+          "page_reference": "EU Regulation 1223/2009 Annex VI, entry 15 (Ethylhexyl Triazone), table row: INCI name, CAS, EC number, maximum concentration",
+          "old_hash": "c3d4e5f6a7b8c901",
+          "content_hash": "a3903379bd013fce",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "benzyl-salicylate": {
+      "ingredient": "BENZYL SALICYLATE",
+      "file": "benzyl-salicylate.json",
+      "sources": {
+        "src-cir-fr778": {
+          "url": "https://www.cir-safety.org/sites/default/files/bensal042019FR.pdf",
+          "source_type": "cir_report",
+          "sha256": "ada6c687eae6f88c62bbe856833cc4eaa5330b66ec3dbdeeaf63c63504c96513",
+          "provenance": "live",
+          "archive": "ada6c687eae6f88c.pdf",
+          "size_bytes": 656260,
+          "fetch_status": "ok"
+        },
+        "src-sccs-1656-23": {
+          "url": "https://health.ec.europa.eu/system/files/2023-11/sccs_o_277.pdf",
+          "source_type": "sccs_opinion",
+          "sha256": "cf093690bd627844ccd1219cd1d829d44f4945c20aef689bdbfc829cee36c0e0",
+          "provenance": "live",
+          "archive": "cf093690bd627844.pdf",
+          "size_bytes": 2085614,
+          "fetch_status": "ok"
+        },
+        "src-eu-annex-iii": {
+          "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+          "source_type": "cosing_entry",
+          "sha256": "226f3ab427be2b1c03b8323e28b2da7c6d8b877f21d713912131e3fc43867577",
+          "provenance": "live",
+          "archive": "226f3ab427be2b1c.html",
+          "size_bytes": 892246,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-18035470": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18035470/",
+          "source_type": "pubmed_study",
+          "sha256": "66b399600fc2233ef4de382d15da285a5f94023e4ac27b646b61dd8b9f31842b",
+          "provenance": "live",
+          "archive": "66b399600fc2233e.html",
+          "size_bytes": 177915,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-fr778",
+          "excerpt_text": "Benzyl Salicylate is safe in cosmetics in the present practices of use and concentration described i\u2026",
+          "page_reference": "bensal042019FR.pdf, Abstract (p. 1)",
+          "old_hash": "a3f7c12d8e5b4901",
+          "content_hash": "d270c3b51c017877",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        },
+        {
+          "source_id": "src-sccs-1656-23",
+          "excerpt_text": "the SCCS considers benzyl salicylate safe when used as a fragrance ingredient in cosmetic products a\u2026",
+          "page_reference": "sccs_o_277.pdf, Opinion (Conclusion)",
+          "old_hash": "b8d2e94f1c703a56",
+          "content_hash": "12850ef4093deeeb",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "page_ref_descriptive"
+          }
+        },
+        {
+          "source_id": "src-eu-annex-iii",
+          "excerpt_text": "Entry 75, Benzyl Salicylate, CAS 118-58-1; must be indicated in ingredient list per Art 19(1)(g) whe\u2026",
+          "page_reference": "EU Reg 1223/2009 Annex III, Entry 75",
+          "old_hash": "7c3d5a1e2f908b4d",
+          "content_hash": "1bd8db4f7d27f13e",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "persea-gratissima-oil": {
+      "ingredient": "PERSEA GRATISSIMA (AVOCADO) OIL",
+      "file": "persea-gratissima-oil.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "archive",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-23573130": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23573130/",
+          "source_type": "pubmed_study",
+          "sha256": "9ac32c16c4bf55c43ed33029eda79ce864e754e6aeefd676eef6859fe7360c7e",
+          "provenance": "archive",
+          "size_bytes": 130772,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-29280987": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29280987/",
+          "source_type": "pubmed_study",
+          "sha256": "19ff04cdd058520570776e63d29ca2cc4ac923dd188790550d3bc81ddcd68023",
+          "provenance": "archive",
+          "size_bytes": 164410,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-31185591": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31185591/",
+          "source_type": "pubmed_study",
+          "sha256": "114c770439a35be325f9e777352c6c226d4f10ba1a0c1e24c283e794d8f2816c",
+          "provenance": "archive",
+          "size_bytes": 147928,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Persea Gratissima (Avocado) Oil | S | | Final report amended 03/11 available from CIR; JEPT 4(4):93-\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 100",
+          "old_hash": "f5e3b9c4d2071a58",
+          "content_hash": "fcb7166fa9705553",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
     }
   }
 }

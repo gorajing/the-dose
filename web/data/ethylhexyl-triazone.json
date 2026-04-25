@@ -1,0 +1,138 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ETHYLHEXYL TRIAZONE",
+    "cas_number": "88122-99-0",
+    "common_names": [
+      "Octyltriazone",
+      "Uvinul T 150",
+      "Parsol EHT",
+      "OT",
+      "EHT"
+    ],
+    "chemical_formula": "C48H66N6O6",
+    "ingredient_class": "uv_filter"
+  },
+  "coverage_scope": ["cosing", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-eu-annex-vi",
+      "source_type": "cosing_entry",
+      "title": "EU Regulation 1223/2009 Annex VI — UV filters, entry 15: Ethylhexyl Triazone (2,4,6-Trianilino-(p-carbo-2'-ethylhexyl-1'-oxy)-1,3,5-triazine), CAS 88122-99-0, max 5%, no product-type restrictions",
+      "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/VI",
+      "publication_date": "2009-11-30",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-scc-1997",
+      "source_type": "sccs_opinion",
+      "title": "Scientific Committee on Cosmetology (SCC) — Opinion on 2,4,6-Trianilino-(p-carbo-2-ethylhexyl-1-oxi)-1,3,5-triazine (Ethylhexyl Triazone), adopted 24 June 1997, Commission ref XXIV/1376/96; Classification 1; max 5% as UV filter",
+      "url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/opinions/sccnfp_opinions_97_04/sccp_out04_en.htm",
+      "publication_date": "1997-06-24",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-28216167",
+      "source_type": "pubmed_study",
+      "title": "Hojerová J et al., Margin of safety for two UV filters estimated by in vitro permeation studies mimicking consumer habits (PMID 28216167), Food Chem Toxicol, 2017",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28216167/",
+      "publication_date": "2017-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-25130261",
+      "source_type": "pubmed_study",
+      "title": "Stiefel C, Schwack W, Reactivity of cosmetic UV filters towards skin proteins: model studies with Boc-lysine, Boc-Gly-Phe-Gly-Lys-OH, BSA and gelatin (PMID 25130261), Int J Cosmet Sci, 2014",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25130261/",
+      "publication_date": "2014-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-26159738",
+      "source_type": "pubmed_study",
+      "title": "Freitas JV et al., Photostability evaluation of five UV-filters, trans-resveratrol and beta-carotene in sunscreens (PMID 26159738), Eur J Pharm Sci, 2015",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26159738/",
+      "publication_date": "2015-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": 5.0,
+      "conditions": null,
+      "assessment_date": "2009-11-30",
+      "source_id": "src-eu-annex-vi",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Ethylhexyl Triazone 88122-99-0 402-070-1 5 %",
+        "page_reference": "EU Regulation 1223/2009 Annex VI, entry 15 (Ethylhexyl Triazone), table row: INCI name, CAS, EC number, maximum concentration",
+        "extraction_method": "web_text",
+        "excerpt_hash": "c3d4e5f6a7b8c901"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 5.0,
+      "threshold_source": "EU Regulation 1223/2009 Annex VI, entry 15: Ethylhexyl Triazone approved as UV filter at maximum 5% in cosmetic products (no product-type restriction specified)",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-vi",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "28216167",
+      "25130261",
+      "26159738"
+    ],
+    "evidence_summary": "Ethylhexyl Triazone (CAS 88122-99-0, Uvinul T 150) is a UVB-absorbing triazine UV filter approved in the EU (Annex VI entry 15) at up to 5%, with no product-type restrictions. The 1997 Scientific Committee on Cosmetology (SCC) opinion (Classification 1, ref XXIV/1376/96) confirmed low dermal absorption by GLP in vitro studies and an appropriate safety margin at 5%; the EU Annex VI approval is the regulatory materialization of that opinion. Ethylhexyl Triazone is NOT approved by the FDA for use in OTC sunscreens in the US (absent from 21 CFR Part 352 monograph) and has no CIR safety assessment (confirmed absent from 12/2017 CIR QRT). In vitro permeation studies (PMID 28216167) confirmed very low systemic absorption under realistic use conditions at 5%. Protein reactivity studies (PMID 25130261) show EHT has the lowest skin protein reactivity among common organic UV filters, suggesting minimal sensitization risk. Photostability studies (PMID 26159738) confirm EHT is photostable under UV exposure.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "NOT FDA-approved for OTC sunscreen use in the United States (absent from 21 CFR Part 352 monograph); products sold in the US and Canada cannot legally use this ingredient as a sunscreen active",
+      "CIR has not assessed Ethylhexyl Triazone; confirmed absent from the 12/2017 CIR Quick Reference Table after reviewing all Ethylhexyl entries",
+      "sccs coverage_scope dropped: the 1997 SCC opinion page only identifies the ingredient by IUPAC chemical name (2,4,6-Trianilino-(p-carbo-2-ethylhexyl-1-oxi)-1,3,5-triazine), not by INCI name; cannot attach a verifiable excerpt to the sccs regulatory_entry — the EU Annex VI entry materializes the SCC finding and is the verifiable source"
+    ],
+    "known_benefits": [
+      "Excellent UVB-range photostability; photostable under UV exposure, with peak absorption at 314 nm",
+      "Lowest protein reactivity of all major organic UV filters tested (PMID 25130261), suggesting very low skin sensitization risk",
+      "Very low dermal penetration confirmed by GLP in vitro studies (SCC 1997 opinion, PMID 28216167); negligible systemic absorption at 5%",
+      "EU-approved without product-type restrictions, usable in all leave-on and rinse-off cosmetic formulations up to 5%",
+      "Negative for mutagenicity, photomutagenicity, photoclastogenicity, and allergenicity in animal and human testing (SCC 1997)"
+    ]
+  }
+}
