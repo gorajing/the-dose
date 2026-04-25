@@ -1,0 +1,105 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CARRAGEENAN",
+    "cas_number": "9000-07-1",
+    "common_names": [
+      "Carrageenan",
+      "Irish moss extract",
+      "Kappa-carrageenan",
+      "Iota-carrageenan",
+      "Lambda-carrageenan",
+      "Chondrus crispus extract"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "thickener_polymer"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Carrageenan row: Finding=S, Citation='Final report 09/2015 available from CIR'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-29902080",
+      "source_type": "pubmed_study",
+      "title": "Clarifying the confusion between poligeenan, degraded carrageenan, and carrageenan: A review of the chemistry, nomenclature, and in vivo toxicology by the oral route. Crit Rev Food Sci Nutr. 2019;59(19):3054-3073. PMID 29902080.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29902080/",
+      "publication_date": "2019-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-39914982",
+      "source_type": "pubmed_study",
+      "title": "Marine algal polysaccharides: Multifunctional bioactive ingredients for cosmetic formulations. Carbohydr Polym. 2025;353:123276. PMID 39914982.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39914982/",
+      "publication_date": "2025-04-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2015-09-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Carrageenan | S | | Final report 09/2015 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 18",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "caf4662dfcd5893c"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "29902080",
+      "39914982"
+    ],
+    "evidence_summary": "CARRAGEENAN (CAS 9000-07-1) is a family of linear sulfated polysaccharides extracted from red seaweed (Chondrus crispus, Eucheuma, Kappaphycus) occurring in three principal subtypes — kappa, iota, and lambda — with distinct gelling and thickening properties. The CIR Expert Panel concluded it is safe in the present practices of use in cosmetics (Final report 09/2015). The central safety controversy involves the distinction between native food-grade carrageenan and poligeenan (degraded carrageenan), the latter produced by intentional acid hydrolysis and classified by IARC as a possible carcinogen (Group 2B). McKim et al. (2019, PMID 29902080) conclude that carrageenan cannot be hydrolyzed to poligeenan in vivo and current studies do not support oncogenic activity of carrageenan itself; concern arises from historical conflation of the two substances in the toxicological literature. Topical cosmetic exposure to native carrageenan carries no plausible systemic absorption pathway comparable to oral ingestion, further limiting extrapolation of food-safety debates to cosmetic use.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Poligeenan (degraded carrageenan, produced by acid hydrolysis, MW 10,000–20,000 Da) is classified by IARC as Group 2B (possibly carcinogenic to humans) based on animal studies showing induction of colorectal tumors; it is a chemically distinct substance from cosmetic-grade native carrageenan",
+      "Historical conflation in scientific literature between food-grade carrageenan (MW 200,000–800,000 Da) and poligeenan has generated contested food-safety debate; CIR's 2015 polysaccharide gums assessment flagged the carrageenan/poligeenan distinction as requiring clarification, particularly for hydrolyzed carrageenan",
+      "Hydrolyzed Carrageenan (a separate INCI entry) carries a distinct CIR finding: the Panel concluded available data were insufficient to support its safety as used in cosmetics (CIR Final report 09/2015) — this finding applies to the hydrolyzed derivative, NOT to native Carrageenan",
+      "Food-grade carrageenan safety remains contested in some scientific literature; the controversy is primarily an oral ingestion concern and does not directly translate to topical cosmetic use of native carrageenan"
+    ],
+    "known_benefits": [
+      "Sulfated polysaccharide thickener, gelling agent, and texture modifier; kappa and iota subtypes form firm and elastic gels respectively; lambda subtype is non-gelling but viscosity-increasing",
+      "Derived from sustainably harvested red seaweed (Chondrus crispus, Eucheuma, Kappaphycus spp.); natural origin with established food and cosmetic use history",
+      "High molecular weight (200,000–800,000 Da) prevents meaningful skin penetration; systemic exposure from topical use is negligible",
+      "Multifunctional in cosmetics: emulsion stabilizer, film-former, and moisture-retention agent; reviewed as a beneficial marine-origin ingredient in cosmetic formulations (PMID 39914982)",
+      "CIR Expert Panel concluded safe as used in cosmetics (Final report 09/2015); GRAS status in food (FDA 21 CFR 172.620) supports long biocompatibility record at far higher exposures than topical use"
+    ]
+  }
+}

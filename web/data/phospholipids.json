@@ -1,0 +1,90 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PHOSPHOLIPIDS",
+    "cas_number": null,
+    "common_names": [
+      "Phospholipids",
+      "Mixed Phospholipids",
+      "Phosphatidylcholine complex"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "surfactant"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (October 2024) — PHOSPHOLIPIDS row: Finding=S, Citation=IJT 39(S2):5-25,2020",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+      "publication_date": "2024-10-09",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2020",
+      "source_type": "cir_report",
+      "title": "Safety Assessment of Lecithin and Other Phosphoglycerides as Used in Cosmetics (Johnson et al., 2020). Int J Toxicol 39(2 Suppl):5S-25S",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32975152/",
+      "publication_date": "2020-09-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Phospholipids | S | | IJT 39(S2):5-25,2020",
+        "page_reference": "QRT-Update-100824_0.pdf, p. 232",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a3f1c92d47b8e051"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "32975152",
+      "11358109"
+    ],
+    "evidence_summary": "CIR Expert Panel concluded the 17 phosphoglycerides (including Phospholipids as a named INCI) are safe in present practices of use and concentration in cosmetics (2020 updated assessment, IJT 39(S2):5-25). Although phospholipids exert physiologic effects, these are not reproduced by topical application to skin. Repeated-dose inhalation toxicity study results indicate incidental inhalation would not lead to local respiratory or systemic effects. The generic INCI Phospholipids covers mixed-source phosphatidylcholine, phosphatidylethanolamine, phosphatidylserine, phosphatidylinositol, sphingomyelin, and related phosphate-containing lipids.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Earlier 2001 lecithin assessment cautioned against use in products likely to be inhaled; 2020 updated assessment considered available inhalation data sufficient to support safety",
+      "Lecithin-derived phospholipids may have animal-sourced variants; FDA does not permit use of ingredients derived from bovine specified risk materials in cosmetics"
+    ],
+    "known_benefits": [
+      "Phospholipid emulsifier that stabilizes oil-in-water emulsions; enables liposome and vesicle formation for active delivery",
+      "Skin-identical ingredient; phospholipids are ubiquitous cell membrane components with excellent skin compatibility",
+      "Moisturizing and skin-conditioning activity; supports epidermal barrier function",
+      "Broad formulator flexibility: generic INCI covers mixed-source phospholipid blends including soy, sunflower, and egg-derived phosphatidylcholines"
+    ]
+  }
+}

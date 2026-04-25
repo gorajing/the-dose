@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-25T18:32:29.436210+00:00",
+  "verified_at": "2026-04-25T18:51:49.585177+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -7688,6 +7688,508 @@
         }
       ],
       "status": "verified_document"
+    },
+    "palmitoyl-tetrapeptide-7": {
+      "ingredient": "PALMITOYL TETRAPEPTIDE-7",
+      "file": "palmitoyl-tetrapeptide-7.json",
+      "sources": {
+        "src-cir-qrt-2024": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+          "source_type": "cir_report",
+          "sha256": "2ca1b4a008b0e1b184d4dd8f80f3e8f48076fca36f6870dbc049f405ceeca98f",
+          "provenance": "live",
+          "archive": "2ca1b4a008b0e1b1.pdf",
+          "size_bytes": 2220010,
+          "fetch_status": "ok"
+        },
+        "src-yang-2024": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38932444/",
+          "source_type": "pubmed_study",
+          "sha256": "296fc81275b443db1192b724eb5aad6ef272b979fd1fd0751d9f42fb89d436a3",
+          "provenance": "live",
+          "archive": "296fc81275b443db.html",
+          "size_bytes": 191448,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt-2024",
+          "excerpt_text": "Palmitoyl Tetrapeptide-7 | S | | Final Report 06/10/2014 Available from CIR",
+          "page_reference": "QRT-Update-100824_0.pdf, p. 188",
+          "old_hash": "b8659de9182e68a8",
+          "content_hash": "b8659de9182e68a8",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "palmitoyl-pentapeptide-4": {
+      "ingredient": "PALMITOYL PENTAPEPTIDE-4",
+      "file": "palmitoyl-pentapeptide-4.json",
+      "sources": {
+        "src-cir-fr-2024": {
+          "url": "https://www.cir-safety.org/sites/default/files/FR_Pentapeptides_092024.pdf",
+          "source_type": "cir_report",
+          "sha256": "7a954a58a9864959de221aa8b73a87e82bd642e2c5be838cf380c133c3d6aaf0",
+          "provenance": "live",
+          "archive": "7a954a58a9864959.pdf",
+          "size_bytes": 704066,
+          "fetch_status": "ok"
+        },
+        "src-robinson-2005": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18492182/",
+          "source_type": "pubmed_study",
+          "sha256": "98bfdc74654eee5920cdfd8f7973eb87f8e683db213adf033d2e9a7281365404",
+          "provenance": "live",
+          "archive": "98bfdc74654eee59.html",
+          "size_bytes": 101101,
+          "fetch_status": "ok"
+        },
+        "src-aruan-2023": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36909866/",
+          "source_type": "pubmed_study",
+          "sha256": "34c689b278d893770859f09206add1355236b16e41cca956ab06740f9e5dfba2",
+          "provenance": "live",
+          "archive": "34c689b278d89377.html",
+          "size_bytes": 141870,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-fr-2024",
+          "excerpt_text": "The Expert Panel for Cosmetic Ingredient Safety concluded that Myristoyl Pentapeptide-4, Palmitoyl P\u2026",
+          "page_reference": "FR_Pentapeptides_092024.pdf, p. 11",
+          "old_hash": "a4c1e7f2b3d9081c",
+          "content_hash": "8e24c417113f74a0",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "cyclomethicone": {
+      "ingredient": "CYCLOMETHICONE",
+      "file": "cyclomethicone.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-22247236": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22247236/",
+          "source_type": "peer_reviewed_study",
+          "sha256": "3a0c3ddf41320656670422fc5c5e788ea81fc930bec46ed52fc0a3bea2431d94",
+          "provenance": "live",
+          "archive": "3a0c3ddf41320656.html",
+          "size_bytes": 128597,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Cyclomethicone | S | | JACT 10(1):9-19, 1991 (original report); IJT 30(S3):149-227, 2011",
+          "page_reference": "QRT-122017revised072018.pdf, p. 40",
+          "old_hash": "50a36bd450bc97fb",
+          "content_hash": "599957a35089dbd2",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "carrageenan": {
+      "ingredient": "CARRAGEENAN",
+      "file": "carrageenan.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "archive",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pmid-29902080": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29902080/",
+          "source_type": "pubmed_study",
+          "sha256": "8e79a5248c0df79e7411650a18e46bf6e13f9c7d3ef6b7d7021ff5ba500772a8",
+          "provenance": "archive",
+          "size_bytes": 131992,
+          "fetch_status": "ok"
+        },
+        "src-pmid-39914982": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39914982/",
+          "source_type": "pubmed_study",
+          "sha256": "6a02e962b88cfe43620e090c56e0f7ffd303245687a8f3f809ec2cf9690d0fa8",
+          "provenance": "archive",
+          "size_bytes": 159658,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Carrageenan | S | | Final report 09/2015 available from CIR",
+          "page_reference": "QRT-122017revised072018.pdf, p. 18",
+          "old_hash": "caf4662dfcd5893c",
+          "content_hash": "caf4662dfcd5893c",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
+    "aluminum-starch-octenylsuccinate": {
+      "ingredient": "ALUMINUM STARCH OCTENYLSUCCINATE",
+      "file": "aluminum-starch-octenylsuccinate.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-2002": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12042058/",
+          "source_type": "pubmed_study",
+          "sha256": "e97d7ade99bea0b3ebe4248ac18677ef5ef9cf82029723900aa016dc4df701fe",
+          "provenance": "live",
+          "archive": "e97d7ade99bea0b3.html",
+          "size_bytes": 150868,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-2023": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37774506/",
+          "source_type": "pubmed_study",
+          "sha256": "7e424954506e523229eec45728a3e5c40a4984e1ab3f71b607b024dce6a564ac",
+          "provenance": "live",
+          "archive": "7e424954506e5232.html",
+          "size_bytes": 136644,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-2018": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29407772/",
+          "source_type": "pubmed_study",
+          "sha256": "7e971e60c8d6071326b9470ff2b0ca3351f733ae5d20640e8e1c34f83ba28afc",
+          "provenance": "live",
+          "archive": "7e971e60c8d60713.html",
+          "size_bytes": 160440,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Aluminum Starch Octenylsuccinate | SQ | safe as used provided that established limitations imposed o\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 5",
+          "old_hash": "a8f2c1d4e9b37c5f",
+          "content_hash": "9637e582ad74a9d7",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "cetearyl-glucoside": {
+      "ingredient": "CETEARYL GLUCOSIDE",
+      "file": "cetearyl-glucoside.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "archive",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24174472": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24174472/",
+          "source_type": "journal_article",
+          "sha256": "64351323fa5357f040288bf72e30d6d3b3f01948cbc235e86cf21aeaadd0d7c1",
+          "provenance": "archive",
+          "size_bytes": 135564,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-38575135": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38575135/",
+          "source_type": "journal_article",
+          "sha256": "e8b11969e763908dc0bb25c21e8a445841f0563948fa8e0db35eef44108882fd",
+          "provenance": "archive",
+          "size_bytes": 130896,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Cetearyl Glucoside | SQ | safe for use in cosmetics when formulated to be non-irritating | IJT 32 (S\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 23",
+          "old_hash": "f43f2724323f82ed",
+          "content_hash": "f43f2724323f82ed",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
+    "pca": {
+      "ingredient": "PCA",
+      "file": "pca.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-31522652": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31522652/",
+          "source_type": "pubmed_study",
+          "sha256": "ab4fe238f60cb4018700c68efcf027b114f427cb00cc0672facfed5eb4cbfe03",
+          "provenance": "live",
+          "archive": "ab4fe238f60cb401.html",
+          "size_bytes": 150126,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-19469932": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19469932/",
+          "source_type": "pubmed_study",
+          "sha256": "d1a91f867a07c9a98a5b7f561e476e5f0da38aad0a4cc485f307ab7b0bb3ca3b",
+          "provenance": "live",
+          "archive": "d1a91f867a07c9a9.html",
+          "size_bytes": 97449,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-19857209": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19857209/",
+          "source_type": "pubmed_study",
+          "sha256": "5e87ae58f749fa80d8d8debae151063997b765b13e5bdb73f175572cebdc8bc7",
+          "provenance": "live",
+          "archive": "5e87ae58f749fa80.html",
+          "size_bytes": 141015,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-27028209": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27028209/",
+          "source_type": "pubmed_study",
+          "sha256": "94dea5542ba545d5a1cdda1e2ed4725346cea2c1855091a58cd3837323b58560",
+          "provenance": "live",
+          "archive": "94dea5542ba545d5.html",
+          "size_bytes": 151948,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "PCA\tSQ\tsafe as used; should not be used in cosmetic products in which N-nitroso compounds can be for\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 82",
+          "old_hash": "eb93f7b2fdbb36cd",
+          "content_hash": "6585e360ee3a59a4",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "beta-glucan": {
+      "ingredient": "BETA-GLUCAN",
+      "file": "beta-glucan.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-cir-qrt-2022": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pmid-37839841": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37839841/",
+          "source_type": "pubmed_study",
+          "sha256": "056ffd32b9c7e3cf356adb23a17563323fb6d628bbb096bda97c92fdf4d61c0d",
+          "provenance": "live",
+          "archive": "056ffd32b9c7e3cf.html",
+          "size_bytes": 130347,
+          "fetch_status": "ok"
+        },
+        "src-pmid-23494974": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23494974/",
+          "source_type": "pubmed_study",
+          "sha256": "182cfe5f24bbc388778fcea2b96b64447a565f9a5a0f2095a174167a0378d7a5",
+          "provenance": "live",
+          "archive": "182cfe5f24bbc388.html",
+          "size_bytes": 141857,
+          "fetch_status": "ok"
+        },
+        "src-pmid-33128496": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33128496/",
+          "source_type": "pubmed_study",
+          "sha256": "d9f0ccbf599b0cb60340e6dbb12eba8adaec989020f965a6172428d959880f6c",
+          "provenance": "live",
+          "archive": "d9f0ccbf599b0cb6.html",
+          "size_bytes": 134519,
+          "fetch_status": "ok"
+        },
+        "src-pmid-35381156": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35381156/",
+          "source_type": "pubmed_study",
+          "sha256": "8ed64b4f774a4ab63cde50636eaee68c018b8cc408eda8b71aefe522a3626cca",
+          "provenance": "live",
+          "archive": "8ed64b4f774a4ab6.html",
+          "size_bytes": 131750,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Beta-Glucan S IJT 35(Suppl. 1):5-49, 2016",
+          "page_reference": "QRT-122017revised072018.pdf, p. 12",
+          "old_hash": "819a13a1bbaffcf1",
+          "content_hash": "6737cb104eec905c",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "sodium-acetylated-hyaluronate": {
+      "ingredient": "SODIUM ACETYLATED HYALURONATE",
+      "file": "sodium-acetylated-hyaluronate.json",
+      "sources": {
+        "src-cir-fr-2023": {
+          "url": "https://www.cir-safety.org/sites/default/files/FR_Hyaluronates_062023.pdf",
+          "source_type": "cir_report",
+          "sha256": "428c7f0eecf027fc415a050ac52bb0816223365b984f5663460ed40f170be11b",
+          "provenance": "live",
+          "archive": "428c7f0eecf027fc.pdf",
+          "size_bytes": 770140,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-34708918": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34708918/",
+          "source_type": "pubmed_study",
+          "sha256": "0f973352c539ffd4435d14b92014a8f9aa94c5b701e2af681579e02d267f5b19",
+          "provenance": "live",
+          "archive": "0f973352c539ffd4.html",
+          "size_bytes": 171022,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-fr-2023",
+          "excerpt_text": "The Expert Panel concluded that the 7 following hyaluronate ingredients are safe in cosmetics in the\u2026",
+          "page_reference": "FR_Hyaluronates_062023.pdf, p. 13",
+          "old_hash": "c49e91639d94c330",
+          "content_hash": "22c34038d7975e4b",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "phospholipids": {
+      "ingredient": "PHOSPHOLIPIDS",
+      "file": "phospholipids.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+          "source_type": "cir_report",
+          "sha256": "2ca1b4a008b0e1b184d4dd8f80f3e8f48076fca36f6870dbc049f405ceeca98f",
+          "provenance": "live",
+          "archive": "2ca1b4a008b0e1b1.pdf",
+          "size_bytes": 2220010,
+          "fetch_status": "ok"
+        },
+        "src-cir-2020": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32975152/",
+          "source_type": "cir_report",
+          "sha256": "b471fc991ba2544c19f3405fb2c1f5300d702fa2a27c6579230492306f528af3",
+          "provenance": "live",
+          "archive": "b471fc991ba2544c.html",
+          "size_bytes": 142436,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Phospholipids | S | | IJT 39(S2):5-25,2020",
+          "page_reference": "QRT-Update-100824_0.pdf, p. 232",
+          "old_hash": "a3f1c92d47b8e051",
+          "content_hash": "2eadc093eaba6ae2",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
     }
   }
 }

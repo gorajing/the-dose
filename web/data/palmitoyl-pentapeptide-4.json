@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PALMITOYL PENTAPEPTIDE-4",
+    "cas_number": "214047-00-4",
+    "common_names": [
+      "Palmitoyl Pentapeptide-4",
+      "Pal-KTTKS",
+      "Matrixyl",
+      "Palmitoyl Pentapeptide-3"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-fr-2024",
+      "source_type": "cir_report",
+      "title": "Safety Assessment of Myristoyl Pentapeptide-4, Palmitoyl Pentapeptide-4, and Pentapeptide-4 as Used in Cosmetics — CIR Final Report (Released November 18, 2024; Panel Meeting September 30–October 1, 2024)",
+      "url": "https://www.cir-safety.org/sites/default/files/FR_Pentapeptides_092024.pdf",
+      "publication_date": "2024-11-18",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-robinson-2005",
+      "source_type": "pubmed_study",
+      "title": "Topical palmitoyl pentapeptide provides improvement in photoaged human facial skin (Robinson et al., Int J Cosmet Sci 27(3):155-160, 2005; PMID 18492182)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18492182/",
+      "publication_date": "2005-06-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-aruan-2023",
+      "source_type": "pubmed_study",
+      "title": "Double-blind, Randomized Trial on the Effectiveness of Acetylhexapeptide-3 Cream and Palmitoyl Pentapeptide-4 Cream for Crow's Feet (Aruan et al., J Clin Aesthet Dermatol 16(2):37-43, 2023; PMID 36909866)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36909866/",
+      "publication_date": "2023-02-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2024-11-18",
+      "source_id": "src-cir-fr-2024",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The Expert Panel for Cosmetic Ingredient Safety concluded that Myristoyl Pentapeptide-4, Palmitoyl Pentapeptide-4, and Pentapeptide-4 (KTTKS and KTSKS sequences) are safe in cosmetics in the present practices of use and concentration described in this safety assessment.",
+        "page_reference": "FR_Pentapeptides_092024.pdf, p. 11",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a4c1e7f2b3d9081c"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["18492182", "36909866"],
+    "evidence_summary": "Palmitoyl Pentapeptide-4 (Pal-KTTKS, trade name Matrixyl) is a synthetic lipopeptide comprising palmitic acid conjugated to the pentapeptide Lys-Thr-Thr-Lys-Ser, a matrikine subfragment of type I collagen propeptide. The CIR Expert Panel for Cosmetic Ingredient Safety issued a dedicated Final Report (released November 18, 2024; panel meeting September 30–October 1, 2024) covering Myristoyl Pentapeptide-4, Palmitoyl Pentapeptide-4, and Pentapeptide-4 (KTTKS and KTSKS sequences), concluding all three are safe in cosmetics in the present practices of use and concentration. The ingredient is not restricted under EU cosmetics regulations. Palmitoyl Pentapeptide-4 is the most-used ingredient in this class, reported in 239 VCRP-registered formulations (2023), predominantly leave-on products (223 of 239) at concentrations up to 0.0012% in face/neck and eye lotions and up to 0.0035% in hair conditioners. Two published clinical studies directly evaluated Pal-KTTKS: Robinson et al. (2005, PMID 18492182) conducted a 12-week double-blind, split-face, placebo-controlled trial (n=93 women, 35–55 years) finding significant improvement in fine lines and wrinkles with a moisturizer containing 3 ppm Pal-KTTKS, with the compound well tolerated; Aruan et al. (2023, PMID 36909866) conducted an 8-week double-blind randomized trial (n=21 Indonesian women) comparing palmitoyl pentapeptide-4 cream against acetylhexapeptide-3 and placebo for crow's feet, finding PPP-4 demonstrated superior outcomes and was well tolerated. Genotoxicity testing (Ames test, micronucleus) returned negative results; irritation studies at 0.01–0.12% concentrations rated the ingredient as non-irritating to at most slightly irritating; sensitization testing showed no sensitizing potential.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "No significant safety concerns identified at cosmetic use concentrations; the CIR Expert Panel issued an unqualified Safe finding with no conditions",
+      "Ingredient-specific published clinical data is limited to two small trials; most safety data submitted to CIR was from unpublished industry studies",
+      "One HET-CAM assay on a trade-name mixture containing 0.01% Palmitoyl Pentapeptide-4 classified the mixture as moderately irritating, though this result reflects the full formulation rather than the ingredient alone; in-vitro corneal epithelial model testing at 0.036% effective concentration returned a not-irritating result"
+    ],
+    "known_benefits": [
+      "Matrikine signal peptide: Pal-KTTKS (KTTKS sequence) is a subfragment of type I collagen propeptide that stimulates fibroblast production of collagen, elastin, and fibronectin, supporting extracellular matrix renewal",
+      "Anti-aging efficacy: 12-week placebo-controlled RCT (Robinson et al., PMID 18492182) demonstrated significant reduction in fine lines and wrinkles at 3 ppm in a leave-on moisturizer",
+      "Widely adopted: most-used palmitoyl pentapeptide in cosmetics globally (239 VCRP formulations as of 2023), spanning face/neck, eye, hair, and body products",
+      "Lipophilic delivery: palmitic acid conjugation renders the otherwise hydrophilic KTTKS peptide more skin-penetrant through the stratum corneum lipid barrier",
+      "Favorable tolerability profile: non-sensitizing in guinea pig maximization test, guinea pig local tolerance study, and human HRIPT (106-subject study with 0.018% Palmitoyl Pentapeptide-4 found no irritation or sensitization)"
+    ]
+  }
+}

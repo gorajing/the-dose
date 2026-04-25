@@ -1,0 +1,93 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CYCLOMETHICONE",
+    "cas_number": null,
+    "common_names": [
+      "Cyclic methylpolysiloxane",
+      "Cyclic silicone blend",
+      "D4/D5/D6 blend"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T18:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 CYCLOMETHICONE row: Finding=S, Citation=JACT 10(1):9-19, 1991 (original report); IJT 30(S3):149-227, 2011",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-22247236",
+      "source_type": "pubmed_study",
+      "title": "Safety assessment of cyclomethicone, cyclotetrasiloxane, cyclopentasiloxane, cyclohexasiloxane, and cycloheptasiloxane (Johnson W Jr et al., Int J Toxicol 30(S3):149-227, 2011)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22247236/",
+      "publication_date": "2011-12-01",
+      "retrieved_at": "2026-04-24T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2011-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Cyclomethicone | S | | JACT 10(1):9-19, 1991 (original report); IJT 30(S3):149-227, 2011",
+        "page_reference": "QRT-122017revised072018.pdf, p. 40",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "50a36bd450bc97fb"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "22247236",
+      "18443842"
+    ],
+    "evidence_summary": "Cyclomethicone is a generic INCI name for a commercial blend of cyclic methylpolysiloxanes \u2014 principally D4 (cyclotetrasiloxane, CAS 556-67-2), D5 (cyclopentasiloxane, CAS 541-02-6), and D6 (cyclohexasiloxane, CAS 540-97-6) \u2014 in varying proportions. The CIR Expert Panel assessed the full family in its 2011 group report (IJT 30(S3):149-227) and found all members safe as currently used in cosmetics, with minimal percutaneous absorption and no irritation or sensitization concern; the QRT row for CYCLOMETHICONE is Finding=S with no detail conditions. Critical EU caveat: the blend's components carry severe EU restrictions that CIR does not reflect \u2014 D4 is prohibited in EU cosmetics (Annex II, Regulation (EU) 2019/831) due to its CMR cat. 2 (reproductive toxin) classification under REACH; D5 and D6 are restricted to <0.1% in rinse-off products (Regulation (EU) 2018/35, effective 2020-01-31) and leave-on products (extended restriction, effective 2026-06-06). Because the INCI 'CYCLOMETHICONE' does not specify which cyclic siloxane(s) are present, any product declaring this INCI in an EU market should be presumed non-compliant if D4 or D5 \u22650.1% is present.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "D4 (cyclotetrasiloxane, CAS 556-67-2) \u2014 classified CMR cat. 2 (toxic to reproduction) in EU; prohibited in EU cosmetics under Annex II per Regulation (EU) 2019/831",
+      "D5 (cyclopentasiloxane, CAS 541-02-6) and D6 (cyclohexasiloxane, CAS 540-97-6) \u2014 restricted to <0.1% in EU rinse-off cosmetics (Regulation (EU) 2018/35, effective 2020-01-31); extended restriction for leave-on products effective 2026-06-06",
+      "CYCLOMETHICONE does not specify which cyclic siloxane(s) are present \u2014 EU compliance is indeterminate without compositional disclosure",
+      "Environmental persistence and bioaccumulation in aquatic organisms (PBT/vPvB criteria under REACH) \u2014 primary driver of EU restriction, not human dermal toxicity",
+      "Many formulators have replaced cyclomethicone with single-component D5 or D6 to allow compositional attestation; INCI 'CYCLOMETHICONE' on labels is increasingly rare in EU-compliant products"
+    ],
+    "known_benefits": [
+      "Lightweight volatile emollient; evaporates from skin without residue, imparting a silky, non-greasy feel",
+      "Excellent carrier for active ingredients and other silicones; improves spreadability",
+      "CIR Expert Panel found all cyclic siloxane members (D4/D5/D6/D7 and cyclomethicone) safe in current cosmetic practices (IJT 30(S3):149-227, 2011)",
+      "Minimal dermal penetration at typical cosmetic use levels"
+    ]
+  }
+}

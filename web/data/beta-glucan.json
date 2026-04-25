@@ -1,0 +1,142 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "BETA-GLUCAN",
+    "cas_number": "9041-22-9",
+    "common_names": [
+      "Beta-glucan",
+      "Oat beta-glucan",
+      "Yeast beta-glucan",
+      "1,3/1,4-beta-D-glucan",
+      "1,3/1,6-beta-D-glucan"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — BETA-GLUCAN row: Finding=S, Citation=IJT 35(Suppl. 1):5-49, 2016",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-qrt-2022",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — BETA-GLUCAN row: Finding=S, Citation=IJT 35(Suppl. 1):5-49, 2016",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-37839841",
+      "source_type": "pubmed_study",
+      "title": "beta-Glucan extracts as high-value multifunctional ingredients for skin health: A review (Sousa et al., Carbohydr Polym, 2023)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37839841/",
+      "publication_date": "2023-12-15",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-23494974",
+      "source_type": "pubmed_study",
+      "title": "Skin health promotion effects of natural beta-glucan derived from cereals and microorganisms: a review (Du et al., Phytother Res 28(2):159-66, 2014)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23494974/",
+      "publication_date": "2014-02-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-33128496",
+      "source_type": "pubmed_study",
+      "title": "Administration of skin care regimens containing beta-glucan for skin recovery after fractional laser therapy: A split-face, double-blinded, vehicle-controlled study (Cao et al., J Cosmet Dermatol 20(6), 2021)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33128496/",
+      "publication_date": "2021-06-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-35381156",
+      "source_type": "pubmed_study",
+      "title": "Pleuran-beta-Glucan from Oyster Culinary-Medicinal Mushroom, Pleurotus ostreatus (Agaricomycetes), Soothes and Improves Skin Parameters (Schiano et al., Int J Med Mushrooms 23(12):75-83, 2021)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35381156/",
+      "publication_date": "2021-12-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Beta-Glucan S IJT 35(Suppl. 1):5-49, 2016",
+        "page_reference": "QRT-122017revised072018.pdf, p. 12",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "819a13a1bbaffcf1"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "37839841",
+      "23494974",
+      "33128496",
+      "35381156",
+      "40291929"
+    ],
+    "evidence_summary": "Beta-glucan is a well-characterised polysaccharide assessed safe by CIR in the polysaccharide gums group review (IJT 35 Suppl. 1, 2016). Multiple human studies and reviews confirm tolerability and beneficial effects on skin hydration, barrier function, and anti-inflammation. No adverse reactions were reported in clinical trials. Source specificity (oat vs. yeast) affects molecular structure and bioactivity but not cosmetic safety classification; both are covered under the single INCI name and the CIR group assessment.",
+    "evidence_quality": "moderate",
+    "known_concerns": [],
+    "known_benefits": [
+      "Skin moisturisation and hydration",
+      "Anti-inflammatory and soothing activity",
+      "Skin barrier repair",
+      "Antioxidant activity",
+      "Supports post-procedure skin recovery",
+      "UV-protective and erythema-reducing effects"
+    ]
+  }
+}
