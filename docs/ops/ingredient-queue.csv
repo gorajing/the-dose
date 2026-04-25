@@ -153,7 +153,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 152,Polyglyceryl-3 Methylglucose Distearate,POLYGLYCERYL-3 METHYLGLUCOSE DISTEARATE,5,"Purito Centella Green Level Unscented Sun SPF50+ PA++++; Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+ PA++++; Laneige Water Sleeping Mask",emollient_ester,yes,done
 153,Polyacrylate Crosspolymer-6,POLYACRYLATE CROSSPOLYMER-6,5,"Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+ PA++++; Coola Classic Face Organic Sunscreen Lotion SPF 30; Biossance Squalane + Copper Peptide Rapid Plumping Serum",thickener_polymer,yes,done
 154,Isodecyl Neopentanoate,ISODECYL NEOPENTANOATE,5,"Supergoop! Play Everyday Lotion SPF 50; The Ordinary Vitamin C Suspension 23% + HA Spheres 2%; RoC Retinol Correxion Deep Wrinkle Night Cream",other,yes,done
-155,Eucalyptus Globulus Leaf Oil,EUCALYPTUS GLOBULUS LEAF OIL,5,"Supergoop! Play Everyday Lotion SPF 50; Klairs Supple Preparation Facial Toner; La Mer Creme de la Mer Moisturizing Cream",plant_oil,yes,pending
+155,Eucalyptus Globulus Leaf Oil,EUCALYPTUS GLOBULUS LEAF OIL,5,"Supergoop! Play Everyday Lotion SPF 50; Klairs Supple Preparation Facial Toner; La Mer Creme de la Mer Moisturizing Cream",plant_oil,yes,in_progress
 156,Phospholipids,PHOSPHOLIPIDS,5,"Sunday Riley A+ High Dose Retinoid Serum; Shani Darden Retinol Reform; Paula's Choice 10 Percent Niacinamide Booster",other,yes,pending
 157,Beta-Glucan,BETA-GLUCAN,5,"Klairs Supple Preparation Facial Toner; Laneige Water Sleeping Mask; Paula's Choice 10 Percent Niacinamide Booster",other,yes,pending
 158,Melia Azadirachta Flower Extract,MELIA AZADIRACHTA FLOWER EXTRACT,5,"Beauty of Joseon Glow Serum Propolis Niacinamide; Biossance Squalane + Copper Peptide Rapid Plumping Serum; Herbivore Bakuchiol Retinol Alternative Smoothing Serum",botanical_extract,no,pending
@@ -168,18 +168,18 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 167,Hydrogenated Polyisobutene,HYDROGENATED POLYISOBUTENE,4,"La Roche-Posay Toleriane Double Repair Face Moisturizer; La Roche-Posay Cicaplast Baume B5; Purito Centella Green Level Unscented Sun SPF50+ PA++++",petroleum_emollient,yes,pending
 168,Aluminum Starch Octenylsuccinate,ALUMINUM STARCH OCTENYLSUCCINATE,4,"La Roche-Posay Cicaplast Baume B5; Olay Regenerist Micro-Sculpting Cream; CeraVe AM Facial Moisturizing Lotion SPF 30",other,yes,pending
 169,Cetearyl Glucoside,CETEARYL GLUCOSIDE,4,"Olay Regenerist Micro-Sculpting Cream; Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Dr. Jart+ Ceramidin Cream",nonionic_emulsifier,yes,pending
-170,Aspartic Acid,ASPARTIC ACID,4,"The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream; The Ordinary Buffet",amino_acid,yes,pending
-171,Valine,VALINE,4,"The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream; The Ordinary Buffet",amino_acid,yes,pending
-172,Isoleucine,ISOLEUCINE,4,"The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream; The Ordinary Buffet",amino_acid,yes,pending
-173,Histidine,HISTIDINE,4,"The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream; The Ordinary Buffet",amino_acid,yes,pending
-174,Phenylalanine,PHENYLALANINE,4,"The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream; The Ordinary Buffet",amino_acid,yes,pending
+170,Aspartic Acid,ASPARTIC ACID,4,"The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream; The Ordinary Buffet",amino_acid,yes,in_progress
+171,Valine,VALINE,4,"The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream; The Ordinary Buffet",amino_acid,yes,in_progress
+172,Isoleucine,ISOLEUCINE,4,"The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream; The Ordinary Buffet",amino_acid,yes,in_progress
+173,Histidine,HISTIDINE,4,"The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream; The Ordinary Buffet",amino_acid,yes,in_progress
+174,Phenylalanine,PHENYLALANINE,4,"The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream; The Ordinary Buffet",amino_acid,yes,in_progress
 175,PCA,PCA,4,"The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream; The Ordinary Buffet",nmf_component,yes,pending
 176,Cyclomethicone,CYCLOMETHICONE,4,"Eucerin Advanced Repair Lotion; Sunday Riley Good Genes All-In-One Lactic Acid Treatment; The Face Shop Rice and Ceramide Moisturizing Cream",silicone,yes,pending
 177,Sucrose,SUCROSE,4,"Eucerin Advanced Repair Lotion; Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Drunk Elephant C-Firma Day Serum",sugar_polyol,yes,pending
 178,Methyl Gluceth-20,METHYL GLUCETH-20,4,"Vichy Mineral 89; Estee Lauder Advanced Night Repair Synchronized Multi-Recovery Complex; Goodal Green Tangerine Vita C Dark Spot Serum",other,yes,pending
 179,Palmitoyl Tetrapeptide-7,PALMITOYL TETRAPEPTIDE-7,4,"Drunk Elephant Protini Polypeptide Cream; Paula's Choice Clinical 1% Retinol Treatment; The Ordinary Buffet",peptide,yes,pending
 180,PPG-12/SMDI Copolymer,PPG-12/SMDI COPOLYMER,4,"Sunday Riley Good Genes All-In-One Lactic Acid Treatment; Paula's Choice Clinical 1% Retinol Treatment; Medik8 Crystal Retinal 3",thickener_polymer,yes,pending
-181,Panax Ginseng Root Extract,PANAX GINSENG ROOT EXTRACT,4,"Tatcha The Dewy Skin Cream; Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+ PA++++; Beauty of Joseon Dynasty Cream",botanical_extract,yes,pending
+181,Panax Ginseng Root Extract,PANAX GINSENG ROOT EXTRACT,4,"Tatcha The Dewy Skin Cream; Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+ PA++++; Beauty of Joseon Dynasty Cream",botanical_extract,yes,in_progress
 182,Bis-PEG-18 Methyl Ether Dimethyl Silane,BIS-PEG-18 METHYL ETHER DIMETHYL SILANE,4,"Kiehl's Ultra Facial Cream; Pyunkang Yul Essence Toner; Estee Lauder Advanced Night Repair Synchronized Multi-Recovery Complex",silicone,yes,pending
 183,Zinc Oxide,ZINC OXIDE,4,"CeraVe AM Facial Moisturizing Lotion SPF 30; EltaMD UV Clear Broad-Spectrum SPF 46; Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30",mineral_pigment,yes,pending
 184,Caprylyl Methicone,CAPRYLYL METHICONE,4,"La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60; Neutrogena Ultra Sheer Dry-Touch Sunscreen Broad Spectrum SPF 55; Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+ PA++++",other,yes,pending
@@ -188,7 +188,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 187,Sodium Acrylate/Sodium Acryloyldimethyl Taurate Copolymer,SODIUM ACRYLATE/SODIUM ACRYLOYLDIMETHYL TAURATE COPOLYMER,4,"FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; Medik8 Crystal Retinal 3; Klairs Freshly Juiced Vitamin C Serum",thickener_polymer,yes,pending
 188,Potassium Hydroxide,POTASSIUM HYDROXIDE,4,"FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; La Roche-Posay Pure Vitamin C10 Serum; Hada Labo Premium Hydrating Lotion",other,yes,pending
 189,Ammonium Acryloyldimethyltaurate/VP Copolymer,AMMONIUM ACRYLOYLDIMETHYLTAURATE/VP COPOLYMER,4,"Supergoop! Play Everyday Lotion SPF 50; Laneige Water Sleeping Mask; Drunk Elephant B-Hydra Intensive Hydration Serum",thickener_polymer,yes,pending
-190,Pelargonium Graveolens Flower Oil,PELARGONIUM GRAVEOLENS FLOWER OIL,4,"Supergoop! Play Everyday Lotion SPF 50; Klairs Supple Preparation Facial Toner; Kiehl's Midnight Recovery Concentrate",plant_oil,yes,pending
+190,Pelargonium Graveolens Flower Oil,PELARGONIUM GRAVEOLENS FLOWER OIL,4,"Supergoop! Play Everyday Lotion SPF 50; Klairs Supple Preparation Facial Toner; Kiehl's Midnight Recovery Concentrate",plant_oil,yes,in_progress
 191,Caprylhydroxamic Acid,CAPRYLHYDROXAMIC ACID,4,"Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Drunk Elephant C-Firma Day Serum; Beauty of Joseon Dynasty Cream",other,yes,pending
 192,Leuconostoc/Radish Root Ferment Filtrate,LEUCONOSTOC/RADISH ROOT FERMENT FILTRATE,4,"Drunk Elephant C-Firma Day Serum; Drunk Elephant T.L.C. Sukari Babyfacial; Herbivore Bakuchiol Retinol Alternative Smoothing Serum",ferment,yes,pending
 193,PEG-40 Hydrogenated Castor Oil,PEG-40 HYDROGENATED CASTOR OIL,4,"Paula's Choice C15 Super Booster; The Ordinary Buffet; The Ordinary Alpha Arbutin 2% + HA",nonionic_emulsifier,yes,pending
@@ -197,14 +197,14 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 196,Glyceryl Polyacrylate,GLYCERYL POLYACRYLATE,4,"Sunday Riley A+ High Dose Retinoid Serum; Naturium Niacinamide Serum 12% Plus Zinc 2%; Naturium Quadruple Hyaluronic Acid Serum 5%",other,yes,pending
 197,Pyrus Malus Fruit Extract,PYRUS MALUS FRUIT EXTRACT,4,"Shani Darden Retinol Reform; Anua Heartleaf 77% Soothing Toner; Drunk Elephant T.L.C. Sukari Babyfacial",botanical_extract,no,pending
 198,Portulaca Oleracea Extract,PORTULACA OLERACEA EXTRACT,4,"Klairs Supple Preparation Facial Toner; Anua Heartleaf 77% Soothing Toner; Dr. Jart+ Ceramidin Cream",botanical_extract,no,pending
-199,Cananga Odorata Flower Oil,CANANGA ODORATA FLOWER OIL,4,"Klairs Supple Preparation Facial Toner; Sunday Riley Luna Sleeping Night Oil; Eminence Facial Recovery Oil",plant_oil,yes,pending
+199,Cananga Odorata Flower Oil,CANANGA ODORATA FLOWER OIL,4,"Klairs Supple Preparation Facial Toner; Sunday Riley Luna Sleeping Night Oil; Eminence Facial Recovery Oil",plant_oil,yes,in_progress
 200,Ascorbyl Glucoside,ASCORBYL GLUCOSIDE,4,"Laneige Water Sleeping Mask; Lancome Advanced Genifique Youth Activating Serum; Paula's Choice 10 Percent Niacinamide Booster",vitamin_c,yes,pending
 201,Camellia Sinensis (Green Tea) Leaf Extract,CAMELLIA SINENSIS (GREEN TEA) LEAF EXTRACT,4,"Innisfree Green Tea Seed Serum; Tatcha Luminous Dewy Skin Mist; Youth To The People Superfood Air-Whip Moisture Cream",botanical_extract,no,done
 202,Dextrin,DEXTRIN,4,"Innisfree Green Tea Seed Serum; Beauty of Joseon Glow Serum Propolis Niacinamide; Drunk Elephant T.L.C. Sukari Babyfacial",other,yes,pending
 203,Sodium Citrate,SODIUM CITRATE,4,"Some By Mi AHA-BHA-PHA 30 Days Miracle Toner; Tatcha The Water Cream; Tatcha Violet-C Brightening Serum",other,yes,pending
 204,Lanolin Alcohol,LANOLIN ALCOHOL,4,"Nivea Creme; Eucerin Original Healing Cream; Clinique Dramatically Different Moisturizing Lotion+",other,yes,pending
 205,Bifida Ferment Lysate,BIFIDA FERMENT LYSATE,4,"Estee Lauder Advanced Night Repair Synchronized Multi-Recovery Complex; Lancome Advanced Genifique Youth Activating Serum; Dr. Jart+ Ceramidin Cream",ferment,yes,pending
-206,Glycine Soja (Soybean) Oil,GLYCINE SOJA (SOYBEAN) OIL,4,"Dove Deep Moisture Body Wash; Drunk Elephant Kamili Cream Body Cleanser; CeraVe Hydrating Body Wash",plant_oil,yes,pending
+206,Glycine Soja (Soybean) Oil,GLYCINE SOJA (SOYBEAN) OIL,4,"Dove Deep Moisture Body Wash; Drunk Elephant Kamili Cream Body Cleanser; CeraVe Hydrating Body Wash",plant_oil,yes,in_progress
 207,Myristyl Myristate,MYRISTYL MYRISTATE,3,"La Roche-Posay Toleriane Double Repair Face Moisturizer; Tatcha The Dewy Skin Cream; Kiehl's Ultra Facial Cream",emollient_ester,yes,pending
 208,Potassium Cetyl Phosphate,POTASSIUM CETYL PHOSPHATE,3,"La Roche-Posay Toleriane Double Repair Face Moisturizer; La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60; Supergoop! Play Everyday Lotion SPF 50",ph_buffer,yes,pending
 209,Myristic Acid,MYRISTIC ACID,3,"La Roche-Posay Toleriane Double Repair Face Moisturizer; Kiehl's Ultra Facial Cream; COSRX Advanced Snail 92 All In One Cream",fatty_acid,yes,pending
