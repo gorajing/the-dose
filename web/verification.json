@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-25T18:51:49.585177+00:00",
+  "verified_at": "2026-04-25T19:08:47.439506+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -8190,6 +8190,260 @@
         }
       ],
       "status": "verified_live"
+    },
+    "ammonium-acryloyldimethyltaurate-vp-copolymer": {
+      "ingredient": "AMMONIUM ACRYLOYLDIMETHYLTAURATE/VP COPOLYMER",
+      "file": "ammonium-acryloyldimethyltaurate-vp-copolymer.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+          "source_type": "cir_report",
+          "sha256": "2ca1b4a008b0e1b184d4dd8f80f3e8f48076fca36f6870dbc049f405ceeca98f",
+          "provenance": "live",
+          "archive": "2ca1b4a008b0e1b1.pdf",
+          "size_bytes": 2220010,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-39045851": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39045851/",
+          "source_type": "published_study",
+          "sha256": "2cc7a579ecb856b2bdc06e6d75fa2777f26b74262496a16d8af929ae6ea4b27f",
+          "provenance": "live",
+          "archive": "2cc7a579ecb856b2.html",
+          "size_bytes": 148737,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Ammonium Acryloyldimethyltaurate/VP Copolymer S  IJT 43(Suppl. 4):5-41, 2024",
+          "page_reference": "QRT-Update-100824_0.pdf, p. 16",
+          "old_hash": "b4c9e1f2a7d3820e",
+          "content_hash": "45e045be74a7fded",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "bis-peg-18-methyl-ether-dimethyl-silane": {
+      "ingredient": "BIS-PEG-18 METHYL ETHER DIMETHYL SILANE",
+      "file": "bis-peg-18-methyl-ether-dimethyl-silane.json",
+      "sources": {
+        "src-pubmed-35023806": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35023806/",
+          "source_type": "pubmed_study",
+          "sha256": "2cc5094abe9cabbfe0126e482ec28734bac8191dfbdd7371dc837be3c68033b2",
+          "provenance": "archive",
+          "size_bytes": 119325,
+          "fetch_status": "ok"
+        },
+        "src-cir-qrt-searched": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "archive",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
+    },
+    "sodium-acrylate-sodium-acryloyldimethyl-taurate-copolymer": {
+      "ingredient": "SODIUM ACRYLATE/SODIUM ACRYLOYLDIMETHYL TAURATE COPOLYMER",
+      "file": "sodium-acrylate-sodium-acryloyldimethyl-taurate-copolymer.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "archive",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Sodium Acrylate/Sodium Acryloyldimethyl Taurate Copolymer | S | | Final Report 4/2017 Available from\u2026",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 502",
+          "old_hash": "f5e3c2a1b9d7e840",
+          "content_hash": "13658ef829568676",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
+    "polyisobutene": {
+      "ingredient": "POLYISOBUTENE",
+      "file": "polyisobutene.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+          "source_type": "cir_report",
+          "sha256": "2ca1b4a008b0e1b184d4dd8f80f3e8f48076fca36f6870dbc049f405ceeca98f",
+          "provenance": "archive",
+          "size_bytes": 2220010,
+          "fetch_status": "ok"
+        },
+        "src-cir-2008": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19101833/",
+          "source_type": "cir_report",
+          "sha256": "c645fe2d9c499a2b3d79a9bf862ba10ffd7b99f37f438fbfcfe1cce00ba127e4",
+          "provenance": "archive",
+          "size_bytes": 133343,
+          "fetch_status": "ok"
+        },
+        "src-cir-2020": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32975153/",
+          "source_type": "cir_report",
+          "sha256": "1cd906385f558f1f476bb3fb479658998406e2ee93548d558b6a9961612e37fc",
+          "provenance": "archive",
+          "size_bytes": 138804,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Polyisobutene    S                   IJT 27 (Suppl. 4):83-106, 2008;IJT 39(S2):59-90,2020",
+          "page_reference": "QRT-Update-100824_0.pdf, p. 249",
+          "old_hash": "f5e3a1b2c4d7e8f9",
+          "content_hash": "435ac98c474b509f",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": true,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
+    "ascorbyl-glucoside": {
+      "ingredient": "ASCORBYL GLUCOSIDE",
+      "file": "ascorbyl-glucoside.json",
+      "sources": {
+        "src-cir-qrt-dec2025": {
+          "url": "https://cir-safety.org/sites/default/files/QRT-Update-Dec2025.pdf",
+          "source_type": "cir_report",
+          "sha256": "5f5ef0f3a992db9a984181928e200764d2d0358db5d2328cc48b3eafa2a0c7fb",
+          "provenance": "live",
+          "archive": "5f5ef0f3a992db9a.pdf",
+          "size_bytes": 8462583,
+          "fetch_status": "ok"
+        },
+        "src-pmid-39513541": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39513541/",
+          "source_type": "pubmed_study",
+          "sha256": "624030c23ec855d0dd7b95dd3652d3bc400453a90db66ddddbfe26e702384c63",
+          "provenance": "live",
+          "archive": "624030c23ec855d0.html",
+          "size_bytes": 156539,
+          "fetch_status": "ok"
+        },
+        "src-pmid-23416010": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23416010/",
+          "source_type": "pubmed_study",
+          "sha256": "cd35541ad5d9f85b917f48213f1b9bb0123868f53219ede7e945449258908174",
+          "provenance": "live",
+          "archive": "cd35541ad5d9f85b.html",
+          "size_bytes": 135230,
+          "fetch_status": "ok"
+        },
+        "src-pmid-35670051": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35670051/",
+          "source_type": "pubmed_study",
+          "sha256": "1e48867f5e4b11bc6e158e5fe4faa5f978d406e092f59817f47e50cee73dedf9",
+          "provenance": "live",
+          "archive": "1e48867f5e4b11bc.html",
+          "size_bytes": 137168,
+          "fetch_status": "ok"
+        },
+        "src-pmid-39769217": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39769217/",
+          "source_type": "pubmed_study",
+          "sha256": "774b1f3c37b0f7ad723866f8990f99d9ba3a12c3d99abd720ae474e2fc4fdff1",
+          "provenance": "live",
+          "archive": "774b1f3c37b0f7ad.html",
+          "size_bytes": 203748,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt-dec2025",
+          "excerpt_text": "Ascorbyl Glucoside | S | IJT 44(Suppl. 1):5S-16S, 2025",
+          "page_reference": "QRT-Update-Dec2025.pdf, p. 30",
+          "old_hash": "4f6bbaf1f79349da",
+          "content_hash": "4f6bbaf1f79349da",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "methyl-gluceth-20": {
+      "ingredient": "METHYL GLUCETH-20",
+      "file": "methyl-gluceth-20.json",
+      "sources": {
+        "src-cir-qrt-2024": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+          "source_type": "cir_report",
+          "sha256": "2ca1b4a008b0e1b184d4dd8f80f3e8f48076fca36f6870dbc049f405ceeca98f",
+          "provenance": "live",
+          "archive": "2ca1b4a008b0e1b1.pdf",
+          "size_bytes": 2220010,
+          "fetch_status": "ok"
+        },
+        "src-cir-2016-group": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27913771/",
+          "source_type": "pubmed_study",
+          "sha256": "72973d4d49c08acedcfe4e564c35d7ec91a9a5f38e4258cf28394841deafc637",
+          "provenance": "live",
+          "archive": "72973d4d49c08ace.html",
+          "size_bytes": 145926,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt-2024",
+          "excerpt_text": "Methyl Gluceth-20 | S | | IJT 35(Suppl. 2):12-40, 2016",
+          "page_reference": "QRT-Update-100824_0.pdf, p. 167",
+          "old_hash": "b78917b9b27154f2",
+          "content_hash": "b78917b9b27154f2",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "ppg-12-smdi-copolymer": {
+      "ingredient": "PPG-12/SMDI COPOLYMER",
+      "file": "ppg-12-smdi-copolymer.json",
+      "sources": {},
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
     }
   }
 }

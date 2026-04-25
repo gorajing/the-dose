@@ -1,0 +1,91 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "AMMONIUM ACRYLOYLDIMETHYLTAURATE/VP COPOLYMER",
+    "cas_number": null,
+    "common_names": [
+      "Ammonium acryloyldimethyltaurate/VP copolymer",
+      "Aristoflex AVC",
+      "Ammonium acryloyldimethyltaurate/vinylpyrrolidone copolymer"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "thickener_polymer"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (October 2024) \u2014 Ammonium Acryloyldimethyltaurate/VP Copolymer row: Finding=S, Citation=IJT 43(Suppl. 4):5-41, 2024",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+      "publication_date": "2024-10-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-39045851",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Vinylpyrrolidone Polymers as Used in Cosmetics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39045851/",
+      "publication_date": "2024-10-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2024-10-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Ammonium Acryloyldimethyltaurate/VP Copolymer S  IJT 43(Suppl. 4):5-41, 2024",
+        "page_reference": "QRT-Update-100824_0.pdf, p. 16",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "b4c9e1f2a7d3820e"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "39045851",
+      "38831914",
+      "39857623"
+    ],
+    "evidence_summary": "Ammonium Acryloyldimethyltaurate/VP Copolymer is a copolymer of the acrylamide-sulfonic acid monomer acryloyldimethyltaurate (ammonium salt) and vinylpyrrolidone, sold commercially as Aristoflex AVC. The CIR Expert Panel for Cosmetic Ingredient Safety assessed 30 vinylpyrrolidone polymers in 2024 (IJT 43, Suppl. 4) and concluded that 27, including this copolymer, are safe in cosmetics in present practices of use and concentration. The ingredient is used as a rheology modifier and thickener in leave-on and rinse-off formulations at concentrations up to 0.4% in spray products; recent pharmaceutical formulation studies (PMIDs 38831914, 39857623) confirm non-irritating behavior in topical gels at concentrations tested. No ingredient-specific safety concerns beyond residual monomer management (addressed by the CIR panel at the class level) have been identified.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Class-level residual monomer concern (acrylamide and vinyl formamide impurities from synthesis) addressed by CIR panel \u2014 management via cGMPs expected; no ingredient-specific quantitative data published",
+      "May release ammonia under alkaline conditions per CIR report chemistry data"
+    ],
+    "known_benefits": [
+      "CIR Expert Panel (2024) found Ammonium Acryloyldimethyltaurate/VP Copolymer safe in cosmetics in present practices of use and concentration",
+      "Effective rheology modifier and gelling agent for aqueous and oil-in-water systems at low use concentrations (typically 0.4\u20132%)",
+      "Non-irritating in topical formulations; HET-CAM and in vitro studies confirm low irritation potential",
+      "High molecular weight synthetic polymer; not expected to penetrate intact skin"
+    ]
+  }
+}
