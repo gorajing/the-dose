@@ -1,0 +1,162 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "COCAMIDOPROPYL BETAINE",
+    "cas_number": "61789-40-0",
+    "common_names": [
+      "CAPB",
+      "Cocamidopropyl betaine",
+      "Cocoamidopropyl betaine",
+      "Lauramidopropyl betaine"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "surfactant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — COCAMIDOPROPYL BETAINE row: Finding=SQ, Detail='safe for use in cosmetics when formulated to be non-sensitizing, which may be based on a quantitative risk assessment', Citation='JACT 10(1):33-52, 1991; IJT 31(S1):77-111, 2012'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-final-2012",
+      "source_type": "cir_report",
+      "title": "Final report of the Cosmetic Ingredient Review Expert Panel on the safety assessment of cocamidopropyl betaine (CAPB) — IJT 31(S1):77-111, 2012",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22869896/",
+      "publication_date": "2012-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-38911545",
+      "source_type": "pubmed_study",
+      "title": "Safety assessment of cocamidopropyl betaine, a cosmetic ingredient — Toxicological Research, 2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11187029/",
+      "publication_date": "2024-05-21",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-18627690",
+      "source_type": "pubmed_study",
+      "title": "Cocamidopropyl betaine — Dermatitis 2008, Jacob & Amini",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18627690/",
+      "publication_date": "2008-05-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-12786723",
+      "source_type": "pubmed_study",
+      "title": "The role of 3-dimethylaminopropylamine and amidoamine in contact allergy to cocamidopropylbetaine — Contact Dermatitis 2003, Foti et al.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12786723/",
+      "publication_date": "2003-04-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe for use in cosmetics when formulated to be non-sensitizing, which may be based on a quantitative risk assessment",
+      "assessment_date": "2012-07-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Cocamidopropyl Betaine | SQ | safe for use in cosmetics when formulated to be non-sensitizing, which may be based on a quantitative risk assessment | JACT 10(1):33-52, 1991; IJT 31(S1):77-111, 2012",
+        "page_reference": "QRT-122017revised072018.pdf, p. 38",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "0ebe57dac2ad0940"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [
+    {
+      "byproduct_name": "3,3-Dimethylaminopropylamine (DMAPA)",
+      "byproduct_cas": "109-55-7",
+      "formation_process": "Residual synthesis intermediate from CAPB manufacturing: DMAPA reacts with fatty acid to form amidoamine, which is then reacted with sodium monochloroacetate to form CAPB. Unreacted DMAPA persists as a trace impurity in commercial-grade CAPB.",
+      "typical_contamination_level": null,
+      "safety_threshold": null,
+      "detectable_on_label": false,
+      "source_id": "src-cir-final-2012",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Cocamidopropyl Betaine safety assessment (IJT 31(S1):77-111, 2012): ingredients contain impurities including 3,3-dimethylamino-propylamine (DMAPA) that function as sensitizers",
+        "page_reference": "PMID 22869896 abstract",
+        "extraction_method": "web_text",
+        "excerpt_hash": "48a36f20ddc43d94"
+      }
+    },
+    {
+      "byproduct_name": "Amidoamine (cocamidopropyl dimethylamine)",
+      "byproduct_cas": null,
+      "formation_process": "Synthesis intermediate: fatty acid (coconut-derived) reacts with DMAPA to produce amidoamine before betainization. Amidoamine persists as a trace impurity in commercial CAPB. Modern high-purity grades have reduced amidoamine levels.",
+      "typical_contamination_level": null,
+      "safety_threshold": null,
+      "detectable_on_label": false,
+      "source_id": "src-cir-final-2012",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Cocamidopropyl Betaine safety assessment (IJT 31(S1):77-111, 2012): ingredients contain impurities including fatty acid amidopropyl dimethylamine (amidoamine) that function as sensitizers",
+        "page_reference": "PMID 22869896 abstract",
+        "extraction_method": "web_text",
+        "excerpt_hash": "68e57103f94bb2bb"
+      }
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": [
+      "22869896",
+      "38911545",
+      "18627690",
+      "12786723"
+    ],
+    "evidence_summary": "COCAMIDOPROPYL BETAINE (CAPB) is a widely used amphoteric surfactant derived from coconut oil, found in shampoos, liquid soaps, and cleansers from brands including CeraVe, Dove, and Cetaphil. The CIR Expert Panel assessed CAPB as SQ (Safe Qualified) in its 2012 final report (IJT 31(S1):77-111), concluding it is safe as formulated to be non-sensitizing — a qualification directly tied to manufacturing impurities. CAPB was named Allergen of the Year in 2004 due to rising sensitization rates (3.0–7.2% in patch-test populations), but mechanistic research has established that pure CAPB is not itself the allergen: the sensitizing agents are two synthesis impurities, DMAPA (3,3-dimethylaminopropylamine) and amidoamine (the fatty acid amide intermediate). Foti et al. (2003, PMID 12786723) demonstrated that all patients allergic to commercial CAPB reacted to DMAPA and amidoamine, not to purified betaine. A 2024 Korean safety assessment (PMID 38911545) determined the margin of safety exceeds 100 at typical use concentrations (6% leave-on, 30% rinse-off), confirming safety under current industry practices. Modern high-purity manufacturing grades reduce impurity levels and substantially lower sensitization risk.",
+    "evidence_quality": "extensive",
+    "known_concerns": [
+      "Sensitization driven by manufacturing impurities (DMAPA and amidoamine), not pure CAPB itself: patients positive for amidoamine or DMAPA on patch test should avoid CAPB-containing products (PMID 38911545)",
+      "Named Allergen of the Year in 2004; contact sensitization prevalence 3.0–7.2% in dermatitis patient populations on patch testing, though some reactions reflect irritancy rather than true allergy (PMID 18627690)",
+      "SQ finding requires formulation to be non-sensitizing; impurity levels in lower-grade commercial CAPB may increase risk; high-purity grades reduce sensitization potential"
+    ],
+    "known_benefits": [
+      "Mild amphoteric surfactant with low irritation potential relative to anionic alternatives (SDS); widely used to reduce irritancy in cleansing formulations",
+      "Functions as foam booster, viscosity modifier, and conditioning agent — multi-functional ingredient allowing formulators to reduce ingredient count",
+      "Compatible with anionic, cationic, and nonionic surfactants; enables formulation flexibility across broad pH range",
+      "2024 safety assessment (PMID 38911545) confirmed margin of safety >100 at concentrations up to 6% leave-on and 30% rinse-off under current practices"
+    ]
+  }
+}

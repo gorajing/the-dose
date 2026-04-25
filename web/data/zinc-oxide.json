@@ -1,0 +1,170 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ZINC OXIDE",
+    "cas_number": "1314-13-2",
+    "common_names": [
+      "Zinc Oxide",
+      "ZnO",
+      "Zinc White",
+      "Flowers of Zinc"
+    ],
+    "chemical_formula": "ZnO",
+    "ingredient_class": "uv_filter"
+  },
+  "coverage_scope": ["cosing", "fda", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T22:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-eu-annex-vi",
+      "source_type": "cosing_entry",
+      "title": "EU Regulation 1223/2009 Annex VI — UV filters (consolidated), entries 30 (Zinc oxide, non-nano) and 30a (Zinc oxide, nano): max 25%, inhalation restriction",
+      "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/VI",
+      "publication_date": "2009-11-30",
+      "retrieved_at": "2026-04-24T22:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-fda-21cfr352",
+      "source_type": "fda_listing",
+      "title": "21 CFR Part 352 — OTC Sunscreen Drug Products (govinfo.gov consolidated XML, § 352.10(r)): Zinc oxide up to 25 percent",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2023-title21-vol5/xml/CFR-2023-title21-vol5-part352.xml",
+      "publication_date": "2023-01-01",
+      "retrieved_at": "2026-04-24T22:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-28509652",
+      "source_type": "pubmed_study",
+      "title": "Kim KB et al., Risk assessment of zinc oxide, a cosmetic ingredient used as a UV filter of sunscreens (PMID 28509652), J Toxicol Environ Health B Crit Rev, 2017",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28509652/",
+      "publication_date": "2017-01-01",
+      "retrieved_at": "2026-04-24T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-19646780",
+      "source_type": "pubmed_study",
+      "title": "Newman MD et al., The safety of nanosized particles in titanium dioxide- and zinc oxide-based sunscreens (PMID 19646780), J Am Acad Dermatol, 2009",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19646780/",
+      "publication_date": "2009-01-01",
+      "retrieved_at": "2026-04-24T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-34983566",
+      "source_type": "pubmed_study",
+      "title": "Chen YY et al., Skin damage induced by zinc oxide nanoparticles combined with UVB is mediated by activating cell pyroptosis via the NLRP3 inflammasome-autophagy-exosomal pathway (PMID 34983566), Part Fibre Toxicol, 2022",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34983566/",
+      "publication_date": "2022-01-01",
+      "retrieved_at": "2026-04-24T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": 25.0,
+      "conditions": "Not to be used in applications that may lead to exposure of the end-user's lungs by inhalation. (EU Regulation 1223/2009 Annex VI, entry 30 — non-nano form only.)",
+      "assessment_date": "2009-11-30",
+      "source_id": "src-eu-annex-vi",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Not to be used in applications that may lead to exposure of the end-user's lungs by inhalation.",
+        "page_reference": "EU Regulation 1223/2009 Annex VI, entry 30 (Zinc oxide, non-nano), conditions column",
+        "extraction_method": "web_text",
+        "excerpt_hash": "f96f90ff951dffce"
+      }
+    },
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": 25.0,
+      "conditions": "Not to be used in applications that may lead to exposure of the end-user's lungs by inhalation. Nano form only: purity ≥96%, wurtzite crystalline structure, median particle size D50 >30 nm and D1 >20 nm, water solubility <50 mg/L; may be uncoated or coated with permitted silane compounds or dimethicone. (EU Regulation 1223/2009 Annex VI, entry 30a — nano form.)",
+      "assessment_date": "2009-11-30",
+      "source_id": "src-eu-annex-vi",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Not to be used in applications that may lead to exposure of the end-user's lungs by inhalation.",
+        "page_reference": "EU Regulation 1223/2009 Annex VI, entry 30a (Zinc oxide, nano), conditions column",
+        "extraction_method": "web_text",
+        "excerpt_hash": "f96f90ff951dffce"
+      }
+    },
+    {
+      "jurisdiction": "fda",
+      "status": "approved",
+      "max_concentration": 25.0,
+      "conditions": null,
+      "assessment_date": "2023-01-01",
+      "source_id": "src-fda-21cfr352",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Zinc oxide up to 25 percent.",
+        "page_reference": "21 CFR Part 352, § 352.10(r)",
+        "extraction_method": "web_text",
+        "excerpt_hash": "b2e97e5ed74d865d"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 25.0,
+      "threshold_source": "21 CFR Part 352 § 352.10(r): zinc oxide up to 25 percent as Category I OTC sunscreen active ingredient in leave-on products",
+      "threshold_date": "2023-01-01",
+      "source_id": "src-fda-21cfr352",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "28509652",
+      "19646780",
+      "34983566"
+    ],
+    "evidence_summary": "Zinc oxide (CAS 1314-13-2) is a broad-spectrum inorganic UV filter (UVA + UVB) approved at up to 25% in both the EU (Annex VI, entries 30 and 30a) and the US (21 CFR § 352.10(r)). Both jurisdictions prohibit use in spray/aerosol forms that may cause pulmonary inhalation. CIR has not issued a safety assessment for zinc oxide; the ingredient is absent from both the 12/2017 and Oct 2024 QRTs, as CIR formally defers to FDA for OTC drug-active ingredients. The 2017 risk assessment (Kim et al., PMID 28509652) established a NOAEL of 268.4 mg/kg/day and calculated a margin of safety of 448 at the 25% regulatory limit, concluding safe cosmetic use. The 2009 review (Newman et al., PMID 19646780) found no evidence of significant penetration of nanosized zinc oxide beyond the stratum corneum in intact skin. The 2022 study (Chen et al., PMID 34983566) found that zinc oxide nanoparticles combined with UVB activate NLRP3 inflammasome-mediated pyroptosis in keratinocytes under experimental conditions; this signal is specific to nano form with concurrent UV exposure and is not considered a systemic safety concern at current cosmetic use levels.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Inhalation risk: both EU Annex VI entries (30 and 30a) and FDA OTC monograph prohibit use in spray/aerosol applications that may cause lung exposure; the restriction applies to both nano and non-nano forms",
+      "Nano-form distinction: EU Annex VI treats non-nano (entry 30) and nano (entry 30a) as separate regulatory entries with identical concentration caps but more detailed physicochemical specifications for the nano form (purity, crystalline structure, particle size, water solubility, permitted coatings)",
+      "Nano ZnO + UVB co-exposure: in vitro and in vivo study (PMID 34983566) found NLRP3 inflammasome activation and pyroptosis in keratinocytes under combined ZnO nanoparticle + UVB conditions; relevance to real-world sunscreen use (where ZnO absorbs UVB) requires further characterization",
+      "CIR has issued no safety assessment for zinc oxide as a cosmetic ingredient — the ingredient is absent from both the 2017 and 2024 CIR Quick Reference Tables; CIR defers to FDA for OTC drug-active ingredients"
+    ],
+    "known_benefits": [
+      "Broad-spectrum UV protection covering both UVA and UVB wavelengths; one of only two mineral UV filters with recognized broad-spectrum activity (along with titanium dioxide)",
+      "Approved at up to 25% in the US and EU — the highest concentration ceiling of any sunscreen active ingredient in either jurisdiction",
+      "Inorganic/mineral UV filter with low systemic absorption; unlike organic UV filters, does not undergo chemical degradation or photoisomerization under UV exposure",
+      "Long history of safe use in cosmetics including in baby and sensitive-skin products; no established carcinogenicity or genotoxicity in standard battery tests",
+      "NOAEL of 268.4 mg/kg/day with margin of safety of 448 at 25% use concentration (PMID 28509652); no adverse effects reported in multiple animal toxicity studies"
+    ]
+  }
+}

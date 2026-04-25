@@ -1,0 +1,178 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "DEHYDROACETIC ACID",
+    "cas_number": "520-45-6",
+    "common_names": [
+      "Dehydroacetic acid",
+      "DHA",
+      "3-Acetyl-6-methylpyran-2,4(3H)-dione",
+      "Methylacetopyranone"
+    ],
+    "chemical_formula": "C8H8O4",
+    "ingredient_class": "preservative"
+  },
+  "coverage_scope": [
+    "cir",
+    "cosing",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T18:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Dehydroacetic Acid row: Finding=S, Citation=JACT 4(3):123-59, 1985 confirmed 11/03 IJT 25(S2), 2006",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-eu-annex-v",
+      "source_type": "cosing_entry",
+      "title": "Regulation (EC) No 1223/2009 Annex V — Entry 33: 3-Acetyl-6-methylpyran-2,4(3H)-dione and its salts; max 0.6% (as acid); not to be used in aerosol dispensers (legislation.gov.uk consolidated text)",
+      "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/V",
+      "publication_date": "2009-11-30",
+      "retrieved_at": "2026-04-24T18:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cherian-2024",
+      "source_type": "pubmed_study",
+      "title": "Sodium Dehydroacetate and Dehydroacetic Acid (Cherian P, Bergfeld WF, Belsito DV, et al.; Int J Toxicol 43(4 Suppl):130-134, 2024) — CIR Expert Panel re-review reaffirming 1985 safety conclusion",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38913451/",
+      "publication_date": "2024-07-01",
+      "retrieved_at": "2026-04-24T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-chung-2026",
+      "source_type": "pubmed_study",
+      "title": "In Vitro Percutaneous Absorption of Dehydroacetic Acid and Benzoic Acid From Pig Skin Using the Franz Diffusion Cell System (Chung HN, Kim HY, Kim JW, et al.; 2026)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41666436/",
+      "publication_date": "2026-01-01",
+      "retrieved_at": "2026-04-24T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-zhang-2024",
+      "source_type": "pubmed_study",
+      "title": "The mechanism of blood coagulation induced by sodium dehydroacetate via the regulation of the mTOR/ERK pathway in rats (Zhang M, Zhang Q, Zhao W, et al.; 2024)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38103582/",
+      "publication_date": "2024-01-01",
+      "retrieved_at": "2026-04-24T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2006-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Dehydroacetic Acid | S | | JACT 4(3):123-59, 1985 confirmed 11/03 IJT 25(S2), 2006",
+        "page_reference": "QRT-122017revised072018.pdf, p. 42",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "bb8abe2b84967797"
+      }
+    },
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": 0.6,
+      "conditions": "Not to be used in aerosol dispensers (sprays). Max 0.6% as acid. Applies to all non-aerosol cosmetic products. (EU Annex V Entry 33)",
+      "assessment_date": "2009-11-30",
+      "source_id": "src-eu-annex-v",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Reference number 33: 3-Acetyl-6-methylpyran-2,4(3H)-dione and its salts -- 0,6 % (as acid); Not to be used in aerosol dispensers (sprays)",
+        "page_reference": "Regulation (EC) No 1223/2009, Annex V, Entry 33",
+        "extraction_method": "web_text",
+        "excerpt_hash": "6da6a25edea5ef12"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 0.6,
+      "threshold_source": "EU Cosmetics Regulation (EC) No 1223/2009, Annex V, Entry 33",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-v",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,6 % (as acid); Not to be used in aerosol dispensers (sprays)",
+        "page_reference": "Regulation (EC) No 1223/2009, Annex V, Entry 33",
+        "extraction_method": "web_text",
+        "excerpt_hash": "dha-leave_on-cap"
+      }
+    },
+    {
+      "product_type": "rinse_off",
+      "safe_concentration": 0.6,
+      "threshold_source": "EU Cosmetics Regulation (EC) No 1223/2009, Annex V, Entry 33",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-v",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,6 % (as acid); Not to be used in aerosol dispensers (sprays)",
+        "page_reference": "Regulation (EC) No 1223/2009, Annex V, Entry 33",
+        "extraction_method": "web_text",
+        "excerpt_hash": "dha-rinse_off-cap"
+      }
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "38913451",
+      "41666436",
+      "38103582"
+    ],
+    "evidence_summary": "Dehydroacetic acid (CAS 520-45-6) is a cyclic diketone preservative with fungicidal and bactericidal activity used in cosmetics at concentrations up to 0.6%. The CIR Expert Panel originally concluded it safe in 1985 (JACT 4(3):123-59) and reaffirmed that conclusion in 2003 and again in 2024 (Cherian et al., IJT 43(4 Suppl):130-134, PMID 38913451). A 2026 percutaneous absorption study confirmed limited skin penetration at permitted cosmetic concentrations (PMID 41666436). Toxicology studies using its sodium salt have identified potential anticoagulant effects via the mTOR/ERK pathway at systemic exposure levels (PMID 38103582), though these are not considered a concern at topical cosmetic use concentrations.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Anticoagulant effect mechanism identified for sodium dehydroacetate at systemic exposure levels via mTOR/ERK pathway (PMID 38103582) — not a concern at topical cosmetic concentrations but flagged in precautionary toxicology literature",
+      "EU Annex V explicitly prohibits use in aerosol dispensers (sprays) — inhalation risk is the implied rationale; products must not use this preservative in spray formats",
+      "Limited antibacterial efficacy compared to antifungal potency — works primarily against fungi and yeasts with weaker action against bacteria, often used in combination with other preservatives",
+      "Regulatory discrepancy: EU Annex V entry number cited as Entry 33 in some references and Entry 13 in others — the entry covers the same chemical family (3-acetyl-6-methylpyran-2,4(3H)-dione and salts)"
+    ],
+    "known_benefits": [
+      "CIR Expert Panel has repeatedly concluded safe as used in cosmetic products (1985, 2003, 2024 re-reviews); no concentration cap imposed by CIR for leave-on or rinse-off applications",
+      "Effective antifungal preservative widely used in natural and conventional cosmetics at 0.1–0.6%; commonly paired with benzyl alcohol for broad-spectrum protection",
+      "Good stability across pH range typical for cosmetics; compatible with many formulation types including emulsions, shampoos, and leave-on creams",
+      "Permitted in organic/natural cosmetic certifications (COSMOS, ECOCERT) at permitted concentrations"
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-25T18:20:29.752109+00:00",
+  "verified_at": "2026-04-25T18:32:29.436210+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -7120,6 +7120,574 @@
         }
       ],
       "status": "verified_archived"
+    },
+    "ethylparaben": {
+      "ingredient": "ETHYLPARABEN",
+      "file": "ethylparaben.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "archive",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-sccs-1514": {
+          "url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_132.pdf",
+          "source_type": "sccs_opinion",
+          "sha256": "2d63f48ef27dc2ce78eecbfcba65fa01e3478d3ecf63c551c4ffde27a20c86af",
+          "provenance": "live",
+          "archive": "2d63f48ef27dc2ce.pdf",
+          "size_bytes": 621708,
+          "fetch_status": "ok"
+        },
+        "src-cir-2008-group": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19101832/",
+          "source_type": "pubmed_study",
+          "sha256": "c9d2b3f6c61205ab9e9d8b004b141133a96daf084dbab785aafb6f90a50703aa",
+          "provenance": "archive",
+          "size_bytes": 126102,
+          "fetch_status": "ok"
+        },
+        "src-matwiejczuk-2020": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31903662/",
+          "source_type": "pubmed_study",
+          "sha256": "aac79e40ffa6616a9a2ae39aec391cb30dd76dd4fe7121b245764bf3031368bd",
+          "provenance": "archive",
+          "size_bytes": 145640,
+          "fetch_status": "ok"
+        },
+        "src-ouedraogo-2022": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35508214/",
+          "source_type": "pubmed_study",
+          "sha256": "192dbacaa2e35c9e5bd49707b6bf70c68cfa7244c6ebe3d4c3556c59daee3cdb",
+          "provenance": "archive",
+          "size_bytes": 163739,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Ethylparaben S IJT 27(S4): 1-82, 2008 JACT 3(5):147-209, 1984 (original report)",
+          "page_reference": "QRT-122017revised072018.pdf, p. 50",
+          "old_hash": "qrtp50ethylpars8",
+          "content_hash": "a6b800188dabb900",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": true,
+            "status": "verified_archived"
+          }
+        },
+        {
+          "source_id": "src-sccs-1514",
+          "excerpt_text": "Methylparaben and ethylparaben were safe, when used at the maximum authorized concentrations",
+          "page_reference": "sccs_o_132.pdf, p. 5 (section 1. BACKGROUND)",
+          "old_hash": "sccs1514ethpar5b",
+          "content_hash": "18fc96535bfc1433",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "dehydroacetic-acid": {
+      "ingredient": "DEHYDROACETIC ACID",
+      "file": "dehydroacetic-acid.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "archive",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-eu-annex-v": {
+          "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/V",
+          "source_type": "cosing_entry",
+          "sha256": "22dae09baaa2e64308087589e76a5ba83bcd7da5bf14ce437f61251476d472d9",
+          "provenance": "archive",
+          "size_bytes": 146093,
+          "fetch_status": "ok"
+        },
+        "src-cherian-2024": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38913451/",
+          "source_type": "pubmed_study",
+          "sha256": "349b04d95810c8d91a6d961032831994d514369ed72360a20a45ce7d0545289f",
+          "provenance": "archive",
+          "size_bytes": 140242,
+          "fetch_status": "ok"
+        },
+        "src-chung-2026": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41666436/",
+          "source_type": "pubmed_study",
+          "sha256": "255383abb945dbdfb47569fdf24c6b8c278f070812d6c3b4cd3bed98ed89c48d",
+          "provenance": "archive",
+          "size_bytes": 114251,
+          "fetch_status": "ok"
+        },
+        "src-zhang-2024": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38103582/",
+          "source_type": "pubmed_study",
+          "sha256": "83d6c3d4cc0d7e701303d6239a6ac859babfd62b95da4cfa762d85397aac5ace",
+          "provenance": "archive",
+          "size_bytes": 151445,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Dehydroacetic Acid | S | | JACT 4(3):123-59, 1985 confirmed 11/03 IJT 25(S2), 2006",
+          "page_reference": "QRT-122017revised072018.pdf, p. 42",
+          "old_hash": "bb8abe2b84967797",
+          "content_hash": "20b3d1ab3e9ea0d0",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_archived"
+          }
+        },
+        {
+          "source_id": "src-eu-annex-v",
+          "excerpt_text": "Reference number 33: 3-Acetyl-6-methylpyran-2,4(3H)-dione and its salts -- 0,6 % (as acid); Not to b\u2026",
+          "page_reference": "Regulation (EC) No 1223/2009, Annex V, Entry 33",
+          "old_hash": "6da6a25edea5ef12",
+          "content_hash": "2ed5eb206da8e994",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "ethyl-hexanediol": {
+      "ingredient": "ETHYL HEXANEDIOL",
+      "file": "ethyl-hexanediol.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-ballantyne-2005": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15856531/",
+          "source_type": "pubmed_study",
+          "sha256": "acc2bdc51d318afd1cd1309ec7b5d079d1915a09756f615c9d1946a35d69acb3",
+          "provenance": "live",
+          "archive": "acc2bdc51d318afd.html",
+          "size_bytes": 126453,
+          "fetch_status": "ok"
+        },
+        "src-slesinski-1988": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3212782/",
+          "source_type": "pubmed_study",
+          "sha256": "d6a60d9d5d8d14da41e4daf6803f16ec9dc5cf0c4987ba2d14068af4eb2fcc10",
+          "provenance": "live",
+          "archive": "d6a60d9d5d8d14da.html",
+          "size_bytes": 144645,
+          "fetch_status": "ok"
+        },
+        "src-vanmiller-1995": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7709587/",
+          "source_type": "pubmed_study",
+          "sha256": "b61bcf19a03288c7f7bab34c733a5af3f516f566be02b0da1a77b4c930776eb1",
+          "provenance": "live",
+          "archive": "b61bcf19a03288c7.html",
+          "size_bytes": 137729,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Ethyl Hexanediol | S | | JACT 13(6):418-36, 1994 confirmed 09/09",
+          "page_reference": "QRT-122017revised072018.pdf, p. 49",
+          "old_hash": "be3b4eb4412d9e52",
+          "content_hash": "5123c7f5ec8d7bd7",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "lanolin-alcohol": {
+      "ingredient": "LANOLIN ALCOHOL",
+      "file": "lanolin-alcohol.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-9771981": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9771981/",
+          "source_type": "pubmed_study",
+          "sha256": "9b8129d0439979ecf2d5a62b128b26bc734991b0068a23bb8df8429657a4908c",
+          "provenance": "live",
+          "archive": "9b8129d0439979ec.html",
+          "size_bytes": 116676,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-35481824": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35481824/",
+          "source_type": "pubmed_study",
+          "sha256": "8d99ad0ca9000c278c2632b3e1940ef1d4f3c70e1c9a592b5a7add82e12fcc87",
+          "provenance": "live",
+          "archive": "8d99ad0ca9000c27.html",
+          "size_bytes": 163752,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-30624788": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30624788/",
+          "source_type": "pubmed_study",
+          "sha256": "95ee4bfa32dfffc030dd5bc56699fee048832ed02cd99b7f926362c1f80d3bfb",
+          "provenance": "live",
+          "archive": "95ee4bfa32dfffc0.html",
+          "size_bytes": 150352,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Lanolin Alcohol S JEPT 4(4):63 -92, 1980 confirmed 02/03 IJT 24(S1):2-10, 2005",
+          "page_reference": "QRT-122017revised072018.pdf, p. 68",
+          "old_hash": "b63d8dad87c345ad",
+          "content_hash": "b63d8dad87c345ad",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "hydrogenated-polyisobutene": {
+      "ingredient": "HYDROGENATED POLYISOBUTENE",
+      "file": "hydrogenated-polyisobutene.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+          "source_type": "cir_report",
+          "sha256": "2ca1b4a008b0e1b184d4dd8f80f3e8f48076fca36f6870dbc049f405ceeca98f",
+          "provenance": "live",
+          "archive": "2ca1b4a008b0e1b1.pdf",
+          "size_bytes": 2220010,
+          "fetch_status": "ok"
+        },
+        "src-cir-2008": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19101833/",
+          "source_type": "cir_report",
+          "sha256": "4296a4103bd6cb6599708d3f5bc68a1ac69d4548bb62620631dd33cda605e5cd",
+          "provenance": "live",
+          "archive": "4296a4103bd6cb65.html",
+          "size_bytes": 133343,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Hydrogenated Polyisobutene    S                   IJT 27 (Suppl. 4):83-106, 2008;IJT 39(S2):59-90,20\u2026",
+          "page_reference": "QRT-Update-100824_0.pdf, p. 129",
+          "old_hash": "ba73ecb29a323bb7",
+          "content_hash": "ba73ecb29a323bb7",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "caprylhydroxamic-acid": {
+      "ingredient": "CAPRYLHYDROXAMIC ACID",
+      "file": "caprylhydroxamic-acid.json",
+      "sources": {
+        "src-cir-fr-2020": {
+          "url": "https://www.cir-safety.org/sites/default/files/caphyd092020FR.pdf",
+          "source_type": "cir_report",
+          "sha256": "62a8fcc7751c3179c96bfe0487fd52278d5b0e4cb572494bb2928f950229f99e",
+          "provenance": "live",
+          "archive": "62a8fcc7751c3179.pdf",
+          "size_bytes": 592799,
+          "fetch_status": "ok"
+        },
+        "src-ackermann-2017": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28421670/",
+          "source_type": "pubmed_study",
+          "sha256": "8f46352122f56d6f302a2be4e727abb41c4fc3cf1c02ad81015421ad08471898",
+          "provenance": "live",
+          "archive": "8f46352122f56d6f.html",
+          "size_bytes": 141721,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-fr-2020",
+          "excerpt_text": "The Expert Panel for Cosmetic Ingredient Safety concluded that Caprylhydroxamic Acid is safe in cosm\u2026",
+          "page_reference": "caphyd092020FR.pdf, p. 10",
+          "old_hash": "a3f1c9e2b7d4e601",
+          "content_hash": "00932c0db9e996c9",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "iodopropynyl-butylcarbamate": {
+      "ingredient": "IODOPROPYNYL BUTYLCARBAMATE",
+      "file": "iodopropynyl-butylcarbamate.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-eu-annex-v": {
+          "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/V",
+          "source_type": "cosing_entry",
+          "sha256": "275b875cb2f4ff0eb32185ed2c97cae9bb099d2f64d091dcd56a506c90c51079",
+          "provenance": "live",
+          "archive": "275b875cb2f4ff0e.html",
+          "size_bytes": 146093,
+          "fetch_status": "ok"
+        },
+        "src-johnson-2017": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29025333/",
+          "source_type": "pubmed_study",
+          "sha256": "ee2049fea1cceda3bdc5f27c85fbd46ae1055e44b1575cf59c556719a5111923",
+          "provenance": "live",
+          "archive": "ee2049fea1cceda3.html",
+          "size_bytes": 121669,
+          "fetch_status": "ok"
+        },
+        "src-badreshia-2002": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12022126/",
+          "source_type": "pubmed_study",
+          "sha256": "9c26358af427713478bdf11a2a3da1db67ff447091bc2b97ee8fbb10e9b700fe",
+          "provenance": "live",
+          "archive": "9c26358af4277134.html",
+          "size_bytes": 126236,
+          "fetch_status": "ok"
+        },
+        "src-deza-2017": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28548971/",
+          "source_type": "pubmed_study",
+          "sha256": "0080e1a771bef4badec5bda6a15ed98704807343d8eb3f595963e29f3b85fc22",
+          "provenance": "live",
+          "archive": "0080e1a771bef4ba.html",
+          "size_bytes": 142834,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Iodopropynyl Butylcarbamate | SQ | safe for use at 0.1%; should not be used in products intended to \u2026",
+          "page_reference": "QRT-122017revised072018.pdf, Iodopropynyl Butylcarbamate row (I section)",
+          "old_hash": "b36302f354f29c00",
+          "content_hash": "b36302f354f29c00",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_document",
+            "reason": "page_ref_descriptive"
+          }
+        },
+        {
+          "source_id": "src-eu-annex-v",
+          "excerpt_text": "Entry 56, 3-Iodo-2-propynylbutylcarbamate (Iodopropynyl butylcarbamate), CAS 55406-53-6, EC 259-627-\u2026",
+          "page_reference": "EU Reg 1223/2009 Annex V, Entry 56",
+          "old_hash": "5b8a4a07b59ae487",
+          "content_hash": "5b8a4a07b59ae487",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        },
+        {
+          "source_id": "src-eu-annex-v",
+          "excerpt_text": "Entry 56, 3-Iodo-2-propynylbutylcarbamate (Iodopropynyl butylcarbamate), CAS 55406-53-6, EC 259-627-\u2026",
+          "page_reference": "EU Reg 1223/2009 Annex V, Entry 56",
+          "old_hash": "67b47d80999c643a",
+          "content_hash": "67b47d80999c643a",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        },
+        {
+          "source_id": "src-eu-annex-v",
+          "excerpt_text": "Entry 56, Iodopropynyl butylcarbamate: not permitted in oral and lip products; not to be used in pro\u2026",
+          "page_reference": "EU Reg 1223/2009 Annex V, Entry 56",
+          "old_hash": "9bca5779a6203922",
+          "content_hash": "9bca5779a6203922",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        },
+        {
+          "source_id": "src-eu-annex-v",
+          "excerpt_text": "Entry 56, Iodopropynyl butylcarbamate: not to be used in aerosol/spray products",
+          "page_reference": "EU Reg 1223/2009 Annex V, Entry 56",
+          "old_hash": "cff562bd5064f2ac",
+          "content_hash": "cff562bd5064f2ac",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "zinc-oxide": {
+      "ingredient": "ZINC OXIDE",
+      "file": "zinc-oxide.json",
+      "sources": {
+        "src-eu-annex-vi": {
+          "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/VI",
+          "source_type": "cosing_entry",
+          "sha256": "909b1ff386744aea9ce8dac8037de06f45ed1b9e6c20ab822543e82cdcc8863f",
+          "provenance": "live",
+          "archive": "909b1ff386744aea.html",
+          "size_bytes": 101219,
+          "fetch_status": "ok"
+        },
+        "src-fda-21cfr352": {
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2023-title21-vol5/xml/CFR-2023-title21-vol5-part352.xml",
+          "source_type": "fda_listing",
+          "sha256": "be9b37ba268c01fde0bd86a70195698178fb867840d780f9bdcf469cd82aec7b",
+          "provenance": "live",
+          "archive": "be9b37ba268c01fd.html",
+          "size_bytes": 60658,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-28509652": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28509652/",
+          "source_type": "pubmed_study",
+          "sha256": "8afd8ac0b4181d461d56db14cbda08839eaf996f43800c8fc8675167d0bfd50a",
+          "provenance": "live",
+          "archive": "8afd8ac0b4181d46.html",
+          "size_bytes": 153359,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-19646780": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19646780/",
+          "source_type": "pubmed_study",
+          "sha256": "79b4765bd5886124288060908f75e833a71ef2ea45c23a85bbfa0134a047acac",
+          "provenance": "live",
+          "archive": "79b4765bd5886124.html",
+          "size_bytes": 138244,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-34983566": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34983566/",
+          "source_type": "pubmed_study",
+          "sha256": "e458bc6fdd2fa8e000d3ba9bde5d3aa4e5d3969f82a625b6a6c68d2c1db7db69",
+          "provenance": "live",
+          "archive": "e458bc6fdd2fa8e0.html",
+          "size_bytes": 178621,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-eu-annex-vi",
+          "excerpt_text": "Not to be used in applications that may lead to exposure of the end-user's lungs by inhalation.",
+          "page_reference": "EU Regulation 1223/2009 Annex VI, entry 30 (Zinc oxide, non-nano), conditions column",
+          "old_hash": "f96f90ff951dffce",
+          "content_hash": "f96f90ff951dffce",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        },
+        {
+          "source_id": "src-eu-annex-vi",
+          "excerpt_text": "Not to be used in applications that may lead to exposure of the end-user's lungs by inhalation.",
+          "page_reference": "EU Regulation 1223/2009 Annex VI, entry 30a (Zinc oxide, nano), conditions column",
+          "old_hash": "f96f90ff951dffce",
+          "content_hash": "f96f90ff951dffce",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        },
+        {
+          "source_id": "src-fda-21cfr352",
+          "excerpt_text": "Zinc oxide up to 25 percent.",
+          "page_reference": "21 CFR Part 352, \u00a7 352.10(r)",
+          "old_hash": "b2e97e5ed74d865d",
+          "content_hash": "b2e97e5ed74d865d",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
     }
   }
 }
