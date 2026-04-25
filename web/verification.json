@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-24T02:57:51.096215+00:00",
+  "verified_at": "2026-04-25T17:56:13.142758+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -6369,6 +6369,322 @@
         }
       ],
       "status": "verified_document"
+    },
+    "valine": {
+      "ingredient": "VALINE",
+      "file": "valine.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24335967": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24335967/",
+          "source_type": "pubmed_study",
+          "sha256": "ff41046c9e7238731b306ea1a90a0b39442feb739a625c5a3e0fcb7bb4502b79",
+          "provenance": "live",
+          "archive": "ff41046c9e723873.html",
+          "size_bytes": 116468,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Valine | S | | IJT 32(S4):41-64, 2013",
+          "page_reference": "QRT-122017revised072018.pdf, p. 137",
+          "old_hash": "eb8ef82a7e08dc03",
+          "content_hash": "eb8ef82a7e08dc03",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "aspartic-acid": {
+      "ingredient": "ASPARTIC ACID",
+      "file": "aspartic-acid.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24335967": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24335967/",
+          "source_type": "pubmed_study",
+          "sha256": "8d40ac6ad5106c14bc125112456b5c384a8f16b122887740cacf56988f842f2d",
+          "provenance": "live",
+          "archive": "8d40ac6ad5106c14.html",
+          "size_bytes": 116468,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Aspartic Acid | S | | IJT 32(Suppl. 4):41-64, 2013",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 38",
+          "old_hash": "1c77d203bf453059",
+          "content_hash": "1514b74c334433d8",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "isoleucine": {
+      "ingredient": "ISOLEUCINE",
+      "file": "isoleucine.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+          "source_type": "cir_report",
+          "sha256": "2ca1b4a008b0e1b184d4dd8f80f3e8f48076fca36f6870dbc049f405ceeca98f",
+          "provenance": "live",
+          "archive": "2ca1b4a008b0e1b1.pdf",
+          "size_bytes": 2220010,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24335967": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24335967/",
+          "source_type": "pubmed_study",
+          "sha256": "7da60482b0e82c82c655414695fe0d6fdacf4b7071f17239ff5bb1e7e2272de3",
+          "provenance": "live",
+          "archive": "7da60482b0e82c82.html",
+          "size_bytes": 116468,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Isoleucine | S | | IJT 32(Suppl. 4):41-64, 2013",
+          "page_reference": "QRT-Update-100824_0.pdf, p. 141",
+          "old_hash": "cef891b4a8a12066",
+          "content_hash": "cef891b4a8a12066",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "panax-ginseng-root-extract": {
+      "ingredient": "PANAX GINSENG ROOT EXTRACT",
+      "file": "panax-ginseng-root-extract.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-35509819": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35509819/",
+          "source_type": "pubmed_study",
+          "sha256": "ebfaa827c77de7a94aac8878ed5c18e423da5af8e9d3cba4a062efff002a0fe4",
+          "provenance": "live",
+          "archive": "ebfaa827c77de7a9.html",
+          "size_bytes": 140588,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-34803425": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34803425/",
+          "source_type": "pubmed_study",
+          "sha256": "5f0848e8c1bd1adfeb08f9018c38bb84d9c38a87043462c23828f5be2fd18405",
+          "provenance": "live",
+          "archive": "5f0848e8c1bd1adf.html",
+          "size_bytes": 142210,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-34520601": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34520601/",
+          "source_type": "pubmed_study",
+          "sha256": "791ddf86c59c77cb78eb15dcb77af6fac80f8c9c7f8ec3fbafdf10dabf24895e",
+          "provenance": "live",
+          "archive": "791ddf86c59c77cb.html",
+          "size_bytes": 130918,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-20041778": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20041778/",
+          "source_type": "pubmed_study",
+          "sha256": "75652f625fa22bfd8964559b265bb9439c2718b370e01a8af064027f15a2304a",
+          "provenance": "live",
+          "archive": "75652f625fa22bfd.html",
+          "size_bytes": 178700,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Panax Ginseng Root Extract | S | | IJT 34(Suppl.3):5-42, 2015",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 319",
+          "old_hash": "1ec9c7b2062d4c23",
+          "content_hash": "a014e2d205d4bed8",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "glycine-soja-soybean-oil": {
+      "ingredient": "GLYCINE SOJA (SOYBEAN) OIL",
+      "file": "glycine-soja-soybean-oil.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "archive",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-3894482": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3894482/",
+          "source_type": "pubmed_study",
+          "sha256": "32cca86f10e61ff6bd4b49c22918a2ff303ba30dad582bbe963714e3f6a9b183",
+          "provenance": "archive",
+          "size_bytes": 138491,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-23919016": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23919016/",
+          "source_type": "pubmed_study",
+          "sha256": "4af4dad9c272138b83341515d268667a78a65ecaa1cc9f7da00be8dffb831c56",
+          "provenance": "archive",
+          "size_bytes": 107376,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-38342963": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38342963/",
+          "source_type": "pubmed_study",
+          "sha256": "3fab5e90d75b5167f526877b245324e8b9fc23b529e7857814c14ef91a0c66e7",
+          "provenance": "archive",
+          "size_bytes": 140240,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Glycine Soja (Soybean) Oil | S | | IJT 36(Suppl. 3):51-129, 2017",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 203",
+          "old_hash": "f5e3a2c1d8b04791",
+          "content_hash": "534eabc65d8dd8d3",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
+    "pelargonium-graveolens-flower-oil": {
+      "ingredient": "PELARGONIUM GRAVEOLENS FLOWER OIL",
+      "file": "pelargonium-graveolens-flower-oil.json",
+      "sources": {
+        "src-pubmed-23027699": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23027699/",
+          "source_type": "pubmed_study",
+          "sha256": "796f2606e07dada62e85456248b5707392d9c259c8a2811248c30e1cf8053aa4",
+          "provenance": "live",
+          "archive": "796f2606e07dada6.html",
+          "size_bytes": 149676,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-17428070": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17428070/",
+          "source_type": "pubmed_study",
+          "sha256": "0c42b633631391558128affb3624bd4d4eb37de04c3ed2da6b0efde2ef3132b8",
+          "provenance": "live",
+          "archive": "0c42b63363139155.html",
+          "size_bytes": 159737,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-37522103": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37522103/",
+          "source_type": "pubmed_study",
+          "sha256": "53cb3e6c46bdbef752d8e6fa990559247b4bcea0c9662871d93c1e9a3ea827ad",
+          "provenance": "live",
+          "archive": "53cb3e6c46bdbef7.html",
+          "size_bytes": 119768,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
+    },
+    "phenylalanine": {
+      "ingredient": "PHENYLALANINE",
+      "file": "phenylalanine.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24335967": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24335967/",
+          "source_type": "pubmed_study",
+          "sha256": "79e1b9499ed7b812075d1d53ddca1e16d967df888bc49d6d70cb29bde374f953",
+          "provenance": "live",
+          "archive": "79e1b9499ed7b812.html",
+          "size_bytes": 116468,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Phenylalanine | S | | IJT 32(Suppl. 4):41-64, 2013",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 399",
+          "old_hash": "f5e3a1b2c4d7e890",
+          "content_hash": "62b3869de41771cc",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
     }
   }
 }

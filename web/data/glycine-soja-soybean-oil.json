@@ -1,0 +1,109 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "GLYCINE SOJA (SOYBEAN) OIL",
+    "cas_number": "8001-22-7",
+    "common_names": [
+      "Soybean Oil",
+      "Soya Oil",
+      "Soy Oil"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — Glycine Soja (Soybean) Oil row: Finding=S, Citation=IJT 36(Suppl. 3):51-129, 2017",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-3894482",
+      "source_type": "pubmed_study",
+      "title": "Soybean oil is not allergenic to soybean-sensitive individuals",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3894482/",
+      "publication_date": "1985-08-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-23919016",
+      "source_type": "pubmed_study",
+      "title": "Soy allergy in patients suffering from atopic dermatitis",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23919016/",
+      "publication_date": "2013-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-38342963",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Soy-Derived Ingredients as Used in Cosmetics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38342963/",
+      "publication_date": "2024-02-11",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Glycine Soja (Soybean) Oil | S | | IJT 36(Suppl. 3):51-129, 2017",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 203",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "f5e3a2c1d8b04791"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["3894482", "23919016", "38342963"],
+    "evidence_summary": "Refined soybean oil has an extensive safety record as a cosmetic emollient. A double-blind crossover study (PMID 3894482) demonstrated that commercially refined soybean oil caused no reactions in soybean-allergic individuals, as processing removes the protein allergens responsible for food sensitization. The 2024 CIR safety assessment of soy-derived cosmetic ingredients (PMID 38342963) confirmed 24 of 28 soy-derived ingredients safe as used in cosmetics. Soy sensitization in atopic dermatitis patients (PMID 23919016) is largely asymptomatic and relates to soy proteins not present in refined oil.",
+    "evidence_quality": "extensive",
+    "known_concerns": [
+      "Soy food allergy is common (IgE-mediated, protein-driven); however, refined soybean oil removes the protein fraction and is non-allergenic to soy-allergic individuals in double-blind oral challenge studies (PMID 3894482)",
+      "Maleated soybean oil (a chemically modified derivative, not refined soybean oil) has been documented as a cosmetic contact allergen — this concern does not apply to the standard refined triglyceride oil (INCI: Glycine Soja (Soybean) Oil)",
+      "Up to ~27% of atopic dermatitis patients show IgE sensitization to soy without clinical symptoms (PMID 23919016); caution is reasonable for products targeting severely sensitized individuals, though refined oil is generally considered safe"
+    ],
+    "known_benefits": [
+      "Rich emollient profile: primarily linoleic acid (48-59%), oleic acid (17-30%), and linolenic acid (4.5-11%), supporting skin barrier function and moisturization",
+      "Contains natural vitamin E (tocopherols), providing antioxidant protection against oxidative stress",
+      "Long history of safe use in cosmetics and as a food oil; well-characterized fixed triglyceride oil with no novel safety concerns",
+      "Considered safe as used in cosmetic formulations by the CIR Expert Panel (IJT 36(Suppl. 3):51-129, 2017)"
+    ]
+  }
+}

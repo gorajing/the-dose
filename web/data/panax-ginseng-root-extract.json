@@ -1,0 +1,122 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PANAX GINSENG ROOT EXTRACT",
+    "cas_number": "90045-38-8",
+    "common_names": [
+      "Ginseng Root Extract",
+      "Korean Ginseng Extract",
+      "Panax Ginseng Extract"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": "F5E3",
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — Panax Ginseng Root Extract row: Finding=S, Citation=IJT 34(Suppl.3):5-42, 2015",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-35509819",
+      "source_type": "pubmed_study",
+      "title": "Influence of Panax ginseng formulation on skin microbiota: A randomized, split face comparative clinical study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35509819/",
+      "publication_date": "2022-03-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-34803425",
+      "source_type": "pubmed_study",
+      "title": "Anti-melanogenic property of ginsenoside Rf from Panax ginseng via inhibition of CREB/MITF pathway in melanocytes and ex vivo human skin",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34803425/",
+      "publication_date": "2021-09-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-34520601",
+      "source_type": "pubmed_study",
+      "title": "Bibliometric analysis of the effects of ginseng on skin",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34520601/",
+      "publication_date": "2022-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-20041778",
+      "source_type": "pubmed_study",
+      "title": "Red ginseng root extract mixed with Torilus fructus and Corni fructus improves facial wrinkles and increases type I procollagen synthesis in human skin: a randomized, double-blind, placebo-controlled study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20041778/",
+      "publication_date": "2009-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Panax Ginseng Root Extract | S | | IJT 34(Suppl.3):5-42, 2015",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 319",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "1ec9c7b2062d4c23"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["35509819", "34803425", "34520601", "20041778"],
+    "evidence_summary": "The CIR Expert Panel assessed Panax Ginseng Root Extract as Safe (Finding=S, no conditions) via IJT 34(Suppl.3):5-42, 2015, covering the full Panax ginseng preparation group including Root Extract specifically by name. Topical studies confirm anti-melanogenic activity of ginsenoside Rf via CREB/MITF pathway inhibition (PMID 34803425) and skin microbiome benefits in a clinical split-face trial (PMID 35509819). A bibliometric review identifies ginsenosides as the primary actives for collagen regulation (anti-aging) and melanin inhibition (brightening) in cosmetic applications (PMID 34520601).",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Systemic ginseng use associated with hormonal effects and herb-drug interactions at oral doses; dermal penetration from topical cosmetic use is limited and not considered clinically relevant at typical formulation concentrations",
+      "Rare reports of contact allergy/sensitization to ginseng in cosmetic products — very low incidence",
+      "Red ginseng and white ginseng are processing variants of the same root; CIR assessed the whole Panax ginseng group; ginsenosides are not separate INCIs and are covered by the whole-extract assessment"
+    ],
+    "known_benefits": [
+      "Anti-aging / collagen stimulation: ginseng extract and its ginsenoside constituents promote type I procollagen synthesis and improve facial wrinkles; demonstrated in a 24-week randomized controlled trial (PMID 20041778)",
+      "Skin brightening / anti-melanogenic: ginsenoside Rf inhibits melanin production via CREB/MITF pathway suppression in melanocytes and ex vivo human skin (PMID 34803425); bibliometric data confirms melanin regulation as a primary efficacy signal (PMID 34520601)",
+      "Skin microbiome modulation: Panax ginseng formulation selectively promotes Staphylococcus epidermidis while reducing Cutibacterium acnes in a clinical split-face study (PMID 35509819)",
+      "Antioxidant / anti-inflammatory: ginsenosides scavenge reactive oxygen species and modulate inflammatory cytokine pathways; supports use in anti-aging and sensitive-skin formulations",
+      "Plant: Panax ginseng C.A. Mey., family Araliaceae; primary actives are ginsenosides (triterpenoid saponins, ~30 known), with Rb1, Rg1, Rc, Re, and Rf as the most studied in skin contexts; CIR assessed the whole root extract"
+    ]
+  }
+}

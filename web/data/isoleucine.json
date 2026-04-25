@@ -1,0 +1,84 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ISOLEUCINE",
+    "cas_number": "73-32-5",
+    "common_names": [
+      "Isoleucine",
+      "L-Isoleucine",
+      "2-Amino-3-methylpentanoic acid"
+    ],
+    "chemical_formula": "C6H13NO2",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-25T17:52:46Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (October 2024) — Isoleucine row: Finding=S, Citation=IJT 32(Suppl. 4):41-64, 2013",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+      "publication_date": "2024-10-01",
+      "retrieved_at": "2026-04-25T17:52:46Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-24335967",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of α-Amino Acids as Used in Cosmetics (Burnett et al., Int J Toxicol 32(6 Suppl):41S-64S, 2013)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24335967/",
+      "publication_date": "2013-11-01",
+      "retrieved_at": "2026-04-25T17:52:46Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2013-11-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Isoleucine | S | | IJT 32(Suppl. 4):41-64, 2013",
+        "page_reference": "QRT-Update-100824_0.pdf, p. 141",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "cef891b4a8a12066"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["24335967"],
+    "evidence_summary": "Isoleucine (CAS 73-32-5; L-Isoleucine, a branched-chain essential proteinogenic α-amino acid) is used in cosmetics as a skin- and hair-conditioning humectant. The CIR Expert Panel assessed all 21 α-amino acids and their simple salts in cosmetics (Burnett et al., IJT 32(6 Suppl):41S-64S, 2013; PMID 24335967) and concluded they are safe in the present practices of use and concentration; Isoleucine is explicitly named in the assessment. The QRT records Isoleucine with Finding=S (Safe), no qualifying conditions, citing IJT 32(Suppl. 4):41-64, 2013. As one of the three branched-chain amino acids (BCAAs, alongside Leucine and Valine), Isoleucine carries a sec-butyl side chain and is an essential amino acid not synthesized by the human body.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "No sensitization or irritation concerns identified in the CIR group assessment at reported cosmetic use concentrations",
+      "No known adverse effects at cosmetic use concentrations in the 2013 CIR group assessment"
+    ],
+    "known_benefits": [
+      "Branched-chain essential α-amino acid: one of three BCAAs (with Leucine and Valine), bearing a sec-butyl side chain; not synthesized by the human body and obtained from diet",
+      "Natural moisturizing factor (NMF) component: free amino acids including Isoleucine are endogenous constituents of the stratum corneum that contribute to skin hydration and barrier function",
+      "Skin- and hair-conditioning humectant: attracts and binds water; used as a low-molecular-weight humectant in cosmetic formulations",
+      "CIR Expert Panel concluded Isoleucine is safe as used in cosmetics in the present practices of use and concentration of the 2013 safety assessment (IJT 32(Suppl. 4):41-64, 2013; QRT Finding=S)"
+    ]
+  }
+}

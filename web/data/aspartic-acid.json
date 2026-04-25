@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ASPARTIC ACID",
+    "cas_number": "56-84-8",
+    "common_names": [
+      "Aspartic Acid",
+      "L-Aspartic Acid",
+      "2-Aminosuccinic acid"
+    ],
+    "chemical_formula": "C4H7NO4",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — Aspartic Acid row: Finding=S, Citation=IJT 32(Suppl. 4):41-64, 2013",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-24335967",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of α-Amino Acids as Used in Cosmetics (Burnett et al., Int J Toxicol 32(6 Suppl):41S-64S, 2013)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24335967/",
+      "publication_date": "2013-11-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2013-11-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Aspartic Acid | S | | IJT 32(Suppl. 4):41-64, 2013",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 38",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "1c77d203bf453059"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["24335967"],
+    "evidence_summary": "Aspartic Acid (CAS 56-84-8; L-form; dicarboxylic α-amino acid, C4H7NO4) is used in cosmetics as a low-molecular-weight humectant and NMF component. The CIR Expert Panel group assessment of all 21 proteinogenic α-amino acids (Burnett et al., IJT 32(S4):41-64, 2013; PMID 24335967) names Aspartic Acid in the conclusion as safe in the present practices of use and concentration in cosmetic formulations, supported by dermal and ocular irritation/sensitization data. The QRT (Sept 2022) records Finding=S (Safe) with no qualifying conditions.",
+    "evidence_quality": "moderate",
+    "known_concerns": [],
+    "known_benefits": [
+      "Proteinogenic α-amino acid (L-form): endogenous constituent of skin's natural moisturizing factor (NMF); dicarboxylic side chain enables strong hydrogen-bonding with water molecules",
+      "Humectant and skin-conditioning agent: attracts and retains moisture in the stratum corneum",
+      "CIR Expert Panel concluded Aspartic Acid is safe as used in cosmetics in the present practices of use and concentration (IJT 32(S4):41-64, 2013; QRT Finding=S, no conditions)",
+      "Participates in the urea cycle and transamination pathways; endogenous presence in skin supports tolerability profile"
+    ]
+  }
+}
