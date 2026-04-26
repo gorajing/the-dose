@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-26T01:34:23.265711+00:00",
+  "verified_at": "2026-04-26T06:39:59.096984+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -4950,8 +4950,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/FR_Hyaluronates_062023.pdf",
           "source_type": "cir_report",
           "sha256": "428c7f0eecf027fc415a050ac52bb0816223365b984f5663460ed40f170be11b",
-          "provenance": "live",
-          "archive": "428c7f0eecf027fc.pdf",
+          "provenance": "archive",
           "size_bytes": 770140,
           "fetch_status": "ok"
         }
@@ -4967,11 +4966,11 @@
             "ingredient_found": true,
             "finding_found": null,
             "citation_found": null,
-            "status": "verified_live"
+            "status": "verified_archived"
           }
         }
       ],
-      "status": "verified_live"
+      "status": "verified_archived"
     },
     "xylitol": {
       "ingredient": "XYLITOL",
@@ -9903,8 +9902,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
           "source_type": "cir_report",
           "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
-          "provenance": "live",
-          "archive": "251ab04248a28dcf.pdf",
+          "provenance": "archive",
           "size_bytes": 5023575,
           "fetch_status": "ok"
         },
@@ -9912,8 +9910,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/36355018/",
           "source_type": "pubmed_study",
           "sha256": "93b80be386181de54af75c42b6c8a73b4d56343712df140a92856ba57ce314eb",
-          "provenance": "live",
-          "archive": "93b80be386181de5.html",
+          "provenance": "archive",
           "size_bytes": 168593,
           "fetch_status": "ok"
         }
@@ -9929,11 +9926,11 @@
             "ingredient_found": true,
             "finding_found": true,
             "citation_found": null,
-            "status": "verified_live"
+            "status": "verified_archived"
           }
         }
       ],
-      "status": "verified_live"
+      "status": "verified_archived"
     },
     "citral": {
       "ingredient": "CITRAL",
@@ -10728,6 +10725,352 @@
         }
       ],
       "status": "verified_document"
+    },
+    "vitis-vinifera-grape-seed-extract": {
+      "ingredient": "VITIS VINIFERA (GRAPE) SEED EXTRACT",
+      "file": "vitis-vinifera-grape-seed-extract.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-22103910": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22103910/",
+          "source_type": "pubmed_study",
+          "sha256": "266d438cba2dbfbdfbe76ac3d73f13a5051cc0e1d69e7dd1fd90eb9d0e0748a9",
+          "provenance": "live",
+          "archive": "266d438cba2dbfbd.html",
+          "size_bytes": 170491,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-12374620": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12374620/",
+          "source_type": "pubmed_study",
+          "sha256": "b98f6a110b24bc3c9c7a57531a08b7ac9ea2e4cc447d8ace8088463d7a45aa64",
+          "provenance": "live",
+          "archive": "b98f6a110b24bc3c.html",
+          "size_bytes": 251927,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Vitis Vinifera (Grape) Seed Extract                         S                                       \u2026",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 582",
+          "old_hash": "018e9fe5a92bb6bb",
+          "content_hash": "018e9fe5a92bb6bb",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "ocimum-sanctum-leaf-extract": {
+      "ingredient": "OCIMUM SANCTUM LEAF EXTRACT",
+      "file": "ocimum-sanctum-leaf-extract.json",
+      "sources": {
+        "src-pubmed-32235376": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32235376/",
+          "source_type": "pubmed_study",
+          "sha256": "4e667fc0e8076e29d4512358e62dfbcf2ab81bf15d63b14c56c22d2aa1e2dfc4",
+          "provenance": "live",
+          "archive": "4e667fc0e8076e29.html",
+          "size_bytes": 159196,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-34935261": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34935261/",
+          "source_type": "pubmed_study",
+          "sha256": "60eced5f66eb36aef8e76e3c55b4f0f5fb2594fce80b745e0dbb634cf539850e",
+          "provenance": "live",
+          "archive": "60eced5f66eb36ae.html",
+          "size_bytes": 144130,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-28400848": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28400848/",
+          "source_type": "pubmed_study",
+          "sha256": "0a90642e4ac4f97cddc9adc1506e0307174a31d3b68dc40ddbf040335f3605d4",
+          "provenance": "live",
+          "archive": "0a90642e4ac4f97c.html",
+          "size_bytes": 117366,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
+    },
+    "scutellaria-baicalensis-root-extract": {
+      "ingredient": "SCUTELLARIA BAICALENSIS ROOT EXTRACT",
+      "file": "scutellaria-baicalensis-root-extract.json",
+      "sources": {
+        "src-cir-fr-2020": {
+          "url": "https://www.cir-safety.org/sites/default/files/scutel092020FR.pdf",
+          "source_type": "cir_report",
+          "sha256": "f4015be41a9ee7c1813eabb108de317f89410a9fdc30e022ac4f7c098c880f23",
+          "provenance": "live",
+          "archive": "f4015be41a9ee7c1.pdf",
+          "size_bytes": 533905,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-23818268": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23818268/",
+          "source_type": "pubmed_study",
+          "sha256": "a1e30f12111bd0bd7ee8efa588cf0c2679f0e3c85e5c26a5c4e8d0ed9371bf4e",
+          "provenance": "live",
+          "archive": "a1e30f12111bd0bd.html",
+          "size_bytes": 193350,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-27870097": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27870097/",
+          "source_type": "pubmed_study",
+          "sha256": "004a054339bbdfa9d6c1e91e8b73709a293ed3f634c15b8c052cca7ea1ba3eca",
+          "provenance": "live",
+          "archive": "004a054339bbdfa9.html",
+          "size_bytes": 103740,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-36605189": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36605189/",
+          "source_type": "pubmed_study",
+          "sha256": "fc3c2154d7396baf6457e21c2de998677f0ad7da4a9bd22f874f5cf4fd1acf3a",
+          "provenance": "live",
+          "archive": "fc3c2154d7396baf.html",
+          "size_bytes": 187524,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-fr-2020",
+          "excerpt_text": "The Expert Panel for Cosmetic Ingredient Safety concluded that Scutellaria Baicalensis Root Extract \u2026",
+          "page_reference": "scutel092020FR.pdf, p. 13 (CONCLUSION section)",
+          "old_hash": "427bf875c0666beb",
+          "content_hash": "bd8087d093416312",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "acetyl-hexapeptide-8": {
+      "ingredient": "ACETYL HEXAPEPTIDE-8",
+      "file": "acetyl-hexapeptide-8.json",
+      "sources": {
+        "src-cir-fr-2021": {
+          "url": "https://www.cir-safety.org/sites/default/files/acetyl032021FR.pdf",
+          "source_type": "cir_report",
+          "sha256": "28ed2b9dcce67343e38dfab5932e7742d57dedea950bbdeb11b1fb43de105a2d",
+          "provenance": "live",
+          "archive": "28ed2b9dcce67343.pdf",
+          "size_bytes": 439110,
+          "fetch_status": "ok"
+        },
+        "src-cir-qrt-2022": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-40673537": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40673537/",
+          "source_type": "pubmed_study",
+          "sha256": "70fdb372cd6afb86346fdcc1cfdaf369498ae246593a61af8c313959f8467870",
+          "provenance": "live",
+          "archive": "70fdb372cd6afb86.html",
+          "size_bytes": 140191,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-18498523": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18498523/",
+          "source_type": "pubmed_study",
+          "sha256": "d92a8458c50c66f54d9ef1a95918b68fccc81ac8bb3313ab7bf869eab15de29e",
+          "provenance": "live",
+          "archive": "d92a8458c50c66f5.html",
+          "size_bytes": 104951,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24754410": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24754410/",
+          "source_type": "pubmed_study",
+          "sha256": "54f0be738a3508c61cec068819a091978c422bc105a21aa6abb28fe78e9193e5",
+          "provenance": "live",
+          "archive": "54f0be738a3508c6.html",
+          "size_bytes": 132591,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-23417317": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23417317/",
+          "source_type": "pubmed_study",
+          "sha256": "2eec077ba112871ecddb87c64afeeda4aba3112d01e021952c3aafa89798a0f7",
+          "provenance": "live",
+          "archive": "2eec077ba112871e.html",
+          "size_bytes": 150262,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-fr-2021",
+          "excerpt_text": "The Expert Panel for Cosmetic Ingredient Safety concluded that Acetyl Hexapeptide-8 Amide is safe in\u2026",
+          "page_reference": "acetyl032021FR.pdf, p. 9",
+          "old_hash": "ba00ea21e054ec08",
+          "content_hash": "ba00ea21e054ec08",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "corallina-officinalis-extract": {
+      "ingredient": "CORALLINA OFFICINALIS EXTRACT",
+      "file": "corallina-officinalis-extract.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-40742752": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40742752/",
+          "source_type": "pubmed_study",
+          "sha256": "c571af0daf0481cb37f0182405eb2ff219fedc0c057384850b128264415413d5",
+          "provenance": "live",
+          "archive": "c571af0daf0481cb.html",
+          "size_bytes": 156272,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Corallina Officinalis Extract | S |  | Final Report Available from CIR 09/2021",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 158",
+          "old_hash": "0967d89fbf56589d",
+          "content_hash": "0967d89fbf56589d",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "melia-azadirachta-leaf-extract": {
+      "ingredient": "MELIA AZADIRACHTA LEAF EXTRACT",
+      "file": "melia-azadirachta-leaf-extract.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://cir-safety.org/sites/default/files/QRT-Update-Dec2025.pdf",
+          "source_type": "cir_report",
+          "sha256": "5f5ef0f3a992db9a984181928e200764d2d0358db5d2328cc48b3eafa2a0c7fb",
+          "provenance": "live",
+          "archive": "5f5ef0f3a992db9a.pdf",
+          "size_bytes": 8462583,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-35039267": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35039267/",
+          "source_type": "pubmed_study",
+          "sha256": "2d06c5d586339dbfef652c9994b0c76965e7559fb632792c07528c968612f83b",
+          "provenance": "live",
+          "archive": "2d06c5d586339dbf.html",
+          "size_bytes": 147494,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-40201429": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40201429/",
+          "source_type": "pubmed_study",
+          "sha256": "46054755ae8673ab23adf1861740b2b8a3fd5732f410a01869b0283c541f3492",
+          "provenance": "live",
+          "archive": "46054755ae8673ab.html",
+          "size_bytes": 130331,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-38565924": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38565924/",
+          "source_type": "pubmed_study",
+          "sha256": "ba707172b17f2331b38d15f202ec550355aaa44f4276d6c01ae5f67f978316f1",
+          "provenance": "live",
+          "archive": "ba707172b17f2331.html",
+          "size_bytes": 167314,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
+    },
+    "melia-azadirachta-flower-extract": {
+      "ingredient": "MELIA AZADIRACHTA FLOWER EXTRACT",
+      "file": "melia-azadirachta-flower-extract.json",
+      "sources": {
+        "src-pubmed-24443427": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24443427/",
+          "source_type": "pubmed_study",
+          "sha256": "31d9b07401653fc963137a7580cc59ac5e4e0d08246cd616a4a345eed3316180",
+          "provenance": "live",
+          "archive": "31d9b07401653fc9.html",
+          "size_bytes": 165894,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-15236497": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15236497/",
+          "source_type": "pubmed_study",
+          "sha256": "638f051a7ef8755f1618375bcbede78b380b54e577b88e8512335757e6412d4f",
+          "provenance": "live",
+          "archive": "638f051a7ef8755f.html",
+          "size_bytes": 144024,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-29258345": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29258345/",
+          "source_type": "pubmed_study",
+          "sha256": "d4e5f3b37e3cd17b94d732aa25d2d6628639935c394c5c3c846c40897ef76a89",
+          "provenance": "live",
+          "archive": "d4e5f3b37e3cd17b.html",
+          "size_bytes": 173539,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-35198760": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35198760/",
+          "source_type": "pubmed_study",
+          "sha256": "c907058292546457bdce77a8a742c592dfcca3f3a091ffa5e29153879b9cb80c",
+          "provenance": "live",
+          "archive": "c907058292546457.html",
+          "size_bytes": 140041,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
     }
   }
 }

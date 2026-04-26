@@ -1,0 +1,147 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ACETYL HEXAPEPTIDE-8",
+    "cas_number": "616204-22-9",
+    "common_names": [
+      "Acetyl Hexapeptide-8",
+      "Acetyl Hexapeptide-8 Amide",
+      "Acetyl Hexapeptide-3",
+      "Acetyl Hexapeptide-24",
+      "Argireline",
+      "Ac-EEMQRR-NH2"
+    ],
+    "chemical_formula": "C34H60N14O12S",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-25T00:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-fr-2021",
+      "source_type": "cir_report",
+      "title": "Safety Assessment of Acetyl Hexapeptide-8 Amide as Used in Cosmetics — CIR Final Report (Release Date April 5, 2021; Panel Meeting March 11-12, 2021)",
+      "url": "https://www.cir-safety.org/sites/default/files/acetyl032021FR.pdf",
+      "publication_date": "2021-04-05",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-qrt-2022",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — Acetyl Hexapeptide-8 Amide row: Finding=SQ;I, Citation=Final Report Available from CIR 03/2021",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-40673537",
+      "source_type": "pubmed_study",
+      "title": "Johnson W, Bergfeld WF, Belsito DV, et al. Safety Assessment of Acetyl Hexapeptide-8 Amide as Used in Cosmetics. Int J Toxicol 44(2_suppl):54S-63S, 2025; PMID 40673537 (peer-reviewed publication of the 2021 CIR Final Report)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40673537/",
+      "publication_date": "2025-08-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-18498523",
+      "source_type": "pubmed_study",
+      "title": "Blanes-Mira C, Clemente J, Jodas G, et al. A synthetic hexapeptide (Argireline) with antiwrinkle activity. Int J Cosmet Sci 24(5):303-310, 2002; PMID 18498523 (foundational SNAP-25 mimetic mechanism + 10% O/W emulsion 30-day pilot study, n=10)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18498523/",
+      "publication_date": "2002-10-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-24754410",
+      "source_type": "pubmed_study",
+      "title": "Kraeling MEK, Zhou W, Wang P, Ogunsola OA. In vitro skin penetration of acetyl hexapeptide-8 from a cosmetic formulation. Cutan Ocul Toxicol 34(1):46-52, 2015; PMID 24754410 (LC-MS/MS dermal penetration study in human cadaver and hairless guinea pig skin; no dermal/systemic detection)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24754410/",
+      "publication_date": "2015-03-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-23417317",
+      "source_type": "pubmed_study",
+      "title": "Wang Y, Wang M, Xiao S, Pan P, Li P, Huo J. The anti-wrinkle efficacy of argireline, a synthetic hexapeptide, in Chinese subjects: a randomized, placebo-controlled study. Am J Clin Dermatol 14(2):147-153, 2013; PMID 23417317 (RCT periorbital wrinkles; argireline group 48.9% vs placebo 0% subjective efficacy)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23417317/",
+      "publication_date": "2013-04-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": 0.005,
+      "conditions": "Safe in cosmetics in the present practices of use and concentration when the concentration does not exceed 0.005%; available data are insufficient to determine safety at concentrations > 0.005% (Final Report 04/2021).",
+      "assessment_date": "2021-04-05",
+      "source_id": "src-cir-fr-2021",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The Expert Panel for Cosmetic Ingredient Safety concluded that Acetyl Hexapeptide-8 Amide is safe in cosmetics in the present practices of use and concentration described in this safety assessment when the concentration does not exceed 0.005%, and that the available data are insufficient to make a determination that Acetyl Hexapeptide-8 Amide is safe under the intended conditions of use in cosmetic formulations at concentrations > 0.005%.",
+        "page_reference": "acetyl032021FR.pdf, p. 9",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "ba00ea21e054ec08"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 0.005,
+      "threshold_source": "CIR Expert Panel concluded Acetyl Hexapeptide-8 Amide is safe up to 0.005% in leave-on cosmetic products; data insufficient to determine safety above that limit. The 2019 PCPC concentration-of-use survey confirmed 0.005% as the highest reported maximum use concentration in eye lotions and face/neck products (Final Report 04/2021).",
+      "threshold_date": "2021-04-05",
+      "source_id": "src-cir-fr-2021",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["40673537", "18498523", "24754410", "23417317"],
+    "evidence_summary": "Acetyl Hexapeptide-8 (CAS 616204-22-9, sequence Ac-Glu-Glu-Met-Gln-Arg-Arg-NH2; trade name Argireline; INCI synonyms include Acetyl Hexapeptide-3, Acetyl Hexapeptide-8 Amide, and Acetyl Hexapeptide-24 — four names for the same chemical entity per the 2021 CIR Final Report). The peptide was rationally designed by Lipotec from the N-terminal fragment of SNAP-25 (residues 12-17) to mimic the substrate of botulinum toxin A and inhibit Ca2+-dependent SNARE-mediated neurotransmitter release in vitro (Blanes-Mira et al. 2002, PMID 18498523; the foundational paper also reports a 10-volunteer pilot study showing up to 30% wrinkle-depth reduction from a 10% O/W emulsion over 30 days). The CIR Expert Panel for Cosmetic Ingredient Safety published a Final Report on April 5, 2021 (Panel meeting March 11-12, 2021; subsequently published in Int J Toxicol 44(2_suppl):54S-63S, 2025, PMID 40673537) concluding the ingredient is safe up to 0.005% in cosmetics — the highest concentration reported in the 2019 PCPC use survey for leave-on products — but that available data are insufficient to determine safety at concentrations > 0.005%. The Panel's safety conclusion rested significantly on the peptide's high hydrophilicity (log Kow -7.68 / log P -6.3) and consequent low percutaneous absorption, supported by LC-MS/MS dermal penetration studies (Kraeling et al. 2015, PMID 24754410) showing the peptide remained almost entirely in the stratum corneum (0.54% in hairless guinea pig, 0.22% in human cadaver skin) with no detection in dermis or receptor buffer. The marketing positioning as a 'topical Botox alternative' is built on in vitro SNARE-inhibition data and small uncontrolled human studies; the Kraeling penetration data create a mechanistic tension because demonstrable wrinkle effects at 10% (well above the 0.005% CIR-safe ceiling) likely reflect formulation hydration or surface effects rather than the proposed neuromuscular mechanism. A randomized placebo-controlled trial in Chinese subjects (Wang et al. 2013, PMID 23417317; n unspecified in abstract, 4-week twice-daily application) reported 48.9% subjective anti-wrinkle efficacy in the argireline group vs 0% in placebo, with significant improvement in objective roughness parameters — though the study used an unstated argireline concentration substantially above the 0.005% CIR-safe limit, which is typical of the published efficacy literature and complicates direct application of efficacy claims to commercially compliant formulations. Genotoxicity (Ames negative across 5 S. typhimurium strains) and HRIPT skin sensitization testing (n=50) returned negative results at the 0.05% tradename-mixture concentration tested.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "CIR concluded data insufficient to determine safety above 0.005%; products marketed at higher use concentrations exist and were noted by the Panel as potentially being marketed as drugs and thus outside the Panel's purview (Final Report 04/2021)",
+      "Marketing claims of 'topical Botox alternative' are based on in vitro SNARE-inhibition data and Lipotec's 2002 pilot study (n=10, no placebo control beyond vehicle); independent dermal penetration evidence (Kraeling et al. 2015, PMID 24754410) shows the peptide does not meaningfully cross the stratum corneum, creating a substantial mechanism-vs-claim gap",
+      "Most published efficacy studies use concentrations well above the 0.005% CIR-safe ceiling (the foundational Blanes-Mira 2002 study used 10%); efficacy at compliance-level concentrations is poorly characterized in independent literature",
+      "In vitro antiproliferative activity observed at >10 μM in human epidermal fibroblasts and HEK-293/IMR-32 cell lines (CIR FR 04/2021); not flagged by the Panel as a use-concentration concern given low percutaneous absorption, but worth tracking for future re-review"
+    ],
+    "known_benefits": [
+      "Peptide structure (hexapeptide with charged termini) and very low log Kow (-7.68) make percutaneous absorption minimal — Kraeling et al. 2015 (PMID 24754410) detected no peptide in dermis or receptor buffer of human cadaver skin, supporting low systemic exposure at cosmetic use levels",
+      "CIR-assessed safe up to 0.005% in leave-on cosmetic products (Final Report 04/2021); Ames-negative across 5 S. typhimurium strains and non-sensitizing in HRIPT (n=50)",
+      "Designed as a SNAP-25 N-terminal mimetic; in vitro work (Gutierrez et al. 1995, FEBS Lett 372(1):39-43; Blanes-Mira et al. 2002, PMID 18498523) demonstrates inhibition of Ca2+-dependent neurotransmitter release in chromaffin cells — the mechanistic basis for the marketing positioning",
+      "RCT in Chinese subjects (Wang et al. 2013, PMID 23417317) reported significant reduction in periorbital wrinkle roughness parameters and 48.9% subjective anti-wrinkle efficacy vs 0% placebo over 4 weeks at unstated study concentration"
+    ]
+  }
+}

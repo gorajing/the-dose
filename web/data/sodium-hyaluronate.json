@@ -16,21 +16,21 @@
     "cir"
   ],
   "research_metadata": {
-    "last_researched_at": "2026-04-23T00:00:00Z",
+    "last_researched_at": "2026-04-25T00:00:00Z",
     "claude_run": {
-      "model": "claude-opus-4-6",
+      "model": "claude-opus-4-7",
       "session_id": null,
-      "prompt_version": "research-ingredient/1.0"
+      "prompt_version": "humectants/1.1"
     }
   },
   "sources": [
     {
       "id": "src-cir-fr-2023",
       "source_type": "cir_report",
-      "title": "CIR Safety Assessment of Hyaluronates as Used in Cosmetics (Final Report, July 7, 2023) \u2014 Sodium Hyaluronate named directly in scope and Conclusion",
+      "title": "CIR Safety Assessment of Hyaluronates as Used in Cosmetics (Final Report, July 7, 2023) \u2014 Sodium Hyaluronate (CAS 9067-32-7) named directly in Table 1 scope and the Conclusion list of 7 safe hyaluronate ingredients",
       "url": "https://www.cir-safety.org/sites/default/files/FR_Hyaluronates_062023.pdf",
       "publication_date": "2023-07-07",
-      "retrieved_at": "2026-04-23T00:00:00Z",
+      "retrieved_at": "2026-04-25T00:00:00Z",
       "authority_level": "peer_reviewed",
       "retrieval_method": "pdf_text",
       "verification_method": "pdf_text",
@@ -59,14 +59,14 @@
   "byproducts": [],
   "evidence": {
     "pubmed_pmids": [],
-    "evidence_summary": "Sodium Hyaluronate (CAS 9067-32-7) is the sodium salt of hyaluronic acid, a naturally occurring high-molecular-weight glycosaminoglycan polymer of repeating D-glucuronic acid and N-acetyl-D-glucosamine disaccharide units. In cosmetic formulations it functions as a humectant and skin conditioning agent, binding water molecules in the stratum corneum to increase hydration. The Cosmetic Ingredient Review Expert Panel assessed hyaluronic acid, sodium hyaluronate, and potassium hyaluronate as a group, concluding they are safe as used in cosmetics (Int J Toxicol 28(1):5-67, 2009). No concentration limits or use conditions are imposed in the QRT row. High molecular weight sodium hyaluronate does not penetrate the stratum corneum; lower molecular weight variants may reach the upper epidermis.",
+    "evidence_summary": "Sodium Hyaluronate (CAS 9067-32-7) is the sodium salt of hyaluronic acid, a naturally occurring high-molecular-weight glycosaminoglycan polymer of repeating D-glucuronic acid and N-acetyl-D-glucosamine disaccharide units. In cosmetic formulations it functions as a humectant and skin conditioning agent, binding water molecules in the stratum corneum to increase hydration. The Cosmetic Ingredient Review Expert Panel re-reviewed Sodium Hyaluronate as part of an expanded 2023 group safety assessment of hyaluronate ingredients (Final Report released July 7, 2023; Panel meeting June 12-13, 2023). The 2023 group covers 7 hyaluronate ingredients, expanding the scope of the 2009 group assessment (which had covered Hyaluronic Acid, Potassium Hyaluronate, and Sodium Hyaluronate only) to include Hydrolyzed Calcium Hyaluronate, Hydrolyzed Hyaluronic Acid, Hydrolyzed Sodium Hyaluronate, and Sodium Acetylated Hyaluronate. The Panel concluded all 7 are safe in cosmetics in the present practices of use and concentration. No concentration limits or use conditions are imposed. The Panel noted that hyaluronate ingredients have large molecular weights and are not expected to absorb into the skin; high MW sodium hyaluronate does not penetrate the stratum corneum, while lower MW variants may reach the upper epidermis. The Panel cautioned the cosmetics industry to maintain procedures limiting infectious agents and biologically-derived impurities (e.g., nucleic acids, proteins, endotoxins) when sourcing from animal-derived material (rooster combs), and to minimize heavy metal impurities per FDA/EPA limits.",
     "evidence_quality": "limited",
     "known_concerns": [],
     "known_benefits": [
       "Potent humectant that binds approximately 1000 times its weight in water, increasing skin hydration in the stratum corneum",
       "Identical in chemistry to endogenous hyaluronan, the skin's native matrix polymer, supporting excellent biocompatibility",
-      "No systemic absorption at topical use; high-MW forms remain at or above the stratum corneum",
-      "CIR Expert Panel concluded safe as used in cosmetics (Int J Toxicol 28(1):5-67, 2009)"
+      "No systemic absorption at topical use; high-MW forms remain at or above the stratum corneum (CIR Panel rationale, 2023 Final Report)",
+      "CIR Expert Panel re-affirmed safe in cosmetics in the present practices of use and concentration (CIR Final Report on Hyaluronates, July 7, 2023; supersedes the 2009 group assessment at IJT 28(Suppl. 1):5-67)"
     ]
   }
 }
