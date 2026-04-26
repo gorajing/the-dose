@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CITRONELLOL",
+    "cas_number": "106-22-9",
+    "common_names": [
+      "Citronellol",
+      "(±)-3,7-dimethyloct-6-en-1-ol",
+      "dl-citronellol",
+      "beta-citronellol"
+    ],
+    "chemical_formula": "C10H20O",
+    "ingredient_class": "fragrance"
+  },
+  "coverage_scope": [
+    "sccs",
+    "cosing",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-26T01:17:11Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-sccs-1459-11",
+      "source_type": "sccs_opinion",
+      "title": "SCCS/1459/11 Opinion on Fragrance Allergens in Cosmetic Products (adopted 13-14 December 2011) — Citronellol named in List B (CAS 106-22-9) as one of 26 allergens, included in Fragrance Mix II screening at 0.5%, autoxidation hydroperoxides identified as sensitizers",
+      "url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_073.pdf",
+      "publication_date": "2011-12-14",
+      "retrieved_at": "2026-04-26T01:17:11Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-eu-annex-iii",
+      "source_type": "cosing_entry",
+      "title": "EU Regulation 1223/2009 Annex III (Restricted Substances) — Entry 86: Citronellol, CAS 106-22-9 / 26489-01-0; fragrance allergen labeling required above 0,001% (leave-on) / 0,01% (rinse-off)",
+      "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+      "publication_date": "2009-11-30",
+      "retrieved_at": "2026-04-26T01:17:11Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-37898237",
+      "source_type": "pubmed_study",
+      "title": "RIFM fragrance ingredient safety assessment, dl-citronellol, CAS Registry Number 106-22-9 (Api AM et al., Food Chem Toxicol 182(Suppl 1):114150, December 2023)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37898237/",
+      "publication_date": "2023-10-28",
+      "retrieved_at": "2026-04-26T01:17:11Z",
+      "authority_level": "industry",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-32638395",
+      "source_type": "pubmed_study",
+      "title": "Patch testing with purified and oxidized citronellol (Hagvall L, Rudbäck J, Bråred Christensson J, Karlberg AT; Contact Dermatitis 83(5):372-379, 2020) — oxidized citronellol detected positive reactions in 0.61–4.5% of patients vs 0.15–0.31% for purified citronellol",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32638395/",
+      "publication_date": "2020-07-08",
+      "retrieved_at": "2026-04-26T01:17:11Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-24673435",
+      "source_type": "pubmed_study",
+      "title": "Characterization of skin sensitizers from autoxidized citronellol — impact of the terpene structure on the autoxidation process (Rudbäck J, Hagvall L, Börje A, Nilsson U, Karlberg AT; Contact Dermatitis 70(6):329-339, 2014) — hydroperoxides identified as major oxidation products and main skin sensitizers",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24673435/",
+      "publication_date": "2014-04-01",
+      "retrieved_at": "2026-04-26T01:17:11Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "sccs",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "SCCS/1459/11 (Dec 2011) lists Citronellol (CAS 106-22-9) in List B as one of 26 fragrance allergens requiring labeling under EU Cosmetics Directive Annex III; autoxidation hydroperoxides identified as potent sensitisers in predictive animal tests; included in Fragrance Mix II at 0.5% for clinical patch testing",
+      "assessment_date": "2011-12-14",
+      "source_id": "src-sccs-1459-11",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Citronellol 106-22-9",
+        "page_reference": "sccs_o_073.pdf, p. 9 (List B)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "96ec1901745eb2b2"
+      }
+    },
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "Annex III Entry 86: fragrance-allergen disclosure required (>0,001% leave-on / >0,01% rinse-off); chemical name Citronellol/(±)-3,7-dimethyloct-6-en-1-ol; CAS 106-22-9/26489-01-0; EC 203-375-0/247-737-6",
+      "assessment_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,001 % in leave-on products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Entry 86",
+        "extraction_method": "web_text",
+        "excerpt_hash": "dcddeee9d98bf9fd"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 0.001,
+      "threshold_source": "EU Reg 1223/2009 Annex III Entry 86 — labeling declaration threshold for fragrance allergen Citronellol in leave-on products",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,001 % in leave-on products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Entry 86",
+        "extraction_method": "web_text",
+        "excerpt_hash": "dcddeee9d98bf9fd"
+      }
+    },
+    {
+      "product_type": "rinse_off",
+      "safe_concentration": 0.01,
+      "threshold_source": "EU Reg 1223/2009 Annex III Entry 86 — labeling declaration threshold for fragrance allergen Citronellol in rinse-off products",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,01 % in rinse-off products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Entry 86",
+        "extraction_method": "web_text",
+        "excerpt_hash": "bd99f7b4fcc0300b"
+      }
+    }
+  ],
+  "byproducts": [
+    {
+      "byproduct_name": "Citronellol hydroperoxides (autoxidation products)",
+      "byproduct_cas": null,
+      "formation_process": "Citronellol autoxidizes when exposed to air; hydroperoxides form as the major oxidation products and are identified as the main skin sensitizers responsible for allergic contact dermatitis. Pure citronellol is non-allergenic; the sensitization potential develops with air exposure over time. PMID 24673435 (Rudbäck et al. 2014) and PMID 35671905 (Sahli et al. 2022) characterize the radical-mediated mechanism.",
+      "detectable_on_label": false,
+      "safety_threshold": null,
+      "typical_contamination_level": "Variable; depends on packaging integrity, light exposure, and product age. Oxidized samples in PMID 32638395 detected sensitization in 0.61–4.5% of dermatitis patients vs 0.15–0.31% for purified citronellol.",
+      "source_id": "src-pubmed-24673435",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "hydroperoxides being identified as the major oxidation products and main skin sensitizers",
+        "page_reference": "Contact Dermatitis 70(6):329-339 (2014), Abstract",
+        "extraction_method": "web_text",
+        "excerpt_hash": "48c193c280b136ab"
+      }
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": [
+      "37898237",
+      "32638395",
+      "24673435",
+      "35671905"
+    ],
+    "evidence_summary": "Citronellol is an acyclic monoterpenoid alcohol used widely as a rose-citrus fragrance ingredient. CIR has not independently assessed citronellol — the program defers safety review of fragrance-only ingredients to the RIFM Expert Panel (REXPAN) and IFRA Standards. The 2023 RIFM safety assessment (Api et al., Food Chem Toxicol 182S1:114150) concluded existing data support continued use as described in the assessment. EU Regulation 1223/2009 Annex III Entry 86 lists citronellol (CAS 106-22-9 / 26489-01-0) as one of the 26 mandatory-disclosure fragrance allergens, requiring label declaration above 0,001% in leave-on products or 0,01% in rinse-off products. SCCS/1459/11 (Dec 2011) places citronellol in List B (less frequently reported but documented allergens) and includes it at 0.5% in Fragrance Mix II for clinical patch testing. Multiple peer-reviewed studies (Rudbäck 2014, Hagvall 2020, Sahli 2022) establish that pure citronellol is largely non-allergenic, but autoxidation in air produces hydroperoxides that are the principal skin sensitizers — oxidized citronellol detects sensitization in 0.61–4.5% of dermatitis patients vs 0.15–0.31% for purified material.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Regulated EU fragrance allergen (Annex III Entry 86): label declaration required above 0,001% (leave-on) or 0,01% (rinse-off) due to documented sensitization potential",
+      "Autoxidation in air produces hydroperoxides identified as the primary skin sensitizers; pure citronellol is largely non-allergenic but allergenicity develops with product age and air exposure",
+      "Patch test prevalence rates: oxidized citronellol elicits positive reactions in 0.61–4.5% of dermatitis patients (PMID 32638395) — substantially higher than purified material (0.15–0.31%)",
+      "Component of Fragrance Mix II screening (SCCS/1459/11), the standard clinical tool for assessing fragrance contact allergy; co-occurs frequently with geraniol, linalool, and limonene in citrus/rose compositions",
+      "CIR has not independently assessed citronellol — safety oversight is delegated to RIFM Expert Panel (REXPAN) and IFRA Standards rather than through the CIR public safety assessment process"
+    ],
+    "known_benefits": [
+      "Rose-citrus odor profile widely used in perfumery, personal care, and household products; one of the most frequently used fragrance compounds globally",
+      "RIFM (2023, PMID 37898237) Expert Panel concluded existing information supports the use of dl-citronellol as described in the safety assessment; data show dl-citronellol is not genotoxic",
+      "Mandatory EU disclosure threshold gives sensitized consumers actionable label information to avoid exposure (Annex III labeling regime serves the consumer-protection function rather than implying ingredient is unsafe at use levels)"
+    ]
+  }
+}

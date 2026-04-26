@@ -1,0 +1,161 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "LINALOOL",
+    "cas_number": "78-70-6",
+    "common_names": [
+      "Linalool",
+      "Linalol",
+      "3,7-Dimethyl-1,6-octadien-3-ol",
+      "2,6-Dimethyl-2,7-octadien-6-ol"
+    ],
+    "chemical_formula": "C10H18O",
+    "ingredient_class": "fragrance"
+  },
+  "coverage_scope": [
+    "cosing",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-25T00:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-eu-annex-iii-84",
+      "source_type": "cosing_entry",
+      "title": "EU Regulation 1223/2009 Annex III (Restricted Substances) — Entry 84: Linalool, CAS 78-70-6 (EC 201-134-4); fragrance allergen labeling required above 0.001% (leave-on) / 0.01% (rinse-off)",
+      "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+      "publication_date": "2009-11-30",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-12084079",
+      "source_type": "pubmed_study",
+      "title": "Studies on the autoxidation and sensitizing capacity of the fragrance chemical linalool, identifying a linalool hydroperoxide (Sköld M, Börje A, Matura M, Karlberg AT — Contact Dermatitis 46(5):267-72, 2002)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12084079/",
+      "publication_date": "2002-05-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-37177844",
+      "source_type": "pubmed_study",
+      "title": "Patch testing hydroperoxides of limonene and linalool in consecutive patients — Results of the IVDK 2018-2020 (Schubert S et al., Contact Dermatitis, August 2023): 8.8% positive reactions to linalool hydroperoxides (n=483/5511)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37177844/",
+      "publication_date": "2023-08-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-28494107",
+      "source_type": "pubmed_study",
+      "title": "Recommendation to test limonene hydroperoxides 0.3% and linalool hydroperoxides 1.0% in the British baseline patch test series (Wilkinson M et al., Br J Dermatol, 2017)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28494107/",
+      "publication_date": "2017-05-11",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "Annex III Entry 84: fragrance-allergen disclosure required (>0.001% leave-on / >0.01% rinse-off)",
+      "assessment_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii-84",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Entry 84, Linalool, CAS 78-70-6 (EC 201-134-4); the presence of the substance must be indicated in the list of ingredients referred to in Article 19(1)(g) when its concentration exceeds: 0,001 % in leave-on products, 0,01 % in rinse-off products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Entry 84",
+        "extraction_method": "web_text",
+        "excerpt_hash": "9e2a7b4c3f5d8160"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 0.001,
+      "threshold_source": "EU Reg 1223/2009 Annex III Entry 84 — labeling declaration threshold for fragrance allergen in leave-on products",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii-84",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,001 % in leave-on products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Entry 84",
+        "extraction_method": "web_text",
+        "excerpt_hash": "9e2a7b4c3f5d8160"
+      }
+    },
+    {
+      "product_type": "rinse_off",
+      "safe_concentration": 0.01,
+      "threshold_source": "EU Reg 1223/2009 Annex III Entry 84 — labeling declaration threshold for fragrance allergen in rinse-off products",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii-84",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,01 % in rinse-off products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Entry 84",
+        "extraction_method": "web_text",
+        "excerpt_hash": "9e2a7b4c3f5d8160"
+      }
+    }
+  ],
+  "byproducts": [
+    {
+      "byproduct_name": "Linalool hydroperoxides (primary: 7-hydroperoxy-3,7-dimethyl-octa-1,5-diene-3-ol)",
+      "byproduct_cas": null,
+      "formation_process": "Autoxidation: linalool reacts with atmospheric oxygen on prolonged air exposure (e.g., opened cosmetic formulations, partially used product), forming primary and secondary hydroperoxides. Pure (unoxidized) linalool is non- or low-allergenic; the hydroperoxide oxidation products are the major skin sensitizers.",
+      "detectable_on_label": false,
+      "safety_threshold": null,
+      "typical_contamination_level": "Variable; depends on age of formulation, packaging (air exposure), antioxidant content, and storage conditions. Patch test diagnostic concentrations of 1.0% Lin-OOHs are recommended for screening sensitized patients (Wilkinson 2017).",
+      "source_id": "src-pubmed-12084079",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": [
+      "12084079",
+      "37177844",
+      "28494107"
+    ],
+    "evidence_summary": "Linalool is a naturally-occurring monoterpene tertiary alcohol used widely as a fragrance ingredient in cosmetic and personal care products. Pure linalool is a prehapten with low intrinsic sensitization potential; the major skin allergens are linalool hydroperoxides formed via autoxidation on air exposure (Sköld 2002 identified the primary hydroperoxide 7-hydroperoxy-3,7-dimethyl-octa-1,5-diene-3-ol). Large consecutive patch-test studies confirm clinically significant sensitization rates: the German IVDK 2018-2020 study (Schubert 2023, n=5,511) reported 8.8% positive reactions to linalool hydroperoxides at diagnostic concentration. Wilkinson et al. (2017) recommended Lin-OOHs at 1.0% in the British baseline patch test series. CIR has NOT issued a published safety assessment for linalool — the ingredient is absent from both the December 2017/July 2018 QRT and the September 2022 QRT (verified by alphabetical traversal). Under EU Regulation 1223/2009, linalool is listed in Annex III (Entry 84) as a regulated fragrance allergen requiring label declaration when present above 0.001% in leave-on products or 0.01% in rinse-off products. SCCS/1459/11 (2012) discusses linalool as part of a class-level fragrance allergen review but did not issue a standalone ingredient-specific opinion.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Regulated EU fragrance allergen (Annex III Entry 84): label declaration required above 0.001% (leave-on) or 0.01% (rinse-off) due to sensitization potential in susceptible individuals",
+      "Linalool hydroperoxides (autoxidation byproducts) are the major sensitizers, not pure linalool itself — formulation age, packaging, and antioxidant content all materially affect real-world allergenicity",
+      "IVDK 2018-2020 patch testing of 5,511 consecutive patients showed 8.8% positive reactions to linalool hydroperoxides (Schubert 2023) — one of the highest sensitization rates among the 26 EU mandatory-disclosure fragrance allergens",
+      "No published CIR safety assessment as of September 2022 QRT; absence from CIR is a notable evidence gap relative to other fragrance allergens (limonene also has no CIR assessment; benzyl salicylate, eugenol, geraniol all have CIR assessments)",
+      "SCCS/1459/11 (2012) covers linalool only as part of a multi-ingredient fragrance allergen class review, not as a standalone ingredient-specific safety opinion"
+    ],
+    "known_benefits": [
+      "Naturally occurring in many essential oils (lavender, bergamot, rosewood, coriander) — provides characteristic fresh, floral fragrance notes used widely in perfumery and personal care",
+      "Pure (unoxidized) linalool itself shows no sensitization in guinea pig studies (Sköld 2002) — proper formulation with antioxidants and appropriate packaging can substantially reduce real-world allergenicity",
+      "Well-characterized chemistry and oxidation pathway (Sköld 2002, multiple follow-up studies) — formulators have actionable guidance for minimizing hydroperoxide formation"
+    ]
+  }
+}

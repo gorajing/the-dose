@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-26T01:03:48.677975+00:00",
+  "verified_at": "2026-04-26T01:20:13.153434+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -5554,20 +5554,19 @@
       "excerpt_checks": [
         {
           "source_id": "src-cir-qrt",
-          "excerpt_text": "Glycyrrhiza Glabra (Licorice) Root Extract | S | | Final report 09/08 available from CIR",
-          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, Glycyrrhiza section",
-          "old_hash": "50a3dc0c100aea93",
-          "content_hash": "50a3dc0c100aea93",
+          "excerpt_text": "Glycyrrhiza Glabra (Licorice) Root Extract S Final Report 9/2008 Available from CIR",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 205",
+          "old_hash": "fd1e4a8b2c0763e1",
+          "content_hash": "793628975ff47154",
           "verification": {
             "ingredient_found": true,
-            "finding_found": true,
+            "finding_found": null,
             "citation_found": null,
-            "status": "verified_document",
-            "reason": "page_ref_descriptive"
+            "status": "verified_archived"
           }
         }
       ],
-      "status": "verified_document"
+      "status": "verified_archived"
     },
     "ceramide-ap": {
       "ingredient": "CERAMIDE AP",
@@ -9749,6 +9748,448 @@
       },
       "excerpt_checks": [],
       "status": "unverifiable_legacy"
+    },
+    "aqua": {
+      "ingredient": "AQUA",
+      "file": "aqua.json",
+      "sources": {
+        "src-cir-qrt-no-row": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-29019083": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29019083/",
+          "source_type": "pubmed_study",
+          "sha256": "88c5049b20eec7e7b3623cab67f284546dbea8ec6979ea21ee47a95f5ce52b20",
+          "provenance": "live",
+          "archive": "88c5049b20eec7e7.html",
+          "size_bytes": 133365,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-25945793": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25945793/",
+          "source_type": "pubmed_study",
+          "sha256": "c8bbea10a36a0be6a7413f848a74577c7578ac6f032d6e25d58ef3e671536abe",
+          "provenance": "live",
+          "archive": "c8bbea10a36a0be6.html",
+          "size_bytes": 129785,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
+    },
+    "iron-oxides": {
+      "ingredient": "IRON OXIDES",
+      "file": "iron-oxides.json",
+      "sources": {
+        "src-fda-cfr-73-2250": {
+          "url": "https://www.law.cornell.edu/cfr/text/21/73.2250",
+          "source_type": "fda_listing",
+          "sha256": "c7a46dd59ea5dbe8ab02175ff24c13fece3a0646f5d6efdd74d4f840c4b3d071",
+          "provenance": "archive",
+          "size_bytes": 30948,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-32726103": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32726103/",
+          "source_type": "pubmed_study",
+          "sha256": "c8440fc85bc99259cada3ba7ae9daea92fb45aa1f35932f98d3950780ede0acd",
+          "provenance": "archive",
+          "size_bytes": 147226,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-33210401": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33210401/",
+          "source_type": "pubmed_study",
+          "sha256": "fe8195fa5175d497a7010512d69e4d3c8345c0c0c9bf7f4c3847777fda017cac",
+          "provenance": "archive",
+          "size_bytes": 150739,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24313385": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24313385/",
+          "source_type": "pubmed_study",
+          "sha256": "6984820b0ede3ec7d746efadcff998299e52f5e2a1deccc316f8352b5e9277bd",
+          "provenance": "archive",
+          "size_bytes": 133514,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-fda-cfr-73-2250",
+          "excerpt_text": "Iron oxides are safe for use in coloring cosmetics generally, including cosmetics applied to the are\u2026",
+          "page_reference": "21 CFR \u00a7 73.2250(c)",
+          "old_hash": "1be697095a90b9c0",
+          "content_hash": "1be697095a90b9c0",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "calendula-officinalis-flower-extract": {
+      "ingredient": "CALENDULA OFFICINALIS FLOWER EXTRACT",
+      "file": "calendula-officinalis-flower-extract.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-34674610": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34674610/",
+          "source_type": "pubmed_study",
+          "sha256": "05d3e14a35dfa9aea9e9ec7f50eaae78fdf59a8a7ef027a812ba61096963262f",
+          "provenance": "live",
+          "archive": "05d3e14a35dfa9ae.html",
+          "size_bytes": 145120,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-12492516": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12492516/",
+          "source_type": "pubmed_study",
+          "sha256": "fa091e2af0b0c5d88c60f982c46d52855639cddd694cb0260d9fee7fbd5b7b21",
+          "provenance": "live",
+          "archive": "fa091e2af0b0c5d8.html",
+          "size_bytes": 146144,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-11722485": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11722485/",
+          "source_type": "pubmed_study",
+          "sha256": "36c63a37a3733206e2833e7adeb86e7a29acaf5c58afeb17ad6c246a04f88936",
+          "provenance": "live",
+          "archive": "36c63a37a3733206.html",
+          "size_bytes": 145648,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Calendula Officinalis Flower Extract | S |  | IJT 20(S2):13-20, 2001; IJT 29(Suppl 4):221-243, 2010",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, Calendula Officinalis section",
+          "old_hash": "4925dc4b1021c972",
+          "content_hash": "4925dc4b1021c972",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_document",
+            "reason": "page_ref_descriptive"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "chondrus-crispus-extract": {
+      "ingredient": "CHONDRUS CRISPUS EXTRACT",
+      "file": "chondrus-crispus-extract.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-36355018": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36355018/",
+          "source_type": "pubmed_study",
+          "sha256": "93b80be386181de54af75c42b6c8a73b4d56343712df140a92856ba57ce314eb",
+          "provenance": "live",
+          "archive": "93b80be386181de5.html",
+          "size_bytes": 168593,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Chondrus Crispus Extract | S |  | Final Report Available from CIR 09/2021",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 121",
+          "old_hash": "ecff40ea048f1efb",
+          "content_hash": "ecff40ea048f1efb",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "citral": {
+      "ingredient": "CITRAL",
+      "file": "citral.json",
+      "sources": {
+        "src-sccs-1666-24": {
+          "url": "https://health.ec.europa.eu/document/download/1d28405e-f5f9-4ee2-ac1c-465407e3b569_en?filename=sccs_o_287.pdf",
+          "source_type": "sccs_opinion",
+          "sha256": "9af9614f2a143cf66166e6175fb465d9b5a6e89ce40cfcb0d0f44bf1db1a15fe",
+          "provenance": "live",
+          "archive": "9af9614f2a143cf6.pdf",
+          "size_bytes": 2537553,
+          "fetch_status": "ok"
+        },
+        "src-eu-annex-iii-70": {
+          "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+          "source_type": "cosing_entry",
+          "sha256": "226f3ab427be2b1c03b8323e28b2da7c6d8b877f21d713912131e3fc43867577",
+          "provenance": "live",
+          "archive": "226f3ab427be2b1c.html",
+          "size_bytes": 892246,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-32439587": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32439587/",
+          "source_type": "pubmed_study",
+          "sha256": "1bcdbdeca8e746b41b4e6a0bb59f7690dcbe2e8b11d926ad2e2214f98e82be57",
+          "provenance": "live",
+          "archive": "1bcdbdeca8e746b4.html",
+          "size_bytes": 182986,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-18353514": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18353514/",
+          "source_type": "pubmed_study",
+          "sha256": "f2144fb6d278eae0cc733f423668ecdc358efdccf9d2cee8a1745b0c84b0b279",
+          "provenance": "live",
+          "archive": "f2144fb6d278eae0.html",
+          "size_bytes": 138754,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-sccs-1666-24",
+          "excerpt_text": "The SCCS has noted that the QRA2 methodology has indicated that Citral can be considered safe in rel\u2026",
+          "page_reference": "sccs_o_287.pdf, Section 4 CONCLUSION (p. 44); also Section 1 ABSTRACT (p. 3)",
+          "old_hash": "c4a2e7d913f508b6",
+          "content_hash": "081da66a5a261e9c",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        },
+        {
+          "source_id": "src-eu-annex-iii-70",
+          "excerpt_text": "The presence of the substance must be indicated in the list of ingredients referred to in Article 19\u2026",
+          "page_reference": "EU Reg 1223/2009 Annex III, Reference 70 (Citral / 3,7-Dimethyl-2,6-octadienal), column (h)",
+          "old_hash": "8b1f6e29d740a3c5",
+          "content_hash": "6b58660c277a80ff",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "limonene": {
+      "ingredient": "LIMONENE",
+      "file": "limonene.json",
+      "sources": {
+        "src-sccs-1459-11": {
+          "url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+          "source_type": "sccs_opinion",
+          "sha256": "48cbe56d0f9aaef0408125e1af363e9ff96322254aa111f751f505b35cb9b028",
+          "provenance": "live",
+          "archive": "48cbe56d0f9aaef0.pdf",
+          "size_bytes": 4353984,
+          "fetch_status": "ok"
+        },
+        "src-eu-annex-iii-88": {
+          "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+          "source_type": "cosing_entry",
+          "sha256": "226f3ab427be2b1c03b8323e28b2da7c6d8b877f21d713912131e3fc43867577",
+          "provenance": "live",
+          "archive": "226f3ab427be2b1c.html",
+          "size_bytes": 892246,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-28494107": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28494107/",
+          "source_type": "pubmed_study",
+          "sha256": "be5252fa1cb7849b4339bea3dffa0a5aa275342793a503f30ab47636c853cf08",
+          "provenance": "live",
+          "archive": "be5252fa1cb7849b.html",
+          "size_bytes": 164672,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24611933": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24611933/",
+          "source_type": "pubmed_study",
+          "sha256": "041fea54c8310e836d03b3af6f20dfe6b5fe4579ffcffefe4b56e3289e745af7",
+          "provenance": "live",
+          "archive": "041fea54c8310e83.html",
+          "size_bytes": 153753,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-23573938": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23573938/",
+          "source_type": "pubmed_study",
+          "sha256": "ba8121021f671ddb9434f5e28e55805e4bde888dedaa016e2d2d8c146afd7ec6",
+          "provenance": "live",
+          "archive": "ba8121021f671ddb.html",
+          "size_bytes": 152424,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-34896183": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34896183/",
+          "source_type": "pubmed_study",
+          "sha256": "58f96a51a1f15d55550410b1b7bb1196815dc996a4eaf148e5b694b9349ab0f8",
+          "provenance": "live",
+          "archive": "58f96a51a1f15d55.html",
+          "size_bytes": 158490,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-sccs-1459-11",
+          "excerpt_text": "(DL)-LIMONENE*                                        138-86-3          ++ (non-ox.);",
+          "page_reference": "sccs_o_102.pdf, p. 107 (Table 13-1: Established contact allergens in humans)",
+          "old_hash": "sccs1459limonene",
+          "content_hash": "830704d083b2e407",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        },
+        {
+          "source_id": "src-eu-annex-iii-88",
+          "excerpt_text": "The presence of the substance must be indicated in the list of ingredients referred to in Article 19\u2026",
+          "page_reference": "EU Reg 1223/2009 Annex III, Entry 88",
+          "old_hash": "annex3entry88lim",
+          "content_hash": "975a9eddb047cc49",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "geraniol": {
+      "ingredient": "GERANIOL",
+      "file": "geraniol.json",
+      "sources": {
+        "src-sccs-1459-11": {
+          "url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_073.pdf",
+          "source_type": "sccs_opinion",
+          "sha256": "31c96a1c055f2152cf3bd47e66b5a16bcd5c1a69f250abbcb063d934f211132e",
+          "provenance": "live",
+          "archive": "31c96a1c055f2152.pdf",
+          "size_bytes": 1105708,
+          "fetch_status": "ok"
+        },
+        "src-eu-annex-iii": {
+          "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+          "source_type": "cosing_entry",
+          "sha256": "226f3ab427be2b1c03b8323e28b2da7c6d8b877f21d713912131e3fc43867577",
+          "provenance": "live",
+          "archive": "226f3ab427be2b1c.html",
+          "size_bytes": 892246,
+          "fetch_status": "ok"
+        },
+        "src-rifm-2022": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35940332/",
+          "source_type": "pubmed_study",
+          "sha256": "b6902ae0def7eb36f05675417700011b12d9d069aa584855e2587bf6a97c461d",
+          "provenance": "live",
+          "archive": "b6902ae0def7eb36.html",
+          "size_bytes": 168828,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-29926925": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29926925/",
+          "source_type": "pubmed_study",
+          "sha256": "151b4921e50207c927a6b6ede583d2a33abd14126428fcb30177ab68e2e08a6f",
+          "provenance": "live",
+          "archive": "151b4921e50207c9.html",
+          "size_bytes": 158925,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-22681463": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22681463/",
+          "source_type": "pubmed_study",
+          "sha256": "8f2725c6ec24c9b588b710bf0d83dd2a53817d375d4146683e8187767349d76a",
+          "provenance": "live",
+          "archive": "8f2725c6ec24c9b5.html",
+          "size_bytes": 159621,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-17428070": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17428070/",
+          "source_type": "pubmed_study",
+          "sha256": "0b64610fc1119fb6414c755c269be08f1b32a2a7f218e81b8b18e6c1511cbb9b",
+          "provenance": "live",
+          "archive": "0b64610fc1119fb6.html",
+          "size_bytes": 159737,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-sccs-1459-11",
+          "excerpt_text": "GERANIOL                                   106-24-1              +++",
+          "page_reference": "sccs_o_073.pdf, Table 13-1 (Established contact allergens in humans)",
+          "old_hash": "0d76d7703e1d04fc",
+          "content_hash": "fa153b57a0b24e3b",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "page_ref_descriptive"
+          }
+        },
+        {
+          "source_id": "src-eu-annex-iii",
+          "excerpt_text": "Entry 78, Geraniol, CAS 106-24-1, EC 203-377-1; the presence of the substance must be indicated in t\u2026",
+          "page_reference": "EU Reg 1223/2009 Annex III, Entry 78",
+          "old_hash": "5164e482f9c5a41f",
+          "content_hash": "66b97c74cbaad799",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
     }
   }
 }

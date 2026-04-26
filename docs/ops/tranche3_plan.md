@@ -109,7 +109,7 @@ Pre-staged 2026-04-25 mid-tranche while sub-batch 8 was in flight.
 | Aqua | solvent | rank 1 (118 products); trivial but essential for completeness |
 | Calendula Officinalis Flower Extract | botanical_extract | reuses Glycyrrhiza Inflata template |
 | Chondrus Crispus Extract | botanical_extract | algae sub-pattern of botanical extracts |
-| Glycyrrhiza Glabra Root Extract | botanical_extract | distinct from Glycyrrhiza Inflata; IGV (intracellular glabridin variant) |
+| Glycyrrhiza Glabra Root Extract | botanical_extract | **REFRESH** — Glabra was already in corpus; agent upgraded to verified_archived + added glabridin/licochalcone-A distinction. **Glycyrrhiza Inflata is the actual gap** — moved to sub-batch 10 candidates |
 
 **Dispatch strategy:** Dispatch all 10 in parallel with Limonene's prompt explicitly indicating "exemplar — other fragrance allergens will follow your structure". Accept some structural drift; clean up post-hoc if needed. Templating fragrance_allergen.md after this lands.
 
@@ -118,6 +118,7 @@ Pre-staged 2026-04-25 mid-tranche while sub-batch 8 was in flight.
 Pre-staged 2026-04-25 (provisional; may rebalance based on sub-batch 9 results).
 
 Candidates to mix from:
+- **Glycyrrhiza Inflata Root Extract** (gap discovered during sub-batch 9; same CIR group as Glabra but signature constituent is licochalcone A, not glabridin)
 - More fragrance allergens (Eugenol, Coumarin, Benzyl Benzoate)
 - More mineral pigments / makeup (CI 77019, CI 77491, CI 77492 — color index numbers)
 - Botanical extract propagation (Portulaca Oleracea, Pyrus Malus, Algae Extract)

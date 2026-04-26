@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CALENDULA OFFICINALIS FLOWER EXTRACT",
+    "cas_number": "84776-23-8",
+    "common_names": [
+      "Marigold Flower Extract",
+      "Calendula Extract",
+      "Pot marigold extract"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-25T00:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — Calendula Officinalis Flower Extract row: Finding=S, Citation=IJT 20(S2):13-20, 2001; IJT 29(Suppl 4):221-243, 2010",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-34674610",
+      "source_type": "pubmed_study",
+      "title": "Treatment of acute wounds in hand with Calendula officinalis L.: A randomized trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34674610/",
+      "publication_date": "2022-07-03",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-12492516",
+      "source_type": "pubmed_study",
+      "title": "Contact sensitization from Compositae-containing herbal remedies and cosmetics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12492516/",
+      "publication_date": "2002-10-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-11722485",
+      "source_type": "pubmed_study",
+      "title": "The seamy side of natural medicines: contact sensitization to arnica (Arnica montana L.) and marigold (Calendula officinalis L.)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11722485/",
+      "publication_date": "2001-11-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2010-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Calendula Officinalis Flower Extract | S |  | IJT 20(S2):13-20, 2001; IJT 29(Suppl 4):221-243, 2010",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, Calendula Officinalis section",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "4925dc4b1021c972"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["34674610", "12492516", "11722485"],
+    "evidence_summary": "The CIR Expert Panel assessed Calendula Officinalis Flower Extract as Safe (S) — no formulation conditions imposed — citing the 2001 initial assessment (IJT 20(S2):13-20) and the 2010 reassessment (IJT 29(Suppl 4):221-243). Notably, 'Calendula Officinalis' (the unspecified-preparation entry) was found Insufficient (I) in 2001, while flower-derived preparations including Flower Extract, Flower, Flower Oil, and Seed Oil were specifically affirmed Safe in the 2010 reassessment. A 2022 randomized clinical trial (PMID 34674610) demonstrated faster epithelization and healing speed for acute hand wounds treated with standardized Calendula extract versus mineral oil control (8.6 vs 13.2 days). Asteraceae cross-reactivity remains an established concern: a 2001 patch test study of 443 patients (PMID 11722485) found 2.03% positive reactions to marigold, and a 2002 review (PMID 12492516) lists Calendula among 15 Compositae species suspected of contact sensitization, with sesquiterpene lactones as the principal allergens.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Asteraceae/Compositae family cross-reactivity: individuals with documented contact allergy to ragweed, arnica, chamomile, feverfew, or other Asteraceae plants may experience allergic contact dermatitis from Calendula extract; sesquiterpene lactones are the principal sensitizing constituents (PMID 12492516, PMID 11722485)",
+      "Direct contact sensitization to Calendula officinalis observed in approximately 2% of dermatitis-clinic patch-tested patients (PMID 11722485); patch testing with Calendula extract directly is needed for diagnosis since Compositae-mix screens may miss it",
+      "The CIR distinguished 'Calendula Officinalis' (whole-plant, unspecified preparation, Finding=I/Insufficient) from 'Calendula Officinalis Flower Extract' (Finding=S/Safe) — the favorable verdict applies specifically to flower-derived preparations covered by the 2010 reassessment",
+      "Variable constituent profiles across extraction solvents (water, glycerin, propylene glycol, ethanol) and supercritical CO2 extracts; sesquiterpene lactone content and resulting sensitization potential differ by preparation method"
+    ],
+    "known_benefits": [
+      "Wound-healing acceleration: 2022 randomized clinical trial demonstrated faster epithelization (8.6 vs 13.2 days) and healing speed in acute hand wounds versus mineral oil control (PMID 34674610)",
+      "Anti-inflammatory and skin-soothing activity attributed to triterpenoid saponins (faradiol esters), flavonoids (quercetin, rutin, narcissin, isorhamnetin glycosides), and carotenoids",
+      "CIR-assessed Safe (S) for cosmetic use without formulation conditions per the 2010 reassessment — among the cleanest CIR verdicts for any botanical extract in this corpus",
+      "Traditional and contemporary cosmetic use in soothing creams, after-sun, infant skincare (e.g., diaper rash), and sensitive-skin formulations",
+      "Plant: Calendula officinalis L. (Asteraceae/Compositae family); the flower-derived extract differs from the seed oil and the unspecified whole-plant preparation in both composition and CIR verdict"
+    ]
+  }
+}
