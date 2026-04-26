@@ -1,0 +1,144 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SODIUM ASCORBYL PHOSPHATE",
+    "cas_number": "66170-10-3",
+    "common_names": [
+      "Sodium Ascorbyl Phosphate",
+      "SAP",
+      "Sodium L-Ascorbyl-2-Phosphate",
+      "Sodium Ascorbyl Monophosphate",
+      "L-Ascorbic acid 2-(dihydrogen phosphate) trisodium salt",
+      "Stay-C 50"
+    ],
+    "chemical_formula": "C6H6Na3O9P",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-25T00:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt-dec2025",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (December 2025) — Sodium Ascorbyl Phosphate row: Finding=S, Citation=IJT 24(Suppl. 2):51-111, 2005",
+      "url": "https://cir-safety.org/sites/default/files/QRT-Update-Dec2025.pdf",
+      "publication_date": "2025-12-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2005-fr",
+      "source_type": "cir_report",
+      "title": "Final Report of the Safety Assessment of L-Ascorbic Acid, Calcium Ascorbate, Magnesium Ascorbate, Magnesium Ascorbyl Phosphate, Sodium Ascorbate, and Sodium Ascorbyl Phosphate as Used in Cosmetics (Elmore, Int J Toxicol 24(Suppl. 2):51-111, 2005)",
+      "url": "https://www.cir-safety.org/sites/default/files/Ascorbic%20Acid.pdf",
+      "publication_date": "2005-01-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "manual_read",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-18492184",
+      "source_type": "pubmed_study",
+      "title": "Sodium ascorbyl phosphate shows in vitro and in vivo efficacy in the prevention and treatment of acne vulgaris (Klock, Ikeno, Ohmori, Nishikawa, Vollhardt, Schehlmann, Int J Cosmet Sci 27(3):171-176, 2005)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18492184/",
+      "publication_date": "2005-06-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-19134126",
+      "source_type": "pubmed_study",
+      "title": "Comparison of clinical efficacies of sodium ascorbyl phosphate, retinol and their combination in acne treatment (Ruamrak, Lourith, Natakankitkul, Int J Cosmet Sci 31(1):41-46, 2009)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19134126/",
+      "publication_date": "2009-02-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-20367669",
+      "source_type": "pubmed_study",
+      "title": "Sodium L-ascorbyl-2-phosphate 5% lotion for the treatment of acne vulgaris: a randomized, double-blind, controlled trial (Woolery-Lloyd, Baumann, Ikeno, J Cosmet Dermatol 9(1):22-27, 2010)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20367669/",
+      "publication_date": "2010-03-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-32383548",
+      "source_type": "pubmed_study",
+      "title": "Comparative physicochemical stability and clinical anti-wrinkle efficacy of transdermal emulgel preparations of 5% sodium ascorbyl phosphate and or ascorbic acid on human volunteers (Mohammadi, Shokri, Ranjkesh, Akbari Hamed, Monajjemzadeh, J Cosmet Dermatol 20(1):174-180, 2021)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32383548/",
+      "publication_date": "2021-01-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2005-01-01",
+      "source_id": "src-cir-qrt-dec2025",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Sodium Ascorbyl Phosphate | S | IJT 24(Suppl. 2):51-111, 2005",
+        "page_reference": "QRT-Update-Dec2025.pdf, p. 410",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrt2025sap410s"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "16154915",
+      "18492184",
+      "19134126",
+      "20367669",
+      "32383548"
+    ],
+    "evidence_summary": "Sodium Ascorbyl Phosphate (SAP; CAS 66170-10-3; C6H6Na3O9P) is a water-soluble, phosphorylated trisodium salt of L-ascorbic acid (vitamin C) used in cosmetics as a stable antioxidant, skin-brightening active, and anti-acne ingredient. SAP functions as a prodrug — converted to free ascorbic acid in skin by endogenous phosphatases. The CIR Expert Panel assessed SAP together with L-Ascorbic Acid, Calcium Ascorbate, Magnesium Ascorbate, Magnesium Ascorbyl Phosphate, and Sodium Ascorbate in a single 2005 group report and concluded the entire group safe as used in cosmetic formulations (Elmore, IJT 24(Suppl. 2):51-111, 2005; PMID 16154915), confirmed in the December 2025 QRT (Finding=S). Beyond the standard antioxidant/collagen-cofactor activity shared with other vitamin C derivatives, SAP has the most distinctive evidence base for treating acne vulgaris among ascorbate derivatives: a 1% SAP solution achieved a 5-log reduction of P. acnes in vitro after 8 hours, and 5% SAP lotion produced a 48.82% reduction in inflammatory acne lesions over 8 weeks in a randomized comparison vs. retinol (Klock et al., 2005, PMID 18492184; Ruamrak et al., 2009, PMID 19134126), with a separate 12-week double-blind RCT vs. vehicle confirming statistically significant improvement on all measured parameters (Woolery-Lloyd et al., 2010, PMID 20367669). SAP is stable in the pH 5.0-7.5 range that aligns with native skin pH — markedly more formulation-tolerant than free ascorbic acid (which requires pH below 3.5). A 2021 head-to-head emulgel trial showed comparable anti-wrinkle efficacy to ascorbic acid at the same 5% concentration with the formulation advantage of neutral pH (Mohammadi et al., 2021, PMID 32383548).",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Functions as a prodrug: requires cleavage by endogenous skin phosphatases to release active ascorbic acid; conversion efficiency depends on enzyme activity and skin condition, and percutaneous absorption of the highly polar trisodium salt is intrinsically lower than less-polar derivatives like tetrahexyldecyl ascorbate",
+      "Like ascorbic acid, may exhibit prooxidant activity in the presence of free transition metal ions (Fe2+, Cu2+) via Fenton-type chemistry once dephosphorylated; not a concern at typical cosmetic use levels per the CIR 2005 review",
+      "Phosphorylation does not eliminate all oxidative degradation: aqueous SAP formulations still benefit from added antioxidant stabilizers per stability studies (Mohammadi et al., 2021), and turn yellow-to-brown over extended storage at higher temperatures",
+      "CIR 2005 group assessment is the primary regulatory record; no separate or updated CIR final report on SAP exists, and the 2022 ascorbyl ethers/esters reassessment (IJT 41(S2):57S-75S) covered different derivatives — SAP was not re-reviewed in that report"
+    ],
+    "known_benefits": [
+      "Superior pH compatibility vs. free ascorbic acid: SAP is stable across pH 5.0-7.5, the range matching native skin pH and most cosmetic emulsions, eliminating the low-pH stinging and rapid oxidation that constrain L-ascorbic acid formulations to pH below 3.5",
+      "Demonstrated anti-acne efficacy: 1% SAP solution achieved a 5-log reduction of P. acnes in vitro after 8 hours; 5% SAP lotion reduced inflammatory acne lesions by 48.82% at 8 weeks, comparable to 0.2% retinol (49.50%) without retinoid irritation (Klock et al. 2005, PMID 18492184; Ruamrak et al. 2009, PMID 19134126); a separate randomized double-blind controlled trial of 5% SAP lotion vs. vehicle for 12 weeks demonstrated statistically significant improvement on all measured parameters (Woolery-Lloyd et al. 2010, PMID 20367669)",
+      "Vitamin C prodrug delivery: enzymatically cleaved to L-ascorbic acid by cutaneous phosphatases, delivering tyrosinase inhibition (skin-brightening), collagen-synthesis cofactor activity, and ROS-scavenging capacity in situ without requiring the unstable free acid in the formulation",
+      "CIR Expert Panel concluded safe as used in cosmetic formulations (IJT 24(Suppl. 2):51-111, 2005; PMID 16154915; December 2025 QRT Finding=S) — group assessment with no sensitization risk identified, no carcinogenic concern, and no genotoxicity attributable to the ascorbate moiety",
+      "Comparable anti-wrinkle efficacy to ascorbic acid: 5% SAP and 5% L-ascorbic acid emulgels produced statistically equivalent reductions in crow's-feet wrinkle depth and elasticity improvements over the test period, with SAP offering formulation stability advantages (Mohammadi et al. 2021, PMID 32383548)"
+    ]
+  }
+}

@@ -16,9 +16,9 @@
     "cir"
   ],
   "research_metadata": {
-    "last_researched_at": "2026-04-23T00:00:00Z",
+    "last_researched_at": "2026-04-25T00:00:00Z",
     "claude_run": {
-      "model": "claude-sonnet-4-6",
+      "model": "claude-opus-4-7",
       "session_id": null,
       "prompt_version": "research-ingredient/1.0"
     }
@@ -27,10 +27,10 @@
     {
       "id": "src-cir-fr-2023",
       "source_type": "cir_report",
-      "title": "CIR Safety Assessment of Hyaluronates as Used in Cosmetics (Final Report, July 7, 2023) \u2014 Hyaluronic Acid named directly in scope and Conclusion",
+      "title": "CIR Safety Assessment of Hyaluronates as Used in Cosmetics (Final Report, July 7, 2023) \u2014 Hyaluronic Acid (CAS 9004-61-9) named directly in scope (p. 3) and Conclusion (p. 13)",
       "url": "https://www.cir-safety.org/sites/default/files/FR_Hyaluronates_062023.pdf",
       "publication_date": "2023-07-07",
-      "retrieved_at": "2026-04-23T00:00:00Z",
+      "retrieved_at": "2026-04-25T00:00:00Z",
       "authority_level": "peer_reviewed",
       "retrieval_method": "pdf_text",
       "verification_method": "pdf_text",
@@ -59,14 +59,14 @@
   "byproducts": [],
   "evidence": {
     "pubmed_pmids": [],
-    "evidence_summary": "Hyaluronic Acid (CAS 9004-61-9) is the free-acid form of hyaluronane, a naturally occurring high-molecular-weight glycosaminoglycan composed of repeating D-glucuronic acid and N-acetyl-D-glucosamine disaccharide units. It is less stable in formulation than its sodium salt (Sodium Hyaluronate, CAS 9067-32-7) and consequently less common in finished cosmetics, though functionally equivalent as a humectant. The CIR Expert Panel assessed hyaluronic acid, sodium hyaluronate, and potassium hyaluronate as a group and concluded they are safe as used in cosmetics (Int J Toxicol 28(1):5-67, 2009). The QRT lists Hyaluronic Acid as a separate named row with Finding S and no use conditions.",
-    "evidence_quality": "limited",
+    "evidence_summary": "Hyaluronic Acid (CAS 9004-61-9) is the free-acid form of hyaluronan, a naturally occurring glycosaminoglycan composed of repeating \u03b24-glucuronic acid-\u03b23-N-acetylglucosamine disaccharides with molecular weights ranging from ~5 to 1,800 kDa. It is less common in finished cosmetics than its sodium salt (Sodium Hyaluronate, CAS 9067-32-7), though functionally equivalent as a humectant. The 2023 CIR Hyaluronates group assessment (FR_Hyaluronates_062023.pdf, July 7, 2023) re-reviewed the 3 ingredients originally assessed in 2009 (Hyaluronic Acid, Potassium Hyaluronate, Sodium Hyaluronate) plus 4 additional hyaluronate derivatives (Hydrolyzed Calcium Hyaluronate, Hydrolyzed Hyaluronic Acid, Hydrolyzed Sodium Hyaluronate, Sodium Acetylated Hyaluronate). The Expert Panel concluded all 7 ingredients are safe in the present practices of use and concentration described in the safety assessment, supported by the high molecular weight (limiting dermal absorption), the presence of Hyaluronic Acid as an endogenous substance in skin, and extensive use with few reported adverse effects. According to 2023 VCRP data, Hyaluronic Acid is reported in 663 formulations at concentrations up to 0.83% (rinse-off).",
+    "evidence_quality": "moderate",
     "known_concerns": [],
     "known_benefits": [
-      "Potent humectant \u2014 binds large amounts of water to increase skin hydration in the stratum corneum",
+      "Potent humectant \u2014 1 g of Hyaluronic Acid can bind up to 6 L of water (per 2023 CIR assessment)",
       "Structurally identical to endogenous hyaluronan, supporting excellent biocompatibility",
-      "High-molecular-weight forms remain at or above the stratum corneum; minimal systemic absorption expected at topical use",
-      "CIR Expert Panel concluded safe as used in cosmetics (Int J Toxicol 28(1):5-67, 2009)"
+      "High molecular weight (5\u20131,800 kDa) limits dermal absorption; the majority deposits in the stratum corneum at ~25 \u03bcm depth (dermal penetration data, 2023 CIR assessment)",
+      "CIR Expert Panel re-reviewed and concluded safe as used in cosmetics (FR_Hyaluronates_062023.pdf, July 7, 2023)"
     ]
   }
 }

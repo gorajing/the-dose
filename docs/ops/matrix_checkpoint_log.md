@@ -208,3 +208,117 @@ the larger corpus delta and richer findings list, but still under the policy's
 
 **Next checkpoint:** ~packet 300 (end of Grind Tranche 4, projected ~3-4 weeks
 at current cadence — Tranche 3's accelerated push reset the projection).
+
+---
+
+## Checkpoint #4 — 2026-04-25
+
+**Corpus state:** 258 packets in DB / 258 files on disk / 258 web/data files
+(perfect alignment after Tier 1 integrity fixes — see below). Up from 241 at
+checkpoint #3 = +17 net packets in Tranche 4 (sub-batches 11+12). Smaller
+delta than Tranche 3's +98 because Tranche 4 was a tactical mini-tranche
+focused on template completion + integrity audit + bug fixes.
+
+**Reviewer:** Claude Code (autonomous tranche close-out, with deep integrity
+audit triggered by Jin's question "data integrity is the moat of our business —
+how do we improve this overall process?").
+
+**Deferred entries since last review:** 1 new file —
+`deferred_judgment/2026-04-25-cir-qrt-data-entry-error-scutellaria.md` —
+documenting an upstream CIR QRT page-499 column-swap error (NOT matrix-relevant;
+operational).
+
+**MATRIX-RELEVANT FINDINGS (first time across 4 checkpoints):**
+
+This is the first checkpoint where the audit surfaced bugs that plausibly
+intersect the matrix's identity layer. Specifically:
+
+| Finding | Type | Impact on matrix? |
+|---------|------|-------------------|
+| **CAS-based deduplication conflated genus-level extracts** | identity layer (`_resolve_identity` in import_ingredient_research.py) | **NO** — the matrix's domain is `support_origin × support_specificity → admissibility`. The identity-resolution layer feeds the matrix, but the matrix itself doesn't make identity decisions. **However**: the bug would have caused `support_specificity: ingredient_specific` claims to be silently attached to the WRONG ingredient (Inflata's claim attached to Glabra's record after the bug-induced overwrite). This means the matrix was making correct admissibility decisions on incorrect identity assertions. **Fix landed in commit e04a147**: import-time IdentityConflictError now blocks the silent merge, requiring explicit resolution. |
+| **Phantom WATER record** | identity layer | NO — same as above, but specific case of a record with no provenance |
+| **Verifier substring-match limitation (Iron Oxides + Beta-Carotene)** | gate behavior | NO — matrix doesn't run the verifier; verifier outputs feed `support_specificity` decisions but the matrix consumes the decision, not the gate |
+| **Schema-shape errors (safety_thresholds, source_type)** | DTO validation | NO — pre-matrix validation layer |
+| **Audit treats honest-insufficiency as warnings** | audit ergonomics | NO — audit is downstream of matrix; warning policy is separate |
+
+**Outcome: NO matrix changes.** Four consecutive "no change" checkpoints (#1,
+#2, #3, #4). The matrix continues to perform as designed across the Grind
+Phase. The Tranche 4 integrity audit revealed real bugs but they were all in
+**adjacent layers** (identity resolution, verifier substring-match, audit
+ergonomics) — not in the matrix's `support_origin × support_specificity`
+admissibility decision space.
+
+**Watch list updates from prior checkpoints:**
+
+- **TiO2 nano-form** (from #1): **STILL OPEN.** Tranche 4 added no new
+  grade-distinction cases. Iron Oxides agent recommended KEEP umbrella INCI.
+  The grade_specific sub-scope proposal still has only 1 strongly-motivating
+  case (TiO2). **Action: defer to checkpoint #5; if no new cases by then,
+  formally close the proposal as "not enough motivating evidence."**
+
+- **Captcha-class fetcher hardening** (from #1): **STILL QUEUED for
+  pre-launch sprint.** No tranche action.
+
+- **Methylparaben SCCS miscitation** (from #1): **STILL QUEUED — 4
+  checkpoints unaddressed.** Per the integrity audit's watch-list aging
+  policy (items surviving >2 checkpoints should auto-promote), this is now
+  formally flagged. **Action: must resolve in next dispatch cycle (Tranche 5
+  sub-batch 1) OR formally defer to pre-launch sprint with explicit
+  sign-off. No more "still queued."**
+
+- **Class-drift discipline** (from #2): **NO INCIDENTS in Tranche 4.**
+  Discipline holding across now ~120 dispatches across Tranche 3+4.
+  **Action: close this watch item.**
+
+- **Verifier substring-match limitation** (from #3): **2 NEW CONFIRMED
+  CASES in Tranche 4** (Iron Oxides plural-vs-singular AND Beta-Carotene
+  Greek β vs Latin "beta"). Pattern is now well-motivated. **Action: implement
+  the proposed fix — extend verifier to accept any `common_names` entry as
+  alternative substring match — in pre-launch sprint or as a side commit
+  during Tranche 5.**
+
+- **Honest-insufficiency category** (new from #3): **EXPANDED in Tranche 4.**
+  Now ~25 packets (Aqua, Parfum, Alcohol, Bakuchiol, Royal Jelly, Bifida
+  Ferment Lysate, etc.). **Action: per integrity audit's recommendation,
+  add `expected_outcome: INSUFFICIENT_DATA` packet field so audit can
+  distinguish "intentionally insufficient" from "broken empty truth."**
+  Tranche 5 schema change.
+
+**New watch list items from Tranche 4 (matrix-adjacent operational):**
+
+- **CAS-collision identity guard NOW IN PLACE** (commit e04a147). Watch
+  for: any future CAS-collision IdentityConflictError raised at import.
+  Each one is a forced explicit-resolution moment; the orchestrator must
+  decide (a) genus-CAS sharing (remove CAS from one packet) or (b) true
+  synonymy (add to common_names). **No automated resolution.**
+
+- **Latent bug: importer doesn't NULL OUT existing CAS when new packet's
+  CAS is null.** Worked around manually via SQL during the Glabra resolution.
+  Single-line fix in `import_ingredient_research.py` line 392-393. **Action:
+  fix in next code-touching commit.**
+
+- **Web build copies orphan packets**: `sync-packets.sh` is DB-unaware.
+  After today's fixes there are 0 orphans, but the architectural decoupling
+  remains a drift class. **Action: make sync-packets.sh refuse (or warn loudly)
+  on any research/*.json file whose INCI is not in the DB. Tranche 5 work.**
+
+- **Watch-list aging policy now in force**: items surviving >2 checkpoints
+  get auto-promoted to "must resolve before next tranche start" or "explicitly
+  deferred to pre-launch sprint with sign-off." Methylparaben (4 checkpoints)
+  is the test case.
+
+**Cadence note:** Four consecutive "no change" checkpoints. The matrix is
+demonstrably stable across 258 packets and ~12 dispatch waves. **What this
+checkpoint actually proved**: the matrix is stable, but the *layers around
+it* (identity, verifier, audit) had real bugs. The matrix isn't the only
+integrity surface — and that's an important framing for the pre-launch
+sprint, which should audit the adjacent layers with the same rigor the matrix
+itself has had.
+
+**Time to review:** ~90 min (significantly longer than prior checkpoints due
+to the integrity audit work, including patching the import bug and resolving
+3 live data corruption cases). **The audit was the value, not the time
+budget.** Future checkpoints should follow this depth pattern when the
+corpus has grown enough to warrant fresh examination.
+
+**Next checkpoint:** ~packet 320 (end of Grind Tranche 5, projected ~2 weeks).

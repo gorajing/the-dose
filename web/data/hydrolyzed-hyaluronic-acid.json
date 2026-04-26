@@ -14,9 +14,9 @@
   },
   "coverage_scope": ["cir"],
   "research_metadata": {
-    "last_researched_at": "2026-04-22T00:00:00Z",
+    "last_researched_at": "2026-04-25T00:00:00Z",
     "claude_run": {
-      "model": "claude-sonnet-4-6",
+      "model": "claude-opus-4-7",
       "session_id": null,
       "prompt_version": "research-ingredient/1.0"
     }
@@ -28,7 +28,7 @@
       "title": "CIR Safety Assessment of Hyaluronates as Used in Cosmetics (Final Report, July 7, 2023) — Hydrolyzed Hyaluronic Acid named directly in scope and Conclusion",
       "url": "https://www.cir-safety.org/sites/default/files/FR_Hyaluronates_062023.pdf",
       "publication_date": "2023-07-07",
-      "retrieved_at": "2026-04-22T00:00:00Z",
+      "retrieved_at": "2026-04-25T00:00:00Z",
       "authority_level": "peer_reviewed",
       "retrieval_method": "pdf_text",
       "verification_method": "pdf_text",

@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CORALLINA OFFICINALIS EXTRACT",
+    "cas_number": "89997-92-2",
+    "common_names": [
+      "Coralline red algae extract",
+      "Coral seaweed extract",
+      "Calcified red algae extract"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-25T00:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — Corallina Officinalis Extract row: Finding=S, Citation=Final Report Available from CIR 09/2021",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-40742752",
+      "source_type": "pubmed_study",
+      "title": "Developing antioxidant-antimicrobial nanofibers containing Corallina officinalis extract for wound healing. J Biomater Sci Polym Ed. 2026 Apr (Epub 2025 Jul 31). PMID 40742752.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40742752/",
+      "publication_date": "2025-07-31",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2021-09-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Corallina Officinalis Extract | S |  | Final Report Available from CIR 09/2021",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 158",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "0967d89fbf56589d"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["40742752", "38903055"],
+    "evidence_summary": "CORALLINA OFFICINALIS EXTRACT is a whole-extract preparation of the calcified red marine algae Corallina officinalis (coralline red algae), a species whose fronds are heavily mineralized with calcium carbonate (CaCO3 typically ~80-85% by dry weight in the calcified thallus). Used in cosmetic formulations primarily for trace mineral content (calcium, magnesium) and as a marine-sourced 'minerality' or 'oceanic' claim. The CIR Expert Panel concluded the extract is Safe (S, no qualifying conditions) in the September 2021 marine red algae group assessment — landing on the SAFE side of that assessment alongside Chondrus crispus (and Cladosiphon Okamuranus, the brown algae mozuku), and distinct from sister red algae species in the same report that received Insufficient (I) findings (Asparagopsis Armata, Calliblepharis Ciliata, Ceramium Kondoi/Rubrum, Chondracanthus Teedei Powder, Cladosiphon Novae-Caledoniae). All three Corallina officinalis preparations covered by the assessment — Extract, Powder, and Thallus Extract — received the same Safe finding. The Hydrolyzed Corallina Officinalis variants are also rated Safe in the same 2021 group report. Fahmy et al. (2025/2026, PMID 40742752) characterized chitosan/polyvinyl alcohol nanofibers loaded with crude Corallina officinalis extract for wound dressing applications, demonstrating antibacterial activity (28 mm zone of inhibition against E. coli; 22 mm against S. aureus at 3% extract), excellent biocompatibility, and minimal cytotoxicity — supporting topical safety at the demonstrated formulation levels. Salaah & Sharaf (2024, PMID 38903055) characterized secondary metabolites of Corallina officinalis and its endosymbiotic fungi via comparative metabolomics, contextualizing the extract's bioactive constituent profile.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Marine red algae naturally accumulate trace heavy metals (arsenic, cadmium, lead) and iodine from seawater — relevant to extract quality control and source provenance, particularly for extracts from polluted coastal waters; PMID 36893650 documents Corallina officinalis as a heavy-metal bioindicator. Cosmetic-grade extracts should be sourced from controlled harvest locations with documented heavy-metal compliance",
+      "The CIR 09/2021 marine red algae group assessment rated SOME other red algae species as Insufficient data (I) — Asparagopsis, Calliblepharis, Ceramium, Chondracanthus, and Cladosiphon Novae-Caledoniae all received I findings in the same report. The Safe finding is specific to Corallina officinalis (and its hydrolyzed variants) and does NOT generalize to other red or marine algae INCIs",
+      "The Corallina genus is heavily calcified (CaCO3 makes up the majority of the thallus dry weight) — extract composition varies markedly with extraction method (water vs solvent vs hydrothermal); the CIR Safe finding is for whole-extract cosmetic preparations as a class, not specific to a single extraction process"
+    ],
+    "known_benefits": [
+      "Calcium carbonate-rich whole extract from heavily mineralized red algae thallus — provides trace mineral content (calcium, magnesium) consistent with marketed 'marine minerality' cosmetic positioning",
+      "CIR Expert Panel concluded Safe (S) in the September 2021 marine red algae group assessment, with no qualifying conditions — among the strongest possible CIR verdicts; alongside Chondrus crispus on the SAFE side of that assessment",
+      "All Corallina officinalis preparations in the 2021 assessment (Extract, Powder, Thallus Extract) and the Hydrolyzed variants share the Safe finding — the assessment scope is broad across preparation forms",
+      "Demonstrated topical biocompatibility in nanofiber wound-dressing application at 3% extract loading (PMID 40742752) — antibacterial against gram-negative and gram-positive organisms with minimal cytotoxicity",
+      "Marketed for skin-conditioning, mineral-replenishing, and 'oceanic-mineral' positioning — consistent with the calcified thallus and trace-mineral profile"
+    ]
+  }
+}

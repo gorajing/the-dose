@@ -588,6 +588,94 @@ class ImportIngredientResearchUseCase:
                 f"resolve the conflict upstream."
             )
 
+        # Guard against silent INCI overwrite via CAS-only match.
+        # When CAS matches an existing record but the new INCI is unknown to
+        # the DB, the prior code path returned the CAS-matched record and
+        # then overwrote its INCI with the new packet's INCI (line 391).
+        # That path silently merges genuinely-distinct ingredients that
+        # happen to share a registry-level CAS (genus-level extracts like
+        # Glycyrrhiza Glabra/Inflata sharing 84775-66-6) AND prevents true
+        # synonyms (Ceramide 3 / Ceramide NP both at 178436-06-1) from
+        # coexisting cleanly.
+        #
+        # Resolution: when the CAS-matched record's existing INCI differs
+        # from the new packet's INCI AND the new INCI is NOT already
+        # recognized as a synonym in the existing record's common_names,
+        # raise IdentityConflictError. The orchestrator must then resolve:
+        #   (a) genus-level CAS sharing across distinct species — remove
+        #       CAS from one packet or use a more specific identifier;
+        #   (b) true synonymy — add the new INCI to the existing record's
+        #       common_names rather than introducing a competing INCI.
+        if match_by_cas is not None and match_by_inci is None:
+            # Use INCIName normalization (strip + upper) on BOTH sides of
+            # the comparison so the guard isn't brittle to incidental
+            # whitespace in packet INCI strings (Codex P2 finding on PR #6).
+            # `match_by_cas.inci_name` is already an INCIName instance and
+            # therefore already normalized. `identity.inci_name` is a raw
+            # str from the DTO and must be normalized through INCIName
+            # before comparison. Ditto for `common_names` entries.
+            existing_inci = str(match_by_cas.inci_name)  # already normalized
+            new_inci = str(INCIName(identity.inci_name))
+            if existing_inci != new_inci:
+                # Bidirectional synonym recognition (Codex P1 finding on PR #6,
+                # 2nd follow-up review): the prior implementation only checked
+                # the existing record's common_names. But import REPLACEs
+                # common_names rather than UNIONing, so import-order can break
+                # the guard:
+                #   1. Import packet A with common_names=[A, B]
+                #   2. Import packet B with common_names=[B] — B is in
+                #      existing_synonyms, resolves cleanly. Save overwrites
+                #      common_names to [B], dropping A.
+                #   3. Re-import packet A with common_names=[A] — A is no
+                #      longer in existing_synonyms. False IdentityConflictError.
+                #
+                # Fix: synonym recognition is bidirectional. Either side can
+                # declare the relationship by listing the other's INCI in its
+                # common_names. The guard checks if EITHER:
+                #   - the new INCI appears in the existing record's common_names
+                #   - the existing INCI appears in the new packet's common_names
+                # Both directions are honest signals of synonymy.
+                #
+                # Build both synonym sets defensively. INCIName(...) raises
+                # ValueError on blank/whitespace-only strings; skip those.
+                def _normalize_synonyms(names: list[str]) -> set[str]:
+                    out: set[str] = set()
+                    for n in names:
+                        try:
+                            out.add(str(INCIName(n)))
+                        except ValueError:
+                            continue
+                    return out
+
+                existing_synonyms = _normalize_synonyms(
+                    list(match_by_cas.common_names)
+                )
+                new_synonyms = _normalize_synonyms(
+                    list(identity.common_names)
+                )
+                cross_recognized = (
+                    new_inci in existing_synonyms
+                    or existing_inci in new_synonyms
+                )
+                if not cross_recognized:
+                    raise IdentityConflictError(
+                        f"CAS {identity.cas_number} matches ingredient "
+                        f"{match_by_cas.id} with canonical INCI "
+                        f"'{match_by_cas.inci_name}', but new packet has "
+                        f"INCI '{identity.inci_name}' which is not in the "
+                        f"existing record's common_names. Two possibilities:\n"
+                        f"  (a) Genus-level CAS sharing across distinct "
+                        f"species (e.g., Glycyrrhiza Glabra / Glycyrrhiza "
+                        f"Inflata both at CAS 84775-66-6). Resolve by "
+                        f"removing the shared CAS from one packet, or by "
+                        f"using a species-specific identifier.\n"
+                        f"  (b) True synonymy (e.g., Ceramide 3 = Ceramide "
+                        f"NP, same chemical, two INCI names). Resolve by "
+                        f"adding '{identity.inci_name}' to the existing "
+                        f"record's common_names rather than introducing a "
+                        f"competing INCI."
+                    )
+
         return match_by_cas or match_by_inci
 
     def _new_ingredient(self, identity: IngredientIdentityDTO) -> Ingredient:

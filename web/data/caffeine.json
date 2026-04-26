@@ -1,0 +1,115 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CAFFEINE",
+    "cas_number": "58-08-2",
+    "common_names": [
+      "Caffeine",
+      "1,3,7-Trimethylxanthine",
+      "Methyltheobromine",
+      "Theine"
+    ],
+    "chemical_formula": "C8H10N4O2",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-25T00:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt-2022",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — Caffeine row: Finding=S, Citation=Final Report 12/2018 Available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-methylxanthines-2024",
+      "source_type": "cir_report",
+      "title": "Safety Assessment of Methylxanthines as Used in Cosmetics (Cherian PA, Bergfeld WF, Belsito DV, et al.; Int J Toxicol 43(4_suppl):42-77, 2024)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39049435/",
+      "publication_date": "2024-10-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-otberg-2007",
+      "source_type": "pubmed_study",
+      "title": "Follicular penetration of topically applied caffeine via a shampoo formulation (Otberg N et al., Skin Pharmacol Physiol 20(4):195-8, 2007)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17396054/",
+      "publication_date": "2007-04-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-byun-2015",
+      "source_type": "pubmed_study",
+      "title": "Efficacy of Slimming Cream Containing 3.5% Water-Soluble Caffeine and Xanthenes for the Treatment of Cellulite: Clinical Study and Literature Review (Byun SY et al., Ann Dermatol 27(3):243-9, 2015)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26082579/",
+      "publication_date": "2015-06-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2018-12-01",
+      "source_id": "src-cir-qrt-2022",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Caffeine                                              S                                                                        Final Report 12/2018 Available from CIR",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 83",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "72ccb969f415cf63"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "39049435",
+      "17396054",
+      "26082579"
+    ],
+    "evidence_summary": "The CIR Expert Panel concluded in 2024 that Caffeine, Theobromine, and Theophylline are safe in cosmetics in present practices of use and concentration (Cherian et al., Int J Toxicol 43(4_suppl):42-77, 2024; PMID 39049435), confirming the December 2018 final report listed in the CIR Quick Reference Table. The 2018 VCRP survey reports caffeine in 1033 cosmetic formulations (882 leave-on) at concentrations up to 6% in non-spray body and hand products and up to 1.5% in eye-area products. Otberg et al. (2007, PMID 17396054) demonstrated rapid follicular penetration of topical caffeine (within 2 minutes via shampoo), and a 6-week clinical study with 3.5% water-soluble caffeine showed a measurable but modest 19.8% improvement in cellulite visual scale score (Byun et al. 2015, PMID 26082579).",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Pharmacological-vs-cosmetic dose distinction: although caffeine is pharmacologically active orally (CNS stimulant, diuretic, vasoconstrictor), dermal absorption from cosmetic use yields systemic exposure orders of magnitude below pharmacological thresholds; the CIR Panel found no safety concern at present cosmetic use concentrations (up to 6% leave-on)",
+      "IARC classified caffeine as not classifiable as to its carcinogenicity to humans (Group 3) — inadequate evidence; this is a 'no signal' finding, not a positive carcinogenicity flag",
+      "Cellulite efficacy evidence is limited: clinical improvements are modest (~20% on visual scale at 3.5% caffeine over 6 weeks) and the literature notes that larger trials are required to confirm efficacy"
+    ],
+    "known_benefits": [
+      "CIR Expert Panel concluded caffeine is safe in cosmetics in present practices of use and concentration (PMID 39049435, 2024; final report Dec 2018)",
+      "Skin-conditioning agent and fragrance ingredient per CIR functional designation; commonly used in eye-area products for de-puffing and in body products for anti-cellulite/slimming claims",
+      "Demonstrated dermal/follicular penetration: Otberg et al. (2007) showed caffeine penetrates the skin via the hair follicle pathway within 2 minutes of topical application, validating the delivery route",
+      "Modest but measurable clinical improvement in cellulite appearance: 3.5% caffeine slimming cream reduced visual cellulite score by 19.8% at 6 weeks with only mild, transient adverse effects (Byun et al. 2015, PMID 26082579)",
+      "Antioxidant and vasoconstrictor activity supports use in eye-area products to reduce the appearance of puffiness and dark circles"
+    ]
+  }
+}

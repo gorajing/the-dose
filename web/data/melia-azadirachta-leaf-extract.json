@@ -1,0 +1,105 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "MELIA AZADIRACHTA LEAF EXTRACT",
+    "cas_number": "84696-25-3",
+    "common_names": [
+      "Neem Leaf Extract",
+      "Azadirachta Indica Leaf Extract",
+      "Indian Lilac Leaf Extract"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-26T06:37:14Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "botanical-extract/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (December 2025) — Melia Azadirachta Leaf Extract row: absent (M-section searched pp. 226-228; QRT lists Melaleuca Alternifolia preparations then jumps to Melamine/Formaldehyde Resin, Melibiose, and Mentha Piperita; no Melia/Azadirachta/Neem entries anywhere in the document)",
+      "url": "https://cir-safety.org/sites/default/files/QRT-Update-Dec2025.pdf",
+      "publication_date": "2025-12-01",
+      "retrieved_at": "2026-04-26T06:37:14Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-35039267",
+      "source_type": "pubmed_study",
+      "title": "In vitro efficacy of Azadirachta indica leaf extract against methicillin resistant Staphylococci isolated from skin infection (Naeem et al., Pak J Pharm Sci 2021; PMID 35039267)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35039267/",
+      "publication_date": "2021-11-01",
+      "retrieved_at": "2026-04-26T06:37:14Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-40201429",
+      "source_type": "pubmed_study",
+      "title": "An assessment of the wound healing potential of a herbal gel containing an Azadirachta indica leaf extract (Munir et al., Vet Med (Praha) 2021; PMID 40201429)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40201429/",
+      "publication_date": "2021-01-01",
+      "retrieved_at": "2026-04-26T06:37:14Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-38565924",
+      "source_type": "pubmed_study",
+      "title": "Rosemary and neem: an insight into their combined anti-dandruff and anti-hair loss efficacy (Hashem et al., Sci Rep 2024; PMID 38565924)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38565924/",
+      "publication_date": "2024-04-02",
+      "retrieved_at": "2026-04-26T06:37:14Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "not_assessed",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": null
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["35039267", "40201429", "38565924"],
+    "evidence_summary": "Melia Azadirachta Leaf Extract (Neem leaf extract; CAS 84696-25-3; aka Azadirachta indica) is a whole-leaf extract of the neem tree (family Meliaceae) used in Ayurvedic skincare and Korean K-beauty for marketed antimicrobial, anti-inflammatory, and skin-soothing claims. Active leaf constituents are dominated by quercetin glycosides, flavonoids, nimbin, and nimbinene; azadirachtin (the most-studied limonoid) is concentrated in the seed kernel oil rather than the leaves, so leaf-extract chemistry differs meaningfully from neem seed oil chemistry. CIR has NOT issued a safety assessment for any Melia Azadirachta or Azadirachta indica preparation — verified absent from the September 2022 QRT (jumps Melaleuca -> Melamine -> Melibiose -> Mentha) and the December 2025 QRT (same gap, pp. 226-228). PubMed leaf-specific studies are limited but informative: PMID 35039267 (Naeem 2021) confirms in vitro antimicrobial activity against MRSA and MRSE skin isolates (zone of inhibition 14.23 +/- 1.37 mm and 13.66 +/- 0.70 mm respectively, lower than vancomycin/linezolid); PMID 40201429 (Munir 2021) demonstrates 3% w/w neem-leaf-extract Carbopol gel achieved complete epithelialization in rabbit wounds at 23 days vs 27-34 days for control with anti-E. coli and anti-Pseudomonas activity; PMID 38565924 (Hashem 2024, Sci Rep) shows combined rosemary-neem hair gel outperformed ketoconazole against Malassezia furfur and minoxidil for hair growth. Without a CIR or SCCS assessment, regulatory safety status is genuinely unassessed — the corpus carries this ingredient as not_assessed in the cir scope and confidence falls accordingly. No documented serious cosmetic safety concerns at typical use levels in the limited published literature, but the evidence base is substantially thinner than for canonical CIR-assessed botanicals (Glycyrrhiza, Camellia, Aloe).",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "No CIR safety assessment exists for Melia Azadirachta Leaf Extract or any other Azadirachta indica preparation — confirmed absent from both September 2022 and December 2025 CIR QRTs",
+      "Leaf-extract chemistry is meaningfully different from seed oil chemistry: azadirachtin is concentrated in the seed kernel (source of safety data on neem-derived pesticides), while leaves are richer in flavonoids and quercetin glycosides — published seed/oil safety inferences should not be transferred to leaf extracts",
+      "Possible contact sensitization in atopic individuals reported anecdotally; underlying allergens are not well characterized in peer-reviewed dermatology literature for the leaf extract specifically",
+      "Industrial leaf extracts may carry residual nimbin/nimbinene, but no quantitative cosmetic-grade limit has been set by CIR or SCCS"
+    ],
+    "known_benefits": [
+      "In vitro antimicrobial activity against methicillin-resistant Staphylococcus aureus (MRSA) and S. epidermidis (MRSE) skin isolates (PMID 35039267) — supports anti-acne and antimicrobial cosmetic positioning",
+      "Wound healing acceleration: 3% w/w leaf-extract gel achieved complete epithelialization in rabbit wounds at 23 days vs 27-34 days for control (PMID 40201429), with anti-E. coli and anti-Pseudomonas activity",
+      "Anti-fungal scalp activity: combined rosemary-neem gel outperformed ketoconazole against Malassezia furfur and minoxidil in hair growth trials (PMID 38565924) — supports anti-dandruff and scalp-care formulation use",
+      "Plant: Azadirachta indica A. Juss. (syn. Melia azadirachta), family Meliaceae; principal leaf constituents are quercetin, quercetin-3-O-rhamnoside, nimbin, nimbinene, and salannin (limonoid skeleton). Native to the Indian subcontinent and used in Ayurvedic dermatology for centuries"
+    ]
+  }
+}

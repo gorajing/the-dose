@@ -140,6 +140,273 @@ class TestReplaceCycle:
         assert len(reloaded.regulatory_entries) == 1  # replaced, not appended
 
 
+class TestCASCollisionGuard:
+    """Regression tests for the CAS-collision bug discovered 2026-04-25.
+
+    Two distinct INCIs sharing a CAS number used to silently merge into a
+    single ingredient record (the second import would overwrite the first
+    record's INCI). Two real cases:
+
+      - Glycyrrhiza Glabra and Glycyrrhiza Inflata share genus-level CAS
+        84775-66-6 (different species, different active constituents)
+      - Ceramide 3 and Ceramide NP share CAS 178436-06-1 (true synonyms)
+
+    The fix raises IdentityConflictError in both cases and requires the
+    orchestrator to resolve explicitly: either remove the shared CAS from
+    one packet (genus case) or add the new INCI as a synonym in the
+    existing record's common_names (true synonym case).
+    """
+
+    def test_shared_cas_with_different_inci_raises_error(
+        self, session: Session
+    ) -> None:
+        """Importing a second packet with same CAS but different INCI raises."""
+        from thedose.application.import_ingredient_research import (
+            IdentityConflictError,
+        )
+
+        # First import: GLYCYRRHIZA GLABRA with CAS 84775-66-6
+        first_packet = _load_fixture("glycerin_research_v2.json")
+        first_packet["ingredient"]["inci_name"] = "GLYCYRRHIZA GLABRA"
+        first_packet["ingredient"]["cas_number"] = "84775-66-6"
+        first_packet["ingredient"]["common_names"] = ["Glycyrrhiza Glabra"]
+        validated_first = validate_packet(first_packet)
+        use_case = ImportIngredientResearchUseCase(
+            ingredient_repo=SQLAlchemyIngredientRepository(session),
+            source_repo=SQLAlchemySourceRepository(session),
+            research_snapshot_repo=SQLAlchemyResearchSnapshotRepository(session),
+        )
+        use_case.execute(validated_first)
+        session.commit()
+
+        # Second import: GLYCYRRHIZA INFLATA with same CAS — must raise.
+        second_packet = _load_fixture("glycerin_research_v2.json")
+        second_packet["ingredient"]["inci_name"] = "GLYCYRRHIZA INFLATA"
+        second_packet["ingredient"]["cas_number"] = "84775-66-6"
+        second_packet["ingredient"]["common_names"] = ["Glycyrrhiza Inflata"]
+        validated_second = validate_packet(second_packet)
+        with pytest.raises(IdentityConflictError) as excinfo:
+            use_case.execute(validated_second)
+
+        assert "84775-66-6" in str(excinfo.value)
+        assert "GLYCYRRHIZA GLABRA" in str(excinfo.value)
+        assert "GLYCYRRHIZA INFLATA" in str(excinfo.value)
+        assert "common_names" in str(excinfo.value)
+
+    def test_synonym_guard_skips_blank_common_names(
+        self, session: Session
+    ) -> None:
+        """Codex P2 (PR #6 follow-up): blank/whitespace common_names entries
+        must not crash the synonym guard with ValueError.
+
+        INCIName.__post_init__ rejects empty/whitespace-only strings. Legacy
+        or packet-provided common_names entries can include blanks (they're
+        not item-validated before persistence). The guard must skip them
+        rather than let ValueError abort the controlled IdentityConflictError
+        path.
+        """
+        from thedose.application.import_ingredient_research import (
+            IdentityConflictError,
+        )
+
+        # First import: CERAMIDE NP with a blank-string common_names entry
+        # AND the legitimate "Ceramide 3" synonym.
+        first_packet = _load_fixture("glycerin_research_v2.json")
+        first_packet["ingredient"]["inci_name"] = "CERAMIDE NP"
+        first_packet["ingredient"]["cas_number"] = "178436-06-1"
+        first_packet["ingredient"]["common_names"] = [
+            "Ceramide NP",
+            "   ",  # whitespace-only — would crash naive INCIName(n)
+            "Ceramide 3",
+        ]
+        validated_first = validate_packet(first_packet)
+        use_case = ImportIngredientResearchUseCase(
+            ingredient_repo=SQLAlchemyIngredientRepository(session),
+            source_repo=SQLAlchemySourceRepository(session),
+            research_snapshot_repo=SQLAlchemyResearchSnapshotRepository(session),
+        )
+        use_case.execute(validated_first)
+        session.commit()
+
+        # Second import: CERAMIDE 3 (recognized synonym). Guard must
+        # iterate common_names without crashing on the blank entry, find
+        # "Ceramide 3" as a valid synonym, and resolve cleanly.
+        second_packet = _load_fixture("glycerin_research_v2.json")
+        second_packet["ingredient"]["inci_name"] = "CERAMIDE 3"
+        second_packet["ingredient"]["cas_number"] = "178436-06-1"
+        second_packet["ingredient"]["common_names"] = ["Ceramide 3"]
+        validated_second = validate_packet(second_packet)
+        report = use_case.execute(validated_second)
+        session.commit()
+        assert report.was_new is False  # resolved via synonym path
+
+        # Third import: a genuinely new INCI with the same CAS. Guard must
+        # again iterate without crashing on the blank entry, NOT find the
+        # new INCI in synonyms, and raise IdentityConflictError as designed.
+        third_packet = _load_fixture("glycerin_research_v2.json")
+        third_packet["ingredient"]["inci_name"] = "CERAMIDE FAKE-3"
+        third_packet["ingredient"]["cas_number"] = "178436-06-1"
+        third_packet["ingredient"]["common_names"] = ["Ceramide Fake-3"]
+        validated_third = validate_packet(third_packet)
+        with pytest.raises(IdentityConflictError):
+            use_case.execute(validated_third)
+
+    def test_synonym_guard_is_order_independent(
+        self, session: Session
+    ) -> None:
+        """Codex P1 (PR #6 2nd follow-up): identity resolution must not be
+        order-dependent. The prior implementation only consulted the
+        existing record's common_names, but import REPLACEs common_names
+        rather than UNIONing them — so the synonym list could be lost
+        across re-imports, causing false IdentityConflictError on the same
+        ingredient.
+
+        Reproduction:
+          1. Import packet A with common_names=[A, B] — succeeds, record
+             stored with both synonyms.
+          2. Import packet B with common_names=[B] — synonym guard sees
+             B in existing_synonyms, resolves cleanly. Save overwrites
+             common_names to [B], DROPPING A from the record.
+          3. Re-import packet A with common_names=[A] — A is no longer
+             in the existing record's common_names. Without the fix this
+             would raise IdentityConflictError, blocking a valid re-import
+             of the original synonym pair.
+
+        Fix: synonym recognition is bidirectional. EITHER side can declare
+        the synonym relationship via its common_names. The guard checks
+        both directions before raising.
+        """
+        from thedose.application.import_ingredient_research import (
+            IdentityConflictError,
+        )
+
+        use_case = ImportIngredientResearchUseCase(
+            ingredient_repo=SQLAlchemyIngredientRepository(session),
+            source_repo=SQLAlchemySourceRepository(session),
+            research_snapshot_repo=SQLAlchemyResearchSnapshotRepository(session),
+        )
+
+        # Step 1: import CERAMIDE NP with both synonyms in common_names.
+        first = _load_fixture("glycerin_research_v2.json")
+        first["ingredient"]["inci_name"] = "CERAMIDE NP"
+        first["ingredient"]["cas_number"] = "178436-06-1"
+        first["ingredient"]["common_names"] = ["Ceramide NP", "Ceramide 3"]
+        use_case.execute(validate_packet(first))
+        session.commit()
+
+        # Step 2: import CERAMIDE 3 with common_names=[Ceramide 3] only.
+        # This should resolve cleanly via synonym path, AND should NOT cause
+        # the bidirectional check to fail later by dropping NP from the record.
+        second = _load_fixture("glycerin_research_v2.json")
+        second["ingredient"]["inci_name"] = "CERAMIDE 3"
+        second["ingredient"]["cas_number"] = "178436-06-1"
+        second["ingredient"]["common_names"] = ["Ceramide 3"]
+        report2 = use_case.execute(validate_packet(second))
+        session.commit()
+        assert report2.was_new is False
+
+        # Step 3: re-import CERAMIDE NP. Without the bidirectional fix, this
+        # would raise IdentityConflictError because the record's common_names
+        # was just overwritten to ["Ceramide 3"] (NP no longer listed). With
+        # the fix, the new packet's common_names=["Ceramide NP", "Ceramide 3"]
+        # contains the existing INCI ("Ceramide 3") — so cross-recognition
+        # allows the resolve.
+        third = _load_fixture("glycerin_research_v2.json")
+        third["ingredient"]["inci_name"] = "CERAMIDE NP"
+        third["ingredient"]["cas_number"] = "178436-06-1"
+        third["ingredient"]["common_names"] = ["Ceramide NP", "Ceramide 3"]
+        report3 = use_case.execute(validate_packet(third))
+        session.commit()
+        assert report3.was_new is False
+
+        # And finally: a genuinely-new INCI with same CAS but no synonym
+        # cross-recognition still raises (the guard isn't disabled).
+        fourth = _load_fixture("glycerin_research_v2.json")
+        fourth["ingredient"]["inci_name"] = "CERAMIDE FAKE-3"
+        fourth["ingredient"]["cas_number"] = "178436-06-1"
+        fourth["ingredient"]["common_names"] = ["Ceramide Fake-3"]
+        with pytest.raises(IdentityConflictError):
+            use_case.execute(validate_packet(fourth))
+
+    def test_synonym_guard_tolerates_whitespace(
+        self, session: Session
+    ) -> None:
+        """Codex P2 (PR #6): synonym comparison must apply INCIName
+        normalization so incidental whitespace in packet INCI strings
+        doesn't trigger false IdentityConflictError rejections.
+        """
+        # First import: CERAMIDE NP with Ceramide 3 in common_names
+        first_packet = _load_fixture("glycerin_research_v2.json")
+        first_packet["ingredient"]["inci_name"] = "CERAMIDE NP"
+        first_packet["ingredient"]["cas_number"] = "178436-06-1"
+        first_packet["ingredient"]["common_names"] = [
+            "Ceramide NP",
+            "  Ceramide 3  ",  # synonym stored with surrounding whitespace
+        ]
+        validated_first = validate_packet(first_packet)
+        use_case = ImportIngredientResearchUseCase(
+            ingredient_repo=SQLAlchemyIngredientRepository(session),
+            source_repo=SQLAlchemySourceRepository(session),
+            research_snapshot_repo=SQLAlchemyResearchSnapshotRepository(session),
+        )
+        use_case.execute(validated_first)
+        session.commit()
+
+        # Second import: INCI is "Ceramide 3 " (trailing whitespace).
+        # Without normalization, the synonym set would contain "  CERAMIDE 3  "
+        # and the new INCI would be "CERAMIDE 3 " — strict equality fails
+        # and IdentityConflictError fires falsely.
+        second_packet = _load_fixture("glycerin_research_v2.json")
+        second_packet["ingredient"]["inci_name"] = "Ceramide 3 "
+        second_packet["ingredient"]["cas_number"] = "178436-06-1"
+        second_packet["ingredient"]["common_names"] = ["Ceramide 3"]
+        validated_second = validate_packet(second_packet)
+        report = use_case.execute(validated_second)
+        session.commit()
+
+        assert report.was_new is False  # resolved to existing record cleanly
+
+    def test_shared_cas_with_inci_in_common_names_succeeds(
+        self, session: Session
+    ) -> None:
+        """When the new INCI is a recognized synonym (in existing common_names),
+        the import refreshes the existing record without raising."""
+
+        # First import: CERAMIDE NP with CAS 178436-06-1, listing Ceramide 3
+        # as a known synonym in common_names.
+        first_packet = _load_fixture("glycerin_research_v2.json")
+        first_packet["ingredient"]["inci_name"] = "CERAMIDE NP"
+        first_packet["ingredient"]["cas_number"] = "178436-06-1"
+        first_packet["ingredient"]["common_names"] = [
+            "Ceramide NP",
+            "Ceramide 3",
+        ]
+        validated_first = validate_packet(first_packet)
+        use_case = ImportIngredientResearchUseCase(
+            ingredient_repo=SQLAlchemyIngredientRepository(session),
+            source_repo=SQLAlchemySourceRepository(session),
+            research_snapshot_repo=SQLAlchemyResearchSnapshotRepository(session),
+        )
+        use_case.execute(validated_first)
+        session.commit()
+
+        # Second import: CERAMIDE 3 (the synonym) with same CAS — should
+        # NOT raise because Ceramide 3 is in the existing record's
+        # common_names. The import resolves to the existing record.
+        second_packet = _load_fixture("glycerin_research_v2.json")
+        second_packet["ingredient"]["inci_name"] = "CERAMIDE 3"
+        second_packet["ingredient"]["cas_number"] = "178436-06-1"
+        second_packet["ingredient"]["common_names"] = [
+            "Ceramide 3",
+            "Ceramide NP",
+        ]
+        validated_second = validate_packet(second_packet)
+        report = use_case.execute(validated_second)
+        session.commit()
+
+        assert report.was_new is False  # resolved to existing record
+
+
 class TestBlockedAssessment:
     def test_execute_raises_not_ready_for_stub_ingredients(
         self, session: Session
