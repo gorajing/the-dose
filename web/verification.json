@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-26T06:57:38.068268+00:00",
+  "verified_at": "2026-04-26T20:57:23.780645+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -11633,6 +11633,1071 @@
         }
       ],
       "status": "mismatch"
+    },
+    "bakuchiol": {
+      "ingredient": "BAKUCHIOL",
+      "file": "bakuchiol.json",
+      "sources": {
+        "src-dhaliwal-2019": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29947134/",
+          "source_type": "pubmed_study",
+          "sha256": "aa3b797df79c2e2f618e3e8de6dd6248e82872dcb2a9adfa8ba174acd2372676",
+          "provenance": "live",
+          "archive": "aa3b797df79c2e2f.html",
+          "size_bytes": 191760,
+          "fetch_status": "ok"
+        },
+        "src-chaudhuri-2014": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24471735/",
+          "source_type": "pubmed_study",
+          "sha256": "5f20b5b725e8c43183ef11e01442fc62014071ada2de3c2c142940dfaef8ca55",
+          "provenance": "live",
+          "archive": "5f20b5b725e8c431.html",
+          "size_bytes": 155743,
+          "fetch_status": "ok"
+        },
+        "src-malinauskiene-2019": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30644106/",
+          "source_type": "pubmed_study",
+          "sha256": "5ef4b42f026779a01c68a953fe931b918c5f764299e96c9e4ecf7acc0157fe51",
+          "provenance": "live",
+          "archive": "5ef4b42f026779a0.html",
+          "size_bytes": 130172,
+          "fetch_status": "ok"
+        },
+        "src-raison-peyron-2020": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31423588/",
+          "source_type": "pubmed_study",
+          "sha256": "d6c889e332d46722ae1bdcd325fe92b76928883097fb8b80d4be3531cd88016e",
+          "provenance": "live",
+          "archive": "d6c889e332d46722.html",
+          "size_bytes": 141878,
+          "fetch_status": "ok"
+        },
+        "src-puyana-2022": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36176207/",
+          "source_type": "pubmed_study",
+          "sha256": "3f44b947eac578bf447107f659e6213da32acc4f926688ecc218bd70d3198009",
+          "provenance": "live",
+          "archive": "3f44b947eac578bf.html",
+          "size_bytes": 130255,
+          "fetch_status": "ok"
+        },
+        "src-fanning-2024": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38564402/",
+          "source_type": "pubmed_study",
+          "sha256": "193b6909798060590021a35912069a3c0fbb9b50daa56c9fe84f2f657ad5c5c3",
+          "provenance": "live",
+          "archive": "193b690979806059.html",
+          "size_bytes": 127722,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
+    },
+    "behentrimonium-methosulfate": {
+      "ingredient": "BEHENTRIMONIUM METHOSULFATE",
+      "file": "behentrimonium-methosulfate.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24064305": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24064305/",
+          "source_type": "pubmed_study",
+          "sha256": "bbd6fc1c227b4b06c640c454def53997bae3424df5a762879bb856c7324488b2",
+          "provenance": "live",
+          "archive": "bbd6fc1c227b4b06.html",
+          "size_bytes": 158868,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Behentrimonium Methosulfate | SQ | safe when formulated to be non- irritating | IJT 31(S3): 296-341 \u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 11",
+          "old_hash": "6adcbe669687d364",
+          "content_hash": "3b2bf57f1cad4665",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "benzyl-benzoate": {
+      "ingredient": "BENZYL BENZOATE",
+      "file": "benzyl-benzoate.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-cir-2017": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29243541/",
+          "source_type": "pubmed_study",
+          "sha256": "223d836173c1f14ed832256cfaeef3359b03901cc50976057d88b7e84e476047",
+          "provenance": "live",
+          "archive": "223d836173c1f14e.html",
+          "size_bytes": 150139,
+          "fetch_status": "ok"
+        },
+        "src-sccs-1459-11": {
+          "url": "https://health.ec.europa.eu/system/files/2016-11/sccs_o_102_0.pdf",
+          "source_type": "sccs_opinion",
+          "sha256": "bed50ca106b5ed3aaf564194446bec7c20d0930d72c5f080ec48bbf97110bfb4",
+          "provenance": "live",
+          "archive": "bed50ca106b5ed3a.pdf",
+          "size_bytes": 4353982,
+          "fetch_status": "ok"
+        },
+        "src-eu-annex-iii": {
+          "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+          "source_type": "cosing_entry",
+          "sha256": "226f3ab427be2b1c03b8323e28b2da7c6d8b877f21d713912131e3fc43867577",
+          "provenance": "live",
+          "archive": "226f3ab427be2b1c.html",
+          "size_bytes": 892246,
+          "fetch_status": "ok"
+        },
+        "src-rifm-2020": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32615241/",
+          "source_type": "pubmed_study",
+          "sha256": "6510a46fc62c5324ea482a9d903d39c4d882a9ff38973d6c662d7d9c6486e463",
+          "provenance": "live",
+          "archive": "6510a46fc62c5324.html",
+          "size_bytes": 179725,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Benzyl Benzoate | S | | IJT 36(Suppl. 3):5-30, 2017",
+          "page_reference": "QRT-122017revised072018.pdf, Benzyl Benzoate row (B section, p. 12)",
+          "old_hash": "c4d8a7e3f2b910a5",
+          "content_hash": "870e1475d6293784",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        },
+        {
+          "source_id": "src-sccs-1459-11",
+          "excerpt_text": "BENZYL BENZOATE* | 120-51-4 | ++",
+          "page_reference": "sccs_o_102_0.pdf, Table 13-1 (Established contact allergens in humans, Individual chemicals), p. 106",
+          "old_hash": "a7e5b29c1d3f604e",
+          "content_hash": "92289b80dba11b8e",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        },
+        {
+          "source_id": "src-eu-annex-iii",
+          "excerpt_text": "Entry 85, Benzyl Benzoate, CAS 120-51-4, EC 204-402-9; The presence of the substance must be indicat\u2026",
+          "page_reference": "EU Reg 1223/2009 Annex III, Entry 85",
+          "old_hash": "8b4f2d917c50e3a6",
+          "content_hash": "4438af315c7697ee",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "cananga-odorata-flower-oil": {
+      "ingredient": "CANANGA ODORATA FLOWER OIL",
+      "file": "cananga-odorata-flower-oil.json",
+      "sources": {
+        "src-pubmed-28614106": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28614106/",
+          "source_type": "pubmed_study",
+          "sha256": "37d022333e6afc039def579bc36274c1206d1df4e1968de77a46b5c03fdcd0bc",
+          "provenance": "live",
+          "archive": "37d022333e6afc03.html",
+          "size_bytes": 154991,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-35417610": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35417610/",
+          "source_type": "pubmed_study",
+          "sha256": "c0938aae76595320f7127f74a05849a4b6a0a7d311d835d3e03d6055ad382941",
+          "provenance": "live",
+          "archive": "c0938aae76595320.html",
+          "size_bytes": 143849,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-17980945": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17980945/",
+          "source_type": "pubmed_study",
+          "sha256": "0b901e7c43af45623e33fa30151eb60d4147978513d1deeffd247491e6ddc8bb",
+          "provenance": "live",
+          "archive": "0b901e7c43af4562.html",
+          "size_bytes": 134823,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
+    },
+    "caprylyl-methicone": {
+      "ingredient": "CAPRYLYL METHICONE",
+      "file": "caprylyl-methicone.json",
+      "sources": {
+        "src-cir-qrt-2024": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+          "source_type": "cir_report",
+          "sha256": "2ca1b4a008b0e1b184d4dd8f80f3e8f48076fca36f6870dbc049f405ceeca98f",
+          "provenance": "live",
+          "archive": "2ca1b4a008b0e1b1.pdf",
+          "size_bytes": 2220010,
+          "fetch_status": "ok"
+        },
+        "src-cir-amended-2022": {
+          "url": "https://www.cir-safety.org/sites/default/files/methic122020revTAR.pdf",
+          "source_type": "cir_report",
+          "sha256": "8c1a712f3fc2857081bb480e6cfda9d21768080853905d8cf222e7fdad908001",
+          "provenance": "live",
+          "archive": "8c1a712f3fc28570.pdf",
+          "size_bytes": 938813,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-14555417": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14555417/",
+          "source_type": "pubmed_study",
+          "sha256": "064c58319c4616dca88b6c74872143a8d8e47026629987b1229d6a06c53a62fb",
+          "provenance": "live",
+          "archive": "064c58319c4616dc.html",
+          "size_bytes": 129068,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt-2024",
+          "excerpt_text": "Caprylyl Methicone | SQ;I | The Expert Panel for Cosmetic Ingredient Safety concluded that the follo\u2026",
+          "page_reference": "QRT-Update-100824_0.pdf, p. 52",
+          "old_hash": "2f9a1c3e4b8d7f5a",
+          "content_hash": "3fa2b451e7ee8615",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "citronellol": {
+      "ingredient": "CITRONELLOL",
+      "file": "citronellol.json",
+      "sources": {
+        "src-sccs-1459-11": {
+          "url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_073.pdf",
+          "source_type": "sccs_opinion",
+          "sha256": "31c96a1c055f2152cf3bd47e66b5a16bcd5c1a69f250abbcb063d934f211132e",
+          "provenance": "live",
+          "archive": "31c96a1c055f2152.pdf",
+          "size_bytes": 1105708,
+          "fetch_status": "ok"
+        },
+        "src-eu-annex-iii": {
+          "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+          "source_type": "cosing_entry",
+          "sha256": "226f3ab427be2b1c03b8323e28b2da7c6d8b877f21d713912131e3fc43867577",
+          "provenance": "live",
+          "archive": "226f3ab427be2b1c.html",
+          "size_bytes": 892246,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-37898237": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37898237/",
+          "source_type": "pubmed_study",
+          "sha256": "eba395f546fbfb445e0a69570d503f4cc6f226fee73e73ad1511aa96c7583d03",
+          "provenance": "live",
+          "archive": "eba395f546fbfb44.html",
+          "size_bytes": 146924,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-32638395": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32638395/",
+          "source_type": "pubmed_study",
+          "sha256": "f3d84900ea1c62624751f7a715c135c322a9623d0c7bfdffe3ded5f643ab8671",
+          "provenance": "live",
+          "archive": "f3d84900ea1c6262.html",
+          "size_bytes": 158969,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24673435": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24673435/",
+          "source_type": "pubmed_study",
+          "sha256": "18bdc564d7ea7f982f6f23bbceaf21e00ea19a128786a48e06339f52c2b3abdc",
+          "provenance": "live",
+          "archive": "18bdc564d7ea7f98.html",
+          "size_bytes": 156213,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-sccs-1459-11",
+          "excerpt_text": "Citronellol 106-22-9",
+          "page_reference": "sccs_o_073.pdf, p. 9 (List B)",
+          "old_hash": "96ec1901745eb2b2",
+          "content_hash": "96ec1901745eb2b2",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        },
+        {
+          "source_id": "src-eu-annex-iii",
+          "excerpt_text": "0,001 % in leave-on products",
+          "page_reference": "EU Reg 1223/2009 Annex III, Entry 86",
+          "old_hash": "dcddeee9d98bf9fd",
+          "content_hash": "dcddeee9d98bf9fd",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "cocamidopropyl-betaine": {
+      "ingredient": "COCAMIDOPROPYL BETAINE",
+      "file": "cocamidopropyl-betaine.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-cir-final-2012": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22869896/",
+          "source_type": "cir_report",
+          "sha256": "abcc86283f5f6d04a01dbb82d7847864359c79fcbf1102e836760aff42aa4a13",
+          "provenance": "live",
+          "archive": "abcc86283f5f6d04.html",
+          "size_bytes": 130274,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-38911545": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11187029/",
+          "source_type": "pubmed_study",
+          "sha256": "1caa8b669fb55d867412ff85b8abe984e5581f885c82eeddaa5453874617f67c",
+          "provenance": "live",
+          "archive": "1caa8b669fb55d86.html",
+          "size_bytes": 224548,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-18627690": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18627690/",
+          "source_type": "pubmed_study",
+          "sha256": "f7187c6d3d69957e185a9abd848cddf21c12837e6fb29e4a7ce8f9389483b90d",
+          "provenance": "live",
+          "archive": "f7187c6d3d69957e.html",
+          "size_bytes": 126555,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-12786723": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12786723/",
+          "source_type": "pubmed_study",
+          "sha256": "0b5cef60620582de17cfa34b290805c9903e34c0bdccc60e52f4b64bd4ccbf56",
+          "provenance": "live",
+          "archive": "0b5cef60620582de.html",
+          "size_bytes": 152092,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Cocamidopropyl Betaine | SQ | safe for use in cosmetics when formulated to be non-sensitizing, which\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 38",
+          "old_hash": "0ebe57dac2ad0940",
+          "content_hash": "2f7abec3a11c062f",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "curcuma-longa-root-extract": {
+      "ingredient": "CURCUMA LONGA (TURMERIC) ROOT EXTRACT",
+      "file": "curcuma-longa-root-extract.json",
+      "sources": {
+        "src-cir-2024-priorities": {
+          "url": "https://www.cir-safety.org/sites/default/files/2024_Final_Priorities.pdf",
+          "source_type": "cir_report",
+          "sha256": "b57b7a95c0ba54e99392baee950592d1206587b72d14cad2ed0fe86310e8322e",
+          "provenance": "live",
+          "archive": "b57b7a95c0ba54e9.pdf",
+          "size_bytes": 586247,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-38008088": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38008088/",
+          "source_type": "pubmed_study",
+          "sha256": "df789c0bf90ec449f4dd424bc09d814187621657543f02de7c0e9d47b195098c",
+          "provenance": "live",
+          "archive": "df789c0bf90ec449.html",
+          "size_bytes": 127827,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-27213821": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27213821/",
+          "source_type": "pubmed_study",
+          "sha256": "2b045a6507716506bc84668640413c6c9d0b20a02353355ce4d76d070be96f24",
+          "provenance": "live",
+          "archive": "2b045a6507716506.html",
+          "size_bytes": 118017,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-22151933": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22151933/",
+          "source_type": "pubmed_study",
+          "sha256": "d9e940adfc3038cf2255587226fdf5502f2fd142d3ab2a5e367abdd11e5c3b13",
+          "provenance": "live",
+          "archive": "d9e940adfc3038cf.html",
+          "size_bytes": 146375,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-2024-priorities",
+          "excerpt_text": "Curcuma Longa (Turmeric) Root Extract                                             FOU = 177\nDefiniti\u2026",
+          "page_reference": "2024_Final_Priorities.pdf, p. 9",
+          "old_hash": "c4a7e51d8b9f2306",
+          "content_hash": "90c79f68adea5553",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "dipotassium-glycyrrhizate": {
+      "ingredient": "DIPOTASSIUM GLYCYRRHIZATE",
+      "file": "dipotassium-glycyrrhizate.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-cir-2007": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17613133/",
+          "source_type": "cir_report",
+          "sha256": "be3d580d00eb11ec701788e38fd4ea68be17952f42f81aa1107b366a8936b023",
+          "provenance": "live",
+          "archive": "be3d580d00eb11ec.html",
+          "size_bytes": 144637,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Dipotassium Glycyrrhizate | S | | IJT 26 (S2):79-112, 2007",
+          "page_reference": "QRT-122017revised072018.pdf, p. 46",
+          "old_hash": "963ba65cc5005ec9",
+          "content_hash": "963ba65cc5005ec9",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "dipotassium-phosphate": {
+      "ingredient": "DIPOTASSIUM PHOSPHATE",
+      "file": "dipotassium-phosphate.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-34259064": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34259064/",
+          "source_type": "cir_report",
+          "sha256": "3abfbed6b81993eec984373e55b498ae67536a7f32c420952ed7115b078d5117",
+          "provenance": "live",
+          "archive": "3abfbed6b81993ee.html",
+          "size_bytes": 160575,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Dipotassium Phosphate | SQ | The CIR Expert Panel concluded that the following 31 ingredients are sa\u2026",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 178",
+          "old_hash": "d79c96e5dd34670f",
+          "content_hash": "cd7e25a4a6020561",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "eucalyptus-globulus-leaf-oil": {
+      "ingredient": "EUCALYPTUS GLOBULUS LEAF OIL",
+      "file": "eucalyptus-globulus-leaf-oil.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-37010839": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37010839/",
+          "source_type": "pubmed_study",
+          "sha256": "1dad8ce912ce1ac964d0c99a236638a2d5e3de9e6d5e9d8c6e3d55ee0fd39d30",
+          "provenance": "live",
+          "archive": "1dad8ce912ce1ac9.html",
+          "size_bytes": 123351,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-35335937": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35335937/",
+          "source_type": "pubmed_study",
+          "sha256": "f1b4d9494b2e55650bf7551c13fc92ede31f9e0bcc6f22fdc7c8cd4a0c54568b",
+          "provenance": "live",
+          "archive": "f1b4d9494b2e5565.html",
+          "size_bytes": 184553,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-34986500": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34986500/",
+          "source_type": "pubmed_study",
+          "sha256": "70a81749420a205525c83fd7f3ee726fec770937f4715986d6ceeed77496649b",
+          "provenance": "live",
+          "archive": "70a81749420a2055.html",
+          "size_bytes": 143297,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Eucalyptus Globulus Leaf Oil | SQ | The CIR Expert Panel concluded that the following ingredients ar\u2026",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 191",
+          "old_hash": "a7f2c3e84b1d9056",
+          "content_hash": "a50bc94e768c250b",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "glyceryl-polyacrylate": {
+      "ingredient": "GLYCERYL POLYACRYLATE",
+      "file": "glyceryl-polyacrylate.json",
+      "sources": {
+        "src-cir-qrt-sept2022": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-39187930": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39187930/",
+          "source_type": "pubmed_study",
+          "sha256": "83898f0615ac65448bddf871f728ccb80270164a427c93be372ea6e90efedfa6",
+          "provenance": "live",
+          "archive": "83898f0615ac6544.html",
+          "size_bytes": 183516,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt-sept2022",
+          "excerpt_text": "Glyceryl Polyacrylate | S | | Final Report Available from CIR 06/2022",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 201",
+          "old_hash": "5f3e2a1b9c7d4e8f",
+          "content_hash": "46ad32ba9fd41c8e",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "histidine": {
+      "ingredient": "HISTIDINE",
+      "file": "histidine.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+          "source_type": "cir_report",
+          "sha256": "2ca1b4a008b0e1b184d4dd8f80f3e8f48076fca36f6870dbc049f405ceeca98f",
+          "provenance": "live",
+          "archive": "2ca1b4a008b0e1b1.pdf",
+          "size_bytes": 2220010,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24335967": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24335967/",
+          "source_type": "pubmed_study",
+          "sha256": "f0ef6dbfa94f6932e0c6796cfaf58b5f184ac6845e8535fdc052cf3b0b0dcad6",
+          "provenance": "live",
+          "archive": "f0ef6dbfa94f6932.html",
+          "size_bytes": 116468,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Histidine | S | | IJT 32(Suppl. 4):41-64, 2013",
+          "page_reference": "QRT-Update-100824_0.pdf, p. 124",
+          "old_hash": "6756ea3d4d582833",
+          "content_hash": "6756ea3d4d582833",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "isodecyl-neopentanoate": {
+      "ingredient": "ISODECYL NEOPENTANOATE",
+      "file": "isodecyl-neopentanoate.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Isodecyl Neopentanoate  SQ  safe for use in cosmetics when formulated to be non-irritating  IJT 34(S\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 64",
+          "old_hash": "a3f1c9d2e847b506",
+          "content_hash": "7c58c683768a50d1",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "linalool": {
+      "ingredient": "LINALOOL",
+      "file": "linalool.json",
+      "sources": {
+        "src-eu-annex-iii-84": {
+          "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+          "source_type": "cosing_entry",
+          "sha256": "226f3ab427be2b1c03b8323e28b2da7c6d8b877f21d713912131e3fc43867577",
+          "provenance": "live",
+          "archive": "226f3ab427be2b1c.html",
+          "size_bytes": 892246,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-12084079": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12084079/",
+          "source_type": "pubmed_study",
+          "sha256": "648ce29f6208b219b2aa01887bab34cf5baebe9e3818594e4c235efbb561c8ae",
+          "provenance": "live",
+          "archive": "648ce29f6208b219.html",
+          "size_bytes": 135123,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-37177844": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37177844/",
+          "source_type": "pubmed_study",
+          "sha256": "e0dea0b9d6f729e180c78e34de5dbe014324edf5fadab79e30e197ccd4629d90",
+          "provenance": "live",
+          "archive": "e0dea0b9d6f729e1.html",
+          "size_bytes": 167035,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-28494107": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28494107/",
+          "source_type": "pubmed_study",
+          "sha256": "e57e0dc265d55936fd30280b07a9957274864a8e06ce5ce30a27fd6818411574",
+          "provenance": "live",
+          "archive": "e57e0dc265d55936.html",
+          "size_bytes": 164672,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-eu-annex-iii-84",
+          "excerpt_text": "Entry 84, Linalool, CAS 78-70-6 (EC 201-134-4); the presence of the substance must be indicated in t\u2026",
+          "page_reference": "EU Reg 1223/2009 Annex III, Entry 84",
+          "old_hash": "9e2a7b4c3f5d8160",
+          "content_hash": "325252c4c2b8ec11",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "olea-europaea-fruit-oil": {
+      "ingredient": "OLEA EUROPAEA (OLIVE) FRUIT OIL",
+      "file": "olea-europaea-fruit-oil.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-22995032": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22995032/",
+          "source_type": "pubmed_study",
+          "sha256": "8115b4e1d1f4dc1e896ab73f97d0b4147e51abbc72e10bc4ef30d020df9521c0",
+          "provenance": "live",
+          "archive": "8115b4e1d1f4dc1e.html",
+          "size_bytes": 149943,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-29280987": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29280987/",
+          "source_type": "pubmed_study",
+          "sha256": "750d5ad1aa89f4251742543c3ef4251110970de51fe5cdaf2b122ce982fb7773",
+          "provenance": "live",
+          "archive": "750d5ad1aa89f425.html",
+          "size_bytes": 164407,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Olea Europaea (Olive) Fruit Oil | S | | IJT 36(Suppl. 3):51-129, 2017",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 302",
+          "old_hash": "5630854ce0b791ab",
+          "content_hash": "15d68686c2e758ff",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "peg-40-hydrogenated-castor-oil": {
+      "ingredient": "PEG-40 HYDROGENATED CASTOR OIL",
+      "file": "peg-40-hydrogenated-castor-oil.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-cir-pegyloils-2013": {
+          "url": "https://www.cir-safety.org/sites/default/files/pegoil122012final_faa-final%20for%20posting.pdf",
+          "source_type": "cir_report",
+          "sha256": "6d8bfea7dca345ecc6bb763f8748566473bdf2a4c900415cd15e794d15d38e7a",
+          "provenance": "live",
+          "archive": "6d8bfea7dca345ec.pdf",
+          "size_bytes": 322324,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-28362322": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28362322/",
+          "source_type": "pubmed_study",
+          "sha256": "0266d44c6942ce96ee12322e7ca4394a329b59e8634f8806fea2e37a444b09e1",
+          "provenance": "live",
+          "archive": "0266d44c6942ce96.html",
+          "size_bytes": 142523,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-26191379": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26191379/",
+          "source_type": "pubmed_study",
+          "sha256": "02c1f407291d1e75500515249c061f24fd4948c8cc9b31c62f59f58a7da28098",
+          "provenance": "live",
+          "archive": "02c1f407291d1e75.html",
+          "size_bytes": 116824,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "PEG-40 Hydrogenated Castor Oil | SQ | safe for use in cosmetics when formulated to be none-irritatin\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 87",
+          "old_hash": "f5e3a2b7c4d91e08",
+          "content_hash": "3ae087ffde6956a4",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "polyvinyl-alcohol": {
+      "ingredient": "POLYVINYL ALCOHOL",
+      "file": "polyvinyl-alcohol.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-12504164": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12504164/",
+          "source_type": "pubmed_study",
+          "sha256": "808bc9e55b7dc4c876a38966ed31300bc48d185581eaa008af1202a11ead7f74",
+          "provenance": "live",
+          "archive": "808bc9e55b7dc4c8.html",
+          "size_bytes": 139149,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-12571676": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12571676/",
+          "source_type": "pubmed_study",
+          "sha256": "84a63146c521f32af65adbf03e5f337261f37f5f7871177998623bb4d357ffb4",
+          "provenance": "live",
+          "archive": "84a63146c521f32a.html",
+          "size_bytes": 97727,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Polyvinyl Alcohol | S | | IJT 17(S5):67-94, 1998",
+          "page_reference": "QRT-122017revised072018.pdf, p. 109",
+          "old_hash": "8efb855a55ac00ec",
+          "content_hash": "33381f382700e464",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "potassium-hydroxide": {
+      "ingredient": "POTASSIUM HYDROXIDE",
+      "file": "potassium-hydroxide.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-burnett-2021": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34514896/",
+          "source_type": "pubmed_study",
+          "sha256": "2cbfe138dd8f2bc04fd07eabf86308388aea949ac4252c64e0b83b79dae177d7",
+          "provenance": "live",
+          "archive": "2cbfe138dd8f2bc0.html",
+          "size_bytes": 148750,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Potassium Hydroxide | SQ | safe in hair straighteners and depilatories under conditions of recommend\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 111",
+          "old_hash": "qrtp111kohsq2015",
+          "content_hash": "fc31de2dd47ab1fb",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "simmondsia-chinensis-seed-oil": {
+      "ingredient": "SIMMONDSIA CHINENSIS (JOJOBA) SEED OIL",
+      "file": "simmondsia-chinensis-seed-oil.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-34073772": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34073772/",
+          "source_type": "pubmed_study",
+          "sha256": "f9c376651faed66cbb4bde11e287ea8102900802fabe8c3dede10a5d9b3e59f4",
+          "provenance": "live",
+          "archive": "f9c376651faed66c.html",
+          "size_bytes": 133316,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-38344180": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38344180/",
+          "source_type": "pubmed_study",
+          "sha256": "5b7908b9ac924cba1d14ead0dc1de58710619a05093f5b0fa38fca6bfba4a25d",
+          "provenance": "live",
+          "archive": "5b7908b9ac924cba.html",
+          "size_bytes": 139464,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-19146603": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19146603/",
+          "source_type": "pubmed_study",
+          "sha256": "1a53e0af65133e1caefa92c5a763eda1d1db24ccda4de24a5ec43488120c2f2d",
+          "provenance": "live",
+          "archive": "1a53e0af65133e1c.html",
+          "size_bytes": 165678,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Simmondsia Chinensis (Jojoba) Seed Oil | S | | Amended Final Report 09/08 - available from CIR JACT \u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 117",
+          "old_hash": "3060fdd542a8857f",
+          "content_hash": "0a7fe0a6cb2329b3",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "xylitylglucoside": {
+      "ingredient": "XYLITYLGLUCOSIDE",
+      "file": "xylitylglucoside.json",
+      "sources": {
+        "src-pubmed-36541033": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36541033/",
+          "source_type": "pubmed_study",
+          "sha256": "86c285f5b618953a9e806d6223e18bc9492d83ba4fd1916679766e4d06bcce9d",
+          "provenance": "live",
+          "archive": "86c285f5b618953a.html",
+          "size_bytes": 156338,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
     }
   }
 }
