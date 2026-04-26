@@ -122,10 +122,10 @@ export interface PacketVerification {
 }
 
 export function getVerificationReport(): VerificationReport | null {
-  if (!fs.existsSync(VERIFICATION_PATH)) return null;
-  return JSON.parse(
-    fs.readFileSync(VERIFICATION_PATH, "utf-8")
-  ) as VerificationReport;
+  // Routed through the cache (with mtime invalidation) so getVerificationReport
+  // and getPacketVerification stay consistent. See loadCache() below.
+  const cache = loadCache();
+  return cache?.report ?? null;
 }
 
 // Codex P2 (PR #5): the verification report is keyed by file stem
@@ -136,10 +136,20 @@ export function getVerificationReport(): VerificationReport | null {
 // (typical for INCIs with parenthetical common names). We bridge by walking
 // the report's entries and matching on the embedded `ingredient` field.
 //
-// Cached at module level so the merge runs once per server start, not per
-// request. Falls back to direct lookup for entries that pre-date the
-// `ingredient` field.
-let _slugIndexCache: Map<string, PacketVerification> | null = null;
+// Codex P2 (PR #6, follow-up): the cache must be invalidated when the
+// underlying verification.json changes, otherwise long-lived Next.js
+// processes (e.g., `next dev` regenerating the report mid-session) serve
+// stale lookups until process restart. Track the file's mtime alongside
+// the cached index/report and rebuild when the file has changed on disk.
+// Production static builds read the file once at build time so the cache
+// is effectively pre-warmed; only dev workflows benefit from the
+// invalidation logic, but the cost is a single fs.statSync per call.
+interface VerificationCache {
+  mtimeMs: number;
+  report: VerificationReport;
+  index: Map<string, PacketVerification>;
+}
+let _verificationCache: VerificationCache | null = null;
 
 function buildSlugIndex(
   report: VerificationReport
@@ -161,15 +171,35 @@ function buildSlugIndex(
   return index;
 }
 
+function loadCache(): VerificationCache | null {
+  if (!fs.existsSync(VERIFICATION_PATH)) {
+    _verificationCache = null;
+    return null;
+  }
+  const stat = fs.statSync(VERIFICATION_PATH);
+  if (
+    _verificationCache !== null &&
+    _verificationCache.mtimeMs === stat.mtimeMs
+  ) {
+    return _verificationCache;
+  }
+  const report = JSON.parse(
+    fs.readFileSync(VERIFICATION_PATH, "utf-8")
+  ) as VerificationReport;
+  _verificationCache = {
+    mtimeMs: stat.mtimeMs,
+    report,
+    index: buildSlugIndex(report),
+  };
+  return _verificationCache;
+}
+
 export function getPacketVerification(
   slug: string
 ): PacketVerification | null {
-  const report = getVerificationReport();
-  if (!report) return null;
-  if (_slugIndexCache === null) {
-    _slugIndexCache = buildSlugIndex(report);
-  }
-  return _slugIndexCache.get(slug) ?? null;
+  const cache = loadCache();
+  if (!cache) return null;
+  return cache.index.get(slug) ?? null;
 }
 
 export function getVerificationLabel(status: string): {
