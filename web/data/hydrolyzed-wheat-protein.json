@@ -1,0 +1,166 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "HYDROLYZED WHEAT PROTEIN",
+    "cas_number": "70084-87-6",
+    "common_names": [
+      "Hydrolysed Wheat Protein",
+      "HWP",
+      "Wheat Protein Hydrolysate",
+      "Hydrolyzed Wheat Gluten",
+      "HWG",
+      "Pronalen",
+      "Cropeptide",
+      "Gluadin",
+      "Glupal",
+      "Glupearl 19S",
+      "Tritisol"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": [
+    "cir",
+    "sccs",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-25T22:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt-2022",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — Hydrolyzed Wheat Protein row: Finding=SQ; Conclusion=safe when peptides restricted to weight-average MW of 3500 Da or less; Citation: IJT 37(Suppl. 1):55-66, 2018",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-25T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-fr-2014",
+      "source_type": "cir_report",
+      "title": "CIR Final Report — Safety Assessment of Hydrolyzed Wheat Protein and Hydrolyzed Wheat Gluten as Used in Cosmetics (Burnett et al., released June 24, 2014; Panel meeting June 9-10, 2014); republished IJT 37(Suppl. 1):55S-66S, 2018 (PMID 29761728)",
+      "url": "https://www.cir-safety.org/sites/default/files/wheatp062014final.pdf",
+      "publication_date": "2014-06-24",
+      "retrieved_at": "2026-04-25T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-sccs-1534-14",
+      "source_type": "sccs_opinion",
+      "title": "SCCS/1534/14 — Opinion on the safety of hydrolysed wheat proteins in cosmetic products (Sensitisation only); adopted at 6th plenary 18 June 2014, revision of 22 October 2014; rapporteur P.J. Coenraads; CAS 94350-06-8 / 222400-28-4 / 70084-87-6 / 100209-50-5; EC 305-225-0",
+      "url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_160.pdf",
+      "publication_date": "2014-10-22",
+      "retrieved_at": "2026-04-25T22:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-21094523",
+      "source_type": "pubmed_study",
+      "title": "Fukutomi Y, Itagaki Y, Taniguchi M, Saito A, Yasueda H, Nakazawa T, Hasegawa M, Nakamura H, Akiyama K. Rhinoconjunctival sensitization to hydrolyzed wheat protein in facial soap can induce wheat-dependent exercise-induced anaphylaxis (PMID 21094523), J Allergy Clin Immunol, 2011;127(2):531-533",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21094523/",
+      "publication_date": "2011-02-01",
+      "retrieved_at": "2026-04-25T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-23205470",
+      "source_type": "pubmed_study",
+      "title": "Chinuki Y, Takahashi H, Dekio I, Kaneko S, Tokuda R, Nagao M, Fujisawa T, Morita E. Higher allergenicity of high molecular weight hydrolysed wheat protein in cosmetics for percutaneous sensitization (PMID 23205470), Contact Dermatitis, 2013;68(2):86-93",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23205470/",
+      "publication_date": "2013-02-01",
+      "retrieved_at": "2026-04-25T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-29761728",
+      "source_type": "pubmed_study",
+      "title": "Burnett CL, Bergfeld WF, Belsito DV, Hill RA, Klaassen CD, Liebler DC, Marks JG, Shank RC, Slaga TJ, Snyder PW, Andersen FA, Heldreth B. Safety Assessment of Hydrolyzed Wheat Protein and Hydrolyzed Wheat Gluten as Used in Cosmetics (PMID 29761728), Int J Toxicol, 2018;37(1_suppl):55S-66S; DOI 10.1177/1091581818776013",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29761728/",
+      "publication_date": "2018-05-01",
+      "retrieved_at": "2026-04-25T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "Safe for use in cosmetics when formulated to restrict peptides to a weight-average molecular weight of 3500 Da or less. Polypeptides at or below this MW lack the size required to bridge two IgE receptors and therefore lack the potency to induce Type 1 immediate hypersensitivity. Per the CIR Final Report (June 24, 2014; republished IJT 37(Suppl. 1):55S-66S, 2018), high-MW HWP (>10,000 Da; particularly the ~40,000-50,000 Da preparation linked to the Japan facial-soap epidemic) carries documented sensitization potential via percutaneous and permucosal exposure.",
+      "assessment_date": "2014-06-24",
+      "source_id": "src-cir-fr-2014",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The CIR Expert Panel concluded that hydrolyzed wheat gluten and hydrolyzed wheat protein are safe for use in cosmetics when formulated to restrict peptides to a weight-average MW of 3500 Da or less.",
+        "page_reference": "wheatp062014final.pdf, p. 11, CONCLUSION section",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a3c91e7f5b248d60"
+      }
+    },
+    {
+      "jurisdiction": "sccs",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "Safe for consumers in cosmetic products provided that the maximum molecular weight average of the peptides in hydrolysates is 3.5 kDa (3500 Da). The SCCS noted that risk of sensitisation is higher when HWPs of higher molecular weight are used on the skin, in particular as an ingredient of products with strong surfactant properties such as soaps and liquid soaps. (SCCS/1534/14, adopted 18 June 2014, revision of 22 October 2014; convergent with CIR Final Report June 2014.)",
+      "assessment_date": "2014-10-22",
+      "source_id": "src-sccs-1534-14",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The SCCS considers the use of hydrolysed wheat proteins safe for consumers in cosmetic products, provided that the maximum molecular weight average of the peptides in hydrolysates is 3,5 kDa.",
+        "page_reference": "sccs_o_160.pdf (SCCS/1534/14), p. 19, section 4 CONCLUSION",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "f72b4d18ae9c6053"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "21094523",
+      "23205470",
+      "29761728"
+    ],
+    "evidence_summary": "Hydrolyzed Wheat Protein (HWP; CAS 70084-87-6 plus 100209-50-5, 222400-28-4, 94350-06-8) is a heterogeneous mixture of peptides and free amino acids produced by acid, alkaline, or enzymatic partial hydrolysis of wheat protein (gluten). It is one of the most widely-used cosmetic conditioning agents (1,077 reported FDA VCRP uses; ~half in non-coloring hair products). Its safety profile is dominated by a documented dermal-sensitization mechanism: high-molecular-weight HWP applied via cosmetics can sensitize consumers to wheat protein epitopes, leading to immediate hypersensitivity reactions on subsequent oral wheat exposure (HWP-WDEIA, a clinical entity distinct from conventional WDEIA). The Japan facial-soap epidemic of the late 2000s, attributable to a 40,000-50,000 Da HWP preparation marketed as 'Glupearl 19S' in the brand 'Cha no Shizuku' soap, prompted independent regulatory action: the CIR Final Report (June 2014; PMID 29761728) and the SCCS opinion SCCS/1534/14 (June 2014, revised October 2014) both concluded HWP is safe ONLY when formulated to restrict peptides to a weight-average MW of <=3500 Da. The 3500 Da threshold derives from the immunological observation that a polypeptide must be at least 30 amino acids long (~3570 Da at 119 Da/amino acid) to carry the two IgE-binding epitopes required to crosslink mast-cell receptors. CIR and SCCS converged independently on this exact threshold from overlapping case-series evidence (Chinuki 2011, 2013; Fukutomi 2011; Hashimoto-Hill, Adachi 2012). This packet is the first hydrolyzed-protein entry in TheDose corpus and may serve as the class exemplar for hydrolyzed_protein patterns going forward.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "MAJOR sensitization risk for high-molecular-weight HWP: multiple documented case series of contact urticaria followed by wheat-dependent exercise-induced anaphylaxis (HWP-WDEIA) on subsequent wheat-food ingestion, attributable to dermal/permucosal sensitization via cosmetics. The Japan 'Cha no Shizuku' facial-soap epidemic (Glupearl 19S, MW 40,000-50,000 Da) is the canonical case (Fukutomi 2011 PMID 21094523; Chinuki 2011, 2013 PMID 23205470).",
+      "Heterogeneous mixture concern: HWP is not a single chemical entity; molecular weight distributions span 0.1-90 kDa depending on hydrolysis method and conditions. A label declaration of 'Hydrolyzed Wheat Protein' does NOT communicate the MW profile of the specific raw material used. Without supplier disclosure or formulator GMP discipline, consumers cannot distinguish a CIR/SCCS-compliant low-MW HWP from a non-compliant high-MW HWP using the label alone.",
+      "Surfactant-coupled sensitization: SCCS/1534/14 specifically flagged that sensitization risk is amplified when HWP is paired with strong surfactant systems (soaps, liquid soaps) that may impair skin barrier and facilitate antigen penetration. Cleansing-format products with HWP merit elevated caution beyond what the headline 3500 Da rule conveys.",
+      "Cross-reactivity for wheat-allergic individuals: even low-MW HWP carries residual concern in already-sensitized individuals. Patients with conventional WDEIA may react to HWP fractions below 30 kDa per Fukutomi 2010 in vitro IgE data.",
+      "Known wheat allergy in food regulation: FDA (21 CFR §117) and EU (Regulation 1169/2011) require allergen labeling for wheat in foods; cosmetic regulations historically did not — a gap the SCCS opinion was responding to."
+    ],
+    "known_benefits": [
+      "Established functional uses: hair conditioning agent, skin conditioning agent, film former. Demonstrated substantivity to keratin substrates at low MW.",
+      "Low-MW HWP (<=3500 Da weight-average) carries no documented sensitization potential in the available CIR/SCCS evidence base, making properly-formulated HWP safe for use in cosmetics per both regulatory bodies.",
+      "Non-irritating in HRIPT studies at typical use concentrations: a 25% aqueous solution of MW=350 Da HWP showed no dermal irritation or sensitization in 52 subjects under occlusive patch (CIR FR 2014, p. 4)."
+    ]
+  }
+}

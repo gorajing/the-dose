@@ -1,0 +1,149 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "HYDROXYPINACOLONE RETINOATE",
+    "cas_number": "893412-73-2",
+    "common_names": [
+      "HPR",
+      "Granactive Retinoid",
+      "Retinoic Acid 3,3-Dimethyl-2-oxobutyl Ester",
+      "MDI 101",
+      "(3,3-Dimethyl-2-oxobutyl) (2E,4E,6E,8E)-3,7-dimethyl-9-(2,6,6-trimethylcyclohex-1-en-1-yl)nona-2,4,6,8-tetraenoate"
+    ],
+    "chemical_formula": "C26H38O3",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-26T06:52:56Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt-dec2025",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (December 2025) — Hydroxypinacolone Retinoate row: absent (H-section searched pp. 227-230; QRT lists Hydroxypalmitoyl Sphinganine then Hydroxypropyl Bis(...) then Hydroxypropyl Cyclodextrin etc.; no Pinacolone, HPR, or any non-Retinol/Retinyl-Palmitate retinoate entries anywhere in the 481-page document)",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-Dec2025.pdf",
+      "publication_date": "2025-12-01",
+      "retrieved_at": "2026-04-26T06:52:56Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-fda-unii",
+      "source_type": "fda_listing",
+      "title": "FDA Substance Registration System (UNII) — HYDROXYPINACOLONE RETINOATE: UNII NJ3V2F02E1, CAS 893412-73-2, InChIKey XLPLFRLIWKRQFT-XUJYDZMUSA-N, formula C26H38O3 (registry entry only; UNII availability does not imply FDA regulatory review or approval)",
+      "url": "https://precision.fda.gov/uniisearch/srs/unii/nj3v2f02e1",
+      "publication_date": null,
+      "retrieved_at": "2026-04-26T06:52:56Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-25876142",
+      "source_type": "pubmed_study",
+      "title": "Veraldi S, Barbareschi M, Guanziroli E, et al. Treatment of mild to moderate acne with a fixed combination of hydroxypinacolone retinoate, retinol glycospheres and papain glycospheres. G Ital Dermatol Venereol 2015; PMID 25876142 (sponsor-free open multicenter trial; n=98 enrolled, 94 evaluable; 0.1% HPR gel; 41% mean GAGS reduction at 12 weeks; 15.3% experienced mild-to-moderate local side effects: dryness, peeling, erythema, burning)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25876142/",
+      "publication_date": "2015-04-15",
+      "retrieved_at": "2026-04-26T06:52:56Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-26889724",
+      "source_type": "pubmed_study",
+      "title": "Bettoli V, Zauli S, Borghi A, et al. Efficacy and safety of a 12-month treatment with a combination of hydroxypinacolone retinoate and retinol glycospheres as maintenance therapy in acne patients after oral isotretinoin. G Ital Dermatol Venereol 2017; PMID 26889724 (n=40 enrolled, 39 completed; 12-month maintenance phase post-isotretinoin; 6 patients (15.38%) relapsed; well tolerated, no adverse events reported)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26889724/",
+      "publication_date": "2017-02-01",
+      "retrieved_at": "2026-04-26T06:52:56Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-36762391",
+      "source_type": "pubmed_study",
+      "title": "Wang Q, Hu F, Hu X, Xie Y, Du L, Ye R. The synergistic effect of retinyl propionate and hydroxypinacolone retinoate on skin aging. J Cosmet Dermatol 2023; PMID 36762391; DOI 10.1111/jocd.15662 (HPR:RP 5:9 weight ratio at 5 ug/mL HPR + 9 ug/mL RP in vitro; in vivo 24-h patch test 'no adverse reactions'; wrinkle reduction 8.3%, smoothness +11.9%, TEWL improvement 25.7%, R2 elasticity +14.5%, R5 elasticity +22.6%)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36762391/",
+      "publication_date": "2023-02-09",
+      "retrieved_at": "2026-04-26T06:52:56Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-37990342",
+      "source_type": "pubmed_study",
+      "title": "Shu P, Jiang L, Li M, et al. Comparison of five retinoids for anti-photoaging therapy: Evaluation of anti-inflammatory and anti-oxidative activities in vitro and therapeutic efficacy in vivo. Photochem Photobiol 2024; PMID 37990342; DOI 10.1111/php.13872 (head-to-head comparison of retinol, retinyl acetate, retinyl propionate, retinyl palmitate, and HPR; conclusion: four retinoids RPalm, RP, HPR, ROL all effective for anti-photoaging but RPalm and RP showed superior antioxidative/anti-inflammatory activity vs HPR and ROL in animal model)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37990342/",
+      "publication_date": "2024-01-01",
+      "retrieved_at": "2026-04-26T06:52:56Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-39394831",
+      "source_type": "pubmed_study",
+      "title": "Kruger L, Bambino K, Schmalenberg K, et al. Efficacy of Topical Hydroxypinacolone Retinoate-Peptide Product Versus Fractional CO2 Laser in Facial Aging. J Cosmet Dermatol 2025; PMID 39394831; DOI 10.1111/jocd.16621 (n=71 women aged 40-65 with moderate facial photodamage; 16-week trial; topical HPR-peptide serum vs single-session fractional CO2 laser; topical group achieved parity or statistically better improvement (p<0.05) on marionette/fine lines, wrinkles, crow's feet, nasolabial folds, texture, smoothness, hyperpigmentation, lift, photodamage; comparable tolerability between groups)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39394831/",
+      "publication_date": "2025-01-01",
+      "retrieved_at": "2026-04-26T06:52:56Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "not_assessed",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt-dec2025",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": null
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["25876142", "26889724", "36762391", "37990342", "39394831"],
+    "evidence_summary": "Hydroxypinacolone Retinoate (HPR; CAS 893412-73-2; C26H38O3; FDA UNII NJ3V2F02E1; trade name Granactive Retinoid which is HPR 10% solubilized in 90% Dimethyl Isosorbide) is a third-generation retinoid ester of all-trans retinoic acid with the 3,3-dimethyl-2-oxobutyl (pinacolone) ester group, marketed as a 'direct-acting' retinoid alternative that binds RAR/RXR receptors without requiring the retinol -> retinaldehyde -> retinoic acid metabolic conversion sequence. CIR has NOT issued a safety assessment for Hydroxypinacolone Retinoate — verified absent from the December 2025 CIR QRT (latest version, 481 pages; H-section searched pp. 227-230 with no Pinacolone or HPR entry; no non-Retinol/Retinyl-Palmitate retinoate entries anywhere in the document) and from the September 2022 QRT. The FDA has registered HPR in the UNII Substance Registration System (UNII NJ3V2F02E1) but the registry entry explicitly notes UNII listing 'does not imply any regulatory review or approval'. The peer-reviewed PubMed evidence base (18 indexed records) consists primarily of small open-label or industry-sponsored efficacy/tolerability studies: Veraldi 2015 (PMID 25876142) reports 0.1% HPR gel achieved 41% GAGS reduction in mild-to-moderate acne (n=94 evaluable, 12 weeks) with 15.3% of patients experiencing mild-to-moderate local side effects (dryness, peeling, erythema, burning) — substantially below typical retinoic acid irritation rates but contradicting marketing claims of 'no irritation'. Bettoli 2017 (PMID 26889724) extended this to a 12-month maintenance trial post-isotretinoin (n=39 completers, 6 relapses) with no adverse events reported. Wang 2023 (PMID 36762391) demonstrated synergistic efficacy with retinyl propionate at 5:9 weight ratio in Chinese subjects (8.3% wrinkle reduction, 25.7% TEWL improvement). Shu 2024 (PMID 37990342) head-to-head compared 5 retinoids and found HPR was effective for anti-photoaging but retinyl propionate and retinyl palmitate showed superior antioxidative/anti-inflammatory activity in animal models. Kruger 2025 (PMID 39394831, sponsored by Estee Lauder Companies) reported a 16-week trial in 71 women aged 40-65 showing an HPR-peptide serum achieved parity or statistically superior improvement vs single-session fractional CO2 laser across 10 photoaging parameters. The evidence supports lower-irritation claims relative to retinoic acid (tretinoin) at typical 1-2% commercial use levels, but the 'no irritation' marketing positioning is not consistent with the Veraldi 0.1% acne data. No US FDA Warning Letter targeting HPR specifically was identified, but cosmetic positioning that approaches anti-wrinkle drug claims (the 2018 FDA Warning Letter framework on cosmetic-vs-drug status applies broadly to the retinoid category).",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "No CIR safety assessment exists for Hydroxypinacolone Retinoate — verified absent from the December 2025 (latest) and September 2022 CIR Quick Reference Tables; HPR is post-2010 commercial introduction and remains unassessed by the CIR Expert Panel as of April 2026. No SCCS opinion exists. FDA UNII registration is identifier-only and is explicitly documented as not implying regulatory review or approval",
+      "Marketing positioning as 'no irritation' or 'irritation-free' retinoid alternative overstates the published evidence: Veraldi 2015 (PMID 25876142) reported 15.3% of patients on 0.1% HPR gel experienced mild-to-moderate local side effects (dryness, peeling, erythema, burning) at the relatively low cosmetic-use concentration; commercial products at 2% or 5% HPR-equivalent (e.g., The Ordinary Granactive Retinoid 2% Emulsion = 0.2% HPR; 5% in Squalane = 0.5% HPR) are likely to produce higher irritation rates than the marketing implies",
+      "Most published efficacy literature is industry-sponsored or sponsor-affiliated (Estee Lauder, Grant Industries, Chinese cosmetic R&D groups) with small sample sizes, open-label or non-randomized designs, and proprietary delivery vehicles — evidence quality for the active ingredient itself (separate from delivery system) is moderate, not extensive",
+      "Cosmetic claims commonly made for HPR products ('reduces wrinkles', 'reverses signs of aging', 'increases collagen synthesis') approach US FDA structure/function claims that distinguish cosmetics from drugs; the FDA has issued Warning Letters to numerous cosmetic-marketed retinoid products for drug claims under the FDCA cosmetic/drug definition framework — brands marketing HPR products in the US should pre-vet claim language",
+      "HPR is metabolized in vivo and chemically related to retinoic acid (the active form of vitamin A); pregnancy-category caution that applies to topical retinoids generally is appropriate for HPR despite the cosmetic-vs-drug distinction. The retinoid drug class includes known teratogens (oral isotretinoin; topical tretinoin Category C); cosmetic-grade HPR has not been studied for systemic absorption or pregnancy safety in cosmetic dose ranges",
+      "Cumulative vitamin A exposure from cosmetic retinoids is regulated by EU SCCS at 0.05% Retinol Equivalent (RE) for body lotion / 0.3% RE for other leave-on per Regulation 2024/996 Annex III entry 376 — retinoates contribute to total RE intake but the specific RE conversion factor for HPR has not been published; EU compliant formulations using HPR should account for cumulative RE if combined with other vitamin A esters",
+      "Distinct from prescription retinoic acid (tretinoin), which is regulated as an OTC drug in the US (ANDA-required); HPR is the cosmetic-grade ester variant. Consumer confusion conflating 'retinoid' with 'retinoic acid' may lead to off-label use patterns or expectations that exceed cosmetic-grade efficacy"
+    ],
+    "known_benefits": [
+      "Acts as a direct retinoid receptor (RAR/RXR) agonist without requiring the retinol -> retinaldehyde -> retinoic acid metabolic conversion required by retinol; this eliminates one rate-limiting metabolic step and may explain comparable receptor-binding effects at lower equivalent concentrations than retinol",
+      "Documented anti-acne efficacy: Veraldi 2015 (PMID 25876142) showed 0.1% HPR gel produced 41% mean GAGS score reduction in mild-to-moderate acne over 12 weeks (n=94 evaluable); Bettoli 2017 (PMID 26889724) showed maintenance efficacy over 12 months post-isotretinoin with low relapse (15.4%) and good tolerability",
+      "Comparable photoaging efficacy to fractional CO2 laser: Kruger 2025 (PMID 39394831, n=71) showed 16-week topical HPR-peptide serum achieved parity or statistical superiority vs single-session fractional CO2 laser across 10 visual signs of photoaging (marionette lines, fine lines, wrinkles, crow's feet, nasolabial folds, texture, smoothness, hyperpigmentation, lift, photodamage) with comparable tolerability",
+      "Synergistic with retinyl propionate: Wang 2023 (PMID 36762391) demonstrated optimal in vitro and in vivo anti-aging performance from HPR:RP combinations at 5:9 weight ratio (8.3% wrinkle reduction, 11.9% smoothness improvement, 25.7% TEWL improvement, 14.5%/22.6% R2/R5 elasticity improvement) suitable for sensitive Asian skin types",
+      "Higher chemical and photolytic stability than retinol and retinaldehyde — the pinacolone ester group reduces oxidation susceptibility, allowing simpler formulation packaging and longer shelf life",
+      "Lower irritation profile than topical retinoic acid (tretinoin) at comparable cosmetic concentrations, supported by industry tolerability data and clinical observations — though 'irritation-free' claims overstate the evidence (see concerns)",
+      "Trade name Granactive Retinoid (Grant Industries) is a 10% HPR solubilized in 90% Dimethyl Isosorbide (a penetration enhancer); this delivery system may improve epidermal bioavailability vs neat HPR powder formulations"
+    ]
+  }
+}

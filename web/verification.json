@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-26T06:39:59.096984+00:00",
+  "verified_at": "2026-04-26T06:57:38.068268+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -11071,6 +11071,568 @@
       },
       "excerpt_checks": [],
       "status": "unverifiable_legacy"
+    },
+    "sodium-ascorbyl-phosphate": {
+      "ingredient": "SODIUM ASCORBYL PHOSPHATE",
+      "file": "sodium-ascorbyl-phosphate.json",
+      "sources": {
+        "src-cir-qrt-dec2025": {
+          "url": "https://cir-safety.org/sites/default/files/QRT-Update-Dec2025.pdf",
+          "source_type": "cir_report",
+          "sha256": "5f5ef0f3a992db9a984181928e200764d2d0358db5d2328cc48b3eafa2a0c7fb",
+          "provenance": "live",
+          "archive": "5f5ef0f3a992db9a.pdf",
+          "size_bytes": 8462583,
+          "fetch_status": "ok"
+        },
+        "src-cir-2005-fr": {
+          "url": "https://www.cir-safety.org/sites/default/files/Ascorbic%20Acid.pdf",
+          "source_type": "cir_report",
+          "sha256": "2ef7018fcbe49ef2e3ccdc78fe249be57395e6c8345d7f864d7c92f39734ef1c",
+          "provenance": "live",
+          "archive": "2ef7018fcbe49ef2.pdf",
+          "size_bytes": 1772255,
+          "fetch_status": "ok"
+        },
+        "src-pmid-18492184": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18492184/",
+          "source_type": "pubmed_study",
+          "sha256": "80088d284b0109b451e3b53014e5dbf74a6b0196507388711eb56a51bce986e6",
+          "provenance": "live",
+          "archive": "80088d284b0109b4.html",
+          "size_bytes": 102380,
+          "fetch_status": "ok"
+        },
+        "src-pmid-19134126": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19134126/",
+          "source_type": "pubmed_study",
+          "sha256": "82a32a5478552fd72c7f19759b5bb94e60ec2244175a9be43f4a1d64f4f9b929",
+          "provenance": "live",
+          "archive": "82a32a5478552fd7.html",
+          "size_bytes": 141265,
+          "fetch_status": "ok"
+        },
+        "src-pmid-20367669": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20367669/",
+          "source_type": "pubmed_study",
+          "sha256": "4de248f92f768e41e69162d87e95ff521dc1a6fa8d176b1381d1418a27d4b958",
+          "provenance": "live",
+          "archive": "4de248f92f768e41.html",
+          "size_bytes": 171703,
+          "fetch_status": "ok"
+        },
+        "src-pmid-32383548": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32383548/",
+          "source_type": "pubmed_study",
+          "sha256": "fa648a4f23de768b4071626e6acafc38206167c1647fa632097ef79523c0491f",
+          "provenance": "live",
+          "archive": "fa648a4f23de768b.html",
+          "size_bytes": 129002,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt-dec2025",
+          "excerpt_text": "Sodium Ascorbyl Phosphate | S | IJT 24(Suppl. 2):51-111, 2005",
+          "page_reference": "QRT-Update-Dec2025.pdf, p. 410",
+          "old_hash": "qrt2025sap410s",
+          "content_hash": "5e977b0eb695465c",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "caffeine": {
+      "ingredient": "CAFFEINE",
+      "file": "caffeine.json",
+      "sources": {
+        "src-cir-qrt-2022": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-cir-methylxanthines-2024": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39049435/",
+          "source_type": "cir_report",
+          "sha256": "de52a707b5e38bdcdd2a3493a5f05fcae4b10089d3b3a5be79075ad9bc2b85dd",
+          "provenance": "live",
+          "archive": "de52a707b5e38bdc.html",
+          "size_bytes": 155173,
+          "fetch_status": "ok"
+        },
+        "src-otberg-2007": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17396054/",
+          "source_type": "pubmed_study",
+          "sha256": "0ebd68a6e1c08776a47f32d0d8a100c698abe358a008971f15dfc8306be6ecb9",
+          "provenance": "live",
+          "archive": "0ebd68a6e1c08776.html",
+          "size_bytes": 132507,
+          "fetch_status": "ok"
+        },
+        "src-byun-2015": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26082579/",
+          "source_type": "pubmed_study",
+          "sha256": "210159eebbc0f9bea19ce3b054995eb38a9b7b5c0e6b6f06aa6a3605f0700dbf",
+          "provenance": "live",
+          "archive": "210159eebbc0f9be.html",
+          "size_bytes": 132434,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt-2022",
+          "excerpt_text": "Caffeine                                              S                                             \u2026",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 83",
+          "old_hash": "72ccb969f415cf63",
+          "content_hash": "72ccb969f415cf63",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "sorbic-acid": {
+      "ingredient": "SORBIC ACID",
+      "file": "sorbic-acid.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-cosing-annexv": {
+          "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/V",
+          "source_type": "cosing_listing",
+          "sha256": "275b875cb2f4ff0eb32185ed2c97cae9bb099d2f64d091dcd56a506c90c51079",
+          "provenance": "live",
+          "archive": "275b875cb2f4ff0e.html",
+          "size_bytes": 146093,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-walker-1990": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2253811/",
+          "source_type": "pubmed_study",
+          "sha256": "ab83169ff77f3e15958b11b473f3240cf57544fc4ed54d088cc3466ef0ee93c8",
+          "provenance": "live",
+          "archive": "ab83169ff77f3e15.html",
+          "size_bytes": 109151,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-dendooven-2021": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33656744/",
+          "source_type": "pubmed_study",
+          "sha256": "5926a729b3f7b444213c6677c8932b5aa5c54f056a84a27853a666d8e9290162",
+          "provenance": "live",
+          "archive": "5926a729b3f7b444.html",
+          "size_bytes": 115142,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Sorbic Acid",
+          "page_reference": "QRT-122017revised072018.pdf, p. 124",
+          "old_hash": "f5a090fd8c5866ba",
+          "content_hash": "f2e95df6d5bfc51c",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        },
+        {
+          "source_id": "src-cosing-annexv",
+          "excerpt_text": "Hexa-2,4-dienoic acid and its salts",
+          "page_reference": "EU Reg 1223/2009 Annex V, Reference 4 (current consolidated)",
+          "old_hash": "3737c2ddd65eccf0",
+          "content_hash": "0b21c679836ce9c6",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "royal-jelly-extract": {
+      "ingredient": "ROYAL JELLY EXTRACT",
+      "file": "royal-jelly-extract.json",
+      "sources": {
+        "src-pubmed-35778882": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35778882/",
+          "source_type": "pubmed_study",
+          "sha256": "c6899e8253f60e5662f64d6e19d42b1be515ac770a4e18d341b31c37ea677cc9",
+          "provenance": "live",
+          "archive": "c6899e8253f60e56.html",
+          "size_bytes": 142908,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-6653102": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6653102/",
+          "source_type": "pubmed_study",
+          "sha256": "d64a3bee7170fd32643ffc68a6c3a477fc29d301d35e3ad49c9937111b42cd63",
+          "provenance": "live",
+          "archive": "d64a3bee7170fd32.html",
+          "size_bytes": 119293,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-8835130": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8835130/",
+          "source_type": "pubmed_study",
+          "sha256": "d50bc035efd4322a7f8d78308dc821a923f36ebd86bc0f1f54693a334a6b35db",
+          "provenance": "live",
+          "archive": "d50bc035efd4322a.html",
+          "size_bytes": 21290,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-35221696": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35221696/",
+          "source_type": "pubmed_study",
+          "sha256": "c698517866cf3b328b6bcebc2be51ef638ea514452be32179ab416b4f9ea91af",
+          "provenance": "live",
+          "archive": "c698517866cf3b32.html",
+          "size_bytes": 21290,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-41465502": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41465502/",
+          "source_type": "pubmed_study",
+          "sha256": "42ce985e0a4422ddc163f38b05a9f36932b1ab5066f8130015cc3ea490dcef38",
+          "provenance": "live",
+          "archive": "42ce985e0a4422dd.html",
+          "size_bytes": 21292,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
+    },
+    "hydrolyzed-wheat-protein": {
+      "ingredient": "HYDROLYZED WHEAT PROTEIN",
+      "file": "hydrolyzed-wheat-protein.json",
+      "sources": {
+        "src-cir-qrt-2022": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-cir-fr-2014": {
+          "url": "https://www.cir-safety.org/sites/default/files/wheatp062014final.pdf",
+          "source_type": "cir_report",
+          "sha256": "e6c506325056f5b1d10416f188d60c407583df32f9cf99b64358a10353663b54",
+          "provenance": "live",
+          "archive": "e6c506325056f5b1.pdf",
+          "size_bytes": 245449,
+          "fetch_status": "ok"
+        },
+        "src-sccs-1534-14": {
+          "url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_160.pdf",
+          "source_type": "sccs_opinion",
+          "sha256": "4fd9a94230706e714684600d2333c6d03c9fedcbec35c2835ffd706d8638b361",
+          "provenance": "live",
+          "archive": "4fd9a94230706e71.pdf",
+          "size_bytes": 337066,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-21094523": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21094523/",
+          "source_type": "pubmed_study",
+          "sha256": "a834b69ba4c721173113e376649ee7d25281e7365f398d984d06063567015cab",
+          "provenance": "live",
+          "archive": "a834b69ba4c72117.html",
+          "size_bytes": 132338,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-23205470": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23205470/",
+          "source_type": "pubmed_study",
+          "sha256": "6fedcac8811332366a63af1e8be6dbdd0a9c5ad6fe981debeac6af7104a1e4a9",
+          "provenance": "live",
+          "archive": "6fedcac881133236.html",
+          "size_bytes": 167441,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-29761728": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29761728/",
+          "source_type": "pubmed_study",
+          "sha256": "0bcaa5ae81f40e1ee443415604031d2711340bda4fe6b1d100bb2ff192c0b2b4",
+          "provenance": "live",
+          "archive": "0bcaa5ae81f40e1e.html",
+          "size_bytes": 144531,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-fr-2014",
+          "excerpt_text": "The CIR Expert Panel concluded that hydrolyzed wheat gluten and hydrolyzed wheat protein are safe fo\u2026",
+          "page_reference": "wheatp062014final.pdf, p. 11, CONCLUSION section",
+          "old_hash": "a3c91e7f5b248d60",
+          "content_hash": "669f8d5f7ec7a912",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        },
+        {
+          "source_id": "src-sccs-1534-14",
+          "excerpt_text": "The SCCS considers the use of hydrolysed wheat proteins safe for consumers in cosmetic products, pro\u2026",
+          "page_reference": "sccs_o_160.pdf (SCCS/1534/14), p. 19, section 4 CONCLUSION",
+          "old_hash": "f72b4d18ae9c6053",
+          "content_hash": "5408e87cd277277c",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "honey-extract": {
+      "ingredient": "HONEY EXTRACT",
+      "file": "honey-extract.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://cir-safety.org/sites/default/files/QRT-Update-Dec2025.pdf",
+          "source_type": "cir_report",
+          "sha256": "5f5ef0f3a992db9a984181928e200764d2d0358db5d2328cc48b3eafa2a0c7fb",
+          "provenance": "live",
+          "archive": "5f5ef0f3a992db9a.pdf",
+          "size_bytes": 8462583,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-40673535": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40673535/",
+          "source_type": "pubmed_study",
+          "sha256": "cee6b9772113588cd6adbaf982f582ee6e9da8d22358bbbb6bcd7dd537555bc8",
+          "provenance": "live",
+          "archive": "cee6b9772113588c.html",
+          "size_bytes": 130401,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24305429": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24305429/",
+          "source_type": "pubmed_study",
+          "sha256": "ca57ba252d220b7624f64a79d69d3003fdce296ed5f68b5103d18a2f7c9e1759",
+          "provenance": "live",
+          "archive": "ca57ba252d220b76.html",
+          "size_bytes": 139933,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-28901255": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28901255/",
+          "source_type": "pubmed_study",
+          "sha256": "7c7a29c70363d7e50b441369787b351e47ff195f6fb3ba27255527cfdd54e11a",
+          "provenance": "live",
+          "archive": "7c7a29c70363d7e5.html",
+          "size_bytes": 145652,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-26899812": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26899812/",
+          "source_type": "pubmed_study",
+          "sha256": "ce6b15164b55bcffe676730f142e5731e38aa03120f0115824ae70fa5ca8be8d",
+          "provenance": "live",
+          "archive": "ce6b15164b55bcff.html",
+          "size_bytes": 127219,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-25524122": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25524122/",
+          "source_type": "pubmed_study",
+          "sha256": "72f615f95c60e70a47a6be1b495a0ed8774aee48dfdb44ca8dd8f3e56d50597a",
+          "provenance": "live",
+          "archive": "72f615f95c60e70a.html",
+          "size_bytes": 119298,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Honey Extract | S |  | IJT 44(Suppl. 2):5S-18S, 2025",
+          "page_reference": "QRT-Update-Dec2025.pdf, p. 171 (Honey section, immediately after Hizikia Fusiformis Water)",
+          "old_hash": "ad799162b654bb5a",
+          "content_hash": "ad799162b654bb5a",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "hydroxypinacolone-retinoate": {
+      "ingredient": "HYDROXYPINACOLONE RETINOATE",
+      "file": "hydroxypinacolone-retinoate.json",
+      "sources": {
+        "src-cir-qrt-dec2025": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-Dec2025.pdf",
+          "source_type": "cir_report",
+          "sha256": "5f5ef0f3a992db9a984181928e200764d2d0358db5d2328cc48b3eafa2a0c7fb",
+          "provenance": "live",
+          "archive": "5f5ef0f3a992db9a.pdf",
+          "size_bytes": 8462583,
+          "fetch_status": "ok"
+        },
+        "src-fda-unii": {
+          "url": "https://precision.fda.gov/uniisearch/srs/unii/nj3v2f02e1",
+          "source_type": "fda_listing",
+          "sha256": "f1a9437f2e7fe7419997c51dc1d0ef5cc6af738b5e865692997c25052c0f8991",
+          "provenance": "live",
+          "archive": "f1a9437f2e7fe741.html",
+          "size_bytes": 33177,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-25876142": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25876142/",
+          "source_type": "pubmed_study",
+          "sha256": "c308fd9028eadd8a90816c2c71923aaaf5b0b5368e8541bbce3a59fca4e851a2",
+          "provenance": "live",
+          "archive": "c308fd9028eadd8a.html",
+          "size_bytes": 186232,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-26889724": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26889724/",
+          "source_type": "pubmed_study",
+          "sha256": "c39fd0436047e4c6fb234b0f931ff7794e095c62d24648c555e9191c425482aa",
+          "provenance": "live",
+          "archive": "c39fd0436047e4c6.html",
+          "size_bytes": 176819,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-36762391": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36762391/",
+          "source_type": "pubmed_study",
+          "sha256": "e53443bf91877065c8e0a6fe031c1ca1b59284bb2b82cdd6ca8e9f58c62fcbb0",
+          "provenance": "live",
+          "archive": "e53443bf91877065.html",
+          "size_bytes": 138722,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-37990342": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37990342/",
+          "source_type": "pubmed_study",
+          "sha256": "fdc1c28ff0977da099721585159bc4faf67db1c1ecb719061e4f1e4524590729",
+          "provenance": "live",
+          "archive": "fdc1c28ff0977da0.html",
+          "size_bytes": 155763,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-39394831": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39394831/",
+          "source_type": "pubmed_study",
+          "sha256": "20ab34ebfb0d36e56b09c0e33cd460d9b46d3304ea22d9f6219219e5c645b167",
+          "provenance": "live",
+          "archive": "20ab34ebfb0d36e5.html",
+          "size_bytes": 161318,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
+    },
+    "beta-carotene": {
+      "ingredient": "BETA-CAROTENE",
+      "file": "beta-carotene.json",
+      "sources": {
+        "src-fda-cfr-73-2095": {
+          "url": "https://www.law.cornell.edu/cfr/text/21/73.2095",
+          "source_type": "fda_listing",
+          "sha256": "2e7c56d3bb9ee19dfa1e6f431ec24f689034e10cdb55ebf1d42b82392be5fc40",
+          "provenance": "live",
+          "archive": "2e7c56d3bb9ee19d.html",
+          "size_bytes": 30103,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-21255091": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21255091/",
+          "source_type": "pubmed_study",
+          "sha256": "7beae0505b0ecc34ce6cad2c3c88914fa59ae6d5074f4b83d41fcfb2c1ff39ea",
+          "provenance": "live",
+          "archive": "7beae0505b0ecc34.html",
+          "size_bytes": 145679,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-15335356": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15335356/",
+          "source_type": "pubmed_study",
+          "sha256": "c0a4cd574716399b37cf955b66230916bbcf419d56f355647ee9ffad65d699dc",
+          "provenance": "live",
+          "archive": "c0a4cd574716399b.html",
+          "size_bytes": 133506,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-23053552": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23053552/",
+          "source_type": "pubmed_study",
+          "sha256": "41c76bb2f872c1e181362cbf63bb8a74b08808b901ed5446b3f21ce4d5913169",
+          "provenance": "live",
+          "archive": "41c76bb2f872c1e1.html",
+          "size_bytes": 128685,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-20516658": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20516658/",
+          "source_type": "pubmed_study",
+          "sha256": "8285a87e30a6df50e8a442b37d079c21b606975ee515f016153e3d3e5b719a1e",
+          "provenance": "live",
+          "archive": "8285a87e30a6df50.html",
+          "size_bytes": 185699,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-fda-cfr-73-2095",
+          "excerpt_text": "The color additive \u03b2-carotene may be safely used in coloring cosmetics generally, including cosmetic\u2026",
+          "page_reference": "21 CFR \u00a7 73.2095(b)",
+          "old_hash": "99c97812cc9c965d",
+          "content_hash": "99c97812cc9c965d",
+          "verification": {
+            "ingredient_found": false,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "mismatch"
+          }
+        }
+      ],
+      "status": "mismatch"
     }
   }
 }
