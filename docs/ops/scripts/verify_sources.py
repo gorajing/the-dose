@@ -354,14 +354,51 @@ def verify_excerpt_against_text(
     hay_lower = haystack_text.lower()
     hay_norm = normalize_for_match(haystack_text)
 
+    # Codex P1 (PR #5 + #6, 4th review pass): alias substring matching can
+    # silently promote unrelated text to "verified" when an alias is short
+    # or appears as a fragment of unrelated words. Examples:
+    #   - common_names=["OT"] (Ethylhexyl Triazone) matches "totally"
+    #   - common_names=["HA"] matches "behavioral"
+    #   - common_names=["D5"] matches "version d5.1"
+    # Without token-boundary enforcement, ingredient_found=True alone
+    # (when finding/citation checks are absent) returns status=verified —
+    # weakening the verification gate. Fix:
+    #   1. Skip aliases ≤2 characters (too short for safe matching)
+    #   2. Use word-boundary matching for ALL candidates (including the
+    #      canonical INCI, since even full INCI names like "WATER" could
+    #      collide with substrings like "underwater" in unrelated contexts)
+    #
+    # Token boundaries are non-alphanumeric or string start/end. This
+    # uses regex lookarounds rather than \b because some INCIs/aliases
+    # contain characters \b doesn't treat as word chars (slashes, plus
+    # signs in "PEG-40", etc.).
+    def _matches_with_token_boundary(needle: str, hay: str) -> bool:
+        if not needle:
+            return False
+        # Use regex lookarounds for token-boundary semantics that work
+        # across non-word characters (numbers, hyphens, slashes).
+        pattern = (
+            r"(?<![a-z0-9])"
+            + re.escape(needle.lower())
+            + r"(?![a-z0-9])"
+        )
+        return bool(re.search(pattern, hay))
+
     candidate_names = [ingredient_name] + list(accepted_aliases or [])
     ingredient_found = False
     for candidate in candidate_names:
         if not candidate:
             continue
+        # Skip ultra-short candidates: 2-char strings like "HA", "OT" are
+        # too prone to collision with unrelated text fragments.
+        if len(candidate.strip()) <= 2:
+            continue
         c_lower = candidate.lower()
         c_norm = normalize_for_match(candidate)
-        if c_lower in hay_lower or c_norm in hay_norm:
+        if (
+            _matches_with_token_boundary(c_lower, hay_lower)
+            or _matches_with_token_boundary(c_norm, hay_norm)
+        ):
             ingredient_found = True
             break
 
@@ -424,11 +461,24 @@ def find_verifying_page(
     in a TOC, chapter intro, or bibliography would look like "repairable
     drift" when the excerpt is actually a true mismatch.
     """
-    candidate_names = [ingredient_name] + list(accepted_aliases or [])
-    name_lookups = [
-        (c.lower(), normalize_for_match(c))
+    # Same token-boundary + length-floor discipline as
+    # verify_excerpt_against_text: skip ≤2-char candidates and use
+    # word-boundary regex to avoid false-positive page selections.
+    candidate_names = [
+        c for c in ([ingredient_name] + list(accepted_aliases or []))
+        if c and len(c.strip()) > 2
+    ]
+    name_patterns = [
+        re.compile(r"(?<![a-z0-9])" + re.escape(c.lower()) + r"(?![a-z0-9])")
         for c in candidate_names
-        if c
+    ]
+    norm_patterns = [
+        re.compile(
+            r"(?<![a-z0-9])"
+            + re.escape(normalize_for_match(c))
+            + r"(?![a-z0-9])"
+        )
+        for c in candidate_names
     ]
     for i in range(1, len(pdf_pages)):
         if i == exclude_page:
@@ -437,11 +487,10 @@ def find_verifying_page(
         page_lower = page.lower()
         page_norm = normalize_for_match(page)
         # Quick reject: skip pages where NONE of the candidate names
-        # (canonical INCI or any alias) appear, before running expensive
-        # excerpt verification.
+        # (canonical INCI or any alias) appear with token boundaries.
         if not any(
-            n_lower in page_lower or n_norm in page_norm
-            for (n_lower, n_norm) in name_lookups
+            p_lower.search(page_lower) or p_norm.search(page_norm)
+            for p_lower, p_norm in zip(name_patterns, norm_patterns)
         ):
             continue
         trial = verify_excerpt_against_text(

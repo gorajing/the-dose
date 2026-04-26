@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-26T21:12:08.581226+00:00",
+  "verified_at": "2026-04-26T21:22:43.982960+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -11725,8 +11725,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
           "source_type": "cir_report",
           "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
-          "provenance": "live",
-          "archive": "95653d5e52b34e1b.pdf",
+          "provenance": "archive",
           "size_bytes": 545461,
           "fetch_status": "ok"
         },
@@ -11734,8 +11733,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/29243541/",
           "source_type": "pubmed_study",
           "sha256": "223d836173c1f14ed832256cfaeef3359b03901cc50976057d88b7e84e476047",
-          "provenance": "live",
-          "archive": "223d836173c1f14e.html",
+          "provenance": "archive",
           "size_bytes": 150139,
           "fetch_status": "ok"
         },
@@ -11743,8 +11741,7 @@
           "url": "https://health.ec.europa.eu/system/files/2016-11/sccs_o_102_0.pdf",
           "source_type": "sccs_opinion",
           "sha256": "bed50ca106b5ed3aaf564194446bec7c20d0930d72c5f080ec48bbf97110bfb4",
-          "provenance": "live",
-          "archive": "bed50ca106b5ed3a.pdf",
+          "provenance": "archive",
           "size_bytes": 4353982,
           "fetch_status": "ok"
         },
@@ -11752,8 +11749,7 @@
           "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
           "source_type": "cosing_entry",
           "sha256": "226f3ab427be2b1c03b8323e28b2da7c6d8b877f21d713912131e3fc43867577",
-          "provenance": "live",
-          "archive": "226f3ab427be2b1c.html",
+          "provenance": "archive",
           "size_bytes": 892246,
           "fetch_status": "ok"
         },
@@ -11761,8 +11757,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/32615241/",
           "source_type": "pubmed_study",
           "sha256": "6510a46fc62c5324ea482a9d903d39c4d882a9ff38973d6c662d7d9c6486e463",
-          "provenance": "live",
-          "archive": "6510a46fc62c5324.html",
+          "provenance": "archive",
           "size_bytes": 179725,
           "fetch_status": "ok"
         }
@@ -11778,7 +11773,7 @@
             "ingredient_found": true,
             "finding_found": true,
             "citation_found": true,
-            "status": "verified_live"
+            "status": "verified_archived"
           }
         },
         {
@@ -11791,7 +11786,7 @@
             "ingredient_found": true,
             "finding_found": null,
             "citation_found": null,
-            "status": "verified_live"
+            "status": "verified_archived"
           }
         },
         {
