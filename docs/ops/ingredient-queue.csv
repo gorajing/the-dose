@@ -61,7 +61,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 60,Isohexadecane,ISOHEXADECANE,9,"Olay Regenerist Micro-Sculpting Cream; Glossier Milky Jelly Cleanser; Supergoop! Unseen Sunscreen SPF 40",petroleum_emollient,yes,done
 61,Sodium PCA,SODIUM PCA,9,"The Ordinary Natural Moisturizing Factors + HA; Eucerin Advanced Repair Lotion; Drunk Elephant Protini Polypeptide Cream",nmf_component,yes,done
 62,Triethanolamine,TRIETHANOLAMINE,9,"The Ordinary Natural Moisturizing Factors + HA; Sunday Riley Good Genes All-In-One Lactic Acid Treatment; La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60",ph_buffer,yes,done
-63,Alcohol,ALCOHOL,9,"Tatcha The Dewy Skin Cream; Biore UV Aqua Rich Watery Essence SPF 50+ PA++++; Sunday Riley A+ High Dose Retinoid Serum",solvent_alcohol,no,pending
+63,Alcohol,ALCOHOL,9,"Tatcha The Dewy Skin Cream; Biore UV Aqua Rich Watery Essence SPF 50+ PA++++; Sunday Riley A+ High Dose Retinoid Serum",solvent_alcohol,no,in_progress
 64,Homosalate,HOMOSALATE,9,"CeraVe AM Facial Moisturizing Lotion SPF 30; La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60; Neutrogena Ultra Sheer Dry-Touch Sunscreen Broad Spectrum SPF 55",uv_filter,yes,done
 65,Hydroxyethylcellulose,HYDROXYETHYLCELLULOSE,9,"CeraVe AM Facial Moisturizing Lotion SPF 30; Mad Hippie Vitamin C Serum; Paula's Choice Clinical 1% Retinol Treatment",thickener_polymer,yes,done
 66,Silica,SILICA,9,"Neutrogena Ultra Sheer Dry-Touch Sunscreen Broad Spectrum SPF 55; Supergoop! Unseen Sunscreen SPF 40; La Roche-Posay Anthelios Clear Skin Dry Touch Sunscreen SPF 60",other,yes,done
@@ -129,7 +129,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 128,Ferulic Acid,FERULIC ACID,6,"SkinCeuticals C E Ferulic; Drunk Elephant C-Firma Day Serum; Paula's Choice C15 Super Booster",other,yes,done
 129,Bisabolol,BISABOLOL,6,"Paula's Choice C15 Super Booster; The Ordinary Granactive Retinoid 2% Emulsion; Sunday Riley A+ High Dose Retinoid Serum",other,yes,done
 130,Hydrolyzed Hyaluronic Acid,HYDROLYZED HYALURONIC ACID,6,"La Roche-Posay Pure Vitamin C10 Serum; CeraVe Moisturizing Lotion; Hada Labo Gokujyun Premium Hyaluronic Acid Lotion",other,yes,done
-131,Parfum,PARFUM,6,"La Roche-Posay Pure Vitamin C10 Serum; Nivea Creme; Tatcha The Water Cream",fragrance,no,pending
+131,Parfum,PARFUM,6,"La Roche-Posay Pure Vitamin C10 Serum; Nivea Creme; Tatcha The Water Cream",fragrance,no,in_progress
 132,Calendula Officinalis Flower Extract,CALENDULA OFFICINALIS FLOWER EXTRACT,6,"Beauty of Joseon Dynasty Cream; Kiehl's Calendula Herbal Extract Toner; Weleda Skin Food",botanical_extract,no,done
 133,Potassium Phosphate,POTASSIUM PHOSPHATE,5,"CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion",ph_buffer,yes,done
 134,Acacia Senegal Gum,ACACIA SENEGAL GUM,5,"The Ordinary Niacinamide 10% + Zinc 1%; The Ordinary Granactive Retinoid 2% Emulsion; Biossance Squalane + Copper Peptide Rapid Plumping Serum",thickener_polymer,yes,done
@@ -193,10 +193,10 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 192,Leuconostoc/Radish Root Ferment Filtrate,LEUCONOSTOC/RADISH ROOT FERMENT FILTRATE,4,"Drunk Elephant C-Firma Day Serum; Drunk Elephant T.L.C. Sukari Babyfacial; Herbivore Bakuchiol Retinol Alternative Smoothing Serum",ferment,yes,done
 193,PEG-40 Hydrogenated Castor Oil,PEG-40 HYDROGENATED CASTOR OIL,4,"Paula's Choice C15 Super Booster; The Ordinary Buffet; The Ordinary Alpha Arbutin 2% + HA",nonionic_emulsifier,yes,done
 194,Dehydroacetic Acid,DEHYDROACETIC ACID,4,"The Ordinary Granactive Retinoid 2% Emulsion; Sunday Riley A+ High Dose Retinoid Serum; The Ordinary Caffeine Solution 5% + EGCG",other,yes,done
-195,Algae Extract,ALGAE EXTRACT,4,"Sunday Riley A+ High Dose Retinoid Serum; La Mer Creme de la Mer Moisturizing Cream; Tatcha Luminous Dewy Skin Mist",botanical_extract,no,pending
+195,Algae Extract,ALGAE EXTRACT,4,"Sunday Riley A+ High Dose Retinoid Serum; La Mer Creme de la Mer Moisturizing Cream; Tatcha Luminous Dewy Skin Mist",botanical_extract,no,in_progress
 196,Glyceryl Polyacrylate,GLYCERYL POLYACRYLATE,4,"Sunday Riley A+ High Dose Retinoid Serum; Naturium Niacinamide Serum 12% Plus Zinc 2%; Naturium Quadruple Hyaluronic Acid Serum 5%",other,yes,done
-197,Pyrus Malus Fruit Extract,PYRUS MALUS FRUIT EXTRACT,4,"Shani Darden Retinol Reform; Anua Heartleaf 77% Soothing Toner; Drunk Elephant T.L.C. Sukari Babyfacial",botanical_extract,no,pending
-198,Portulaca Oleracea Extract,PORTULACA OLERACEA EXTRACT,4,"Klairs Supple Preparation Facial Toner; Anua Heartleaf 77% Soothing Toner; Dr. Jart+ Ceramidin Cream",botanical_extract,no,pending
+197,Pyrus Malus Fruit Extract,PYRUS MALUS FRUIT EXTRACT,4,"Shani Darden Retinol Reform; Anua Heartleaf 77% Soothing Toner; Drunk Elephant T.L.C. Sukari Babyfacial",botanical_extract,no,in_progress
+198,Portulaca Oleracea Extract,PORTULACA OLERACEA EXTRACT,4,"Klairs Supple Preparation Facial Toner; Anua Heartleaf 77% Soothing Toner; Dr. Jart+ Ceramidin Cream",botanical_extract,no,in_progress
 199,Cananga Odorata Flower Oil,CANANGA ODORATA FLOWER OIL,4,"Klairs Supple Preparation Facial Toner; Sunday Riley Luna Sleeping Night Oil; Eminence Facial Recovery Oil",plant_oil,yes,done
 200,Ascorbyl Glucoside,ASCORBYL GLUCOSIDE,4,"Laneige Water Sleeping Mask; Lancome Advanced Genifique Youth Activating Serum; Paula's Choice 10 Percent Niacinamide Booster",vitamin_c,yes,done
 201,Camellia Sinensis (Green Tea) Leaf Extract,CAMELLIA SINENSIS (GREEN TEA) LEAF EXTRACT,4,"Innisfree Green Tea Seed Serum; Tatcha Luminous Dewy Skin Mist; Youth To The People Superfood Air-Whip Moisture Cream",botanical_extract,no,done
@@ -257,7 +257,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 256,Tribehenin,TRIBEHENIN,3,"Paula's Choice Clinical 1% Retinol Treatment; The Inkey List Oat Cleansing Balm; Origins GinZing Refreshing Eye Cream",other,yes,pending
 257,Pentaerythrityl Tetraisostearate,PENTAERYTHRITYL TETRAISOSTEARATE,3,"Paula's Choice Clinical 1% Retinol Treatment; Ole Henriksen Banana Bright Eye Creme; Farmacy Honey Halo Ultra-Hydrating Ceramide Moisturizer",emollient_ester,yes,pending
 258,Hydroxypinacolone Retinoate,HYDROXYPINACOLONE RETINOATE,3,"The Ordinary Granactive Retinoid 2% Emulsion; Sunday Riley A+ High Dose Retinoid Serum; Sunday Riley Luna Sleeping Night Oil",other,yes,pending
-259,Coumarin,COUMARIN,3,"Medik8 Crystal Retinal 3; Weleda Skin Food; Jurlique Skin Balancing Face Oil",fragrance_allergen,no,pending
+259,Coumarin,COUMARIN,3,"Medik8 Crystal Retinal 3; Weleda Skin Food; Jurlique Skin Balancing Face Oil",fragrance_allergen,no,in_progress
 260,Honey Extract,HONEY EXTRACT,3,"Sunday Riley A+ High Dose Retinoid Serum; Beauty of Joseon Dynasty Cream; Farmacy Honey Halo Ultra-Hydrating Ceramide Moisturizer",botanical_extract,no,pending
 261,Sorbitol,SORBITOL,3,"Sunday Riley A+ High Dose Retinoid Serum; Hada Labo Premium Hydrating Lotion; Hada Labo Gokujyun Premium Hyaluronic Acid Lotion",sugar_polyol,yes,done
 262,Polyquaternium-51,POLYQUATERNIUM-51,3,"Klairs Supple Preparation Facial Toner; Hada Labo Premium Hydrating Lotion; Hada Labo Gokujyun Premium Hyaluronic Acid Lotion",other,yes,pending
@@ -352,7 +352,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 351,Arachidyl Alcohol,ARACHIDYL ALCOHOL,2,"La Roche-Posay Anthelios Clear Skin Dry Touch Sunscreen SPF 60; Paula's Choice Clinical 1% Retinol Treatment",fatty_alcohol,yes,pending
 352,Carthamus Tinctorius Oleosomes,CARTHAMUS TINCTORIUS OLEOSOMES,2,"FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; Coola Classic Face Organic Sunscreen Lotion SPF 30",other,yes,pending
 353,Gluconolactone,GLUCONOLACTONE,2,"FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; Herbivore Bakuchiol Retinol Alternative Smoothing Serum",other,yes,pending
-354,Hexyl Cinnamal,HEXYL CINNAMAL,2,"FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; Jurlique Skin Balancing Face Oil",other,yes,pending
+354,Hexyl Cinnamal,HEXYL CINNAMAL,2,"FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; Jurlique Skin Balancing Face Oil",other,yes,in_progress
 355,Acrylates Copolymer,ACRYLATES COPOLYMER,2,"Purito Centella Green Level Unscented Sun SPF50+ PA++++; Supergoop! Play Everyday Lotion SPF 50",thickener_polymer,yes,pending
 356,Dibutyl Adipate,DIBUTYL ADIPATE,2,"Purito Centella Green Level Unscented Sun SPF50+ PA++++; Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+ PA++++",other,yes,pending
 357,Methyl Glucose Sesquistearate,METHYL GLUCOSE SESQUISTEARATE,2,"Purito Centella Green Level Unscented Sun SPF50+ PA++++; Paula's Choice 10 Percent Azelaic Acid Booster",emollient_ester,yes,pending
@@ -465,7 +465,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 464,Myristyl Alcohol,MYRISTYL ALCOHOL,2,"Aveeno Skin Relief Body Wash Fragrance Free; Origins GinZing Refreshing Eye Cream",fatty_alcohol,yes,done
 465,Viola Tricolor Extract,VIOLA TRICOLOR EXTRACT,2,"Weleda Skin Food; Jurlique Skin Balancing Face Oil",botanical_extract,no,pending
 466,Symphytum Officinale Leaf Extract,SYMPHYTUM OFFICINALE LEAF EXTRACT,2,"Jurlique Skin Balancing Face Oil; Glamglow Supermud Clearing Treatment",botanical_extract,no,pending
-467,Benzyl Benzoate,BENZYL BENZOATE,2,"Jurlique Skin Balancing Face Oil; Glamglow Supermud Clearing Treatment",other,yes,pending
+467,Benzyl Benzoate,BENZYL BENZOATE,2,"Jurlique Skin Balancing Face Oil; Glamglow Supermud Clearing Treatment",other,yes,in_progress
 468,Caramel,CARAMEL,2,"Mario Badescu Rose Hips Nourishing Oil; Dr. Jart+ Ceramidin Cream",other,yes,pending
 469,Medicago Sativa (Alfalfa) Extract,MEDICAGO SATIVA (ALFALFA) EXTRACT,2,"Tata Harper Retinoic Nutrient Face Oil; Youth To The People Superfood Air-Whip Moisture Cream",botanical_extract,no,pending
 470,Galactomyces Ferment Filtrate,GALACTOMYCES FERMENT FILTRATE,2,"SK-II Facial Treatment Essence; Numbuzin No. 3 Skin Softening Serum",ferment,yes,pending
@@ -992,7 +992,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 991,Daucus Carota Sativa (Carrot) Root Extract,DAUCUS CAROTA SATIVA (CARROT) ROOT EXTRACT,1,Jurlique Skin Balancing Face Oil,botanical_extract,no,pending
 992,Retinyl Palmitate,RETINYL PALMITATE,1,Jurlique Skin Balancing Face Oil,vitamin_a,yes,pending
 993,Cinnamyl Alcohol,CINNAMYL ALCOHOL,1,Jurlique Skin Balancing Face Oil,other,yes,pending
-994,Eugenol,EUGENOL,1,Jurlique Skin Balancing Face Oil,fragrance_allergen,no,pending
+994,Eugenol,EUGENOL,1,Jurlique Skin Balancing Face Oil,fragrance_allergen,no,in_progress
 995,PEG-25 Hydrogenated Castor Oil,PEG-25 HYDROGENATED CASTOR OIL,1,Mario Badescu Rose Hips Nourishing Oil,nonionic_emulsifier,yes,pending
 996,Diazolidinyl Urea,DIAZOLIDINYL UREA,1,Mario Badescu Rose Hips Nourishing Oil,other,yes,pending
 997,Salvia Officinalis Extract,SALVIA OFFICINALIS EXTRACT,1,Eminence Facial Recovery Oil,botanical_extract,no,pending
