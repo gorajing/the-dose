@@ -87,7 +87,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 86,Maltodextrin,MALTODEXTRIN,8,"La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60; La Roche-Posay Anthelios Clear Skin Dry Touch Sunscreen SPF 60; Drunk Elephant C-Firma Day Serum",other,yes,done
 87,Linalool,LINALOOL,8,"FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; La Mer Creme de la Mer Moisturizing Cream; Kiehl's Midnight Recovery Concentrate",fragrance_allergen,no,done
 88,Centella Asiatica Extract,CENTELLA ASIATICA EXTRACT,8,"Purito Centella Green Level Unscented Sun SPF50+ PA++++; Klairs Supple Preparation Facial Toner; Klairs Freshly Juiced Vitamin C Serum",botanical_extract,yes,done
-89,Scutellaria Baicalensis Root Extract,SCUTELLARIA BAICALENSIS ROOT EXTRACT,8,"Klairs Freshly Juiced Vitamin C Serum; Tatcha Violet-C Brightening Serum; Tatcha Luminous Dewy Skin Mist",botanical_extract,no,pending
+89,Scutellaria Baicalensis Root Extract,SCUTELLARIA BAICALENSIS ROOT EXTRACT,8,"Klairs Freshly Juiced Vitamin C Serum; Tatcha Violet-C Brightening Serum; Tatcha Luminous Dewy Skin Mist",botanical_extract,no,in_progress
 90,Hyaluronic Acid,HYALURONIC ACID,7,"CeraVe Foaming Facial Cleanser; FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; Purito Centella Green Level Unscented Sun SPF50+ PA++++",humectant_ha,yes,done
 91,Hexylene Glycol,HEXYLENE GLYCOL,7,"The Ordinary Hyaluronic Acid 2% + B5; Sunday Riley A+ High Dose Retinoid Serum; Shani Darden Retinol Reform",humectant_solvent,yes,done
 92,Dimethicone/Vinyl Dimethicone Crosspolymer,DIMETHICONE/VINYL DIMETHICONE CROSSPOLYMER,7,"Neutrogena Hydro Boost Water Gel; Tatcha The Dewy Skin Cream; Biore UV Aqua Rich Watery Essence SPF 50+ PA++++",silicone,yes,done
@@ -156,10 +156,10 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 155,Eucalyptus Globulus Leaf Oil,EUCALYPTUS GLOBULUS LEAF OIL,5,"Supergoop! Play Everyday Lotion SPF 50; Klairs Supple Preparation Facial Toner; La Mer Creme de la Mer Moisturizing Cream",plant_oil,yes,done
 156,Phospholipids,PHOSPHOLIPIDS,5,"Sunday Riley A+ High Dose Retinoid Serum; Shani Darden Retinol Reform; Paula's Choice 10 Percent Niacinamide Booster",other,yes,done
 157,Beta-Glucan,BETA-GLUCAN,5,"Klairs Supple Preparation Facial Toner; Laneige Water Sleeping Mask; Paula's Choice 10 Percent Niacinamide Booster",other,yes,done
-158,Melia Azadirachta Flower Extract,MELIA AZADIRACHTA FLOWER EXTRACT,5,"Beauty of Joseon Glow Serum Propolis Niacinamide; Biossance Squalane + Copper Peptide Rapid Plumping Serum; Herbivore Bakuchiol Retinol Alternative Smoothing Serum",botanical_extract,no,pending
-159,Melia Azadirachta Leaf Extract,MELIA AZADIRACHTA LEAF EXTRACT,5,"Beauty of Joseon Glow Serum Propolis Niacinamide; Biossance Squalane + Copper Peptide Rapid Plumping Serum; Herbivore Bakuchiol Retinol Alternative Smoothing Serum",botanical_extract,no,pending
-160,Ocimum Sanctum Leaf Extract,OCIMUM SANCTUM LEAF EXTRACT,5,"Beauty of Joseon Glow Serum Propolis Niacinamide; Biossance Squalane + Copper Peptide Rapid Plumping Serum; Herbivore Bakuchiol Retinol Alternative Smoothing Serum",botanical_extract,no,pending
-161,Corallina Officinalis Extract,CORALLINA OFFICINALIS EXTRACT,5,"Beauty of Joseon Glow Serum Propolis Niacinamide; Biossance Squalane + Copper Peptide Rapid Plumping Serum; Herbivore Bakuchiol Retinol Alternative Smoothing Serum",botanical_extract,no,pending
+158,Melia Azadirachta Flower Extract,MELIA AZADIRACHTA FLOWER EXTRACT,5,"Beauty of Joseon Glow Serum Propolis Niacinamide; Biossance Squalane + Copper Peptide Rapid Plumping Serum; Herbivore Bakuchiol Retinol Alternative Smoothing Serum",botanical_extract,no,in_progress
+159,Melia Azadirachta Leaf Extract,MELIA AZADIRACHTA LEAF EXTRACT,5,"Beauty of Joseon Glow Serum Propolis Niacinamide; Biossance Squalane + Copper Peptide Rapid Plumping Serum; Herbivore Bakuchiol Retinol Alternative Smoothing Serum",botanical_extract,no,in_progress
+160,Ocimum Sanctum Leaf Extract,OCIMUM SANCTUM LEAF EXTRACT,5,"Beauty of Joseon Glow Serum Propolis Niacinamide; Biossance Squalane + Copper Peptide Rapid Plumping Serum; Herbivore Bakuchiol Retinol Alternative Smoothing Serum",botanical_extract,no,in_progress
+161,Corallina Officinalis Extract,CORALLINA OFFICINALIS EXTRACT,5,"Beauty of Joseon Glow Serum Propolis Niacinamide; Biossance Squalane + Copper Peptide Rapid Plumping Serum; Herbivore Bakuchiol Retinol Alternative Smoothing Serum",botanical_extract,no,in_progress
 162,Cocamidopropyl Betaine,COCAMIDOPROPYL BETAINE,5,"Cetaphil Daily Facial Cleanser; Dove Deep Moisture Body Wash; Drunk Elephant Kamili Cream Body Cleanser",other,yes,done
 163,Sodium Acetylated Hyaluronate,SODIUM ACETYLATED HYALURONATE,5,"Hada Labo Premium Hydrating Lotion; Hada Labo Gokujyun Premium Hyaluronic Acid Lotion; Mamonde Rose Water Toner",humectant_ha,yes,done
 164,Dipotassium Phosphate,DIPOTASSIUM PHOSPHATE,4,"CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion",ph_buffer,yes,done
@@ -454,7 +454,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 453,Curcuma Longa Root Extract,CURCUMA LONGA ROOT EXTRACT,2,"Biossance Squalane + Copper Peptide Rapid Plumping Serum; Goodal Green Tangerine Vita C Dark Spot Serum",botanical_extract,no,pending
 454,Amino Esters-1,AMINO ESTERS-1,2,"Herbivore Bakuchiol Retinol Alternative Smoothing Serum; Herbivore Emerald Deep Moisture Glow Oil",amino_acid,yes,pending
 455,Solanum Melongena (Eggplant) Fruit Extract,SOLANUM MELONGENA (EGGPLANT) FRUIT EXTRACT,2,"Herbivore Bakuchiol Retinol Alternative Smoothing Serum; Herbivore Emerald Deep Moisture Glow Oil",botanical_extract,no,pending
-456,Acetyl Hexapeptide-8,ACETYL HEXAPEPTIDE-8,2,"The Ordinary Buffet; The Ordinary Argireline Solution 10%",peptide,yes,pending
+456,Acetyl Hexapeptide-8,ACETYL HEXAPEPTIDE-8,2,"The Ordinary Buffet; The Ordinary Argireline Solution 10%",peptide,yes,in_progress
 457,Hydrolyzed Sodium Hyaluronate,HYDROLYZED SODIUM HYALURONATE,2,"The Ordinary Alpha Arbutin 2% + HA; Torriden Dive In Low Molecular Hyaluronic Acid Serum",humectant_ha,yes,pending
 458,Sodium Hydroxypropyl Starch Phosphate,SODIUM HYDROXYPROPYL STARCH PHOSPHATE,2,"Dove Deep Moisture Body Wash; CeraVe Hydrating Body Wash",other,yes,pending
 459,Lauric Acid,LAURIC ACID,2,"Dove Deep Moisture Body Wash; CeraVe Hydrating Body Wash",fatty_acid,yes,pending
@@ -651,7 +651,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 650,Citrus Grandis Extract,CITRUS GRANDIS EXTRACT,1,Mad Hippie Vitamin C Serum,botanical_extract,no,pending
 651,Amorphophallus Konjac Root Powder,AMORPHOPHALLUS KONJAC ROOT POWDER,1,Mad Hippie Vitamin C Serum,other,yes,pending
 652,Aloe Barbadensis Leaf,ALOE BARBADENSIS LEAF,1,Mad Hippie Vitamin C Serum,other,yes,pending
-653,Vitis Vinifera (Grape) Seed Extract,VITIS VINIFERA (GRAPE) SEED EXTRACT,1,Maelove Glow Maker,botanical_extract,no,pending
+653,Vitis Vinifera (Grape) Seed Extract,VITIS VINIFERA (GRAPE) SEED EXTRACT,1,Maelove Glow Maker,botanical_extract,no,in_progress
 654,Citrus Aurantium Dulcis (Orange) Callus Culture Extract,CITRUS AURANTIUM DULCIS (ORANGE) CALLUS CULTURE EXTRACT,1,Maelove Glow Maker,botanical_extract,no,pending
 655,Castor Isostearate Succinate,CASTOR ISOSTEARATE SUCCINATE,1,Paula's Choice Clinical 1% Retinol Treatment,emollient_ester,yes,pending
 656,PEG-33,PEG-33,1,Paula's Choice Clinical 1% Retinol Treatment,nonionic_emulsifier,yes,pending
