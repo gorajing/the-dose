@@ -242,23 +242,23 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 241,Madecassic Acid,MADECASSIC ACID,3,"Purito Centella Green Level Unscented Sun SPF50+ PA++++; Torriden Dive In Low Molecular Hyaluronic Acid Serum; Dr. Jart+ Cicapair Tiger Grass Color Correcting Treatment",other,yes,done
 242,Lactobacillus/Pumpkin Ferment Extract,LACTOBACILLUS/PUMPKIN FERMENT EXTRACT,3,"Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+ PA++++; Drunk Elephant C-Firma Day Serum; Drunk Elephant T.L.C. Sukari Babyfacial",ferment,yes,done
 243,Decyl Glucoside,DECYL GLUCOSIDE,3,"Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+ PA++++; Coola Classic Face Organic Sunscreen Lotion SPF 30; Sunday Riley A+ High Dose Retinoid Serum",nonionic_emulsifier,yes,done
-244,Royal Jelly Extract,ROYAL JELLY EXTRACT,3,"Biore UV Aqua Rich Watery Essence SPF 50+ PA++++; Tatcha Luminous Dewy Skin Mist; Farmacy Honey Halo Ultra-Hydrating Ceramide Moisturizer",botanical_extract,no,pending
+244,Royal Jelly Extract,ROYAL JELLY EXTRACT,3,"Biore UV Aqua Rich Watery Essence SPF 50+ PA++++; Tatcha Luminous Dewy Skin Mist; Farmacy Honey Halo Ultra-Hydrating Ceramide Moisturizer",botanical_extract,no,in_progress
 245,Acetyl Glucosamine,ACETYL GLUCOSAMINE,3,"Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Drunk Elephant C-Firma Day Serum; Paula's Choice 10 Percent Niacinamide Booster",other,yes,done
-246,Hydrolyzed Wheat Protein,HYDROLYZED WHEAT PROTEIN,3,"Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Drunk Elephant C-Firma Day Serum; Glow Recipe Watermelon Glow Pink Juice Moisturizer",other,yes,pending
-247,Sorbic Acid,SORBIC ACID,3,"Drunk Elephant C-Firma Day Serum; SK-II Facial Treatment Essence; Origins GinZing Refreshing Eye Cream",other,yes,pending
+246,Hydrolyzed Wheat Protein,HYDROLYZED WHEAT PROTEIN,3,"Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Drunk Elephant C-Firma Day Serum; Glow Recipe Watermelon Glow Pink Juice Moisturizer",other,yes,in_progress
+247,Sorbic Acid,SORBIC ACID,3,"Drunk Elephant C-Firma Day Serum; SK-II Facial Treatment Essence; Origins GinZing Refreshing Eye Cream",other,yes,in_progress
 248,PPG-26-Buteth-26,PPG-26-BUTETH-26,3,"Paula's Choice C15 Super Booster; The Ordinary Buffet; The Ordinary Alpha Arbutin 2% + HA",other,yes,pending
 249,Oryza Sativa Bran Extract,ORYZA SATIVA BRAN EXTRACT,3,"Paula's Choice C15 Super Booster; Shani Darden Retinol Reform; Beauty of Joseon Dynasty Cream",botanical_extract,no,pending
 250,Cyclohexasiloxane,CYCLOHEXASILOXANE,3,"La Roche-Posay Pure Vitamin C10 Serum; Laneige Water Sleeping Mask; Beauty of Joseon Dynasty Cream",silicone,yes,pending
 251,Polysilicone-11,POLYSILICONE-11,3,"La Roche-Posay Pure Vitamin C10 Serum; Sunday Riley A+ High Dose Retinoid Serum; The Ordinary Azelaic Acid Suspension 10%",other,yes,pending
-252,Sodium Ascorbyl Phosphate,SODIUM ASCORBYL PHOSPHATE,3,"Mad Hippie Vitamin C Serum; Klairs Supple Preparation Facial Toner; Klairs Freshly Juiced Vitamin C Serum",vitamin_c,yes,pending
+252,Sodium Ascorbyl Phosphate,SODIUM ASCORBYL PHOSPHATE,3,"Mad Hippie Vitamin C Serum; Klairs Supple Preparation Facial Toner; Klairs Freshly Juiced Vitamin C Serum",vitamin_c,yes,in_progress
 253,Chamomilla Recutita Flower Extract,CHAMOMILLA RECUTITA FLOWER EXTRACT,3,"Mad Hippie Vitamin C Serum; Anua Heartleaf 77% Soothing Toner; Glamglow Supermud Clearing Treatment",botanical_extract,no,pending
 254,Arctium Lappa Root Extract,ARCTIUM LAPPA ROOT EXTRACT,3,"Paula's Choice Clinical 1% Retinol Treatment; Anua Heartleaf 77% Soothing Toner; Kiehl's Calendula Herbal Extract Toner",botanical_extract,no,pending
 255,Glycine Soja Sterols,GLYCINE SOJA STEROLS,3,"Paula's Choice Clinical 1% Retinol Treatment; Shani Darden Retinol Reform; Sunday Riley CEO 15 Percent Vitamin C Brightening Serum",other,yes,pending
 256,Tribehenin,TRIBEHENIN,3,"Paula's Choice Clinical 1% Retinol Treatment; The Inkey List Oat Cleansing Balm; Origins GinZing Refreshing Eye Cream",other,yes,pending
 257,Pentaerythrityl Tetraisostearate,PENTAERYTHRITYL TETRAISOSTEARATE,3,"Paula's Choice Clinical 1% Retinol Treatment; Ole Henriksen Banana Bright Eye Creme; Farmacy Honey Halo Ultra-Hydrating Ceramide Moisturizer",emollient_ester,yes,pending
-258,Hydroxypinacolone Retinoate,HYDROXYPINACOLONE RETINOATE,3,"The Ordinary Granactive Retinoid 2% Emulsion; Sunday Riley A+ High Dose Retinoid Serum; Sunday Riley Luna Sleeping Night Oil",other,yes,pending
+258,Hydroxypinacolone Retinoate,HYDROXYPINACOLONE RETINOATE,3,"The Ordinary Granactive Retinoid 2% Emulsion; Sunday Riley A+ High Dose Retinoid Serum; Sunday Riley Luna Sleeping Night Oil",other,yes,in_progress
 259,Coumarin,COUMARIN,3,"Medik8 Crystal Retinal 3; Weleda Skin Food; Jurlique Skin Balancing Face Oil",fragrance_allergen,no,done
-260,Honey Extract,HONEY EXTRACT,3,"Sunday Riley A+ High Dose Retinoid Serum; Beauty of Joseon Dynasty Cream; Farmacy Honey Halo Ultra-Hydrating Ceramide Moisturizer",botanical_extract,no,pending
+260,Honey Extract,HONEY EXTRACT,3,"Sunday Riley A+ High Dose Retinoid Serum; Beauty of Joseon Dynasty Cream; Farmacy Honey Halo Ultra-Hydrating Ceramide Moisturizer",botanical_extract,no,in_progress
 261,Sorbitol,SORBITOL,3,"Sunday Riley A+ High Dose Retinoid Serum; Hada Labo Premium Hydrating Lotion; Hada Labo Gokujyun Premium Hyaluronic Acid Lotion",sugar_polyol,yes,done
 262,Polyquaternium-51,POLYQUATERNIUM-51,3,"Klairs Supple Preparation Facial Toner; Hada Labo Premium Hydrating Lotion; Hada Labo Gokujyun Premium Hyaluronic Acid Lotion",other,yes,pending
 263,Lavandula Angustifolia Oil,LAVANDULA ANGUSTIFOLIA OIL,3,"Klairs Supple Preparation Facial Toner; Kiehl's Midnight Recovery Concentrate; Goodal Green Tangerine Vita C Dark Spot Serum",plant_oil,yes,pending
@@ -267,13 +267,13 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 266,Saccharum Officinarum Extract,SACCHARUM OFFICINARUM EXTRACT,3,"Anua Heartleaf 77% Soothing Toner; Goodal Green Tangerine Vita C Dark Spot Serum; Round Lab 1025 Dokdo Toner",botanical_extract,no,pending
 267,Polyglyceryl-4 Caprate,POLYGLYCERYL-4 CAPRATE,3,"Some By Mi AHA-BHA-PHA 30 Days Miracle Toner; Ole Henriksen Banana Bright Eye Creme; Glow Recipe Plum Plump Hyaluronic Serum",nonionic_emulsifier,yes,pending
 268,Hydroxyethyl Urea,HYDROXYETHYL UREA,3,"Some By Mi AHA-BHA-PHA 30 Days Miracle Toner; Hada Labo Premium Hydrating Lotion; Hada Labo Gokujyun Premium Hyaluronic Acid Lotion",other,yes,pending
-269,Curcuma Longa (Turmeric) Root Extract,CURCUMA LONGA (TURMERIC) ROOT EXTRACT,3,"Beauty of Joseon Glow Serum Propolis Niacinamide; Herbivore Bakuchiol Retinol Alternative Smoothing Serum; Herbivore Emerald Deep Moisture Glow Oil",botanical_extract,no,pending
+269,Curcuma Longa (Turmeric) Root Extract,CURCUMA LONGA (TURMERIC) ROOT EXTRACT,3,"Beauty of Joseon Glow Serum Propolis Niacinamide; Herbivore Bakuchiol Retinol Alternative Smoothing Serum; Herbivore Emerald Deep Moisture Glow Oil",botanical_extract,no,in_progress
 270,Polyacrylate-13,POLYACRYLATE-13,3,"Beauty of Joseon Dynasty Cream; The Face Shop Rice and Ceramide Moisturizing Cream; Ole Henriksen Banana Bright Eye Creme",other,yes,pending
 271,Glycereth-26,GLYCERETH-26,3,"Estee Lauder Advanced Night Repair Synchronized Multi-Recovery Complex; Goodal Green Tangerine Vita C Dark Spot Serum; Numbuzin No. 3 Skin Softening Serum",other,yes,pending
 272,PEG-75,PEG-75,3,"Estee Lauder Advanced Night Repair Synchronized Multi-Recovery Complex; Hada Labo Premium Hydrating Lotion; Hada Labo Gokujyun Premium Hyaluronic Acid Lotion",nonionic_emulsifier,yes,pending
-273,Caffeine,CAFFEINE,3,"Estee Lauder Advanced Night Repair Synchronized Multi-Recovery Complex; The Ordinary Caffeine Solution 5% + EGCG; Origins GinZing Refreshing Eye Cream",other,yes,pending
+273,Caffeine,CAFFEINE,3,"Estee Lauder Advanced Night Repair Synchronized Multi-Recovery Complex; The Ordinary Caffeine Solution 5% + EGCG; Origins GinZing Refreshing Eye Cream",other,yes,in_progress
 274,PEG-60 Hydrogenated Castor Oil,PEG-60 HYDROGENATED CASTOR OIL,3,"Lancome Advanced Genifique Youth Activating Serum; Sulwhasoo First Care Activating Serum; Nature Republic Soothing and Moisture Aloe Vera 92 Soothing Gel",nonionic_emulsifier,yes,pending
-275,Beta-Carotene,BETA-CAROTENE,3,"La Mer Creme de la Mer Moisturizing Cream; Kiehl's Creamy Eye Treatment with Avocado; Jurlique Skin Balancing Face Oil",other,yes,pending
+275,Beta-Carotene,BETA-CAROTENE,3,"La Mer Creme de la Mer Moisturizing Cream; Kiehl's Creamy Eye Treatment with Avocado; Jurlique Skin Balancing Face Oil",other,yes,in_progress
 276,Rosa Canina Fruit Oil,ROSA CANINA FRUIT OIL,3,"Kiehl's Midnight Recovery Concentrate; Jurlique Skin Balancing Face Oil; Mario Badescu Rose Hips Nourishing Oil",plant_oil,yes,pending
 277,Hedera Helix Extract,HEDERA HELIX EXTRACT,3,"Kiehl's Calendula Herbal Extract Toner; Glamglow Supermud Clearing Treatment; Dr. Jart+ Cicapair Tiger Grass Color Correcting Treatment",botanical_extract,no,pending
 278,Passiflora Edulis Seed Oil,PASSIFLORA EDULIS SEED OIL,3,"Drunk Elephant T.L.C. Sukari Babyfacial; Drunk Elephant Lala Retro Whipped Cream; Drunk Elephant Kamili Cream Body Cleanser",plant_oil,yes,pending
@@ -916,7 +916,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 915,Passiflora Incarnata Flower Extract,PASSIFLORA INCARNATA FLOWER EXTRACT,1,Biossance Squalane + Copper Peptide Rapid Plumping Serum,botanical_extract,no,pending
 916,Solanum Melongena Fruit Extract,SOLANUM MELONGENA FRUIT EXTRACT,1,Biossance Squalane + Copper Peptide Rapid Plumping Serum,botanical_extract,no,pending
 917,Ocimum Basilicum Flower/Leaf Extract,OCIMUM BASILICUM FLOWER/LEAF EXTRACT,1,Biossance Squalane + Copper Peptide Rapid Plumping Serum,botanical_extract,no,pending
-918,Bakuchiol,BAKUCHIOL,1,Herbivore Bakuchiol Retinol Alternative Smoothing Serum,other,yes,pending
+918,Bakuchiol,BAKUCHIOL,1,Herbivore Bakuchiol Retinol Alternative Smoothing Serum,other,yes,in_progress
 919,Vaccinium Angustifolium (Blueberry) Fruit Extract,VACCINIUM ANGUSTIFOLIUM (BLUEBERRY) FRUIT EXTRACT,1,Herbivore Bakuchiol Retinol Alternative Smoothing Serum,botanical_extract,no,pending
 920,Populus Tremuloides Bark Extract,POPULUS TREMULOIDES BARK EXTRACT,1,Herbivore Bakuchiol Retinol Alternative Smoothing Serum,botanical_extract,no,pending
 921,Amethyst Extract,AMETHYST EXTRACT,1,Herbivore Bakuchiol Retinol Alternative Smoothing Serum,botanical_extract,no,pending
