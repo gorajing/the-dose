@@ -1,0 +1,90 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SORBITAN STEARATE",
+    "cas_number": "1338-41-6",
+    "common_names": [
+      "Sorbitan Stearate",
+      "Sorbitan monostearate",
+      "Span 60"
+    ],
+    "chemical_formula": "C24H46O6",
+    "ingredient_class": "surfactant"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — SORBITAN STEARATE row: Finding=S, Citation=JACT 4(3):65-121, 1985; Final report 12/2014 available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-12042063",
+      "source_type": "pubmed_study",
+      "title": "Final report on the safety assessment of sorbitan caprylate, sorbitan cocoate, sorbitan diisostearate, sorbitan dioleate, sorbitan distearate, sorbitan isostearate, sorbitan olivate, sorbitan sesquiisostearate, sorbitan sesquistearate, and sorbitan triisostearate",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12042063/",
+      "publication_date": "2002-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Sorbitan Stearate | S | | JACT 4(3):65-121, 1985; Final report 12/2014 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 125",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "c7a4d2f1e9b38c05"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "12042063"
+    ],
+    "evidence_summary": "Sorbitan Stearate is the ester of sorbitan and stearic acid, a widely used nonionic emulsifier (HLB ~4.7, water-in-oil type). The CIR Expert Panel first assessed it in 1985 alongside sorbitan laurate, sesquioleate, oleate, tristearate, palmitate, and trioleate (JACT 4(3):65-121), concluding it was safe as used. The 2014 CIR final report reaffirmed the unconditional Safe (S) designation with no qualifying conditions. The 2002 CIR assessment of a related sorbitan ester group (PMID 12042063, IJT 21(S1):93-112) provides corroborating class-level evidence that sorbitan fatty acid esters are generally nontoxic via ingestion, minimal to mild skin irritants, and nonsensitizing in clinical tests.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "One study reported 2.3% incidence of sensitization at 5% concentration in clinical testing, though the overall panel finding was Safe without conditions",
+      "Historical cocarcinogen findings for sorbitan laurate and trioleate (a related sorbitan ester group) at high systemic doses — not relevant to topical use at typical concentrations"
+    ],
+    "known_benefits": [
+      "Nonionic emulsifier compatible with a wide range of cosmetic ingredients",
+      "Water-in-oil emulsion type (HLB ~4.7) — useful in rich creams and anhydrous formulations",
+      "Derived from sorbitol (sugar alcohol) and stearic acid — natural-origin emulsifier",
+      "Unconditional CIR Safe (S) finding — no formulation restrictions required",
+      "Typically used at 1-6% in cosmetic formulations"
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SODIUM STEAROYL GLUTAMATE",
+    "cas_number": "38517-23-6",
+    "common_names": [
+      "Sodium stearoyl glutamate",
+      "N-stearoyl-L-glutamic acid sodium salt",
+      "Acylglutamate HS-11"
+    ],
+    "chemical_formula": "C23H42NNaO5",
+    "ingredient_class": "surfactant"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — SODIUM STEAROYL GLUTAMATE row: Finding=SQ, Citation=IJT 36(Suppl. 1):17-56, 2017",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-35808936",
+      "source_type": "pubmed_study",
+      "title": "Sodium stearoyl glutamate: Another amino acid alkyl amide sensitizer in cosmetics (Pralong et al., Contact Dermatitis, 2022)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35808936/",
+      "publication_date": "2022-11-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe for use in cosmetics when formulated to be non-irritating",
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Sodium Stearoyl Glutamate\tSQ\tsafe for use in cosmetics when formulated to be non-irritating\tIJT 36(Suppl. 1):17-56, 2017",
+        "page_reference": "QRT-122017revised072018.pdf, p. 123",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "8d4765309ae3872e"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "35808936"
+    ],
+    "evidence_summary": "Sodium stearoyl glutamate is an amino acid-derived surfactant and emulsifier assessed by CIR as safe when formulated to be non-irritating (IJT 36, Suppl. 1, 2017, covering acyl glutamates and related amino acid salts). One published case report (Pralong et al., Contact Dermatitis, 2022; PMID 35808936) documents a first confirmed case of allergic contact dermatitis from this ingredient, with cross-reactivity to capryloyl glycine, identifying it as an emerging sensitizer in the amino acid alkyl amide class. Evidence base is limited; no systemic toxicity or carcinogenicity data were identified.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "Confirmed skin sensitizer in at least one case report (Pralong et al. 2022); cross-reactive with capryloyl glycine",
+      "Amino acid alkyl amides represent an emerging class of cosmetic sensitizers; clinical awareness is increasing"
+    ],
+    "known_benefits": [
+      "Mild amino acid-derived surfactant with emulsifying and cleansing properties; well tolerated in most users",
+      "Derived from plant fatty acids and L-glutamic acid; high biodegradability; COSMOS/ECOCERT-eligible",
+      "CIR Expert Panel assessed the acyl glutamate class as safe when formulated to be non-irritating"
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "TRIETHOXYCAPRYLYLSILANE",
+    "cas_number": "2943-75-1",
+    "common_names": [
+      "Triethoxy(octyl)silane",
+      "Octyltriethoxysilane",
+      "n-Octyltriethoxysilane"
+    ],
+    "chemical_formula": "C14H32O3Si",
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T20:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-alkyl-silanes",
+      "source_type": "cir_report",
+      "title": "CIR Safety Assessment of Alkoxyl Alkyl Silanes as Used in Cosmetics (Tentative Report June 2016) — Triethoxycaprylylsilane: Finding=S; Panel concluded safe as cosmetic ingredients in the practices of use and concentration described in this safety assessment",
+      "url": "https://www.cir-safety.org/sites/default/files/alalsi062016Tent.pdf",
+      "publication_date": "2016-06-13",
+      "retrieved_at": "2026-04-24T20:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-25966284",
+      "source_type": "pubmed_study",
+      "title": "Comparative hazard identification by a single dose lung exposure of zinc oxide and silver nanomaterials in mice (PLoS One, 2015) — PMID 25966284",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25966284/",
+      "publication_date": "2015-01-01",
+      "retrieved_at": "2026-04-24T20:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2016-06-13",
+      "source_id": "src-cir-alkyl-silanes",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The Panel concluded that Bis-Stearoxydimethylsilane, Stearoxytrimethylsilane, Triethoxycaprylylsilane and Trimethoxycaprylylsilane are safe as cosmetic ingredients in the practices of use and concentration described in this safety assessment.",
+        "page_reference": "alalsi062016Tent.pdf, p. 2",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a3f2e1c7b4d09e5f"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["25966284"],
+    "evidence_summary": "Triethoxycaprylylsilane is primarily used as a surface modifier/coating agent for inorganic UV filters (TiO2, ZnO). The CIR Expert Panel reviewed the alkoxyl alkyl silane class in 2016 and concluded safe as cosmetic ingredients at current use concentrations (up to 2.6% in suntan products). A 2015 PLoS One study (PMID 25966284) examined pulmonary effects of triethoxycaprylylsilane-coated ZnO nanoparticles vs. uncoated ZnO in mice; the coating did not substantially attenuate acute pulmonary inflammatory responses at high instilled doses. Inhalation exposure data from the CIR report showed no deaths in rats exposed to saturated vapor at 248 mg/m³ for 4 hours. Dermal studies showed moderate-to-severe skin irritation at 100% concentration in rabbits, though cosmetic use concentrations are far lower. Genotoxicity assays (Ames, chromosome aberration) were negative.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Moderate-to-severe dermal irritation at 100% concentration in rabbit studies (PII 3.041, PDII 5.1); not relevant to cosmetic use concentrations",
+      "Inhalation of triethoxycaprylylsilane-coated ZnO nanoparticles induced local pulmonary inflammation in rats at high experimental doses; a NOAEC could not be established",
+      "Hydrolysis to ethanol (3 moles per mole) and octylsilanetriol expected in biological environments; cosmetic-level exposure considered negligible",
+      "Minor impurities: ethanol (0.2%), octane (<1.5%), siloxanes (<2%), branched octyltriethoxysilanes (<2%)"
+    ],
+    "known_benefits": [
+      "Effective surface modifier and coating agent for inorganic UV filters (TiO2, ZnO), improving dispersibility and reducing photocatalytic activity",
+      "Functions as binder, skin-conditioning emollient, and surface modifier in cosmetics",
+      "Clear colorless liquid with low dermal penetration potential; expected to not penetrate significantly through intact skin",
+      "Genotoxicity assays (Ames test, chromosome aberration, mouse micronucleus) uniformly negative up to high test concentrations"
+    ]
+  }
+}

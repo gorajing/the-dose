@@ -94,6 +94,36 @@ If sub-batches 1-5 land cleanly (50 packets = parity with prior tranches), conti
 - **Sub-batch 7** — peptides + ferments (more samples to formalize templates)
 - **Sub-batch 8-10** — backlog cleanup, mineral/inorganic, fatty alcohols
 
+### Sub-batch 9 — fragrance allergen NEW PATTERN + completeness gaps (10)
+
+Pre-staged 2026-04-25 mid-tranche while sub-batch 8 was in flight.
+
+| INCI | Pattern | Notes |
+|---|---|---|
+| **Limonene** | **fragrance_allergen NEW PATTERN** | sequential exemplar; EU Annex III fragrance allergen with mandatory disclosure thresholds (0.001% leave-on / 0.01% rinse-off) |
+| Linalool | fragrance_allergen | reuses Limonene pattern (post-exemplar) |
+| Geraniol | fragrance_allergen | reuses Limonene pattern |
+| Citral | fragrance_allergen | reuses Limonene pattern |
+| Citronellol | fragrance_allergen | reuses Limonene pattern |
+| **Iron Oxides** | **mineral_pigment exemplar #2** | sister to Zinc Oxide pattern from sub-batch 3; 21 CFR 73.2250 listing |
+| Aqua | solvent | rank 1 (118 products); trivial but essential for completeness |
+| Calendula Officinalis Flower Extract | botanical_extract | reuses Glycyrrhiza Inflata template |
+| Chondrus Crispus Extract | botanical_extract | algae sub-pattern of botanical extracts |
+| Glycyrrhiza Glabra Root Extract | botanical_extract | distinct from Glycyrrhiza Inflata; IGV (intracellular glabridin variant) |
+
+**Dispatch strategy:** Dispatch all 10 in parallel with Limonene's prompt explicitly indicating "exemplar — other fragrance allergens will follow your structure". Accept some structural drift; clean up post-hoc if needed. Templating fragrance_allergen.md after this lands.
+
+### Sub-batch 10 — coverage cleanup + makeup expansion (10)
+
+Pre-staged 2026-04-25 (provisional; may rebalance based on sub-batch 9 results).
+
+Candidates to mix from:
+- More fragrance allergens (Eugenol, Coumarin, Benzyl Benzoate)
+- More mineral pigments / makeup (CI 77019, CI 77491, CI 77492 — color index numbers)
+- Botanical extract propagation (Portulaca Oleracea, Pyrus Malus, Algae Extract)
+- High-frequency gaps (Parfum at rank 131, Alcohol at rank 63)
+- Coverage refresh: hyaluronate-style for stale citations
+
 ## Templates to formalize (after this tranche)
 
 Per W3.2 cadence:

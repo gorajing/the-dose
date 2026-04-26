@@ -1,0 +1,59 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "DIETHYLHEXYL SYRINGYLIDENEMALONATE",
+    "cas_number": "444811-29-4",
+    "common_names": [
+      "DESM",
+      "Oxynex ST",
+      "Diethylhexyl Syringylidene Malonate",
+      "bis(2-ethylhexyl) 2-[(4-hydroxy-3,5-dimethoxyphenyl)methylidene]propanedioate"
+    ],
+    "chemical_formula": "C28H44O7",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-pubmed-16492073",
+      "source_type": "pubmed_study",
+      "title": "Chaudhuri RK et al., Design of a photostabilizer having built-in antioxidant functionality and its utility in obtaining broad-spectrum sunscreen formulations (PMID 16492073), Photochem Photobiol, 2006",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16492073/",
+      "publication_date": "2006-05-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["16492073"],
+    "evidence_summary": "Diethylhexyl Syringylidenemalonate (DESM, CAS 444811-29-4) is a synthetic photostabilizer with built-in antioxidant functionality, commercially available as Oxynex ST Liquid (Merck). The sole peer-reviewed study (PMID 16492073, Photochem Photobiol 2006) demonstrates that DESM stabilizes avobenzone via triplet-state energy transfer and reactive-species scavenging, enabling SPF >30 broad-spectrum formulations. DESM is listed in EU CosIng under the 'skin protecting' function category and is not registered in EU Annex VI as a primary UV filter. No CIR safety assessment exists for this ingredient and no independent toxicology or safety studies were identified in PubMed.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "No independent safety or toxicology studies identified in PubMed; safety profile rests on formulator trade literature and a single sunscreen-design study",
+      "CIR has not assessed this ingredient (absent from the QRT as of 2018)",
+      "No EU SCCS opinion identified",
+      "Extremely low water solubility (~0.0001572 mg/L at 25°C); environmental fate and aquatic toxicity data unknown"
+    ],
+    "known_benefits": [
+      "Photostabilizes avobenzone (UVA filter) by triplet-state energy transfer, improving photostability 7-8 fold at 5 MED exposure compared to unstabilized controls",
+      "Dual antioxidant-photostabilizer functionality from hindered phenolic (syringyl) moiety and benzylidenemalonate chromophore",
+      "Enables broad-spectrum SPF >30 formulations when combined with avobenzone and UVB filters (homosalate or octisalate)",
+      "Photostable itself under UV exposure; also quenches singlet oxygen and scavenges reactive species",
+      "EU CosIng lists function as 'skin protecting'; not classified as a primary UV filter requiring Annex VI listing"
+    ]
+  }
+}

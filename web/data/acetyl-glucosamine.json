@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ACETYL GLUCOSAMINE",
+    "cas_number": "10036-64-3",
+    "common_names": [
+      "Acetyl Glucosamine",
+      "N-Acetylglucosamine",
+      "N-Acetyl-D-Glucosamine",
+      "NAG",
+      "GlcNAc"
+    ],
+    "chemical_formula": "C8H15NO6",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-2022",
+      "source_type": "cir_report",
+      "title": "CIR Final Report: Safety Assessment of Glucosamine Ingredients as Used in Cosmetics (June 2022) — covers Acetyl Glucosamine, Glucosamine, Glucosamine HCl, Glucosamine Sulfate; Finding=SQ (safe when formulated to be non-irritating)",
+      "url": "https://www.cir-safety.org/sites/default/files/FR_Glucosamine_062022.pdf",
+      "publication_date": "2022-07-06",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-19845667",
+      "source_type": "pubmed_study",
+      "title": "Reduction in the appearance of facial hyperpigmentation after use of moisturizers with a combination of topical niacinamide and N-acetyl glucosamine (Kimball et al., Br J Dermatol 162(2):435-41, 2010)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19845667/",
+      "publication_date": "2010-02-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-17348991",
+      "source_type": "pubmed_study",
+      "title": "Reduction in the appearance of facial hyperpigmentation by topical N-acetyl glucosamine (Bissett et al., J Cosmet Dermatol 6(1):20-6, 2007)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17348991/",
+      "publication_date": "2007-03-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-26741381",
+      "source_type": "pubmed_study",
+      "title": "A Firming Neck Cream Containing N-Acetyl Glucosamine Significantly Improves Signs of Aging on the Challenging Neck and Decolletage (Schlessinger et al., J Drugs Dermatol 15(1):47-52, 2016)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26741381/",
+      "publication_date": "2016-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-19691938",
+      "source_type": "pubmed_study",
+      "title": "The effect of N-acetyl-glucosamine on stratum corneum desquamation and water content in human skin (Mammone et al., J Cosmet Sci 60(4):423-8, 2009)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19691938/",
+      "publication_date": "2009-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe when formulated to be non-irritating",
+      "assessment_date": "2022-07-06",
+      "source_id": "src-cir-2022",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Acetyl Glucosamine, Glucosamine, Glucosamine HCl, and Glucosamine Sulfate are safe in cosmetics in the present practices of use and concentration described in this safety assessment when formulated to be non-irritating.",
+        "page_reference": "FR_Glucosamine_062022.pdf, p. 20",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "54bd2d5a105a4ef2"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "19845667",
+      "17348991",
+      "26741381",
+      "19691938"
+    ],
+    "evidence_summary": "Acetyl Glucosamine (N-Acetylglucosamine; primary CAS 10036-64-3) is an aminomonosaccharide derived from glucose and a natural component of glycoproteins, proteoglycans, and glycosaminoglycans in skin. The CIR Expert Panel published a dedicated final safety assessment in July 2022 covering Acetyl Glucosamine and three related glucosamine ingredients, concluding all are safe in cosmetics when formulated to be non-irritating; use data indicate up to 5% in leave-on face and neck products. Clinical studies document efficacy for hyperpigmentation reduction (2% NAG, 8 weeks; 4% niacinamide + 2% NAG combination, 10 weeks) and improved skin texture on the neck and decolletage (8% NAG, 16 weeks) with good tolerability; one case of contact dermatitis was reported at 8%. A humectant study confirmed increased stratum corneum water content and reduced desquamation. Acetyl Glucosamine is non-mutagenic in Ames assay and non-carcinogenic in 104-week F344 rat feeding study.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Mild cumulative irritation was observed at 2% in a 21-day cumulative patch irritation assay using an eye cream formulation; Panel required 'formulated to be non-irritating' qualifier (SQ) as a result",
+      "One subject (out of 45) in the 8% neck cream study experienced contact dermatitis on two occasions; no other adverse events were reported",
+      "Acetyl Glucosamine inhibits tyrosinase glycosylation and may reduce melanin synthesis — Panel noted this is considered a drug effect in the US; cosmetic formulators should avoid marketing framing that implies skin bleaching",
+      "CIR Panel noted insufficient human sensitization data at maximum use concentration of 5%; in vitro sensitization assays (DPRA, KeratinoSens, h-CLAT) were all negative at tested concentrations"
+    ],
+    "known_benefits": [
+      "Skin conditioning and humectant: increases stratum corneum water content and reduces flaking via modulation of keratinocyte adhesion/differentiation (PMID 19691938), functioning as a gentler alternative to alpha-hydroxy acids",
+      "Hyperpigmentation reduction: topical 2% NAG reduced facial hyperpigmentation appearance in 8-week split-face clinical trial (PMID 17348991); combination with 4% niacinamide produced more pronounced reduction in pigmented spot area in 10-week RCT (PMID 19845667)",
+      "Anti-aging and skin texture improvement: 8% NAG neck cream produced significant improvement in texture, firmness, and pigmentation on neck and decolletage over 16 weeks with strong tolerability (PMID 26741381)",
+      "Non-mutagenic and non-carcinogenic: non-mutagenic in Ames assay up to 5000 µg/plate; 104-week dietary study in F344 rats at up to 5% showed no carcinogenic potential",
+      "NMF-related skin component: naturally present in skin as a monomer of chitin-like glycoconjugates; endogenous presence supports good systemic tolerability profile"
+    ]
+  }
+}

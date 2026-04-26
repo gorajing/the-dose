@@ -1,0 +1,101 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "POLYVINYL ALCOHOL",
+    "cas_number": "9002-89-5",
+    "common_names": [
+      "PVA",
+      "Polyvinol",
+      "Elvanol",
+      "Vinol"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "thickener_polymer"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — POLYVINYL ALCOHOL row: Finding=S, Citation=IJT 17(S5):67-94, 1998",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-12504164",
+      "source_type": "pubmed_study",
+      "title": "Review of the oral toxicity of polyvinyl alcohol (PVA) — DeMerlis and Schoneker, Food Chem Toxicol 41(3):319-26, 2003",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12504164/",
+      "publication_date": "2003-03-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-12571676",
+      "source_type": "pubmed_study",
+      "title": "NTP Toxicology and Carcinogenesis Studies of Polyvinyl Alcohol (CAS No.9002-89-5) in Female B6C3F1 Mice (Intravaginal Studies) — NTP Technical Report, 1998",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12571676/",
+      "publication_date": "1998-05-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "1998-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Polyvinyl Alcohol | S | | IJT 17(S5):67-94, 1998",
+        "page_reference": "QRT-122017revised072018.pdf, p. 109",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "8efb855a55ac00ec"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "12504164",
+      "12571676"
+    ],
+    "evidence_summary": "Polyvinyl Alcohol (PVA; CAS 9002-89-5) is a synthetic water-soluble polymer widely used in cosmetics as a film-former and thickener, most prominently as the primary structural agent in peel-off face masks. The CIR Expert Panel assessed PVA and concluded it is safe for use in cosmetics (IJT 17(S5):67-94, 1998), with no concentration limits or qualifying conditions in the QRT row. A comprehensive oral toxicity review (DeMerlis and Schoneker, 2003; PMID 12504164) found acute oral LD50 values of 15–20 g/kg, very poor gastrointestinal absorption, no bioaccumulation, no mutagenicity, and NOAELs of 5000 mg/kg/day in 90-day and two-generation studies — supporting a strong systemic safety profile. An NTP 2-year intravaginal carcinogenesis study (PMID 12571676) found no evidence of carcinogenic activity in female B6C3F1 mice, with no treatment-related neoplasms or lesions. PVA is considered non-irritating to skin and eyes at cosmetic use concentrations (typically up to 10–15% in peel-off masks).",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Peel-off masks at high PVA concentrations may cause mechanical irritation on removal in sensitized or compromised skin — not a toxicological concern but a formulation consideration"
+    ],
+    "known_benefits": [
+      "Primary film-forming polymer in peel-off masks; creates the characteristic peelable film at concentrations typically 10–15%",
+      "CIR Expert Panel assessed as safe with no concentration limits (IJT 17(S5):67-94, 1998)",
+      "Very low oral and systemic toxicity (LD50 15–20 g/kg orally; NOAEL 5000 mg/kg/day); poorly absorbed dermally",
+      "No evidence of carcinogenicity in 2-year NTP intravaginal study (PMID 12571676)",
+      "Not mutagenic or clastogenic",
+      "Water-soluble and biodegradable under appropriate conditions; no bioaccumulation"
+    ]
+  }
+}

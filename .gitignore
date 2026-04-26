@@ -28,6 +28,9 @@ ENV/
 data/*.db
 data/*.sqlite
 data/*.sqlite3
+web/data/*.db
+web/data/*.sqlite
+web/data/*.sqlite3
 
 # OS
 .DS_Store
