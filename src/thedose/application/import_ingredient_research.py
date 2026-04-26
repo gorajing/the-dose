@@ -588,6 +588,50 @@ class ImportIngredientResearchUseCase:
                 f"resolve the conflict upstream."
             )
 
+        # Guard against silent INCI overwrite via CAS-only match.
+        # When CAS matches an existing record but the new INCI is unknown to
+        # the DB, the prior code path returned the CAS-matched record and
+        # then overwrote its INCI with the new packet's INCI (line 391).
+        # That path silently merges genuinely-distinct ingredients that
+        # happen to share a registry-level CAS (genus-level extracts like
+        # Glycyrrhiza Glabra/Inflata sharing 84775-66-6) AND prevents true
+        # synonyms (Ceramide 3 / Ceramide NP both at 178436-06-1) from
+        # coexisting cleanly.
+        #
+        # Resolution: when the CAS-matched record's existing INCI differs
+        # from the new packet's INCI AND the new INCI is NOT already
+        # recognized as a synonym in the existing record's common_names,
+        # raise IdentityConflictError. The orchestrator must then resolve:
+        #   (a) genus-level CAS sharing across distinct species — remove
+        #       CAS from one packet or use a more specific identifier;
+        #   (b) true synonymy — add the new INCI to the existing record's
+        #       common_names rather than introducing a competing INCI.
+        if match_by_cas is not None and match_by_inci is None:
+            existing_inci = str(match_by_cas.inci_name).upper()
+            new_inci = identity.inci_name.upper()
+            if existing_inci != new_inci:
+                existing_synonyms = {
+                    n.upper() for n in match_by_cas.common_names
+                }
+                if new_inci not in existing_synonyms:
+                    raise IdentityConflictError(
+                        f"CAS {identity.cas_number} matches ingredient "
+                        f"{match_by_cas.id} with canonical INCI "
+                        f"'{match_by_cas.inci_name}', but new packet has "
+                        f"INCI '{identity.inci_name}' which is not in the "
+                        f"existing record's common_names. Two possibilities:\n"
+                        f"  (a) Genus-level CAS sharing across distinct "
+                        f"species (e.g., Glycyrrhiza Glabra / Glycyrrhiza "
+                        f"Inflata both at CAS 84775-66-6). Resolve by "
+                        f"removing the shared CAS from one packet, or by "
+                        f"using a species-specific identifier.\n"
+                        f"  (b) True synonymy (e.g., Ceramide 3 = Ceramide "
+                        f"NP, same chemical, two INCI names). Resolve by "
+                        f"adding '{identity.inci_name}' to the existing "
+                        f"record's common_names rather than introducing a "
+                        f"competing INCI."
+                    )
+
         return match_by_cas or match_by_inci
 
     def _new_ingredient(self, identity: IngredientIdentityDTO) -> Ingredient:

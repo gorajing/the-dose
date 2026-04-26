@@ -2,7 +2,7 @@
   "schema_version": "2.0",
   "ingredient": {
     "inci_name": "GLYCYRRHIZA INFLATA ROOT EXTRACT",
-    "cas_number": "84775-66-6",
+    "cas_number": null,
     "common_names": [
       "Chinese Licorice Root Extract",
       "Glycyrrhiza inflata Extract",

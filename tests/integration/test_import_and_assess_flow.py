@@ -140,6 +140,100 @@ class TestReplaceCycle:
         assert len(reloaded.regulatory_entries) == 1  # replaced, not appended
 
 
+class TestCASCollisionGuard:
+    """Regression tests for the CAS-collision bug discovered 2026-04-25.
+
+    Two distinct INCIs sharing a CAS number used to silently merge into a
+    single ingredient record (the second import would overwrite the first
+    record's INCI). Two real cases:
+
+      - Glycyrrhiza Glabra and Glycyrrhiza Inflata share genus-level CAS
+        84775-66-6 (different species, different active constituents)
+      - Ceramide 3 and Ceramide NP share CAS 178436-06-1 (true synonyms)
+
+    The fix raises IdentityConflictError in both cases and requires the
+    orchestrator to resolve explicitly: either remove the shared CAS from
+    one packet (genus case) or add the new INCI as a synonym in the
+    existing record's common_names (true synonym case).
+    """
+
+    def test_shared_cas_with_different_inci_raises_error(
+        self, session: Session
+    ) -> None:
+        """Importing a second packet with same CAS but different INCI raises."""
+        from thedose.application.import_ingredient_research import (
+            IdentityConflictError,
+        )
+
+        # First import: GLYCYRRHIZA GLABRA with CAS 84775-66-6
+        first_packet = _load_fixture("glycerin_research_v2.json")
+        first_packet["ingredient"]["inci_name"] = "GLYCYRRHIZA GLABRA"
+        first_packet["ingredient"]["cas_number"] = "84775-66-6"
+        first_packet["ingredient"]["common_names"] = ["Glycyrrhiza Glabra"]
+        validated_first = validate_packet(first_packet)
+        use_case = ImportIngredientResearchUseCase(
+            ingredient_repo=SQLAlchemyIngredientRepository(session),
+            source_repo=SQLAlchemySourceRepository(session),
+            research_snapshot_repo=SQLAlchemyResearchSnapshotRepository(session),
+        )
+        use_case.execute(validated_first)
+        session.commit()
+
+        # Second import: GLYCYRRHIZA INFLATA with same CAS — must raise.
+        second_packet = _load_fixture("glycerin_research_v2.json")
+        second_packet["ingredient"]["inci_name"] = "GLYCYRRHIZA INFLATA"
+        second_packet["ingredient"]["cas_number"] = "84775-66-6"
+        second_packet["ingredient"]["common_names"] = ["Glycyrrhiza Inflata"]
+        validated_second = validate_packet(second_packet)
+        with pytest.raises(IdentityConflictError) as excinfo:
+            use_case.execute(validated_second)
+
+        assert "84775-66-6" in str(excinfo.value)
+        assert "GLYCYRRHIZA GLABRA" in str(excinfo.value)
+        assert "GLYCYRRHIZA INFLATA" in str(excinfo.value)
+        assert "common_names" in str(excinfo.value)
+
+    def test_shared_cas_with_inci_in_common_names_succeeds(
+        self, session: Session
+    ) -> None:
+        """When the new INCI is a recognized synonym (in existing common_names),
+        the import refreshes the existing record without raising."""
+
+        # First import: CERAMIDE NP with CAS 178436-06-1, listing Ceramide 3
+        # as a known synonym in common_names.
+        first_packet = _load_fixture("glycerin_research_v2.json")
+        first_packet["ingredient"]["inci_name"] = "CERAMIDE NP"
+        first_packet["ingredient"]["cas_number"] = "178436-06-1"
+        first_packet["ingredient"]["common_names"] = [
+            "Ceramide NP",
+            "Ceramide 3",
+        ]
+        validated_first = validate_packet(first_packet)
+        use_case = ImportIngredientResearchUseCase(
+            ingredient_repo=SQLAlchemyIngredientRepository(session),
+            source_repo=SQLAlchemySourceRepository(session),
+            research_snapshot_repo=SQLAlchemyResearchSnapshotRepository(session),
+        )
+        use_case.execute(validated_first)
+        session.commit()
+
+        # Second import: CERAMIDE 3 (the synonym) with same CAS — should
+        # NOT raise because Ceramide 3 is in the existing record's
+        # common_names. The import resolves to the existing record.
+        second_packet = _load_fixture("glycerin_research_v2.json")
+        second_packet["ingredient"]["inci_name"] = "CERAMIDE 3"
+        second_packet["ingredient"]["cas_number"] = "178436-06-1"
+        second_packet["ingredient"]["common_names"] = [
+            "Ceramide 3",
+            "Ceramide NP",
+        ]
+        validated_second = validate_packet(second_packet)
+        report = use_case.execute(validated_second)
+        session.commit()
+
+        assert report.was_new is False  # resolved to existing record
+
+
 class TestBlockedAssessment:
     def test_execute_raises_not_ready_for_stub_ingredients(
         self, session: Session
