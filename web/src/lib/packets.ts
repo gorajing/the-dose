@@ -103,6 +103,8 @@ export interface VerificationReport {
 }
 
 export interface PacketVerification {
+  ingredient?: string; // canonical INCI name (used to bridge file-stem keys → canonical slugs)
+  file?: string;
   status: string;
   sources: Record<
     string,
@@ -126,12 +128,48 @@ export function getVerificationReport(): VerificationReport | null {
   ) as VerificationReport;
 }
 
+// Codex P2 (PR #5): the verification report is keyed by file stem
+// (e.g., `persea-gratissima-oil`), but ingredient routes are derived from
+// `toSlug(packet.ingredient.inci_name)` (e.g., `persea-gratissima-avocado-oil`
+// because the INCI is "PERSEA GRATISSIMA (AVOCADO) OIL"). Direct lookup
+// would miss for any packet whose file stem differs from its canonical slug
+// (typical for INCIs with parenthetical common names). We bridge by walking
+// the report's entries and matching on the embedded `ingredient` field.
+//
+// Cached at module level so the merge runs once per server start, not per
+// request. Falls back to direct lookup for entries that pre-date the
+// `ingredient` field.
+let _slugIndexCache: Map<string, PacketVerification> | null = null;
+
+function buildSlugIndex(
+  report: VerificationReport
+): Map<string, PacketVerification> {
+  const index = new Map<string, PacketVerification>();
+  for (const [stemKey, entry] of Object.entries(report.packets)) {
+    // Always index by the original file-stem key (preserves backward compat).
+    index.set(stemKey, entry);
+    // Additionally index by canonical slug derived from the embedded INCI
+    // name, when present. Last-write-wins; identity (stem === toSlug(inci))
+    // is the common case and produces the same key.
+    if (entry.ingredient) {
+      const canonicalSlug = toSlug(entry.ingredient);
+      if (canonicalSlug !== stemKey) {
+        index.set(canonicalSlug, entry);
+      }
+    }
+  }
+  return index;
+}
+
 export function getPacketVerification(
   slug: string
 ): PacketVerification | null {
   const report = getVerificationReport();
   if (!report) return null;
-  return report.packets[slug] ?? null;
+  if (_slugIndexCache === null) {
+    _slugIndexCache = buildSlugIndex(report);
+  }
+  return _slugIndexCache.get(slug) ?? null;
 }
 
 export function getVerificationLabel(status: string): {

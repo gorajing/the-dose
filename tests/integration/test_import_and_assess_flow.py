@@ -193,6 +193,44 @@ class TestCASCollisionGuard:
         assert "GLYCYRRHIZA INFLATA" in str(excinfo.value)
         assert "common_names" in str(excinfo.value)
 
+    def test_synonym_guard_tolerates_whitespace(
+        self, session: Session
+    ) -> None:
+        """Codex P2 (PR #6): synonym comparison must apply INCIName
+        normalization so incidental whitespace in packet INCI strings
+        doesn't trigger false IdentityConflictError rejections.
+        """
+        # First import: CERAMIDE NP with Ceramide 3 in common_names
+        first_packet = _load_fixture("glycerin_research_v2.json")
+        first_packet["ingredient"]["inci_name"] = "CERAMIDE NP"
+        first_packet["ingredient"]["cas_number"] = "178436-06-1"
+        first_packet["ingredient"]["common_names"] = [
+            "Ceramide NP",
+            "  Ceramide 3  ",  # synonym stored with surrounding whitespace
+        ]
+        validated_first = validate_packet(first_packet)
+        use_case = ImportIngredientResearchUseCase(
+            ingredient_repo=SQLAlchemyIngredientRepository(session),
+            source_repo=SQLAlchemySourceRepository(session),
+            research_snapshot_repo=SQLAlchemyResearchSnapshotRepository(session),
+        )
+        use_case.execute(validated_first)
+        session.commit()
+
+        # Second import: INCI is "Ceramide 3 " (trailing whitespace).
+        # Without normalization, the synonym set would contain "  CERAMIDE 3  "
+        # and the new INCI would be "CERAMIDE 3 " — strict equality fails
+        # and IdentityConflictError fires falsely.
+        second_packet = _load_fixture("glycerin_research_v2.json")
+        second_packet["ingredient"]["inci_name"] = "Ceramide 3 "
+        second_packet["ingredient"]["cas_number"] = "178436-06-1"
+        second_packet["ingredient"]["common_names"] = ["Ceramide 3"]
+        validated_second = validate_packet(second_packet)
+        report = use_case.execute(validated_second)
+        session.commit()
+
+        assert report.was_new is False  # resolved to existing record cleanly
+
     def test_shared_cas_with_inci_in_common_names_succeeds(
         self, session: Session
     ) -> None:

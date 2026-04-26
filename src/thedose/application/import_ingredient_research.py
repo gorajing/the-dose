@@ -607,11 +607,18 @@ class ImportIngredientResearchUseCase:
         #   (b) true synonymy — add the new INCI to the existing record's
         #       common_names rather than introducing a competing INCI.
         if match_by_cas is not None and match_by_inci is None:
-            existing_inci = str(match_by_cas.inci_name).upper()
-            new_inci = identity.inci_name.upper()
+            # Use INCIName normalization (strip + upper) on BOTH sides of
+            # the comparison so the guard isn't brittle to incidental
+            # whitespace in packet INCI strings (Codex P2 finding on PR #6).
+            # `match_by_cas.inci_name` is already an INCIName instance and
+            # therefore already normalized. `identity.inci_name` is a raw
+            # str from the DTO and must be normalized through INCIName
+            # before comparison. Ditto for `common_names` entries.
+            existing_inci = str(match_by_cas.inci_name)  # already normalized
+            new_inci = str(INCIName(identity.inci_name))
             if existing_inci != new_inci:
                 existing_synonyms = {
-                    n.upper() for n in match_by_cas.common_names
+                    str(INCIName(n)) for n in match_by_cas.common_names
                 }
                 if new_inci not in existing_synonyms:
                     raise IdentityConflictError(
