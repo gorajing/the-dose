@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-26T01:20:13.153434+00:00",
+  "verified_at": "2026-04-26T01:34:23.265711+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -9757,8 +9757,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
           "source_type": "cir_report",
           "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
-          "provenance": "live",
-          "archive": "251ab04248a28dcf.pdf",
+          "provenance": "archive",
           "size_bytes": 5023575,
           "fetch_status": "ok"
         },
@@ -9766,8 +9765,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/29019083/",
           "source_type": "pubmed_study",
           "sha256": "88c5049b20eec7e7b3623cab67f284546dbea8ec6979ea21ee47a95f5ce52b20",
-          "provenance": "live",
-          "archive": "88c5049b20eec7e7.html",
+          "provenance": "archive",
           "size_bytes": 133365,
           "fetch_status": "ok"
         },
@@ -9775,8 +9773,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/25945793/",
           "source_type": "pubmed_study",
           "sha256": "c8bbea10a36a0be6a7413f848a74577c7578ac6f032d6e25d58ef3e671536abe",
-          "provenance": "live",
-          "archive": "c8bbea10a36a0be6.html",
+          "provenance": "archive",
           "size_bytes": 129785,
           "fetch_status": "ok"
         }
@@ -10180,6 +10177,547 @@
           "page_reference": "EU Reg 1223/2009 Annex III, Entry 78",
           "old_hash": "5164e482f9c5a41f",
           "content_hash": "66b97c74cbaad799",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "glycyrrhiza-inflata-root-extract": {
+      "ingredient": "GLYCYRRHIZA INFLATA ROOT EXTRACT",
+      "file": "glycyrrhiza-inflata-root-extract.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-16552540": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16552540/",
+          "source_type": "pubmed_study",
+          "sha256": "ff6b68c8a1989a3cce13a99bfe149600a557537d45d57bddd9f93777706b9538",
+          "provenance": "live",
+          "archive": "ff6b68c8a1989a3c.html",
+          "size_bytes": 186027,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-18669021": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18669021/",
+          "source_type": "pubmed_study",
+          "sha256": "919a486f88cc8504f0f858724351614d472a5273895b0a3d34a79df388546f04",
+          "provenance": "live",
+          "archive": "919a486f88cc8504.html",
+          "size_bytes": 147864,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Glycyrrhiza Inflata Root Extract S Final Report 9/2008 Available from CIR",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 205",
+          "old_hash": "a3c8e2f1b4d70569",
+          "content_hash": "4f2b09f7daaab5e8",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "portulaca-oleracea-extract": {
+      "ingredient": "PORTULACA OLERACEA EXTRACT",
+      "file": "portulaca-oleracea-extract.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-40538548": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40538548/",
+          "source_type": "pubmed_study",
+          "sha256": "61f48abffeeebb12dcac8667c98745a672b22756b14dc18a371612c3e72b9d00",
+          "provenance": "live",
+          "archive": "61f48abffeeebb12.html",
+          "size_bytes": 154513,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-37872023": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37872023/",
+          "source_type": "pubmed_study",
+          "sha256": "df2cfd107f51d3bc4ec9e961987f4c0a54dca3c5cc51f179fa820f65adf33d30",
+          "provenance": "live",
+          "archive": "df2cfd107f51d3bc.html",
+          "size_bytes": 152693,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-41863832": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41863832/",
+          "source_type": "pubmed_study",
+          "sha256": "e4344aef89f3f4128ec79e13d1456383f70477918c9ddfb454c196b07321cc13",
+          "provenance": "live",
+          "archive": "e4344aef89f3f412.html",
+          "size_bytes": 105719,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-12963132": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12963132/",
+          "source_type": "pubmed_study",
+          "sha256": "69aa04f880245b171c7d9967d061f8d9c3a3431df839316032d00e8d74d2726f",
+          "provenance": "live",
+          "archive": "69aa04f880245b17.html",
+          "size_bytes": 147219,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Portulaca Oleracea Extract | SQ | The Expert Panel for Cosmetic Ingredient Safety concluded that the\u2026",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 443",
+          "old_hash": "5ed2bae2620547c2",
+          "content_hash": "5ed2bae2620547c2",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "parfum": {
+      "ingredient": "PARFUM",
+      "file": "parfum.json",
+      "sources": {
+        "src-eu-1223-2009-art19": {
+          "url": "https://www.legislation.gov.uk/eur/2009/1223/article/19",
+          "source_type": "cosing_entry",
+          "sha256": "38bffc5f8c22899fbd4d89c4467e3c63d893e5e224ab711a6144301c64867368",
+          "provenance": "live",
+          "archive": "38bffc5f8c22899f.html",
+          "size_bytes": 59140,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-41134517": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41134517/",
+          "source_type": "pubmed_study",
+          "sha256": "973ff36b47944e9049e1ffbce1a67b85cafbc6898759c583ea87078353b7767a",
+          "provenance": "live",
+          "archive": "973ff36b47944e90.html",
+          "size_bytes": 141432,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-39298780": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39298780/",
+          "source_type": "pubmed_study",
+          "sha256": "01aeb9d60bc92bb4dde0b8c0eaa2be1dcd39e7285468bb8d4c98c1ca760cc5e0",
+          "provenance": "live",
+          "archive": "01aeb9d60bc92bb4.html",
+          "size_bytes": 130178,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-38768899": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38768899/",
+          "source_type": "pubmed_study",
+          "sha256": "16126eee2999d7203fa6b39710c415cb547394063904117fb8e3bcf7b6ddecb1",
+          "provenance": "live",
+          "archive": "16126eee2999d720.html",
+          "size_bytes": 118488,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
+    },
+    "algae-extract": {
+      "ingredient": "ALGAE EXTRACT",
+      "file": "algae-extract.json",
+      "sources": {
+        "src-pubmed-41012480": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41012480/",
+          "source_type": "pubmed_study",
+          "sha256": "c5a1ccc0d1f7ac3a67e8c3225e067ce2221960b1d4ed1831708f1a74aece78f2",
+          "provenance": "live",
+          "archive": "c5a1ccc0d1f7ac3a.html",
+          "size_bytes": 134859,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-25537136": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25537136/",
+          "source_type": "pubmed_study",
+          "sha256": "02e8cb02059799b8929b76af8b644da8ef7841eaed0d2d43da360e24472c80ef",
+          "provenance": "live",
+          "archive": "02e8cb02059799b8.html",
+          "size_bytes": 132420,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
+    },
+    "pyrus-malus-fruit-extract": {
+      "ingredient": "PYRUS MALUS (APPLE) FRUIT EXTRACT",
+      "file": "pyrus-malus-fruit-extract.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-36809230": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36809230/",
+          "source_type": "pubmed_study",
+          "sha256": "5b735c1d2c9456136df82e5059a4c70245f16b18cf130dd8e78bb6c7c831e13d",
+          "provenance": "live",
+          "archive": "5b735c1d2c945613.html",
+          "size_bytes": 129736,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-11194183": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11194183/",
+          "source_type": "pubmed_study",
+          "sha256": "752de9573aff47597f396ccda4eccee25344c836e9c21e92bf6cb2ac385b565b",
+          "provenance": "live",
+          "archive": "752de9573aff4759.html",
+          "size_bytes": 166285,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-32294883": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32294883/",
+          "source_type": "pubmed_study",
+          "sha256": "6461191cab3bdc8fe143a2a6afe7a14957058c038fe21c1f6a54b44e0fa7ae6d",
+          "provenance": "live",
+          "archive": "6461191cab3bdc8f.html",
+          "size_bytes": 203983,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Pyrus Malus (Apple) Fruit Extract | SQ | The CIR Expert Panel concluded that the following 21 apple-\u2026",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, Pyrus Malus (Apple) Fruit Extract section",
+          "old_hash": "a7d2f1c3b9e8642a",
+          "content_hash": "37f64f43cdf0d55e",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "page_ref_descriptive"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "eugenol": {
+      "ingredient": "EUGENOL",
+      "file": "eugenol.json",
+      "sources": {
+        "src-sccs-1459-11": {
+          "url": "https://health.ec.europa.eu/system/files/2016-11/sccs_o_102_0.pdf",
+          "source_type": "sccs_opinion",
+          "sha256": "bed50ca106b5ed3aaf564194446bec7c20d0930d72c5f080ec48bbf97110bfb4",
+          "provenance": "live",
+          "archive": "bed50ca106b5ed3a.pdf",
+          "size_bytes": 4353982,
+          "fetch_status": "ok"
+        },
+        "src-eu-annex-iii-71": {
+          "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+          "source_type": "cosing_entry",
+          "sha256": "226f3ab427be2b1c03b8323e28b2da7c6d8b877f21d713912131e3fc43867577",
+          "provenance": "live",
+          "archive": "226f3ab427be2b1c.html",
+          "size_bytes": 892246,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-35439588": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35439588/",
+          "source_type": "pubmed_study",
+          "sha256": "71cebe74f7a0e2828f26cf853c0a2f2c0870314e76a48a63b085ce30f8887805",
+          "provenance": "live",
+          "archive": "71cebe74f7a0e282.html",
+          "size_bytes": 159499,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-26702986": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26702986/",
+          "source_type": "pubmed_study",
+          "sha256": "23cee2122861202080deb31793cc399baf1ec2382d114e6b73200d8edad8c977",
+          "provenance": "live",
+          "archive": "23cee21228612020.html",
+          "size_bytes": 176825,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-9084914": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9084914/",
+          "source_type": "pubmed_study",
+          "sha256": "734a4cddf4719dc9f5a053f475587c55d24700c5e41bc68080070cfe1518ca72",
+          "provenance": "live",
+          "archive": "734a4cddf4719dc9.html",
+          "size_bytes": 150025,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-37922503": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37922503/",
+          "source_type": "pubmed_study",
+          "sha256": "a45e597b4faf0493d84159ddcdedb8825ca9a13adaba46a4dd6f4a45bed32674",
+          "provenance": "live",
+          "archive": "a45e597b4faf0493.html",
+          "size_bytes": 130863,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-sccs-1459-11",
+          "excerpt_text": "EUGENOL* 97-53-0 +++",
+          "page_reference": "sccs_o_102_0.pdf, p. 107 (Table 13-1: Established contact allergens in humans)",
+          "old_hash": "sccs1459eugenol107",
+          "content_hash": "6e126f7431bb04a5",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        },
+        {
+          "source_id": "src-eu-annex-iii-71",
+          "excerpt_text": "The presence of the substance must be indicated in the list of ingredients referred to in Article 19\u2026",
+          "page_reference": "EU Reg 1223/2009 Annex III, Reference 71 (Eugenol), column (h)",
+          "old_hash": "annex3entry71eug",
+          "content_hash": "6b58660c277a80ff",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "hexyl-cinnamal": {
+      "ingredient": "HEXYL CINNAMAL",
+      "file": "hexyl-cinnamal.json",
+      "sources": {
+        "src-sccs-1459-11": {
+          "url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_073.pdf",
+          "source_type": "sccs_opinion",
+          "sha256": "31c96a1c055f2152cf3bd47e66b5a16bcd5c1a69f250abbcb063d934f211132e",
+          "provenance": "live",
+          "archive": "31c96a1c055f2152.pdf",
+          "size_bytes": 1105708,
+          "fetch_status": "ok"
+        },
+        "src-eu-annex-iii-87": {
+          "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+          "source_type": "cosing_entry",
+          "sha256": "226f3ab427be2b1c03b8323e28b2da7c6d8b877f21d713912131e3fc43867577",
+          "provenance": "live",
+          "archive": "226f3ab427be2b1c.html",
+          "size_bytes": 892246,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-15859994": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15859994/",
+          "source_type": "pubmed_study",
+          "sha256": "18b3f8062876014de271f9ef3aaea2cd4c48a153283e2970d2c2baff5044886d",
+          "provenance": "live",
+          "archive": "18b3f8062876014d.html",
+          "size_bytes": 218539,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24988491": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24988491/",
+          "source_type": "pubmed_study",
+          "sha256": "e1a1662078a23e81d822f2bbc23647162e7f7e9b934755a4bd6bddc4bd5806e4",
+          "provenance": "live",
+          "archive": "e1a1662078a23e81.html",
+          "size_bytes": 124459,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-25109769": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25109769/",
+          "source_type": "pubmed_study",
+          "sha256": "1e9f552284003e2f4723cd9aad031e43b5fce4a95ece88bf96767252e977bc91",
+          "provenance": "live",
+          "archive": "1e9f552284003e2f.html",
+          "size_bytes": 145219,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-sccs-1459-11",
+          "excerpt_text": "HEXYL CINNAMAL*                                       101-86-0          ++",
+          "page_reference": "sccs_o_073.pdf, p. 104 (Table 13-1: Established contact allergens in humans)",
+          "old_hash": "sccs1459hexylcin",
+          "content_hash": "616f2e8418f6f02b",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        },
+        {
+          "source_id": "src-eu-annex-iii-87",
+          "excerpt_text": "0,001 % in leave-on products",
+          "page_reference": "EU Reg 1223/2009 Annex III, Entry 87",
+          "old_hash": "annex3entry87hex",
+          "content_hash": "dcddeee9d98bf9fd",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "alcohol": {
+      "ingredient": "ALCOHOL",
+      "file": "alcohol.json",
+      "sources": {
+        "src-cir-qrt-no-row": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-19014531": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19014531/",
+          "source_type": "pubmed_study",
+          "sha256": "45d7c5bcbe663b9f68a552d380a7102ae2c8b98847670f651bca6f0f1b79633d",
+          "provenance": "live",
+          "archive": "45d7c5bcbe663b9f.html",
+          "size_bytes": 116576,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-27578266": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27578266/",
+          "source_type": "pubmed_study",
+          "sha256": "00423635848f02d9d7668bd23a016387a44acd0dff56f6142eec1bf968dd7f1c",
+          "provenance": "live",
+          "archive": "00423635848f02d9.html",
+          "size_bytes": 137110,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-25283951": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25283951/",
+          "source_type": "pubmed_study",
+          "sha256": "60f86ad0a09a53cd9052edc2e11573bebe249fde67b14eeabcb1921b662e9cef",
+          "provenance": "live",
+          "archive": "60f86ad0a09a53cd.html",
+          "size_bytes": 146754,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
+    },
+    "coumarin": {
+      "ingredient": "COUMARIN",
+      "file": "coumarin.json",
+      "sources": {
+        "src-sccs-1459-11": {
+          "url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_073.pdf",
+          "source_type": "sccs_opinion",
+          "sha256": "31c96a1c055f2152cf3bd47e66b5a16bcd5c1a69f250abbcb063d934f211132e",
+          "provenance": "live",
+          "archive": "31c96a1c055f2152.pdf",
+          "size_bytes": 1105708,
+          "fetch_status": "ok"
+        },
+        "src-eu-annex-iii-77": {
+          "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+          "source_type": "cosing_entry",
+          "sha256": "226f3ab427be2b1c03b8323e28b2da7c6d8b877f21d713912131e3fc43867577",
+          "provenance": "live",
+          "archive": "226f3ab427be2b1c.html",
+          "size_bytes": 892246,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-16685137": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16685137/",
+          "source_type": "pubmed_study",
+          "sha256": "97bdee445cdb9f915fb74acab79cde3228a5cd5f523d463449153ef7fda1a587",
+          "provenance": "live",
+          "archive": "97bdee445cdb9f91.html",
+          "size_bytes": 161814,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-10208506": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10208506/",
+          "source_type": "pubmed_study",
+          "sha256": "c369d06a9e5f2e499c68aa1a066ea762c4144d7434b9bee9a49d0a556a3c717c",
+          "provenance": "live",
+          "archive": "c369d06a9e5f2e49.html",
+          "size_bytes": 140525,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-40665691": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40665691/",
+          "source_type": "pubmed_study",
+          "sha256": "002654e1daf5162697cf231621f5f161c0c266c0cf5b176333a99007c2210ecb",
+          "provenance": "live",
+          "archive": "002654e1daf51626.html",
+          "size_bytes": 105016,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-sccs-1459-11",
+          "excerpt_text": "COUMARIN* 91-64-5 +++",
+          "page_reference": "sccs_o_073.pdf, Table 13-1 'Established contact allergens in humans' (p. 104); category +++ defined p. 103 as 101-1000 positive test reactions reported; asterisk indicates Fragrance substances identified as allergens in the 1999 opinion of SCCNFP",
+          "old_hash": "a7c391d8e2f64bd5",
+          "content_hash": "5b31f045d0c29ef2",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        },
+        {
+          "source_id": "src-eu-annex-iii-77",
+          "excerpt_text": "Reference 77, Coumarin / 2H-1-Benzopyran-2-one, CAS 91-64-5 (EC 202-086-7); the presence of this sub\u2026",
+          "page_reference": "EU Reg 1223/2009 Annex III, Reference 77 (Coumarin)",
+          "old_hash": "b4f8e72d913a560c",
+          "content_hash": "fdde77bc429ce846",
           "verification": {
             "ingredient_found": true,
             "finding_found": null,
