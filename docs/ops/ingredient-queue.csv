@@ -1,5 +1,5 @@
 rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivial,research_status
-1,Aqua,AQUA,118,"CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion",solvent,no,pending
+1,Aqua,AQUA,118,"CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion",solvent,no,in_progress
 2,Glycerin,GLYCERIN,97,"CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion",humectant_solvent,yes,done
 3,Phenoxyethanol,PHENOXYETHANOL,73,"CeraVe Moisturizing Cream; CeraVe PM Facial Moisturizing Lotion; The Ordinary Niacinamide 10% + Zinc 1%",preservative,yes,done
 4,Sodium Hyaluronate,SODIUM HYALURONATE,58,"CeraVe Moisturizing Cream; CeraVe PM Facial Moisturizing Lotion; The Ordinary Hyaluronic Acid 2% + B5",humectant_ha,yes,done
@@ -66,7 +66,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 65,Hydroxyethylcellulose,HYDROXYETHYLCELLULOSE,9,"CeraVe AM Facial Moisturizing Lotion SPF 30; Mad Hippie Vitamin C Serum; Paula's Choice Clinical 1% Retinol Treatment",thickener_polymer,yes,done
 66,Silica,SILICA,9,"Neutrogena Ultra Sheer Dry-Touch Sunscreen Broad Spectrum SPF 55; Supergoop! Unseen Sunscreen SPF 40; La Roche-Posay Anthelios Clear Skin Dry Touch Sunscreen SPF 60",other,yes,done
 67,Cyclopentasiloxane,CYCLOPENTASILOXANE,9,"EltaMD UV Clear Broad-Spectrum SPF 46; Neutrogena Rapid Wrinkle Repair Retinol Regenerating Cream; Laneige Water Sleeping Mask",silicone,yes,done
-68,Limonene,LIMONENE,9,"FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; Burt's Bees Beeswax Lip Balm; Lancome Advanced Genifique Youth Activating Serum",fragrance_allergen,no,pending
+68,Limonene,LIMONENE,9,"FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; Burt's Bees Beeswax Lip Balm; Lancome Advanced Genifique Youth Activating Serum",fragrance_allergen,no,in_progress
 69,Dipropylene Glycol,DIPROPYLENE GLYCOL,9,"Biore UV Aqua Rich Watery Essence SPF 50+ PA++++; Some By Mi AHA-BHA-PHA 30 Days Miracle Toner; Beauty of Joseon Glow Serum Propolis Niacinamide",humectant_solvent,yes,done
 70,Ascorbic Acid,ASCORBIC ACID,9,"Drunk Elephant C-Firma Day Serum; Paula's Choice C15 Super Booster; The Ordinary Vitamin C Suspension 23% + HA Spheres 2%",vitamin_c,yes,done
 71,Stearyl Alcohol,STEARYL ALCOHOL,8,"CeraVe Foaming Facial Cleanser; Olay Regenerist Micro-Sculpting Cream; The Ordinary Natural Moisturizing Factors + HA",fatty_alcohol,yes,done
@@ -81,27 +81,27 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 80,Avobenzone,AVOBENZONE,8,"Aveeno Daily Moisturizing Lotion SPF 15; Neutrogena Ultra Sheer Dry-Touch Sunscreen Broad Spectrum SPF 55; Supergoop! Unseen Sunscreen SPF 40",uv_filter,yes,done
 81,Octocrylene,OCTOCRYLENE,8,"Aveeno Daily Moisturizing Lotion SPF 15; CeraVe AM Facial Moisturizing Lotion SPF 30; La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60",uv_filter,yes,done
 82,C12-15 Alkyl Benzoate,C12-15 ALKYL BENZOATE,8,"Aveeno Daily Moisturizing Lotion SPF 15; FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; Biore UV Aqua Rich Watery Essence SPF 50+ PA++++",other,yes,done
-83,Geraniol,GERANIOL,8,"Glossier Milky Jelly Cleanser; La Mer Creme de la Mer Moisturizing Cream; Kiehl's Midnight Recovery Concentrate",fragrance_allergen,no,pending
+83,Geraniol,GERANIOL,8,"Glossier Milky Jelly Cleanser; La Mer Creme de la Mer Moisturizing Cream; Kiehl's Midnight Recovery Concentrate",fragrance_allergen,no,in_progress
 84,Sclerocarya Birrea Seed Oil,SCLEROCARYA BIRREA SEED OIL,8,"Drunk Elephant Protini Polypeptide Cream; Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Drunk Elephant C-Firma Day Serum",plant_oil,yes,done
 85,Polymethylsilsesquioxane,POLYMETHYLSILSESQUIOXANE,8,"La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60; Supergoop! Unseen Sunscreen SPF 40; Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+ PA++++",other,yes,done
 86,Maltodextrin,MALTODEXTRIN,8,"La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60; La Roche-Posay Anthelios Clear Skin Dry Touch Sunscreen SPF 60; Drunk Elephant C-Firma Day Serum",other,yes,done
-87,Linalool,LINALOOL,8,"FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; La Mer Creme de la Mer Moisturizing Cream; Kiehl's Midnight Recovery Concentrate",fragrance_allergen,no,pending
+87,Linalool,LINALOOL,8,"FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; La Mer Creme de la Mer Moisturizing Cream; Kiehl's Midnight Recovery Concentrate",fragrance_allergen,no,in_progress
 88,Centella Asiatica Extract,CENTELLA ASIATICA EXTRACT,8,"Purito Centella Green Level Unscented Sun SPF50+ PA++++; Klairs Supple Preparation Facial Toner; Klairs Freshly Juiced Vitamin C Serum",botanical_extract,yes,done
 89,Scutellaria Baicalensis Root Extract,SCUTELLARIA BAICALENSIS ROOT EXTRACT,8,"Klairs Freshly Juiced Vitamin C Serum; Tatcha Violet-C Brightening Serum; Tatcha Luminous Dewy Skin Mist",botanical_extract,no,pending
 90,Hyaluronic Acid,HYALURONIC ACID,7,"CeraVe Foaming Facial Cleanser; FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; Purito Centella Green Level Unscented Sun SPF50+ PA++++",humectant_ha,yes,done
 91,Hexylene Glycol,HEXYLENE GLYCOL,7,"The Ordinary Hyaluronic Acid 2% + B5; Sunday Riley A+ High Dose Retinoid Serum; Shani Darden Retinol Reform",humectant_solvent,yes,done
 92,Dimethicone/Vinyl Dimethicone Crosspolymer,DIMETHICONE/VINYL DIMETHICONE CROSSPOLYMER,7,"Neutrogena Hydro Boost Water Gel; Tatcha The Dewy Skin Cream; Biore UV Aqua Rich Watery Essence SPF 50+ PA++++",silicone,yes,done
 93,Dimethiconol,DIMETHICONOL,7,"Neutrogena Hydro Boost Water Gel; Cetaphil Moisturizing Cream; Olay Regenerist Micro-Sculpting Cream",silicone,yes,done
-94,Citronellol,CITRONELLOL,7,"Glossier Milky Jelly Cleanser; Lancome Advanced Genifique Youth Activating Serum; La Mer Creme de la Mer Moisturizing Cream",fragrance_allergen,no,pending
+94,Citronellol,CITRONELLOL,7,"Glossier Milky Jelly Cleanser; Lancome Advanced Genifique Youth Activating Serum; La Mer Creme de la Mer Moisturizing Cream",fragrance_allergen,no,in_progress
 95,Coco-Caprylate/Caprate,COCO-CAPRYLATE/CAPRATE,7,"Drunk Elephant Protini Polypeptide Cream; Beauty of Joseon Relief Sun Rice + Probiotics SPF 50+ PA++++; The Ordinary Vitamin C Suspension 23% + HA Spheres 2%",emollient_ester,yes,done
 96,Sorbitan Isostearate,SORBITAN ISOSTEARATE,7,"Drunk Elephant Protini Polypeptide Cream; Tatcha The Dewy Skin Cream; Drunk Elephant C-Firma Day Serum",emollient_ester,yes,done
 97,Helianthus Annuus Seed Oil,HELIANTHUS ANNUUS SEED OIL,7,"Kiehl's Ultra Facial Cream; Sunday Riley A+ High Dose Retinoid Serum; Beauty of Joseon Dynasty Cream",plant_oil,yes,done
-98,Citral,CITRAL,7,"FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; La Mer Creme de la Mer Moisturizing Cream; Kiehl's Midnight Recovery Concentrate",fragrance_allergen,no,pending
+98,Citral,CITRAL,7,"FENTY SKIN Hydra Vizor Invisible Moisturizer SPF 30; La Mer Creme de la Mer Moisturizing Cream; Kiehl's Midnight Recovery Concentrate",fragrance_allergen,no,in_progress
 99,Tetrahexyldecyl Ascorbate,TETRAHEXYLDECYL ASCORBATE,7,"Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Paula's Choice Clinical 1% Retinol Treatment; Medik8 Crystal Retinal 3",vitamin_c,yes,done
 100,Helianthus Annuus (Sunflower) Seed Oil,HELIANTHUS ANNUUS (SUNFLOWER) SEED OIL,7,"Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Dove Deep Moisture Body Wash; Drunk Elephant Kamili Cream Body Cleanser",plant_oil,yes,done
 101,Dimethyl Isosorbide,DIMETHYL ISOSORBIDE,7,"Drunk Elephant C-Firma Day Serum; The Ordinary Granactive Retinoid 2% Emulsion; Sunday Riley A+ High Dose Retinoid Serum",other,yes,done
 102,Dipotassium Glycyrrhizate,DIPOTASSIUM GLYCYRRHIZATE,7,"Drunk Elephant C-Firma Day Serum; Paula's Choice Clinical 1% Retinol Treatment; Drunk Elephant B-Hydra Intensive Hydration Serum",other,yes,done
-103,Glycyrrhiza Glabra Root Extract,GLYCYRRHIZA GLABRA ROOT EXTRACT,7,"Paula's Choice Clinical 1% Retinol Treatment; Klairs Supple Preparation Facial Toner; Tatcha Violet-C Brightening Serum",botanical_extract,yes,pending
+103,Glycyrrhiza Glabra Root Extract,GLYCYRRHIZA GLABRA ROOT EXTRACT,7,"Paula's Choice Clinical 1% Retinol Treatment; Klairs Supple Preparation Facial Toner; Tatcha Violet-C Brightening Serum",botanical_extract,yes,in_progress
 104,Hydrogenated Lecithin,HYDROGENATED LECITHIN,7,"Shani Darden Retinol Reform; Innisfree Green Tea Seed Serum; Beauty of Joseon Dynasty Cream",phospholipid,yes,done
 105,Petrolatum,PETROLATUM,6,"CeraVe Moisturizing Cream; Cetaphil Moisturizing Cream; Nivea Creme",petroleum_emollient,yes,done
 106,Ceramide AP,CERAMIDE AP,6,"CeraVe Moisturizing Cream; CeraVe PM Facial Moisturizing Lotion; CeraVe AM Facial Moisturizing Lotion SPF 30",skin_lipid_ceramide,yes,done
@@ -130,7 +130,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 129,Bisabolol,BISABOLOL,6,"Paula's Choice C15 Super Booster; The Ordinary Granactive Retinoid 2% Emulsion; Sunday Riley A+ High Dose Retinoid Serum",other,yes,done
 130,Hydrolyzed Hyaluronic Acid,HYDROLYZED HYALURONIC ACID,6,"La Roche-Posay Pure Vitamin C10 Serum; CeraVe Moisturizing Lotion; Hada Labo Gokujyun Premium Hyaluronic Acid Lotion",other,yes,done
 131,Parfum,PARFUM,6,"La Roche-Posay Pure Vitamin C10 Serum; Nivea Creme; Tatcha The Water Cream",fragrance,no,pending
-132,Calendula Officinalis Flower Extract,CALENDULA OFFICINALIS FLOWER EXTRACT,6,"Beauty of Joseon Dynasty Cream; Kiehl's Calendula Herbal Extract Toner; Weleda Skin Food",botanical_extract,no,pending
+132,Calendula Officinalis Flower Extract,CALENDULA OFFICINALIS FLOWER EXTRACT,6,"Beauty of Joseon Dynasty Cream; Kiehl's Calendula Herbal Extract Toner; Weleda Skin Food",botanical_extract,no,in_progress
 133,Potassium Phosphate,POTASSIUM PHOSPHATE,5,"CeraVe Moisturizing Cream; CeraVe Foaming Facial Cleanser; CeraVe PM Facial Moisturizing Lotion",ph_buffer,yes,done
 134,Acacia Senegal Gum,ACACIA SENEGAL GUM,5,"The Ordinary Niacinamide 10% + Zinc 1%; The Ordinary Granactive Retinoid 2% Emulsion; Biossance Squalane + Copper Peptide Rapid Plumping Serum",thickener_polymer,yes,done
 135,Isoceteth-20,ISOCETETH-20,5,"The Ordinary Hyaluronic Acid 2% + B5; The Ordinary Natural Moisturizing Factors + HA; Biore UV Aqua Rich Watery Essence SPF 50+ PA++++",other,yes,done
@@ -146,7 +146,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 145,Benzoic Acid,BENZOIC ACID,5,"Glossier Milky Jelly Cleanser; Paula's Choice Clinical 1% Retinol Treatment; The Ordinary Granactive Retinoid 2% Emulsion",preservative,yes,done
 146,Coconut Alkanes,COCONUT ALKANES,5,"Drunk Elephant Protini Polypeptide Cream; The Ordinary Vitamin C Suspension 23% + HA Spheres 2%; Drunk Elephant B-Hydra Intensive Hydration Serum",other,yes,done
 147,Aloe Barbadensis Leaf Extract,ALOE BARBADENSIS LEAF EXTRACT,5,"Sunday Riley Good Genes All-In-One Lactic Acid Treatment; Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Klairs Supple Preparation Facial Toner",botanical_extract,yes,done
-148,Chondrus Crispus Extract,CHONDRUS CRISPUS EXTRACT,5,"Tatcha The Dewy Skin Cream; Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Drunk Elephant C-Firma Day Serum",botanical_extract,no,pending
+148,Chondrus Crispus Extract,CHONDRUS CRISPUS EXTRACT,5,"Tatcha The Dewy Skin Cream; Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Drunk Elephant C-Firma Day Serum",botanical_extract,no,in_progress
 149,Butyloctyl Salicylate,BUTYLOCTYL SALICYLATE,5,"La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60; Neutrogena Ultra Sheer Dry-Touch Sunscreen Broad Spectrum SPF 55; La Roche-Posay Anthelios Clear Skin Dry Touch Sunscreen SPF 60",other,yes,done
 150,Alcohol Denat,ALCOHOL DENAT,5,"La Roche-Posay Anthelios Melt-in Milk Sunscreen SPF 60; La Roche-Posay Pure Vitamin C10 Serum; Lancome Advanced Genifique Youth Activating Serum",other,yes,done
 151,Isododecane,ISODODECANE,5,"Supergoop! Unseen Sunscreen SPF 40; Supergoop! Play Everyday Lotion SPF 50; Medik8 Crystal Retinal 3",other,yes,done
@@ -284,7 +284,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 283,Chamomilla Recutita (Matricaria) Flower Extract,CHAMOMILLA RECUTITA (MATRICARIA) FLOWER EXTRACT,3,"Weleda Skin Food; Jurlique Skin Balancing Face Oil; Youth To The People Superfood Air-Whip Moisture Cream",botanical_extract,no,pending
 284,Rosa Canina Fruit Extract,ROSA CANINA FRUIT EXTRACT,3,"Mario Badescu Rose Hips Nourishing Oil; Pai Rosehip Bioregenerate Oil; Ole Henriksen Banana Bright Eye Creme",botanical_extract,no,pending
 285,Butyrospermum Parkii (Shea) Butter,BUTYROSPERMUM PARKII (SHEA) BUTTER,3,"The Face Shop Rice and Ceramide Moisturizing Cream; Ole Henriksen Banana Bright Eye Creme; Farmacy Honey Halo Ultra-Hydrating Ceramide Moisturizer",plant_butter,yes,done
-286,Iron Oxides,IRON OXIDES,3,"Glamglow Supermud Clearing Treatment; Origins GinZing Refreshing Eye Cream; Dr. Jart+ Cicapair Tiger Grass Color Correcting Treatment",mineral_pigment,yes,pending
+286,Iron Oxides,IRON OXIDES,3,"Glamglow Supermud Clearing Treatment; Origins GinZing Refreshing Eye Cream; Dr. Jart+ Cicapair Tiger Grass Color Correcting Treatment",mineral_pigment,yes,in_progress
 287,Ceramide 6 II,CERAMIDE 6 II,2,"CeraVe Foaming Facial Cleanser; CeraVe Hydrating Body Wash",skin_lipid_ceramide,yes,pending
 288,Ceramide 1,CERAMIDE 1,2,"CeraVe Foaming Facial Cleanser; CeraVe Hydrating Body Wash",skin_lipid_ceramide,yes,pending
 289,Polyglyceryl-3 Diisostearate,POLYGLYCERYL-3 DIISOSTEARATE,2,"CeraVe PM Facial Moisturizing Lotion; CeraVe Moisturizing Lotion",emollient_ester,yes,pending
