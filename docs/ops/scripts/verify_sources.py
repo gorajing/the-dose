@@ -324,7 +324,10 @@ def norm_citation(s: str) -> str:
 
 
 def verify_excerpt_against_text(
-    excerpt_text: str, haystack_text: str, ingredient_name: str
+    excerpt_text: str,
+    haystack_text: str,
+    ingredient_name: str,
+    accepted_aliases: list[str] | None = None,
 ) -> dict:
     """Check whether the excerpt's key claims appear in the haystack text.
 
@@ -336,14 +339,71 @@ def verify_excerpt_against_text(
     Uses two-pass matching: strict literal first, then a normalized pass
     that unifies whitespace and hyphen variants to survive PDF rendering
     drift. Genuine paraphrases still fail both passes.
+
+    The `ingredient_found` check accepts the canonical INCI name OR any
+    of the `accepted_aliases` (typically the packet's `common_names`).
+    This handles cases where the source uses a known synonym, trade name,
+    or chemical-name form rather than the cosmetic INCI:
+      - "DESM" instead of "Diethylhexyl Syringylidenemalonate"
+      - "Iron oxide" (singular) instead of "IRON OXIDES" (plural INCI)
+      - Greek "β-Carotene" instead of Latin "BETA-CAROTENE"
+    Without alias support, these produce false-mismatch verification
+    statuses on packets that ARE properly source-backed (Codex P2
+    finding on PR #5; cases: Iron Oxides, Beta-Carotene, DESM).
     """
     hay_lower = haystack_text.lower()
     hay_norm = normalize_for_match(haystack_text)
-    name_lower = ingredient_name.lower()
-    name_norm = normalize_for_match(ingredient_name)
+
+    # Codex P1 (PR #5 + #6, 4th review pass): alias substring matching can
+    # silently promote unrelated text to "verified" when an alias is short
+    # or appears as a fragment of unrelated words. Examples:
+    #   - common_names=["OT"] (Ethylhexyl Triazone) matches "totally"
+    #   - common_names=["HA"] matches "behavioral"
+    #   - common_names=["D5"] matches "version d5.1"
+    # Without token-boundary enforcement, ingredient_found=True alone
+    # (when finding/citation checks are absent) returns status=verified —
+    # weakening the verification gate. Fix:
+    #   1. Skip aliases ≤2 characters (too short for safe matching)
+    #   2. Use word-boundary matching for ALL candidates (including the
+    #      canonical INCI, since even full INCI names like "WATER" could
+    #      collide with substrings like "underwater" in unrelated contexts)
+    #
+    # Token boundaries are non-alphanumeric or string start/end. This
+    # uses regex lookarounds rather than \b because some INCIs/aliases
+    # contain characters \b doesn't treat as word chars (slashes, plus
+    # signs in "PEG-40", etc.).
+    def _matches_with_token_boundary(needle: str, hay: str) -> bool:
+        if not needle:
+            return False
+        # Use regex lookarounds for token-boundary semantics that work
+        # across non-word characters (numbers, hyphens, slashes).
+        pattern = (
+            r"(?<![a-z0-9])"
+            + re.escape(needle.lower())
+            + r"(?![a-z0-9])"
+        )
+        return bool(re.search(pattern, hay))
+
+    candidate_names = [ingredient_name] + list(accepted_aliases or [])
+    ingredient_found = False
+    for candidate in candidate_names:
+        if not candidate:
+            continue
+        # Skip ultra-short candidates: 2-char strings like "HA", "OT" are
+        # too prone to collision with unrelated text fragments.
+        if len(candidate.strip()) <= 2:
+            continue
+        c_lower = candidate.lower()
+        c_norm = normalize_for_match(candidate)
+        if (
+            _matches_with_token_boundary(c_lower, hay_lower)
+            or _matches_with_token_boundary(c_norm, hay_norm)
+        ):
+            ingredient_found = True
+            break
 
     checks = {
-        "ingredient_found": (name_lower in hay_lower) or (name_norm in hay_norm),
+        "ingredient_found": ingredient_found,
     }
 
     finding_match = re.search(
@@ -386,6 +446,7 @@ def find_verifying_page(
     excerpt_text: str,
     ingredient_name: str,
     exclude_page: int,
+    accepted_aliases: list[str] | None = None,
 ) -> int | None:
     """Find a page where the full excerpt ACTUALLY VERIFIES, not just a page
     where the ingredient name appears.
@@ -400,17 +461,41 @@ def find_verifying_page(
     in a TOC, chapter intro, or bibliography would look like "repairable
     drift" when the excerpt is actually a true mismatch.
     """
-    name_lower = ingredient_name.lower()
-    name_norm = normalize_for_match(ingredient_name)
+    # Same token-boundary + length-floor discipline as
+    # verify_excerpt_against_text: skip ≤2-char candidates and use
+    # word-boundary regex to avoid false-positive page selections.
+    candidate_names = [
+        c for c in ([ingredient_name] + list(accepted_aliases or []))
+        if c and len(c.strip()) > 2
+    ]
+    name_patterns = [
+        re.compile(r"(?<![a-z0-9])" + re.escape(c.lower()) + r"(?![a-z0-9])")
+        for c in candidate_names
+    ]
+    norm_patterns = [
+        re.compile(
+            r"(?<![a-z0-9])"
+            + re.escape(normalize_for_match(c))
+            + r"(?![a-z0-9])"
+        )
+        for c in candidate_names
+    ]
     for i in range(1, len(pdf_pages)):
         if i == exclude_page:
             continue
         page = pdf_pages[i]
-        # Quick reject: if the ingredient name isn't on this page at all,
-        # skip the more expensive excerpt verification.
-        if name_lower not in page.lower() and name_norm not in normalize_for_match(page):
+        page_lower = page.lower()
+        page_norm = normalize_for_match(page)
+        # Quick reject: skip pages where NONE of the candidate names
+        # (canonical INCI or any alias) appear with token boundaries.
+        if not any(
+            p_lower.search(page_lower) or p_norm.search(page_norm)
+            for p_lower, p_norm in zip(name_patterns, norm_patterns)
+        ):
             continue
-        trial = verify_excerpt_against_text(excerpt_text, page, ingredient_name)
+        trial = verify_excerpt_against_text(
+            excerpt_text, page, ingredient_name, accepted_aliases
+        )
         if trial["status"] == "verified":
             return i
     return None
@@ -420,6 +505,16 @@ def verify_packet(packet_path: Path, prev_report: dict | None = None) -> dict:
     """Verify a single packet's sources and excerpts."""
     packet = json.loads(packet_path.read_text())
     ingredient_name = packet["ingredient"]["inci_name"]
+    # Codex P2 (PR #5): the verifier's substring-match limitation produces
+    # false-mismatch verification statuses on packets where the source uses
+    # a synonym or trade name (DESM for diethylhexyl-syringylidenemalonate),
+    # a singular form for a plural INCI (Iron oxide for IRON OXIDES), or a
+    # Greek-letter form for a Latin-spelled INCI (β-Carotene for BETA-CAROTENE).
+    # Pass `common_names` as accepted aliases so any of those substrings can
+    # satisfy the ingredient_found check.
+    accepted_aliases: list[str] = list(
+        packet["ingredient"].get("common_names") or []
+    )
     stem = packet_path.stem
 
     # Look up previously known hashes to enable archive-first loading
@@ -516,7 +611,10 @@ def verify_packet(packet_path: Path, prev_report: dict | None = None) -> dict:
                 # Page-specific verification path — the strong tier.
                 page_text = extract_page_text(content_bytes, page_num)
                 match_result = verify_excerpt_against_text(
-                    excerpt["excerpt_text"], page_text, ingredient_name
+                    excerpt["excerpt_text"],
+                    page_text,
+                    ingredient_name,
+                    accepted_aliases,
                 )
                 if match_result["status"] == "verified":
                     match_result["status"] = (
@@ -535,6 +633,7 @@ def verify_packet(packet_path: Path, prev_report: dict | None = None) -> dict:
                         excerpt["excerpt_text"],
                         ingredient_name,
                         exclude_page=page_num,
+                        accepted_aliases=accepted_aliases,
                     )
                     if candidate:
                         match_result["status"] = "page_drift_flagged"
@@ -549,7 +648,10 @@ def verify_packet(packet_path: Path, prev_report: dict | None = None) -> dict:
                 # Descriptive page reference — fall back to document-scope search.
                 full_text = "\n".join(pdf_pages)
                 match_result = verify_excerpt_against_text(
-                    excerpt["excerpt_text"], full_text, ingredient_name
+                    excerpt["excerpt_text"],
+                    full_text,
+                    ingredient_name,
+                    accepted_aliases,
                 )
                 if match_result["status"] == "verified":
                     match_result["status"] = "verified_document"
@@ -560,7 +662,10 @@ def verify_packet(packet_path: Path, prev_report: dict | None = None) -> dict:
             # for HTML, so successful verification is verified_document tier.
             text = extract_html_text(content_bytes)
             match_result = verify_excerpt_against_text(
-                excerpt["excerpt_text"], text, ingredient_name
+                excerpt["excerpt_text"],
+                text,
+                ingredient_name,
+                accepted_aliases,
             )
             if match_result["status"] == "verified":
                 match_result["status"] = "verified_document"

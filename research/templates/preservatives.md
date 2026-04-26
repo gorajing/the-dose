@@ -24,7 +24,7 @@ A single formulation ingredient can serve as both preservative and humectant. Wh
 
 ### CIR
 
-- **URL pattern:** `https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf`
+- **URL pattern:** Use the most recent verifiable QRT version. Canonical registry: `docs/ops/cir_qrt_versions.md`. Default fallback: `https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf`. Newer versions (Sept 2022, Oct 2024, Dec 2025) carry more rows — prefer those when they fetch cleanly.
 - **What to expect:** Most preservatives in regular use appear in the QRT. The QRT row names the specific ingredient, so it is always `ingredient_specific`. The Citation column will reference a JACT or IJT assessment; the assessment may be ingredient-specific (single ingredient) or group-level (multiple class members in one report).
 - **Paraben subgroup:** Parabens (methyl-, ethyl-, propyl-, butyl-, isobutyl-) are assessed both individually and as a group. The individual QRT rows are `ingredient_specific`. The underlying group assessment (IJT 27(5):1-82, 2008 for the full paraben re-review; JACT 3(5):147-209, 1984 for the original) is `class_specific` when used as a standalone citation. Prefer citing the QRT row (ingredient_specific) over the group assessment PDF directly.
 - **Split CIR findings (SQ rows):** Preservatives restricted by CIR are rare but exist. PROPYLPARABEN and BUTYLPARABEN carry SQ findings with pediatric-use conditions. METHYLPARABEN has an SQ finding linked to the paraben group re-review. When a QRT row is SQ, the Detail column text goes into `conditions`; `max_concentration` is set if a numeric limit appears in the Detail or the cited assessment.

@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "GLYCERYL POLYACRYLATE",
+    "cas_number": "104365-75-5",
+    "common_names": [
+      "Glyceryl polyacrylate",
+      "Ester of glycerin and polyacrylic acid",
+      "Glycerol polyacrylate"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "thickener_polymer"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt-sept2022",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) \u2014 GLYCERYL POLYACRYLATE row: Finding=S, Citation=Final Report Available from CIR 06/2022",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-39187930",
+      "source_type": "pubmed_study",
+      "title": "Sensitisation to the acrylate co-polymers glyceryl acrylate/acrylic acid co-polymer, sodium polyacrylate and acrylates/C10-30 alkyl acrylate cross-polymer (Carbopol) is rare",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39187930/",
+      "publication_date": "2024-12-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2022-06-01",
+      "source_id": "src-cir-qrt-sept2022",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Glyceryl Polyacrylate | S | | Final Report Available from CIR 06/2022",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 201",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "5f3e2a1b9c7d4e8f"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [
+    {
+      "source_id": "src-cir-qrt-sept2022",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "byproduct_name": "Acrylic acid",
+      "formation_process": "Glyceryl Polyacrylate may contain < 5 ppm residual acrylic acid per CIR Glyceryl Acrylates safety assessment (Tentative Report 03/2022).",
+      "typical_contamination_level": "<5.0 ppm",
+      "byproduct_cas": null,
+      "safety_threshold": null,
+      "detectable_on_label": false
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": [
+      "39187930"
+    ],
+    "evidence_summary": "Glyceryl Polyacrylate is the ester of glycerin and polyacrylic acid, with a molecular weight greater than 500,000 Da, functioning as a film former and hydrogel-forming humectant in cosmetics. The CIR Expert Panel issued a Final Report in June 2022 concluding all 4 glyceryl acrylates (including Glyceryl Polyacrylate) are safe in cosmetics in the present practices of use and concentration; the QRT records a clean S (Safe) finding with no qualifying conditions. A 2024 multicenter Contact Dermatitis study (n=1,302) found sensitization to the closely related glyceryl acrylate/acrylic acid copolymer is rare. The high molecular weight of Glyceryl Polyacrylate precludes significant dermal absorption, and an Ames test on 1.9% Glyceryl Polyacrylate was non-mutagenic.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "May contain < 5 ppm residual acrylic acid monomer as a process impurity",
+      "Insufficient safety data for use in airbrush-applied products (data do not support safety via airbrush technology per CIR June 2022 Final Report)"
+    ],
+    "known_benefits": [
+      "Film former and hydrogel matrix that provides sustained moisturization on skin surface",
+      "High molecular weight (> 500,000 Da) precludes significant dermal penetration; systemic exposure at cosmetic use levels negligible",
+      "Non-mutagenic in Ames test at 1.9% concentration",
+      "Non-irritant and non-sensitizer in human repeated insult patch tests at concentrations up to 1.9%",
+      "CIR Expert Panel concluded safe in cosmetics in the present practices of use and concentration (Final Report 06/2022)"
+    ]
+  }
+}

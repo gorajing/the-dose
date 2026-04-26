@@ -1,0 +1,84 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PHENYLALANINE",
+    "cas_number": "63-91-2",
+    "common_names": [
+      "Phenylalanine",
+      "L-Phenylalanine",
+      "2-Amino-3-phenylpropanoic acid"
+    ],
+    "chemical_formula": "C9H11NO2",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — Phenylalanine row: Finding=S, Citation=IJT 32(Suppl. 4):41-64, 2013",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-24335967",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of α-Amino Acids as Used in Cosmetics (Burnett et al., Int J Toxicol 32(6 Suppl):41S-64S, 2013)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24335967/",
+      "publication_date": "2013-11-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2013-11-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Phenylalanine | S | | IJT 32(Suppl. 4):41-64, 2013",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 399",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "f5e3a1b2c4d7e890"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["24335967"],
+    "evidence_summary": "Phenylalanine (CAS 63-91-2; L-Phenylalanine, the only proteinogenic amino acid with a benzyl side chain) is used in cosmetics as a skin-conditioning humectant and NMF component. The CIR Expert Panel assessed all 21 proteinogenic α-amino acids and their simple salts in cosmetics (Burnett et al., IJT 32(6 Suppl):41S-64S, 2013; PMID 24335967) and concluded they are safe in the present practices of use and concentration; Phenylalanine is explicitly named in the assessment. The September 2022 CIR QRT records Phenylalanine with Finding=S (Safe), no qualifying conditions, citing IJT 32(Suppl. 4):41-64, 2013.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "No known sensitization or irritation concerns identified in the CIR group assessment at cosmetic use concentrations",
+      "Phenylalanine is the precursor to tyrosine and downstream catecholamines — relevant in medical/nutrition contexts but not a cosmetic safety concern at typical use levels"
+    ],
+    "known_benefits": [
+      "Proteinogenic α-amino acid with a bulky benzyl (phenylmethyl) side chain; the L-stereoisomer is endogenous to all living tissues and an essential amino acid",
+      "Natural moisturizing factor (NMF) component: free amino acids including phenylalanine are endogenous constituents of the stratum corneum that contribute to skin hydration and plasticity",
+      "Skin-conditioning humectant: attracts and binds water in cosmetic formulations through its polar amino and carboxyl groups",
+      "CIR Expert Panel concluded phenylalanine is safe as used in cosmetics in the present practices of use and concentration (IJT 32(Suppl. 4):41-64, 2013; QRT Finding=S, no conditions)"
+    ]
+  }
+}

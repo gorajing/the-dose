@@ -1,0 +1,85 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "POTASSIUM HYDROXIDE",
+    "cas_number": "1310-58-3",
+    "common_names": [
+      "Caustic potash",
+      "Potassium hydrate",
+      "Lye (potassium)",
+      "KOH"
+    ],
+    "chemical_formula": "KOH",
+    "ingredient_class": "ph_buffer"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T10:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — POTASSIUM HYDROXIDE row: Finding=SQ, Citation=Final report 12/2015 available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T10:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-burnett-2021",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Inorganic Hydroxides as Used in Cosmetics (Burnett, Bergfeld, Belsito et al., Int J Toxicol, 2021) — amended re-review of the 2015 CIR final report, covering Potassium Hydroxide and co-assessed inorganic hydroxides",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34514896/",
+      "publication_date": "2021-10-01",
+      "retrieved_at": "2026-04-24T10:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe in hair straighteners and depilatories under conditions of recommended use; users should minimize skin contact; all other uses safe when formulated to be non-irritating",
+      "assessment_date": "2015-12-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Potassium Hydroxide | SQ | safe in hair straighteners and depilatories under conditions of recommended use; users should minimize skin contact; all other uses safe when formulated to be non-irritating | Final report 12/2015 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 111",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp111kohsq2015"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["34514896"],
+    "evidence_summary": "Potassium Hydroxide (caustic potash; CAS 1310-58-3; KOH) is a strong inorganic base used as a pH adjuster in cosmetic formulations. The Cosmetic Ingredient Review (CIR) Expert Panel assessed Potassium Hydroxide together with other inorganic hydroxides (sodium hydroxide, calcium hydroxide, magnesium hydroxide, lithium hydroxide) and concluded these ingredients are safe in hair straighteners and depilatories under conditions of recommended use — with the qualification that users should minimize skin contact — and safe for all other present practices of use and concentration when formulated to be non-irritating (Final Report December 2015). A 2021 amended re-review (Burnett et al., Int J Toxicol, PMID 34514896) reaffirmed these conclusions. Potassium Hydroxide and Sodium Hydroxide share EU Cosmetics Regulation Annex III Entry 15a, which restricts maximum concentrations to 5% in nail cuticle solvents, 2% (general) and 4.5% (professional) in hair straighteners, pH below 12.7 in depilatories, and pH below 11 in other uses. KOH is functionally equivalent to NaOH as a strong base; at trace pH-adjuster concentrations in leave-on products it is fully neutralized and not caustic.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "Caustic/corrosive at high concentrations — in hair straighteners and depilatories direct skin contact can cause chemical burns; CIR qualifies these uses as safe only under conditions of recommended use with the caveat that users should minimize skin contact",
+      "EU Annex III Entry 15a imposes hard concentration caps by product type: 5% in nail cuticle solvents; 2% (general) or 4.5% (professional) in hair straighteners; pH below 12.7 in depilatories; pH below 11 in all other uses",
+      "Irritating and corrosive in animal studies at 2% or greater (rabbit skin) and 10% (guinea pig); these findings underlie the SQ qualified-safe finding rather than outright safe"
+    ],
+    "known_benefits": [
+      "Strong-base pH adjuster in cosmetic formulations — raises pH, neutralizes acidic components, and enables carbomer gel formation and fatty-acid saponification (producing potassium soaps)",
+      "Functionally interchangeable with sodium hydroxide for pH adjustment; KOH is sometimes preferred where a potassium counterion is desired (e.g., soft soap manufacture)",
+      "CIR Expert Panel concluded safe as used in cosmetics with qualified restrictions on high-concentration applications (Final Report December 2015; amended re-review Burnett et al. 2021)"
+    ]
+  }
+}

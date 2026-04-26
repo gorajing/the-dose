@@ -1,0 +1,66 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "BIFIDA FERMENT LYSATE",
+    "cas_number": null,
+    "common_names": ["Bifida Ferment Lysate", "Bifidobacterium longum ferment lysate", "BFL"],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T20:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-pubmed-37218728",
+      "source_type": "pubmed_study",
+      "title": "The pivotal role of Bifida Ferment Lysate on reinforcing the skin barrier function and maintaining homeostasis of skin defenses in vitro (Wang et al., J Cosmet Dermatol, 2023)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37218728/",
+      "publication_date": "2023-05-23",
+      "retrieved_at": "2026-04-24T20:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-19624730",
+      "source_type": "pubmed_study",
+      "title": "Bifidobacterium longum lysate, a new ingredient for reactive skin (Guéniche et al., Exp Dermatol, 2010)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19624730/",
+      "publication_date": "2010-08-01",
+      "retrieved_at": "2026-04-24T20:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["37218728", "19624730"],
+    "evidence_summary": "Bifida Ferment Lysate (BFL), derived from Bifidobacterium longum fermentation, is a probiotic-derived skin-conditioning active. Wang et al. (2023, PMID 37218728) demonstrated in vitro that BFL upregulates skin physical barrier genes (FLG, LOR, IVL, TGM1, AQP3) and antimicrobial peptide genes, shows dose-dependent antioxidant activity, and reduces secretion of IL-8 and TNF-α in immune cell models. Guéniche et al. (2010, PMID 19624730) conducted a randomized, double-blind clinical trial in 66 women with reactive skin, finding that a 10% BFL cream significantly decreased skin sensitivity, improved barrier function (increased tape-stripping threshold), reduced skin dryness after 29 days, and inhibited capsaicin-induced CGRP release in nerve cells. CIR has not assessed this ingredient; it does not appear in the October 2024 Quick Reference Table.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "No CIR safety assessment on file as of October 2024",
+      "In vitro evidence predominates; long-term in vivo safety data are limited in public literature",
+      "Ferment-derived complex mixture — exact composition may vary by manufacturer and fermentation conditions"
+    ],
+    "known_benefits": [
+      "Upregulates skin barrier structural genes (filaggrin/FLG, loricrin/LOR, involucrin/IVL, TGM1, AQP3) in vitro",
+      "Dose-dependent antioxidant activity against multiple radical types",
+      "Reduces pro-inflammatory cytokines (IL-8, TNF-α) in vitro",
+      "Clinically demonstrated reduction in skin sensitivity and improved barrier resilience in reactive skin (RCT, n=66)",
+      "Inhibits capsaicin-induced CGRP release in nerve cell models, suggesting neuro-calming mechanism",
+      "No CAS number — ferment mixture, not a defined small molecule; no systemic absorption concerns at cosmetic use concentrations"
+    ]
+  }
+}

@@ -118,3 +118,93 @@ discipline of looking — even when finding nothing — is the value.
 
 **Next checkpoint:** ~packet 200 (end of Grind Tranche 4, projected ~6
 weeks at current cadence).
+
+---
+
+## Checkpoint #3 — 2026-04-25
+
+**Corpus state:** 241 packets on disk (up from 143 at checkpoint #2 — Grind Tranche
+3 contributed +98 net-new in a single-day push, far above the prior 50-packet
+floor). 10 sub-batches over ~9 hours including rate-limit recovery.
+
+**Reviewer:** Claude Code (autonomous tranche close-out, with audit traces from
+all 10 sub-batch dispatches).
+
+**Deferred entries since last review:** 0 new files in `deferred_judgment/`. As
+in checkpoint #2, the Tranche 3 work surfaced multiple structural patterns and
+agent-discovered nuances, but none touched the admissibility matrix's domain
+(support_origin × support_specificity × source_type → admissibility outcome).
+
+**Findings reviewed (not matrix-relevant; listed for cadence audit):**
+
+| Finding | Type | Captured in | Matrix? |
+|---------|------|-------------|---------|
+| Iron Oxides verifier substring-match limitation (umbrella INCI plural form not in source haystack singular forms) | gate behavior | Iron Oxides agent report; commit ec8cc50 | no — verifier tooling, not matrix |
+| Prehapten vs Prohapten distinction in fragrance allergens (autoxidation hydroperoxides vs enzymatic skin metabolites) | encoding pattern | `research/templates/fragrance-allergens.md` §5; Eugenol packet | no — F5E3 byproduct discipline handles via `formation_process` field |
+| Cross-agent divergence: Citronellol encoded hydroperoxide byproduct (per direct PMID 24673435 evidence) but Limonene exemplar classified Citronellol as non-prehapten (per SCCS Table 13-6) | encoding judgment | sub-batch 9 commit ec8cc50 | no — both encodings honest; SCCS authority vs PubMed evidence is a research call, not a matrix call |
+| Botanical extract plant-part QRT row gotcha (Calendula whole-plant=I vs Flower Extract=S; Pyrus Malus 21 SQ + 5 Insufficient in same group) | research discipline | Calendula + Pyrus Malus agent reports | no — agents correctly matched the right QRT row; encoding handled by ingredient_specific support_specificity |
+| CIR-defers-to-FDA pattern for mineral pigments (Iron Oxides + Zinc Oxide both lack CIR rows; FDA 21 CFR is the anchor) | encoding pattern | Iron Oxides agent report; Zinc Oxide prior | no — class signal worth a future mineral_pigment template, but coverage_scope honesty handles the encoding correctly |
+| Honest-insufficiency category: Aqua + Parfum + Alcohol all land at UNKNOWN admissibility with empty regulatory_entries | encoding category | sub-batch 9 + 10 commits | no — F3 coverage_scope honesty + UNKNOWN admissibility outcome handles correctly; this is the intended behavior |
+| Multi-jurisdiction encoding for Coumarin (FDA 21 CFR 189.130 food ban encoded in known_concerns rather than as separate FDA regulatory_entry) | encoding judgment | Coumarin agent report | no — judgment call between "regulatory entry with food vs cosmetic context" vs "narrative in concerns"; both honest |
+| 9 "verify don't trust" agent corrections caught in tranche 3 (CAS typos, fabricated FDA refs, inverted exemplar premises, schema field mistakes) | research discipline | individual sub-batch commits | no — agent verification discipline is working as designed |
+
+**Outcome:** **No matrix changes.** Three consecutive "no change" checkpoints
+(#1, #2, #3). The matrix continues to perform as designed across the Grind Phase
+— stable, predictable, and not requiring revision under increasing corpus
+pressure.
+
+**Watch list updates from prior checkpoints:**
+- **TiO2 nano-form** (from #1): Tranche 3 added Iron Oxides as a 2nd
+  mineral_pigment exemplar. Iron Oxides agent recommended KEEP umbrella INCI
+  rather than splitting per-CI — the grade_specific sub-scope proposal still
+  has only 1 strongly-motivating case (TiO2). Watch remains open through
+  checkpoint #4 as planned.
+- **Captcha-class fetcher hardening** (from #1): still tracked for pre-launch.
+- **Methylparaben SCCS miscitation** (from #1): still queued.
+- **Class-drift discipline** (from #2): Tranche 3 sub-batches followed
+  improved discipline — no class-drift incidents detected across 100 dispatches.
+
+**New watch list items from Tranche 3 (not matrix-relevant; flagged for future
+checkpoints):**
+
+- **Verifier `ingredient_name` substring-match limitation for plural/umbrella
+  INCIs** (Iron Oxides finding): the verify_sources.py gate requires the INCI
+  string to appear verbatim in the source haystack, but legislation.gov.uk uses
+  singular forms ("Iron oxide" / "Iron Oxide Red") for what cosmetic INCI calls
+  "IRON OXIDES" (plural). Affects multi-CI umbrella INCIs and any
+  plural-INCI-named ingredient. **Proposed fix**: extend verifier to accept any
+  `common_names` entry as alternative substring match. Not matrix-relevant; this
+  is verifier tooling. Tracked for next pre-launch sprint or whenever a third
+  multi-CI ingredient hits the corpus (CI 77019 mica? CI 77891 TiO2?).
+
+- **Prehapten vs Prohapten encoding patterns** (Eugenol finding): SCCS Table
+  13-6 distinguishes "Activation by air oxidation" (prehaptens like Limonene,
+  Linalool, Geraniol) from "Bioactivation (oxidation)" (prohaptens like
+  Eugenol, Isoeugenol). Both end up encoded as `byproducts` but with
+  fundamentally different `formation_process` semantics — one is bottle-stage
+  contamination (peroxide cap applies), the other is in-skin enzymatic
+  metabolism (peroxide cap doesn't apply; the molecule itself is the source of
+  the reactive metabolite). Captured in fragrance-allergens.md template §5.
+  Not matrix-relevant; F5E3 + byproducts schema already handles. Worth flagging
+  for analyzer-layer dose-response interpretation in Phase 2.
+
+- **Honest-insufficiency category emergence**: 3 packets in tranche 3 (Aqua,
+  Parfum, Alcohol) land at UNKNOWN admissibility BY DESIGN. Each illustrates a
+  different "why no verdict" reason: universal solvent (Aqua), undefined
+  trade-secret mixture (Parfum), regulator structurally deferred (Alcohol).
+  This is the corpus actually USING the F3 "drop scope rather than fake it"
+  rule at scale. Worth a methodology-page exemplar for the public site.
+  Not matrix-relevant.
+
+**Cadence note:** Three consecutive "no change" checkpoints. The matrix is now
+demonstrably stable across 241 packets and ~10 dispatch waves. The discipline
+of looking — and finding only operational/discipline patterns, never matrix
+deltas — continues to be the value. The matrix was designed for stability
+across the Grind Phase; this is exactly what we'd expect.
+
+**Time to review:** ~25 min (slightly over the prior checkpoint times due to
+the larger corpus delta and richer findings list, but still under the policy's
+~30-min budget).
+
+**Next checkpoint:** ~packet 300 (end of Grind Tranche 4, projected ~3-4 weeks
+at current cadence — Tranche 3's accelerated push reset the projection).

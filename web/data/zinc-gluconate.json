@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ZINC GLUCONATE",
+    "cas_number": "4468-02-4",
+    "common_names": [
+      "Zinc Gluconate",
+      "Zinc di-D-gluconate",
+      "Rubozine",
+      "Zinc 2-gluconate"
+    ],
+    "chemical_formula": "C12H22O14Zn",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-2024",
+      "source_type": "cir_report",
+      "title": "Safety Assessment of Zinc Salts as Used in Cosmetics — Scott et al., Int J Toxicol 43(2 Suppl):3S-57S, 2024 (PMID 38279815); covers 27 zinc salts including Zinc Gluconate; Finding: Safe when formulated to be non-irritating",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38279815/",
+      "publication_date": "2024-04-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-dreno-2001",
+      "source_type": "pubmed_study",
+      "title": "Multicenter randomized comparative double-blind controlled clinical trial of the safety and efficacy of zinc gluconate versus minocycline hydrochloride in the treatment of inflammatory acne vulgaris — Dreno et al., Dermatology 203(2):135-140, 2001 (PMID 11586012)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11586012/",
+      "publication_date": "2001-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cervantes-2018",
+      "source_type": "pubmed_study",
+      "title": "The role of zinc in the treatment of acne: A review of the literature — Cervantes et al., Dermatology and Therapeutics 8(1):19-27, 2018 (PMID 29193602)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29193602/",
+      "publication_date": "2018-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe in cosmetics in the present practices of use and concentration when formulated to be non-irritating",
+      "assessment_date": "2024-04-01",
+      "source_id": "src-cir-2024",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "these 27 ingredients are safe in cosmetics in the present practices of use and concentration described in this safety assessment when formulated to be non-irritating",
+        "page_reference": "PubMed abstract, PMID 38279815",
+        "extraction_method": "web_text",
+        "excerpt_hash": "44e10f2f357f5757"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "38279815",
+      "11586012",
+      "29193602"
+    ],
+    "evidence_summary": "The CIR Expert Panel assessed 27 zinc salts (including Zinc Gluconate) in 2024 and concluded they are safe in cosmetics in present practices of use and concentration when formulated to be non-irritating (Scott et al., IJT 43(2 Suppl):3S-57S, 2024; PMID 38279815). Zinc gluconate is also GRAS for food use under FDA 21 CFR 184.1724 (dietary supplement, nutrient); this food-use designation is informative context only and does not constitute a cosmetic regulatory finding. Clinical trial evidence supports efficacy and tolerability in topical acne treatment: zinc gluconate was effective vs. inflammatory acne vulgaris in a multicenter RCT (Dreno et al. 2001, PMID 11586012), with adverse effects predominantly mild gastrointestinal in nature. Literature reviews confirm zinc's established role in dermatology with favorable safety profile at cosmetic concentrations (Cervantes et al. 2018, PMID 29193602). Note: The CIR Quick Reference Table (12/2017, revised 07/2018) does not contain a row for Zinc Gluconate individually; the operative CIR finding is the 2024 comprehensive zinc salts assessment.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Mild gastrointestinal effects reported with oral administration; not a concern for topical cosmetic use",
+      "CIR qualified safety as 'when formulated to be non-irritating' — formulators should ensure final product pH and concentration are appropriate"
+    ],
+    "known_benefits": [
+      "Antimicrobial / anti-acne active: inhibits Cutibacterium acnes (formerly P. acnes) and reduces sebum-related free fatty acids via lipase inhibition",
+      "Cosmetic astringent: reduces pore appearance and controls excess sebum",
+      "Skin conditioning: zinc is an essential trace element with roles in wound healing and skin barrier maintenance",
+      "Deodorant function: antimicrobial action reduces odor-causing bacteria",
+      "CIR Expert Panel (2024) concluded Zinc Gluconate and 26 other zinc salts are safe in cosmetics in present practices of use and concentration"
+    ]
+  }
+}

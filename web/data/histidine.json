@@ -1,0 +1,85 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "HISTIDINE",
+    "cas_number": "71-00-1",
+    "common_names": [
+      "L-Histidine",
+      "Histidine",
+      "(S)-2-Amino-3-(1H-imidazol-4-yl)propanoic acid"
+    ],
+    "chemical_formula": "C6H9N3O2",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (October 2024) — Histidine row: Finding=S, Citation=IJT 32(Suppl. 4):41-64, 2013",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+      "publication_date": "2024-10-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-24335967",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of α-Amino Acids as Used in Cosmetics (Burnett et al., Int J Toxicol 32(6 Suppl):41S-64S, 2013)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24335967/",
+      "publication_date": "2013-11-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2013-11-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Histidine | S | | IJT 32(Suppl. 4):41-64, 2013",
+        "page_reference": "QRT-Update-100824_0.pdf, p. 124",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "6756ea3d4d582833"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["24335967"],
+    "evidence_summary": "Histidine (CAS 71-00-1) is an essential proteinogenic α-amino acid with an imidazole side chain, used in cosmetics as an NMF (natural moisturizing factor) component and humectant. The CIR Expert Panel assessed all 21 α-amino acids used in cosmetics (Burnett et al., IJT 32(Suppl. 4):41S-64S, 2013; PMID 24335967) and explicitly named Histidine in the conclusion as safe in the present practices of use and concentration. The QRT records Histidine with Finding=S (Safe), no qualifying conditions, same citation. Histidine HCl (the hydrochloride salt form) carries the same S finding in the same assessment.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Histidine is the precursor to histamine via enzymatic decarboxylation; this pathway is biologically significant but not a concern in topical cosmetic application at typical use concentrations",
+      "No known sensitization or irritation reported in the CIR group assessment at cosmetic-use concentrations"
+    ],
+    "known_benefits": [
+      "Proteinogenic α-amino acid: essential amino acid (humans cannot synthesize it endogenously) with a basic imidazole side chain conferring metal-chelating and pH-buffering properties",
+      "Natural moisturizing factor (NMF) component: free histidine is found in the stratum corneum where it contributes to skin hydration and barrier integrity",
+      "Humectant: attracts and binds water via the imidazole nitrogen atoms; the imidazole ring also acts as an antioxidant via metal ion chelation",
+      "CIR Expert Panel concluded Histidine is safe as used in cosmetics in the present practices of use and concentration (IJT 32(Suppl. 4):41-64, 2013; QRT Finding=S)",
+      "Used in skin- and hair-conditioning formulations; supports barrier repair in combination with ceramides and fatty acids"
+    ]
+  }
+}

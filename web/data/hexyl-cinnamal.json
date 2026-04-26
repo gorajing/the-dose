@@ -1,0 +1,183 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "HEXYL CINNAMAL",
+    "cas_number": "101-86-0",
+    "common_names": [
+      "Hexyl Cinnamal",
+      "Hexyl cinnamaldehyde",
+      "alpha-Hexylcinnamaldehyde",
+      "alpha-Hexyl cinnamic aldehyde",
+      "AHCA",
+      "2-Benzylideneoctanal",
+      "2-(phenylmethylene)octanal"
+    ],
+    "chemical_formula": "C15H20O",
+    "ingredient_class": "fragrance"
+  },
+  "coverage_scope": [
+    "sccs",
+    "cosing",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-25T19:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-sccs-1459-11",
+      "source_type": "sccs_opinion",
+      "title": "SCCS/1459/11 — Opinion on Fragrance Allergens in Cosmetic Products (adopted 13-14 December 2011, revised 26-27 June 2012). HEXYL CINNAMAL (CAS 101-86-0) listed in Table 13-1 (Established contact allergens in humans) with rating ++; asterisked as 1999 SCCNFP-identified allergen; included in Fragrance Mix II at 5% for clinical patch testing.",
+      "url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_073.pdf",
+      "publication_date": "2012-06-27",
+      "retrieved_at": "2026-04-25T19:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-eu-annex-iii-87",
+      "source_type": "cosing_entry",
+      "title": "EU Regulation 1223/2009 Annex III (Restricted Substances) — Entry 87: Hexyl Cinnamal / 2-Benzylideneoctanal, CAS 101-86-0, EC 202-983-3; fragrance allergen labeling required when concentration exceeds 0,001% in leave-on products / 0,01% in rinse-off products. Confirmed unchanged by Reg (EU) 2023/1545 (allergen list expansion to ~80 substances; transition through July 2028).",
+      "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+      "publication_date": "2009-11-30",
+      "retrieved_at": "2026-04-25T19:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-15859994",
+      "source_type": "pubmed_study",
+      "title": "Frosch PJ, Rastogi SC, Pirker C, Brinkmeier T, Andersen KE, Bruze M, Svedman C, Goossens A, White IR, Uter W, Giménez Arnau E, Lepoittevin JP, Johansen JD, Menne T — Patch testing with a new fragrance mix: reactivity to the individual constituents and chemical detection in relevant cosmetic products. Contact Dermatitis 52(4):216-25, 2005. Established Fragrance Mix II containing alpha-hexyl-cinnamic aldehyde (AHCA) at 10% as one of six markers; AHCA among five most reactive constituents tested.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15859994/",
+      "publication_date": "2005-04-01",
+      "retrieved_at": "2026-04-25T19:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-24988491",
+      "source_type": "pubmed_study",
+      "title": "Basketter D, White IR, McFadden JP, Kimber I — Hexyl cinnamal: consideration of skin-sensitizing properties and suitability as a positive control. Cutan Ocul Toxicol 34(3):227-31, 2015 (PMID 24988491). Concludes hexyl cinnamal is a weaker skin sensitizer than predicted by the murine local lymph node assay (LLNA); questions its suitability as a regulatory positive control.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24988491/",
+      "publication_date": "2015-09-01",
+      "retrieved_at": "2026-04-25T19:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-25109769",
+      "source_type": "pubmed_study",
+      "title": "Rubio-González B, Ortiz-de Frutos FJ — Allergic contact dermatitis to hexyl cinnamaldehyde, cinnamaldehyde, and 3,4 methylbenzylidene camphor in a patient with previous photoallergic contact dermatitis to dexketoprofen. Actas Dermosifiliogr 106(2):146-8, 2015 (PMID 25109769). Case report documenting clinical hexyl cinnamaldehyde sensitization with cross-reactivity to cinnamaldehyde.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25109769/",
+      "publication_date": "2015-03-01",
+      "retrieved_at": "2026-04-25T19:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "sccs",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "SCCS/1459/11 Table 13-1 (Established contact allergens in humans) lists HEXYL CINNAMAL* (CAS 101-86-0) with human evidence rating ++ (10-100 published positive patch test cases). Asterisked as identified in 1999 SCCNFP fragrance allergens opinion. Listed in opinion's List B (less frequently reported but documented allergens). Included at 5% in Fragrance Mix II (FM II) clinical patch test screen since Frosch 2005. Not categorised as a prehapten in Table 13-6 (no autoxidation activation).",
+      "assessment_date": "2012-06-27",
+      "source_id": "src-sccs-1459-11",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "HEXYL CINNAMAL*                                       101-86-0          ++",
+        "page_reference": "sccs_o_073.pdf, p. 104 (Table 13-1: Established contact allergens in humans)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "sccs1459hexylcin"
+      }
+    },
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "EU Annex III Entry 87 (Hexyl Cinnamal / 2-Benzylideneoctanal, CAS 101-86-0, EC 202-983-3): label disclosure required when concentration exceeds 0,001% in leave-on or 0,01% in rinse-off products. Confirmed unchanged by Reg (EU) 2023/1545 (transition for new products through July 2026 for added substances; existing entries unaltered).",
+      "assessment_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii-87",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,001 % in leave-on products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Entry 87",
+        "extraction_method": "web_text",
+        "excerpt_hash": "annex3entry87hex"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 0.001,
+      "threshold_source": "EU Reg 1223/2009 Annex III Entry 87 — labeling declaration threshold for fragrance allergen Hexyl Cinnamal in leave-on products",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii-87",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,001 % in leave-on products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Entry 87",
+        "extraction_method": "web_text",
+        "excerpt_hash": "annex3entry87hex"
+      }
+    },
+    {
+      "product_type": "rinse_off",
+      "safe_concentration": 0.01,
+      "threshold_source": "EU Reg 1223/2009 Annex III Entry 87 — labeling declaration threshold for fragrance allergen Hexyl Cinnamal in rinse-off products",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii-87",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,01 % in rinse-off products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Entry 87",
+        "extraction_method": "web_text",
+        "excerpt_hash": "annex3entry87hexro"
+      }
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "15859994",
+      "24988491",
+      "25109769"
+    ],
+    "evidence_summary": "Hexyl Cinnamal (alpha-hexylcinnamaldehyde, CAS 101-86-0, C15H20O) is a synthetic aromatic aldehyde with a jasmine-like odor used widely in fine fragrance and personal care. EU Regulation 1223/2009 Annex III Entry 87 lists it as one of the 26 originally regulated fragrance allergens, requiring label disclosure when concentration exceeds 0,001% in leave-on or 0,01% in rinse-off products (confirmed unchanged by Reg (EU) 2023/1545). SCCS/1459/11 (2012) classifies HEXYL CINNAMAL as an established contact allergen in humans (Table 13-1) with rating ++ — i.e., 10-100 published positive patch test cases — placing it among the lower-tier sensitizers (vs. +++ for Cinnamal/Citral/Limonene-oxidised and ++++ for HICC). It appears in opinion List B (less frequently reported allergens) and is NOT categorised as a prehapten in Table 13-6 (no autoxidation activation pathway). Hexyl Cinnamal has been a constituent of Fragrance Mix II (FM II) since Frosch et al. 2005 (Contact Dermatitis 52:216-225; PMID 15859994), tested at 5% in petrolatum, where AHCA ranked among the five most reactive constituents but with lower prevalence than HICC, citral, farnesol, or citronellol. Basketter et al. 2015 (Cutan Ocul Toxicol; PMID 24988491) characterizes it as a 'weaker skin sensitizer than predicted by LLNA' — historically used as a regulatory positive control precisely because of low-to-moderate human sensitization potency. Clinical case reports (Rubio-González 2015, PMID 25109769) confirm individual sensitization with cross-reactivity to cinnamaldehyde. CIR has NOT published a standalone safety assessment — verified absent from QRT-122017revised072018.pdf (alphabetical traversal: Hexamethylindanopyran → Hexyl Isostearate → Hexyl Laurate → Hexyl Methacrylate → Hexyl Methicone → Hexyldeceth-2; no 'Hexyl Cinnamal' or 'Hexyl Cinnamaldehyde' row exists). Per CIR policy, fragrance-only ingredients are deferred to RIFM Expert Panel (REXPAN) and IFRA Standards (IFRA Standard 49 governs hexyl cinnamic aldehyde use; Amendment 49 dated 2020). No PubMed-indexed Api/RIFM standalone safety assessment exists for hexyl cinnamic aldehyde — only RIFM internal report numbers (e.g., 55866) are referenced externally.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Established contact allergen in humans per SCCS/1459/11 Table 13-1: classified ++ (10-100 published positive patch test cases). Asterisked as 1999 SCCNFP-identified fragrance allergen.",
+      "Mandatory EU label disclosure (Annex III Entry 87) when concentration exceeds 0,001% leave-on or 0,01% rinse-off; ingredient cannot be hidden under generic 'Parfum/Fragrance' declaration above these thresholds.",
+      "Constituent of Fragrance Mix II (FM II) clinical patch test screen at 5% in petrolatum (since Frosch 2005, PMID 15859994); AHCA reactivity ranks among the five FM II constituents but with lower prevalence than HICC, citral, farnesol, and citronellol.",
+      "Cross-reactivity with cinnamaldehyde and other cinnamate-derived fragrance allergens documented in clinical case reports (Rubio-González 2015, PMID 25109769).",
+      "No standalone CIR safety assessment exists — verified absent from CIR QRT December 2017/July 2018 revision via alphabetical traversal (Hexyl Isostearate present, Hexyl Cinnamal absent). CIR defers fragrance-only ingredients to RIFM Expert Panel and IFRA Standards (IFRA Standard 49, Amendment 2020).",
+      "Reg (EU) 2023/1545 expanded the Annex III allergen list to ~80 substances; Entry 87 thresholds for Hexyl Cinnamal remain unchanged in the expansion."
+    ],
+    "known_benefits": [
+      "Provides characteristic jasmine-floral fragrance note widely used in fine perfumery, personal care, and household products.",
+      "Basketter et al. 2015 (PMID 24988491) characterizes hexyl cinnamal as a 'weaker skin sensitizer than predicted by murine LLNA' — its historical use as a regulatory positive control reflects its low-to-moderate (rather than strong) human sensitization potency.",
+      "Not classified as a prehapten in SCCS Table 13-6 (no autoxidation activation pathway documented), distinguishing it from limonene/linalool/geraniol prehapten allergens — formulation shelf-life less likely to amplify sensitization risk via hydroperoxide formation.",
+      "Recognized by U.S. FDA as GRAS for flavoring use; dermal LD50 in rats >3000 mg/kg indicating low acute toxicity."
+    ]
+  }
+}

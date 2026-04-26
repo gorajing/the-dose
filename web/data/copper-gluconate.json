@@ -1,0 +1,85 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "COPPER GLUCONATE",
+    "cas_number": "527-09-3",
+    "common_names": [
+      "Copper di-D-gluconate",
+      "Cupric gluconate",
+      "Copper(II) gluconate"
+    ],
+    "chemical_formula": "C12H22CuO14",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-fr",
+      "source_type": "cir_report",
+      "title": "Safety Assessment of Copper Gluconate as Used in Cosmetics — Final Report (CIR Expert Panel, March 2025)",
+      "url": "https://www.cir-safety.org/sites/default/files/FR_CopperGluconate_032025.pdf",
+      "publication_date": "2025-06-23",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-borkow-2014",
+      "source_type": "pubmed_study",
+      "title": "Using Copper to Improve the Well-Being of the Skin (Borkow, 2014)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26361585/",
+      "publication_date": "2014-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2025-03-14",
+      "source_id": "src-cir-fr",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The Expert Panel for Cosmetic Ingredient Safety concluded that Copper Gluconate is safe in cosmetics in the present practices of use and concentration described in this safety assessment.",
+        "page_reference": "FR_CopperGluconate_032025.pdf, Conclusion section",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "cir2025cuglucsafe"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "26361585"
+    ],
+    "evidence_summary": "Copper Gluconate received a 'safe as used' verdict from the CIR Expert Panel for Cosmetic Ingredient Safety in March 2025 (Final Report, FR_CopperGluconate_032025). The assessment found it non-genotoxic, non-irritating, and non-sensitizing in human repeat-insult patch tests at concentrations up to 0.2%. Maximum reported cosmetic use is 0.008% in leave-on products. The EU does not restrict its use in cosmetics, and it has FDA GRAS status.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Copper is an essential trace element but can be cytotoxic at elevated concentrations; cosmetic use levels (≤0.36%) are well below systemic concern thresholds",
+      "No sensitization signals detected in HRIPTs at concentrations up to 0.2%, though occupational exposure at higher concentrations may warrant caution"
+    ],
+    "known_benefits": [
+      "Skin-conditioning agent with wound-healing and anti-aging properties attributed to copper's role in collagen synthesis and superoxide dismutase activity",
+      "Non-genotoxic in Ames test and chromosomal aberration assays (CIR Final Report, 2025)",
+      "Copper-impregnated materials have demonstrated antimicrobial properties; trace copper in leave-on products may offer incidental antimicrobial benefit"
+    ]
+  }
+}

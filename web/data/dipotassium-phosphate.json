@@ -1,0 +1,88 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "DIPOTASSIUM PHOSPHATE",
+    "cas_number": "7758-11-4",
+    "common_names": [
+      "Dipotassium Hydrogen Phosphate",
+      "Dibasic Potassium Phosphate",
+      "Potassium Phosphate Dibasic",
+      "K2HPO4"
+    ],
+    "chemical_formula": "HK2O4P",
+    "ingredient_class": "ph_buffer"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — DIPOTASSIUM PHOSPHATE row: Finding=SQ, Citation=IJT 40(S1):34-85;2021",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-34259064",
+      "source_type": "cir_report",
+      "title": "Safety Assessment of Phosphoric Acid and Its Salts as Used in Cosmetics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34259064/",
+      "publication_date": "2021-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "Safe when formulated to be non-irritating",
+      "assessment_date": "2021-07-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Dipotassium Phosphate | SQ | The CIR Expert Panel concluded that the following 31 ingredients are safe in the present practices of use and concentration in cosmetics as described in this safety assessment, when formulated to be non-irritating...Dipotassium Phosphate... | IJT 40(S1):34-85;2021",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 178",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "d79c96e5dd34670f"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "34259064"
+    ],
+    "evidence_summary": "The CIR Expert Panel assessed Phosphoric Acid and its salts (31 ingredients, including Dipotassium Phosphate) and concluded they are safe in present cosmetic practices when formulated to be non-irritating. Dipotassium Phosphate (dibasic, K2HPO4, CAS 7758-11-4) is assessed in the same group report (IJT 40(S1):34-85, 2021) as Potassium Phosphate (monobasic) and Tripotassium Phosphate; the dibasic form is explicitly named in the QRT row. Independent ingredient-specific toxicology studies in cosmetic contexts are sparse for this common inorganic pH-buffer salt.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "Must be formulated to be non-irritating; concentrated phosphate solutions can cause irritation at high pH"
+    ],
+    "known_benefits": [
+      "Effective pH buffer in cosmetic formulations",
+      "Stabilizes emulsion and solution systems",
+      "Mineral salt with established safety record in food and pharmaceutical applications"
+    ]
+  }
+}

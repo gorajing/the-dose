@@ -1,0 +1,128 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ASCORBYL GLUCOSIDE",
+    "cas_number": "129499-78-1",
+    "common_names": [
+      "Ascorbyl Glucoside",
+      "AA-2G",
+      "Ascorbic Acid 2-Glucoside",
+      "2-O-alpha-D-Glucopyranosyl-L-ascorbic acid",
+      "Vitamin C Glucoside"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt-dec2025",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (December 2025) — Ascorbyl Glucoside row: Finding=S, Citation=IJT 44(Suppl. 1):5S-16S, 2025",
+      "url": "https://cir-safety.org/sites/default/files/QRT-Update-Dec2025.pdf",
+      "publication_date": "2025-12-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-39513541",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Ascorbyl Glucoside and Sodium Ascorbyl Glucoside as Used in Cosmetics (Johnson et al., IJT 44(1_suppl):5S-16S, 2025)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39513541/",
+      "publication_date": "2025-02-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-23416010",
+      "source_type": "pubmed_study",
+      "title": "Stability studies of ascorbic acid 2-glucoside in cosmetic lotion using surface response methodology (Huang et al., Bioorg Med Chem Lett 23(6):1583-7, 2013)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23416010/",
+      "publication_date": "2013-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-35670051",
+      "source_type": "pubmed_study",
+      "title": "Efficient dermal delivery of ascorbic acid 2-glucoside with photoacoustic waves (Melo-Guimaro et al., Int J Cosmet Sci 44(4):453-463, 2022)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35670051/",
+      "publication_date": "2022-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-39769217",
+      "source_type": "pubmed_study",
+      "title": "Treatment with Ascorbyl Glucoside-Arginine Complex Ameliorates Solar Lentigos (Takada et al., Int J Mol Sci 25:13453, 2024)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39769217/",
+      "publication_date": "2024-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2025-02-01",
+      "source_id": "src-cir-qrt-dec2025",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Ascorbyl Glucoside | S | IJT 44(Suppl. 1):5S-16S, 2025",
+        "page_reference": "QRT-Update-Dec2025.pdf, p. 30",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "4f6bbaf1f79349da"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "39513541",
+      "23416010",
+      "35670051",
+      "39769217"
+    ],
+    "evidence_summary": "Ascorbyl Glucoside (AA-2G; CAS 129499-78-1) is a water-soluble, stable glycosylated derivative of L-ascorbic acid (vitamin C) used as an antioxidant and skin-conditioning active in cosmetics. The CIR Expert Panel published a dedicated safety assessment in 2025 (IJT 44(1_suppl):5S-16S, PMID 39513541) covering Ascorbyl Glucoside and Sodium Ascorbyl Glucoside, concluding both are safe in cosmetics in present practices of use and concentration — use data included leave-on applications up to 5% and rinse-off up to 2%. The compound functions as a tyrosinase inhibitor after enzymatic deglycosylation to free ascorbic acid by epidermal alpha-glucosidases, demonstrated to reduce solar lentigo pigmentation in a 24-week double-blind clinical trial. Stability studies confirm optimal preservation at pH 6.4, and dermal delivery research shows effective percutaneous absorption with conversion to ascorbic acid in vivo. No genotoxicity, carcinogenicity, phototoxicity, or significant irritation signals were identified in the safety assessment.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Ascorbyl Glucoside is highly hydrophilic and only moderately penetrates the stratum corneum passively — more than 90% may remain at the skin surface at 6 hours under standard application; enhanced delivery methods (e.g., photoacoustic waves, microneedles) are under investigation",
+      "Functions as a prodrug: antioxidant and depigmenting activity requires in situ hydrolysis by epidermal alpha-glucosidases to release free ascorbic acid; interindividual variation in glucosidase expression may affect efficacy",
+      "CIR noted that functioning as a 'skin bleaching agent' is not a recognized cosmetic use in the US; the safety evaluation therefore covered only antioxidant and skin-conditioning functions, not depigmentation"
+    ],
+    "known_benefits": [
+      "Superior stability vs. ascorbic acid: Ascorbyl Glucoside is stable across a wide pH range (optimal stability at pH 6.4), resistant to oxidation and color change, making it suitable for formulations that cannot accommodate the low-pH requirements of ascorbic acid",
+      "Water-soluble vitamin C derivative: compatible with aqueous, gel, and emulsion formulations; does not require anhydrous or oil-phase systems unlike lipophilic derivatives such as Tetrahexyldecyl Ascorbate",
+      "Tyrosinase inhibition and depigmentation: after enzymatic deglycosylation to ascorbic acid, inhibits tyrosinase by interacting with copper ions in its active site; 24-week double-blind clinical trial showed significant reduction in solar lentigo pigmentation scores and melanin index (Takada et al., 2024; PMID 39769217)",
+      "CIR Expert Panel concluded safe in present practices of use and concentration (IJT 44(1_suppl):5S-16S, 2025), covering 532 commercial formulations with leave-on concentrations up to 5% and rinse-off up to 2%, with no adverse genotoxic, carcinogenic, or phototoxic signals"
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "DIETHYLAMINO HYDROXYBENZOYL HEXYL BENZOATE",
+    "cas_number": "302776-68-7",
+    "common_names": [
+      "DHHB",
+      "Uvinul A Plus",
+      "Benzoic acid, 2-[4-(diethylamino)-2-hydroxybenzoyl]-, hexyl ester"
+    ],
+    "chemical_formula": "C24H31NO4",
+    "ingredient_class": "uv_filter"
+  },
+  "coverage_scope": [
+    "cosing",
+    "sccs",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T22:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-eu-annex-vi",
+      "source_type": "cosing_entry",
+      "title": "EU Regulation 1223/2009 Annex VI \u2014 UV filters (consolidated), entry 28: Diethylamino Hydroxy Benzoyl Hexyl Benzoate (CAS 302776-68-7), max 10%, added by Commission Regulation (EU) 2016/1143",
+      "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/VI",
+      "publication_date": "2016-07-13",
+      "retrieved_at": "2026-04-24T22:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-sccs-1678-25",
+      "source_type": "sccs_opinion",
+      "title": "SCCS/1678/25 \u2014 Scientific Advice on the safety of Diethylamino Hydroxybenzoyl Hexyl Benzoate (DHHB) S83 (CAS/EC No. 302776-68-7/443-860-6): DnHexP impurity safe level assessment; adopted 26 June 2025",
+      "url": "https://health.ec.europa.eu/publications/sccs-scientific-advice-safety-diethylamino-hydroxybenzoyl-hexyl-benzoate-dhhb-s83_en",
+      "publication_date": "2025-06-26",
+      "retrieved_at": "2026-04-24T22:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-37068670",
+      "source_type": "pubmed_study",
+      "title": "Shan J et al., Transformation of organic UV filters in chlorinated swimming pools and the role of sunscreen ingredients in disinfection byproduct formation (PMID 37068670), Environ Sci Technol, 2023",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37068670/",
+      "publication_date": "2023-01-01",
+      "retrieved_at": "2026-04-24T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-28042100",
+      "source_type": "pubmed_study",
+      "title": "Kawakami T et al., Photostability of UV filters and evaluation of sunscreen photostabilization capacity (PMID 28042100), J Photochem Photobiol B, 2017",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28042100/",
+      "publication_date": "2017-01-01",
+      "retrieved_at": "2026-04-24T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": 10.0,
+      "conditions": null,
+      "assessment_date": "2016-07-13",
+      "source_id": "src-sccs-1678-25",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "DHHB has been authorised for use in cosmetic products as a UV-filter (entry 28 of Annex VI to the Cosmetics Regulation (EC) No. 1223/2009)",
+        "page_reference": "SCCS/1678/25, p. 6, section 2 Mandate from the European Commission \u2014 Background",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "b5d9e1c3a7f42018"
+      }
+    },
+    {
+      "jurisdiction": "sccs",
+      "status": "approved",
+      "max_concentration": 10.0,
+      "conditions": "DnHexP impurity must not exceed 0.026% (260 ppm) in the DHHB substance when DHHB is used at up to 10% in cosmetic products. (SCCS/1678/25, adopted 26 June 2025.)",
+      "assessment_date": "2025-06-26",
+      "source_id": "src-sccs-1678-25",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "the fraction of DnHexP in DHHB when used as sunscreen ingredient should not exceed 0.026% (260 ppm), only if DnHexP is an unavoidable impurity.",
+        "page_reference": "SCCS/1678/25, p. 20, section 3.6 Discussion \u2014 Maximum concentration considered as safe",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "e8b3c5a7f1d20964"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [
+    {
+      "byproduct_name": "DI-N-HEXYL PHTHALATE",
+      "byproduct_cas": "84-75-3",
+      "source_id": "src-sccs-1678-25",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "formation_process": "SCCS/1678/25 (adopted 26 June 2025): DnHexP (di-n-hexyl phthalate, CAS 84-75-3, EC 201-559-5) is a manufacturing impurity in DHHB. Using a conservative deterministic approach with NOAEL(adj)=2.5 mg/kg bw/d and MoS=100, the SCCS back-calculated that DnHexP must not exceed 0.026% (260 ppm) in the DHHB substance when DHHB is used at up to 10% in cosmetic products. DnHexP is a CMR substance (toxic to reproduction) already prohibited in cosmetics under Annex II entry 1559; its presence in DHHB is a manufacturing process contaminant, not an intentional ingredient.",
+      "typical_contamination_level": "\u22640.026% (260 ppm)",
+      "safety_threshold": 0.026,
+      "detectable_on_label": false
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": [
+      "37068670",
+      "28042100"
+    ],
+    "evidence_summary": "DHHB (CAS 302776-68-7) is an organic UVA filter approved in the EU at up to 10% in cosmetic products (Annex VI entry 28, added by Commission Regulation (EU) 2016/1143). It is not approved by the US FDA as an OTC sunscreen active ingredient and is absent from the CIR Quick Reference Table, reflecting its status as an EU-only approved UV filter. The SCCS issued scientific advice in 2025 (SCCS/1678/25) specifically on the manufacturing impurity di-n-hexyl phthalate (DnHexP, CAS 84-75-3), concluding that DnHexP must not exceed 0.026% (260 ppm) in the DHHB substance at the 10% use level to maintain a margin of safety of 100. DHHB's primary safety was established by SCCP/1166/08 (2008). Environmental concerns have been raised regarding chlorinated disinfection byproducts formed when DHHB enters swimming pool water (PMID 37068670).",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Not FDA-approved as a US OTC sunscreen active ingredient; absent from 21 CFR Part 352 and from the CIR Quick Reference Table \u2014 US products cannot legally use DHHB as a sunscreen active",
+      "Manufacturing impurity DnHexP (di-n-hexyl phthalate, CAS 84-75-3, a CMR substance prohibited in cosmetics under Annex II entry 1559): SCCS/1678/25 (2025) established safe limit at 260 ppm (0.026%) in DHHB substance at 10% use level",
+      "Environmental/chlorination concern: DHHB undergoes transformation in chlorinated swimming pool water, forming disinfection byproducts with increased toxicity compared to the parent compound (PMID 37068670)",
+      "No independent CIR safety assessment; safety basis is EU SCCS opinions only (SCCP/1166/08 for DHHB itself; SCCS/1678/25 for DnHexP impurity limit)"
+    ],
+    "known_benefits": [
+      "Approved UVA filter (primarily UVA II: 310\u2013400 nm) in the EU at up to 10% in both leave-on and rinse-off products",
+      "High molar extinction coefficient in the UVA region; provides strong UVA absorption",
+      "Photostable UV filter \u2014 maintains UV-absorbing capacity under UV irradiation without significant degradation",
+      "Good cosmetic elegance and compatibility with other UV filters; the SCCP (2008) concluded DHHB is safe for use in cosmetics at the 10% maximum concentration"
+    ]
+  }
+}

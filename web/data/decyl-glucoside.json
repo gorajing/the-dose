@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "DECYL GLUCOSIDE",
+    "cas_number": "58846-77-8",
+    "common_names": [
+      "Decyl glucoside",
+      "n-Decyl beta-D-glucopyranoside",
+      "APG 100"
+    ],
+    "chemical_formula": "C16H32O6",
+    "ingredient_class": "surfactant"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T18:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Decyl Glucoside row: Finding=SQ, Citation=IJT 32 (S3): 22-48, 2013",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-24174472",
+      "source_type": "pubmed_study",
+      "title": "Safety assessment of decyl glucoside and other alkyl glucosides as used in cosmetics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24174472/",
+      "publication_date": "2013-01-01",
+      "retrieved_at": "2026-04-24T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-31566773",
+      "source_type": "pubmed_study",
+      "title": "Allergic contact dermatitis to decyl glucoside: Still an important allergen in Tinosorb M",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31566773/",
+      "publication_date": "2020-02-01",
+      "retrieved_at": "2026-04-24T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-38575135",
+      "source_type": "pubmed_study",
+      "title": "Occurrence of alkyl glucosides in rinse-off cosmetics marketed as hypoallergenic or for sensitive skin",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38575135/",
+      "publication_date": "2024-06-01",
+      "retrieved_at": "2026-04-24T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe for use in cosmetics when formulated to be non-irritating",
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Decyl Glucoside | SQ | safe for use in cosmetics when formulated to be non-irritating | IJT 32 (S3): 22-48, 2013",
+        "page_reference": "QRT-122017revised072018.pdf, p. 41",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a3c9f1d85b2e74c6"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "24174472",
+      "31566773",
+      "38575135"
+    ],
+    "evidence_summary": "The CIR Expert Panel assessed decyl glucoside alongside 18 other alkyl glucosides and concluded they are safe in the present practices of use and concentration when formulated to be nonirritating (IJT 32(S3):22-48, 2013; PMID 24174472). Post-market clinical evidence consistently documents decyl glucoside as a sensitizing allergen: it is an established contact allergen, included in the North American Contact Dermatitis Group standard panel since 2009, and has been identified as a hidden allergen in Tinosorb M sunscreen (PMID 31566773). A 2024 surveillance study confirmed decyl glucoside and lauryl glucoside remain among the most commonly encountered alkyl glucosides in rinse-off products marketed to sensitive skin (PMID 38575135), reinforcing the SQ qualification that irritation and sensitization avoidance is the operative safety condition.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Established contact allergen — decyl glucoside is a recognized sensitizer included in standard patch test series; allergic contact dermatitis has been documented in multiple case series",
+      "Hidden allergen in sunscreen vehicle Tinosorb M; reactions attributed to the UV filter may trace to decyl glucoside sensitization",
+      "Concomitant cross-reactions with other alkyl glucosides (lauryl glucoside, coco-glucoside) are common; sensitization to one predicts sensitization risk to others",
+      "Found frequently in hypoallergenic and sensitive-skin products despite known sensitization potential"
+    ],
+    "known_benefits": [
+      "Mild nonionic surfactant derived from renewable plant sources (coconut oil and glucose); considered a natural-origin alternative to sulfate-based and ethoxylated surfactants",
+      "Biodegradable and compatible with a wide pH range; well-tolerated at typical use concentrations in non-sensitized individuals",
+      "Effective cleansing and foaming agent in rinse-off formulations; commonly used as co-surfactant to reduce irritation from harsher anionic surfactants"
+    ]
+  }
+}

@@ -103,6 +103,8 @@ export interface VerificationReport {
 }
 
 export interface PacketVerification {
+  ingredient?: string; // canonical INCI name (used to bridge file-stem keys → canonical slugs)
+  file?: string;
   status: string;
   sources: Record<
     string,
@@ -120,18 +122,84 @@ export interface PacketVerification {
 }
 
 export function getVerificationReport(): VerificationReport | null {
-  if (!fs.existsSync(VERIFICATION_PATH)) return null;
-  return JSON.parse(
+  // Routed through the cache (with mtime invalidation) so getVerificationReport
+  // and getPacketVerification stay consistent. See loadCache() below.
+  const cache = loadCache();
+  return cache?.report ?? null;
+}
+
+// Codex P2 (PR #5): the verification report is keyed by file stem
+// (e.g., `persea-gratissima-oil`), but ingredient routes are derived from
+// `toSlug(packet.ingredient.inci_name)` (e.g., `persea-gratissima-avocado-oil`
+// because the INCI is "PERSEA GRATISSIMA (AVOCADO) OIL"). Direct lookup
+// would miss for any packet whose file stem differs from its canonical slug
+// (typical for INCIs with parenthetical common names). We bridge by walking
+// the report's entries and matching on the embedded `ingredient` field.
+//
+// Codex P2 (PR #6, follow-up): the cache must be invalidated when the
+// underlying verification.json changes, otherwise long-lived Next.js
+// processes (e.g., `next dev` regenerating the report mid-session) serve
+// stale lookups until process restart. Track the file's mtime alongside
+// the cached index/report and rebuild when the file has changed on disk.
+// Production static builds read the file once at build time so the cache
+// is effectively pre-warmed; only dev workflows benefit from the
+// invalidation logic, but the cost is a single fs.statSync per call.
+interface VerificationCache {
+  mtimeMs: number;
+  report: VerificationReport;
+  index: Map<string, PacketVerification>;
+}
+let _verificationCache: VerificationCache | null = null;
+
+function buildSlugIndex(
+  report: VerificationReport
+): Map<string, PacketVerification> {
+  const index = new Map<string, PacketVerification>();
+  for (const [stemKey, entry] of Object.entries(report.packets)) {
+    // Always index by the original file-stem key (preserves backward compat).
+    index.set(stemKey, entry);
+    // Additionally index by canonical slug derived from the embedded INCI
+    // name, when present. Last-write-wins; identity (stem === toSlug(inci))
+    // is the common case and produces the same key.
+    if (entry.ingredient) {
+      const canonicalSlug = toSlug(entry.ingredient);
+      if (canonicalSlug !== stemKey) {
+        index.set(canonicalSlug, entry);
+      }
+    }
+  }
+  return index;
+}
+
+function loadCache(): VerificationCache | null {
+  if (!fs.existsSync(VERIFICATION_PATH)) {
+    _verificationCache = null;
+    return null;
+  }
+  const stat = fs.statSync(VERIFICATION_PATH);
+  if (
+    _verificationCache !== null &&
+    _verificationCache.mtimeMs === stat.mtimeMs
+  ) {
+    return _verificationCache;
+  }
+  const report = JSON.parse(
     fs.readFileSync(VERIFICATION_PATH, "utf-8")
   ) as VerificationReport;
+  _verificationCache = {
+    mtimeMs: stat.mtimeMs,
+    report,
+    index: buildSlugIndex(report),
+  };
+  return _verificationCache;
 }
 
 export function getPacketVerification(
   slug: string
 ): PacketVerification | null {
-  const report = getVerificationReport();
-  if (!report) return null;
-  return report.packets[slug] ?? null;
+  const cache = loadCache();
+  if (!cache) return null;
+  return cache.index.get(slug) ?? null;
 }
 
 export function getVerificationLabel(status: string): {

@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PRUNUS AMYGDALUS DULCIS (SWEET ALMOND) OIL",
+    "cas_number": "8007-69-0",
+    "common_names": [
+      "Sweet Almond Oil",
+      "Almond Oil",
+      "Sweet Almond Seed Oil"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — Prunus Amygdalus Dulcis (Sweet Almond) Oil row: Finding=S, Citation=JACT 2(5):85-99, 1983; IJT 24(Suppl. 1):1-102, 2005; IJT 36(Suppl. 3):51-129, 2017",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-34957578",
+      "source_type": "pubmed_study",
+      "title": "An updated review on efficacy and benefits of sweet almond, evening primrose and jojoba oils in skin care applications",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34957578/",
+      "publication_date": "2022-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-20129403",
+      "source_type": "pubmed_study",
+      "title": "The uses and properties of almond oil",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20129403/",
+      "publication_date": "2010-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Prunus Amygdalus Dulcis (Sweet Almond) Oil\nS\nJACT 2(5):85‐99, 1983 ;IJT 24(Suppl. 1):1‐102, 2005;IJT \n36(Suppl. 3):51‐129, 2017\nPrunus Amygdalus Dulcis (Sweet A",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 481",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "777d9ba2216f6968"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "34957578",
+      "20129403"
+    ],
+    "evidence_summary": "Sweet almond oil (Prunus amygdalus dulcis oil) is the cold-pressed fixed oil from the ripe seed kernels of the sweet almond tree (Prunus amygdalus var. dulcis, Rosaceae). Lipid profile is predominantly oleic acid (~65-70%), linoleic acid (~25-30%), and minor saturated fatty acids (palmitic, stearic). CIR Expert Panel first assessed it safe in 1983 (JACT 2(5):85-99), reaffirmed in 2005, and it was included in the 2017 plant-derived fatty acids mega-review (IJT 36(Suppl. 3):51-129). A 2022 review (PMID 34957578) confirms efficacy for dry skin, atopic dermatitis, and stratum corneum barrier support. Clinical studies with undiluted oil and products up to 25% found the oil practically nonirritating and nonsensitizing.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Nut-derived oil: individuals with tree nut allergy (specifically almond allergy) may react to topical exposure, particularly to unrefined or cold-pressed oils retaining residual almond proteins. Risk is rare but documented. Refined oils have substantially reduced protein content.",
+      "No concentration of use reported in 2022 FDA VCRP survey data (previous 2002 data showed use up to 27% in leave-on products and 2% in rinse-off products)"
+    ],
+    "known_benefits": [
+      "Emollient and skin-conditioning: softens and smooths skin, improves moisture retention",
+      "High oleic acid content supports skin barrier function and provides a skin-feel biomimetic to surface lipids",
+      "CIR-assessed safe across three decades (1983, 2005, 2017) in present practices of use and concentration",
+      "Long history of use in dermatology, massage, and traditional medicine; well-tolerated on sensitive skin",
+      "Evidence for efficacy in dry skin and atopic dermatitis (PMID 34957578)"
+    ]
+  }
+}

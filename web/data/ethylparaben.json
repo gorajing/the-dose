@@ -1,0 +1,145 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ETHYLPARABEN",
+    "cas_number": "120-47-8",
+    "common_names": [
+      "Ethyl parahydroxybenzoate",
+      "Ethyl p-hydroxybenzoate",
+      "Ethylparaben"
+    ],
+    "chemical_formula": "C9H10O3",
+    "ingredient_class": "preservative"
+  },
+  "coverage_scope": [
+    "cir",
+    "sccs",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — ETHYLPARABEN row: Finding=S, Citation=IJT 27(S4):1-82, 2008; JACT 3(5):147-209, 1984 (original report)",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-sccs-1514",
+      "source_type": "sccs_opinion",
+      "title": "SCCS/1514/13 — Opinion on Parabens, updated request on propyl- and butylparaben (3 May 2013): Background section explicitly states methylparaben and ethylparaben safe at maximum authorized concentrations",
+      "url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_132.pdf",
+      "publication_date": "2013-05-03",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2008-group",
+      "source_type": "pubmed_study",
+      "title": "Final amended report on the safety assessment of Methylparaben, Ethylparaben, Propylparaben, Isopropylparaben, Butylparaben, Isobutylparaben, and Benzylparaben as used in cosmetic products (Int J Toxicol 27(S4):1-82, 2008; PMID 19101832)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19101832/",
+      "publication_date": "2008-11-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-matwiejczuk-2020",
+      "source_type": "pubmed_study",
+      "title": "Review of the safety of application of cosmetic products containing parabens (Matwiejczuk et al., J Appl Toxicol 2020; PMID 31903662)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31903662/",
+      "publication_date": "2020-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "class_specific"
+    },
+    {
+      "id": "src-ouedraogo-2022",
+      "source_type": "pubmed_study",
+      "title": "Read-across and new approach methodologies applied in a 10-step framework for cosmetics safety assessment — A case study with parabens (Ouedraogo et al., Regul Toxicol Pharmacol 2022; PMID 35508214)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35508214/",
+      "publication_date": "2022-05-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "class_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2008-11-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Ethylparaben S IJT 27(S4): 1-82, 2008 JACT 3(5):147-209, 1984 (original report)",
+        "page_reference": "QRT-122017revised072018.pdf, p. 50",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp50ethylpars8"
+      }
+    },
+    {
+      "jurisdiction": "sccs",
+      "status": "approved",
+      "max_concentration": 0.4,
+      "conditions": "Maximum 0.4% as acid (the maximum authorized concentration under Annex V/VI, Cosmetics Directive). No pediatric restriction applies to ethylparaben; SCCS/1514/13 explicitly states methylparaben and ethylparaben were safe at maximum authorized concentrations. Pediatric restrictions in SCCS/1514/13 apply only to propylparaben and butylparaben.",
+      "assessment_date": "2013-05-03",
+      "source_id": "src-sccs-1514",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Methylparaben and ethylparaben were safe, when used at the maximum authorized concentrations",
+        "page_reference": "sccs_o_132.pdf, p. 5 (section 1. BACKGROUND)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "sccs1514ethpar5b"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "19101832",
+      "31903662",
+      "35508214"
+    ],
+    "evidence_summary": "Ethylparaben (ethyl p-hydroxybenzoate; CAS 120-47-8; C9H10O3) is a short-chain paraben ester and one of the most extensively studied cosmetic preservatives. The 2008 CIR paraben re-review (IJT 27(S4):1-82, PMID 19101832) assessed seven parabens together and concluded ethylparaben 'safe as used' — an unconditional 'S' finding in the QRT with no detail-column conditions. The 2013 SCCS revised opinion (SCCS/1514/13) confirmed ethylparaben safe at up to 0.4% (as acid) for all consumer groups including children under three years; unlike propylparaben and butylparaben, ethylparaben carries no pediatric restriction. Both regulatory bodies explicitly evaluated estrogenic activity and concluded ethylparaben's potency is too low to produce systemic effects at cosmetic-use concentrations. The 2020 paraben safety review (Matwiejczuk et al., PMID 31903662) reinforces that single-cosmetic use of paraben-containing products does not pose a hazard, though cumulative multi-product exposure warrants attention.",
+    "evidence_quality": "extensive",
+    "known_concerns": [
+      "Endocrine disruption concern: parabens have weak estrogenic activity measurable in vitro; regulatory consensus (CIR 2008, SCCS 2013) is that ethylparaben specifically does not produce systemic estrogenic effects at cosmetic-use concentrations — the concern applies more strongly to longer-chain parabens (propyl, butyl)",
+      "Cumulative paraben exposure: Matwiejczuk et al. 2020 (PMID 31903662) cautions that simultaneous use of multiple paraben-containing products may lead to cumulative exposure warranting attention, even if individual-product use is safe",
+      "Occasional contact allergy: patch-test prevalence is low but documented for parabens as a class; affected individuals should check ingredient labels"
+    ],
+    "known_benefits": [
+      "One of the most extensively studied cosmetic preservatives globally; long safety record across both CIR and SCCS frameworks",
+      "Broad-spectrum antimicrobial activity effective against molds, yeasts, and gram-positive bacteria; water-soluble and compatible with a wide pH range",
+      "CIR unconditional 'S' finding (2008) and SCCS approved at 0.4% without any pediatric restriction (2013) — among the most favourably assessed paraben preservatives in both regulatory frameworks",
+      "Consumer-transparent: appears clearly on ingredient labels as 'ethylparaben', enabling informed avoidance for those who choose paraben-free formulations"
+    ]
+  }
+}

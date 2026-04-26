@@ -1,0 +1,114 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SUCROSE",
+    "cas_number": "57-50-1",
+    "common_names": [
+      "Sucrose",
+      "Table sugar",
+      "Cane sugar",
+      "Saccharose",
+      "alpha-D-glucopyranosyl-beta-D-fructofuranoside"
+    ],
+    "chemical_formula": "C12H22O11",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Sucrose row: Finding=S (Safe), Citation='Final report 03/2014 available from CIR'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-fr-2014",
+      "source_type": "cir_report",
+      "title": "CIR Final Report: Safety Assessment of Monosaccharides, Disaccharides, and Related Ingredients as Used in Cosmetics (April 2014; published IJT 38(1_suppl):5S-38S, 2019)",
+      "url": "https://www.cir-safety.org/sites/default/files/monsac032014FR.pdf",
+      "publication_date": "2014-04-04",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "document_specific"
+    },
+    {
+      "id": "src-fiume-2019",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Monosaccharides, Disaccharides, and Related Ingredients as Used in Cosmetics (Fiume MM, Bergfeld WF, Belsito DV, et al., Int J Toxicol 38(1_suppl):5S-38S, 2019)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31170840/",
+      "publication_date": "2019-05-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    },
+    {
+      "id": "src-feng-2016",
+      "source_type": "pubmed_study",
+      "title": "Skin optical clearing potential of disaccharides (Feng W, Shi R, Ma N, et al., J Biomed Opt 21(8):081207, 2016)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27108771/",
+      "publication_date": "2016-08-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2014-04-04",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Sucrose | S | | Final report 03/2014 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 128",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "ccff4cd5710a435f"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "31170840",
+      "27108771"
+    ],
+    "evidence_summary": "Sucrose (CAS 57-50-1) is a non-reducing disaccharide of glucose and fructose linked α(1→β2), functioning as a humectant and skin conditioning agent. The CIR Expert Panel's 2014 group safety assessment (published IJT 38(1_suppl):5S-38S, 2019; PMID 31170840) explicitly named sucrose as one of 25 monosaccharides and disaccharides assessed, concluding they are 'safe in the present practices of use and concentration.' Sucrose has the greatest number of VCRP-reported cosmetic uses of all 25 ingredients assessed (738 uses), used at up to 58% in leave-on and 65% in rinse-off formulations. Sucrose is a GRAS food substance (21 CFR 184.1854) and is listed in REACH Annex IV (exempt from registration). Genotoxicity testing of sucrose in mouse lymphoma assays at 156–5000 µg/ml yielded negative results. An HRIPT in 102 subjects using a rinse-off product containing 29% sucrose found it was not an irritant or sensitizer (mean irritation index <0.25). Feng et al. (J Biomed Opt 2016; PMID 27108771) demonstrated that sucrose applied topically to rat skin has superior optical clearing properties compared to maltose and fructose, confirming dermal permeation and skin-conditioning activity. No genotoxic, irritation, or sensitization concerns were identified.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Group (class-level) safety assessment: sucrose was included as one of 25 saccharide ingredients. The HRIPT data are for a specific rinse-off formulation at 29% sucrose, not sucrose in isolation; 16% of subjects showed score ≥2 induction reactions (mean irritation index <0.25), which the Panel considered not clinically significant.",
+      "Sucrose is highly hygroscopic and osmotically active at high concentrations; cosmetic use in leave-on products at up to 58% is reported, but the CIR Panel found this acceptable based on the oral safety profile and dermal test data."
+    ],
+    "known_benefits": [
+      "Humectant: attracts and retains water through multiple hydroxyl groups; 738 reported VCRP cosmetic uses — highest of all 25 disaccharides/monosaccharides evaluated in the 2014 CIR assessment.",
+      "Skin conditioning: most commonly reported cosmetic function; compatible with a wide range of leave-on and rinse-off formulations at concentrations up to 58% and 65%, respectively.",
+      "GRAS food substance (21 CFR 184.1854) and REACH Annex IV listed — regulatory track record spanning food, pharmaceutical, and cosmetic use with no genotoxicity concerns.",
+      "Negative genotoxicity in mouse lymphoma assay (in vitro) across multiple concentration ranges (156–5000 µg/ml); no in vivo genotoxicity data available but oral safety well-established.",
+      "Not an irritant or sensitizer in HRIPT at 29% in rinse-off formulation (102 subjects); rapid metabolic hydrolysis to glucose and fructose upon absorption."
+    ]
+  }
+}

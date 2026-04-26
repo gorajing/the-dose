@@ -1,0 +1,88 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SODIUM CITRATE",
+    "cas_number": "68-04-2",
+    "common_names": [
+      "Trisodium citrate",
+      "Sodium citrate tribasic",
+      "Trisodium 2-hydroxypropane-1,2,3-tricarboxylate",
+      "E331"
+    ],
+    "chemical_formula": "C6H5Na3O7",
+    "ingredient_class": "ph_buffer"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Sodium Citrate row: Finding=S (Safe), Citation=IJT 33 (S2): 16-46, 2014",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-fiume-2014",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Citric Acid, Inorganic Citrate Salts, and Alkyl Citrate Esters as Used in Cosmetics (Fiume et al., Int J Toxicol 33(2 Suppl):16S-46S, 2014)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24861367/",
+      "publication_date": "2014-05-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2014-05-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Sodium Citrate | S | | IJT 33 (S2): 16-46, 2014",
+        "page_reference": "QRT-122017revised072018.pdf, p. 119",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "8614a23b58b3d090"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "24861367"
+    ],
+    "evidence_summary": "Sodium Citrate (trisodium citrate, CAS 68-04-2, C6H5Na3O7) is the sodium salt of citric acid, functioning primarily as a pH buffer and mild chelating agent in cosmetic formulations. The CIR Expert Panel assessed sodium citrate together with citric acid, 11 other inorganic citrate salts, and 20 alkyl citrate esters (Fiume, Heldreth, Bergfeld et al., Int J Toxicol 33(2 Suppl):16S-46S, 2014, PMID 24861367) and concluded these ingredients are safe in the present practices of use and concentration. Sodium citrate is explicitly named in the abstract as one of the assessed inorganic citrate salts. The assessment prioritized dermal exposure; both citric acid and sodium citrate are also FDA Generally Recognized As Safe (GRAS) direct food additives (21 CFR 184.1751 for sodium citrate), supporting a long history of safe use, though FDA GRAS status was not independently verified this session and fda is therefore not included in coverage_scope. The QRT row carries Finding=S (Safe) with no Detail column conditions or concentration limits.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "As a citrate salt / pH buffer, extremely high concentrations could theoretically lower formulation pH enough to cause mild irritation, but typical cosmetic use as a buffer (0.01-1%) is well below any irritation threshold",
+      "INCI 'Sodium Citrate' is generic and covers the trisodium salt (most common), disodium salt, and monosodium salt; all are assessed together under the CIR citrate salts evaluation"
+    ],
+    "known_benefits": [
+      "Effective pH buffer in the cosmetically relevant pH range (~3.5-6.5), maintaining formulation stability and skin-compatible acidity",
+      "Mild chelating agent that sequesters divalent metal ions (Ca2+, Mg2+, Fe2+), improving preservation efficacy and preventing metal-catalyzed oxidation of active ingredients",
+      "CIR Expert Panel concluded safe as used in cosmetics (Fiume et al., IJT 2014, PMID 24861367) — same assessment clears citric acid, 12 inorganic citrate salts, and 20 alkyl citrate esters",
+      "FDA GRAS status as a direct food additive (21 CFR 184.1751) and EU food additive E331; long history of safe use across food and personal care",
+      "Commonly used as a gentler, less acidic alternative to citric acid when a higher pKa buffer system is needed; also used to buffer skin-sensitizing preservative systems"
+    ]
+  }
+}

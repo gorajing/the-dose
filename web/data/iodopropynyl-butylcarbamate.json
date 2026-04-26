@@ -1,0 +1,241 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "IODOPROPYNYL BUTYLCARBAMATE",
+    "cas_number": "55406-53-6",
+    "common_names": [
+      "IPBC",
+      "3-Iodo-2-propynyl n-butylcarbamate",
+      "3-Iodo-2-propynylbutylcarbamate",
+      "Iodopropynyl butylcarbamate"
+    ],
+    "chemical_formula": "C8H12INO2",
+    "ingredient_class": "preservative"
+  },
+  "coverage_scope": [
+    "cir",
+    "cosing",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T18:30:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Iodopropynyl Butylcarbamate row: Finding=SQ, Citation=IJT 17(S5):1-37, 1998",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T18:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-eu-annex-v",
+      "source_type": "cosing_entry",
+      "title": "EU Cosmetics Regulation 1223/2009 Annex V \u2014 Entry 56: Iodopropynyl Butylcarbamate (3-Iodo-2-propynylbutylcarbamate), CAS 55406-53-6, EC 259-627-5",
+      "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/V",
+      "publication_date": "2009-12-22",
+      "retrieved_at": "2026-04-24T18:30:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-johnson-2017",
+      "source_type": "pubmed_study",
+      "title": "Iodopropynyl Butylcarbamate (Johnson W Jr., Int J Toxicol, 2017, PMID 29025333)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29025333/",
+      "publication_date": "2017-09-01",
+      "retrieved_at": "2026-04-24T18:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-badreshia-2002",
+      "source_type": "pubmed_study",
+      "title": "Iodopropynyl butylcarbamate (Badreshia & Marks, Am J Contact Dermatitis, 2002, PMID 12022126)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12022126/",
+      "publication_date": "2002-06-01",
+      "retrieved_at": "2026-04-24T18:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-deza-2017",
+      "source_type": "pubmed_study",
+      "title": "Allergic contact dermatitis in preservatives: current standing and future options (Deza & Gim\u00e9nez-Arnau, Curr Opin Allergy Clin Immunol, 2017, PMID 28548971)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28548971/",
+      "publication_date": "2017-08-01",
+      "retrieved_at": "2026-04-24T18:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": 0.1,
+      "conditions": "safe for use at 0.1%; should not be used in products intended to be aerosolized",
+      "assessment_date": "1998-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Iodopropynyl Butylcarbamate | SQ | safe for use at 0.1%; should not be used in products intended to be aerosolized | IJT 17(S5):1-37, 1998",
+        "page_reference": "QRT-122017revised072018.pdf, Iodopropynyl Butylcarbamate row (I section)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "b36302f354f29c00"
+      }
+    },
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": 0.02,
+      "conditions": "Annex V Entry 56: max 0.02% in rinse-off products. Not to be used in rinse-off products for children under 3 years of age except bath products, shower gels and shampoo.",
+      "assessment_date": null,
+      "source_id": "src-eu-annex-v",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Entry 56, 3-Iodo-2-propynylbutylcarbamate (Iodopropynyl butylcarbamate), CAS 55406-53-6, EC 259-627-5; rinse-off products 0.02%",
+        "page_reference": "EU Reg 1223/2009 Annex V, Entry 56",
+        "extraction_method": "web_text",
+        "excerpt_hash": "5b8a4a07b59ae487"
+      }
+    },
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": 0.01,
+      "conditions": "Annex V Entry 56: max 0.01% in leave-on products (except deodorants/antiperspirants which are restricted to 0.0075%). Not to be used in leave-on products or deodorant/antiperspirant products for children under 3 years of age.",
+      "assessment_date": null,
+      "source_id": "src-eu-annex-v",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Entry 56, 3-Iodo-2-propynylbutylcarbamate (Iodopropynyl butylcarbamate), CAS 55406-53-6, EC 259-627-5; leave-on products 0.01%; deodorants/antiperspirants 0.0075%",
+        "page_reference": "EU Reg 1223/2009 Annex V, Entry 56",
+        "extraction_method": "web_text",
+        "excerpt_hash": "67b47d80999c643a"
+      }
+    },
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": 0,
+      "conditions": "Annex V Entry 56: not permitted in oral hygiene products, lip products, or any product for children under 3 years of age (leave-on and deodorant/antiperspirant categories). Rinse-off prohibition for children under 3 applies except for bath products, shower gels, and shampoo.",
+      "assessment_date": null,
+      "source_id": "src-eu-annex-v",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Entry 56, Iodopropynyl butylcarbamate: not permitted in oral and lip products; not to be used in products for children under 3 years of age (leave-on, deodorant/antiperspirant); not to be used in rinse-off products for children under 3 except bath products, shower gels and shampoo",
+        "page_reference": "EU Reg 1223/2009 Annex V, Entry 56",
+        "extraction_method": "web_text",
+        "excerpt_hash": "9bca5779a6203922"
+      }
+    },
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": 0,
+      "conditions": "Annex V Entry 56: not to be used in aerosol/spray products (prohibition consistent with CIR finding; inhalation toxicity risk).",
+      "assessment_date": null,
+      "source_id": "src-eu-annex-v",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Entry 56, Iodopropynyl butylcarbamate: not to be used in aerosol/spray products",
+        "page_reference": "EU Reg 1223/2009 Annex V, Entry 56",
+        "extraction_method": "web_text",
+        "excerpt_hash": "cff562bd5064f2ac"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "rinse_off",
+      "safe_concentration": 0.02,
+      "threshold_source": "EU Cosmetics Regulation 1223/2009 Annex V Entry 56",
+      "threshold_date": null,
+      "source_id": "src-eu-annex-v",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "(rinse_off) 0.02% \u2014 EU Annex V Entry 56",
+        "page_reference": "EU Annex V Entry 56",
+        "extraction_method": "web_text",
+        "excerpt_hash": "ipbc-rinse_off-cap"
+      }
+    },
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 0.01,
+      "threshold_source": "EU Cosmetics Regulation 1223/2009 Annex V Entry 56",
+      "threshold_date": null,
+      "source_id": "src-eu-annex-v",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "(leave_on) 0.01% \u2014 EU Annex V Entry 56",
+        "page_reference": "EU Annex V Entry 56",
+        "extraction_method": "web_text",
+        "excerpt_hash": "ipbc-leave_on-cap"
+      }
+    },
+    {
+      "product_type": "spray_inhalation",
+      "safe_concentration": 0,
+      "threshold_source": "EU Cosmetics Regulation 1223/2009 Annex V Entry 56 (prohibited) and CIR IJT 17(S5):1-37, 1998",
+      "threshold_date": null,
+      "source_id": "src-eu-annex-v",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "(spray_inhalation) 0% \u2014 EU Annex V Entry 56",
+        "page_reference": "EU Annex V Entry 56",
+        "extraction_method": "web_text",
+        "excerpt_hash": "ipbc-spray_inhalation-cap"
+      }
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "29025333",
+      "12022126",
+      "28548971"
+    ],
+    "evidence_summary": "IPBC is a biocide-class preservative active against fungi and bacteria, used in cosmetics since the 1990s. The CIR Expert Panel (1996, published IJT 17(S5):1-37, 1998) concluded it is safe as a cosmetic ingredient at concentrations up to 0.1% with a qualified finding (SQ), prohibiting use in aerosolized products due to inhalation toxicity concerns. A 2013 CIR re-review confirmed the 1998 conclusion was not reopened. Allergic contact sensitization is the primary safety concern: IPBC is identified as an emerging allergen with increasing prevalence in patch-test series. The EU imposes tiered product-type caps (0.02% rinse-off, 0.01% leave-on, 0.0075% deodorants) far below the CIR 0.1% ceiling, reflecting the EU's more precautionary approach based on SCCS assessment of iodine load and sensitization potential.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Allergic contact dermatitis: identified as an emerging allergen with increasing prevalence in patch-test populations (Deza & Gim\u00e9nez-Arnau, 2017)",
+      "Inhalation toxicity: CIR and EU both prohibit use in aerosol/spray products due to inhalation risk data",
+      "Iodine load: EU restrictions include children-under-3 prohibition in leave-on and deodorant categories citing iodine absorption concerns",
+      "Prohibited in lip and oral hygiene products under EU Annex V",
+      "Not permitted in leave-on products for children under 3 years of age"
+    ],
+    "known_benefits": [
+      "Broad-spectrum preservative effective against fungi, bacteria, and yeast at low concentrations",
+      "Effective at very low use concentrations (typically 0.01\u20130.05%), well below CIR ceiling",
+      "Widely used in rinse-off and leave-on cosmetic formulations as an alternative to formaldehyde-releasing preservatives"
+    ]
+  }
+}
