@@ -1,0 +1,181 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "FARNESOL",
+    "cas_number": "4602-84-0",
+    "common_names": [
+      "Farnesol",
+      "3,7,11-Trimethyl-2,6,10-dodecatrien-1-ol",
+      "2,6,10-Dodecatrien-1-ol, 3,7,11-trimethyl-",
+      "trans,trans-Farnesol"
+    ],
+    "chemical_formula": "C15H26O",
+    "ingredient_class": "fragrance"
+  },
+  "coverage_scope": [
+    "sccs",
+    "cosing",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-26T16:30:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-sccs-1459-11",
+      "source_type": "sccs_opinion",
+      "title": "SCCS/1459/11 — Opinion on Fragrance Allergens in Cosmetic Products (adopted 26-27 June 2012). FARNESOL CAS 4602-84-0 listed in Table 13-1 (Established contact allergens in humans) with rating ++ to +++ (between 11 and 1000 published positive cases); identified in 1999 SCCNFP fragrance allergens opinion (asterisked) and itemised in Table 13-5 (Established fragrance contact allergens of special concern). NOT listed in Table 13-6 (Known prehaptens and prohaptens).",
+      "url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_073.pdf",
+      "publication_date": "2012-06-27",
+      "retrieved_at": "2026-04-26T16:30:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-eu-annex-iii-82",
+      "source_type": "cosing_entry",
+      "title": "EU Regulation 1223/2009 Annex III (Restricted Substances) — Reference 82: 2,6,10-Dodecatrien-1-ol, 3,7,11-trimethyl- (INCI: Farnesol, CAS 4602-84-0); fragrance-allergen labeling required above 0,001% (leave-on) / 0,01% (rinse-off). One of the original 26 fragrance allergens (Annex III entries 67-92).",
+      "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+      "publication_date": "2009-11-30",
+      "retrieved_at": "2026-04-26T16:30:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-38008279",
+      "source_type": "pubmed_study",
+      "title": "RIFM fragrance ingredient safety assessment, farnesol, CAS Registry Number 4602-84-0 (Api AM, Belsito D, Botelho D, et al., Food Chem Toxicol 182 Suppl 1:114229, December 2023). Industry safety evaluation supporting fragrance use; primary endpoint of concern is dermal sensitisation.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38008279/",
+      "publication_date": "2023-12-01",
+      "retrieved_at": "2026-04-26T16:30:00Z",
+      "authority_level": "industry",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-15153123",
+      "source_type": "pubmed_study",
+      "title": "Schnuch A, Uter W, Geier J, Lessmann H, Frosch PJ — Contact allergy to farnesol in 2021 consecutively patch-tested patients. Results of the IVDK. Contact Dermatitis 50(3):117-21, 2004. 22 of 2021 patients (1.1%, 95% CI 0.7-1.6%) positive at 5% petrolatum; strongest association with propolis (OR 6.2). Establishes farnesol as a clinically relevant contact allergen.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15153123/",
+      "publication_date": "2004-03-01",
+      "retrieved_at": "2026-04-26T16:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-20858058",
+      "source_type": "pubmed_study",
+      "title": "Allergic contact dermatitis caused by farnesol: clinical relevance (Contact Dermatitis 2010, PMID 20858058). Documents clinical relevance of farnesol-positive patch test reactions across multi-centre European dermatology populations.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20858058/",
+      "publication_date": "2010-09-01",
+      "retrieved_at": "2026-04-26T16:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "sccs",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "Established contact allergen in humans (Table 13-1, SCCS/1459/11): rating ++ to +++ (between 11 and 1000 published positive patch-test cases). Asterisked as identified in 1999 SCCNFP fragrance allergens opinion (one of original 26). Itemised in Table 13-5 (Established fragrance contact allergens of special concern) as posing a high risk of sensitisation to the consumer (>100 reported cases). NOT classified by SCCS as a prehapten or prohapten (absent from Table 13-6); sensitisation is intrinsic to the parent molecule rather than autoxidation- or bioactivation-mediated. SCCS general threshold of 0.01% (100 ppm) applies for high-concern allergens lacking individual elicitation thresholds.",
+      "assessment_date": "2012-06-27",
+      "source_id": "src-sccs-1459-11",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "FARNESOL*                                              4602-84-0                       ++ - +++",
+        "page_reference": "sccs_o_073.pdf, p. 104 (Table 13-1: Established contact allergens in humans)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "sccs1459farnesol"
+      }
+    },
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "EU Annex III Reference 82 (Farnesol, CAS 4602-84-0; chemical name: 2,6,10-Dodecatrien-1-ol, 3,7,11-trimethyl-): fragrance-allergen disclosure required when concentration exceeds 0.001% in leave-on products or 0.01% in rinse-off products. One of the original 26 fragrance allergens (Annex III entries 67-92, Reg (EC) 1223/2009).",
+      "assessment_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii-82",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The presence of the substance must be indicated in the list of ingredients referred to in Article 19(1)(g) when its concentration exceeds: 0,001 % in leave-on products 0,01 % in rinse-off products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Reference 82 (Farnesol / 2,6,10-Dodecatrien-1-ol, 3,7,11-trimethyl-), column (h)",
+        "extraction_method": "web_text",
+        "excerpt_hash": "annex3entry82farn"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 0.001,
+      "threshold_source": "EU Reg 1223/2009 Annex III Reference 82 — labeling declaration threshold for Farnesol fragrance allergen in leave-on products",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii-82",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,001 % in leave-on products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Reference 82 column (h)",
+        "extraction_method": "web_text",
+        "excerpt_hash": "annex3entry82farn"
+      }
+    },
+    {
+      "product_type": "rinse_off",
+      "safe_concentration": 0.01,
+      "threshold_source": "EU Reg 1223/2009 Annex III Reference 82 — labeling declaration threshold for Farnesol fragrance allergen in rinse-off products",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii-82",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,01 % in rinse-off products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Reference 82 column (h)",
+        "extraction_method": "web_text",
+        "excerpt_hash": "annex3entry82farn"
+      }
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "38008279",
+      "15153123",
+      "20858058"
+    ],
+    "evidence_summary": "Farnesol (CAS 4602-84-0) is an acyclic sesquiterpene alcohol (C15H26O; 3,7,11-Trimethyl-2,6,10-dodecatrien-1-ol) used as a fragrance ingredient with a delicate floral/lily-of-the-valley odor. It is one of the original 26 fragrance allergens listed in EU Cosmetics Regulation 1223/2009 Annex III (Reference 82), requiring label declaration above 0.001% in leave-on products and 0.01% in rinse-off products. The SCCS opinion SCCS/1459/11 (2012) classifies Farnesol in Table 13-1 as an established contact allergen in humans with rating ++ to +++ (between 11 and 1000 published positive patch-test cases) and additionally itemises it in Table 13-5 (Established fragrance contact allergens of special concern, single chemicals only) as one of 12 fragrance allergens posing a high risk of sensitisation to the consumer. NOTABLE: SCCS does NOT classify Farnesol as a prehapten or prohapten (absent from Table 13-6); the prehapten list comprises Geranial, Geraniol, Geranyl acetate, Limonene, Linalool, Linalyl acetate, and alpha-terpinene — Farnesol's sensitisation is intrinsic to the parent molecule rather than autoxidation- or bioactivation-mediated. The Schnuch et al. 2004 IVDK multi-centre patch-test study (Contact Dermatitis 50:117-21) found 1.1% (22/2021, 95% CI 0.7-1.6%) of consecutively-tested dermatitis patients positive to farnesol at 5% petrolatum, with strong association to propolis sensitivity (OR 6.2); the 2010 follow-up (PMID 20858058) confirmed clinical relevance of these reactions. The RIFM Fragrance Ingredient Safety Assessment (Api et al. 2023, Food Chem Toxicol 182 Suppl 1:114229) provides the most recent industry-derived safety evaluation. CIR has NOT published a standalone safety assessment of Farnesol — verified absent from the Dec 2017/Jul 2018 QRT (alphabetical traversal: Fibronectin → Formaldehyde with no Farnesol row between them, where it would belong); under CIR policy, fragrance-only ingredients are deferred to RIFM. Reg (EU) 2023/1545 expanded the Annex III allergen list to >80 substances but did not change Farnesol's Reference 82 thresholds.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Established contact allergen in humans per SCCS/1459/11 Table 13-1: classified ++ to +++ (between 11 and 1000 published positive patch test cases). Asterisked as identified in 1999 SCCNFP fragrance allergens opinion.",
+      "Itemised in SCCS Table 13-5 as one of 12 'Established fragrance contact allergens of special concern' (single chemicals only) posing a high risk of sensitisation to the consumer (>100 reported cases) — alongside Cinnamal, Cinnamyl Alcohol, Citral, Coumarin, Eugenol, Geraniol, Hydroxycitronellal, HICC, Isoeugenol, oxidised Limonene and oxidised Linalool.",
+      "Mandatory EU label disclosure (Annex III Reference 82) when concentration exceeds 0.001% leave-on or 0.01% rinse-off; ingredient cannot be hidden under generic 'Parfum/Fragrance' declaration above these thresholds.",
+      "IVDK multi-centre patch-test prevalence (Schnuch 2004, n=2021): 1.1% positive at 5% petrolatum (95% CI 0.7-1.6%); strongest co-reactivity with propolis (OR 6.2) and a 4.3-fold association with fragrance mix I positivity. Disproportionate impact in young women and office workers (hand and face most affected).",
+      "Cross-reactivity / co-sensitisation pattern with propolis is clinically significant — propolis-sensitised patients should be considered for farnesol patch testing and vice versa.",
+      "No standalone CIR safety assessment exists — verified absent from CIR Quick Reference Table (Dec 2017/Jul 2018) by alphabetical traversal (Fibronectin → Formaldehyde, no Farnesol). CIR defers fragrance-only ingredients to RIFM (Research Institute for Fragrance Materials).",
+      "Reg (EU) 2023/1545 expanded the Annex III fragrance allergen list to >80 substances; transition period for new products through July 2028."
+    ],
+    "known_benefits": [
+      "Naturally occurring sesquiterpene alcohol; constituent of citronella, cyclamen, lemongrass, rose, musk, and balsam essential oils, providing a delicate floral/lily-of-the-valley fragrance note.",
+      "Functions both as perfuming agent and as a deodorant ingredient (CosIng functions: Deodorant, Perfuming) due to weak antimicrobial activity against axillary odour-causing bacteria.",
+      "RIFM has comprehensively assessed Farnesol (Api et al. 2023, Food Chem Toxicol 182 Suppl 1:114229) supporting safe fragrance use at typical concentrations subject to the SCCS-recommended general threshold for high-concern allergens.",
+      "Unlike Limonene/Linalool/Geraniol, Farnesol is NOT classified by SCCS as a prehapten — allergen risk does not amplify substantially with air-oxidation aging, simplifying formulation stability requirements."
+    ]
+  }
+}

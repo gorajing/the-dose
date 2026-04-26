@@ -1,0 +1,135 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "HYDROLYZED SOY PROTEIN",
+    "cas_number": "68607-88-5",
+    "common_names": [
+      "Hydrolysed Soy Protein",
+      "Hydrolyzed Soybean Protein",
+      "Soy Protein Hydrolysate",
+      "Soya Protein Hydrolysate",
+      "Protein hydrolyzates, soya",
+      "Hydrolyzed Glycine Soja Protein",
+      "Glycine Soja (Soybean) Protein Hydrolysate",
+      "HSP"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-26T16:30:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt-2022",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — Hydrolyzed Soy Protein row: Finding=S (Safe, unconditional); Conclusion=blank (no qualification); Citation=Final Report 9/2015 Available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-26T16:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-fr-2015",
+      "source_type": "cir_report",
+      "title": "CIR Final Report — Safety Assessment of Soy Proteins and Peptides as Used in Cosmetics (Burnett et al.; Status: Final Report; Release Date: October 22, 2015; Panel Meeting Date: September 21-22, 2015). Six soy ingredients reviewed including Hydrolyzed Soy Protein (CAS 68607-88-5).",
+      "url": "https://www.cir-safety.org/sites/default/files/soypep092015final.pdf",
+      "publication_date": "2015-10-22",
+      "retrieved_at": "2026-04-26T16:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-37269084",
+      "source_type": "pubmed_study",
+      "title": "Burnett CL, Bergfeld WF, Belsito DV, Hill RA, Klaassen CD, Liebler DC, Marks JG, Shank RC, Slaga TJ, Snyder PW, Fiume M, Heldreth B. Safety Assessment of Soy Proteins and Peptides as Used in Cosmetics (PMID 37269084), Int J Toxicol, 2023; DOI 10.1177/10915818231174434 — IJT republication of the 2015 CIR Final Report; Panel reaffirmed unconditional safety conclusion for the six soy ingredients.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37269084/",
+      "publication_date": "2023-06-01",
+      "retrieved_at": "2026-04-26T16:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-26332460",
+      "source_type": "pubmed_study",
+      "title": "Yagami A, Suzuki K, Nakamura M, Sano A, Iwata Y, Kobayashi T, Suzuki M, Hara K, Teshima R, Matsunaga K. Case of anaphylactic reaction to soy following percutaneous sensitization by soy-based ingredients in cosmetic products (PMID 26332460), J Dermatol, 2015 Sep;42(9):917-918; DOI 10.1111/1346-8138.12966 — single documented case report of cosmetic-route soy-protein percutaneous sensitization with subsequent food-soy anaphylaxis.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26332460/",
+      "publication_date": "2015-09-01",
+      "retrieved_at": "2026-04-26T16:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-27593503",
+      "source_type": "pubmed_study",
+      "title": "Verhulst L, Goossens A. Cosmetic components causing contact urticaria: a review and update (PMID 27593503), Contact Dermatitis, 2016 Dec;75(6):333-344; DOI 10.1111/cod.12679 — review noting vegetable proteins (almond, wheat, soy) replaced animal proteins in cosmetics post-BSE and that protein-induced contact urticaria reports are increasing in frequency, but soy-specific cases remain rare relative to wheat.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27593503/",
+      "publication_date": "2016-12-01",
+      "retrieved_at": "2026-04-26T16:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "class_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2015-10-22",
+      "source_id": "src-cir-fr-2015",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The CIR Expert Panel concluded that the following soy-based ingredients are safe in cosmetics in the present practices of use and concentration described in this safety assessment:\n\nglycine max (soybean) polypeptide\nglycine soja (soybean) peptide*\nglycine soja (soybean) protein\nhydrolyzed soy protein\nhydrolyzed soy protein extract*\nhydrolyzed soymilk protein",
+        "page_reference": "soypep092015final.pdf, p. 8, CONCLUSION section",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "b9f4e2a317d85c61"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "37269084",
+      "26332460",
+      "27593503"
+    ],
+    "evidence_summary": "Hydrolyzed Soy Protein (HSP; CAS 68607-88-5; EC 271-770-5) is a heterogeneous mixture of peptides and free amino acids produced by acid, alkaline, or enzymatic partial hydrolysis of glycine soja (soybean) protein. It functions in cosmetics primarily as a hair conditioning agent and skin conditioning agent. Per the 2015 CIR Concentration of Use survey, HSP has the most reported uses among the six soy-derived cosmetic ingredients (862 reported uses; ~half in non-coloring hair products) with a maximum reported use concentration of 3.5% in mascara. The CIR Final Report on Soy Proteins and Peptides (released October 22, 2015; panel meeting September 21-22, 2015; republished IJT 2023 PMID 37269084) concluded that all six soy-based ingredients including HSP are safe in cosmetics in the present practices of use and concentration — UNCONDITIONALLY, with NO molecular weight restriction analogous to the 3500 Da cap imposed on Hydrolyzed Wheat Protein. The CIR's reasoning: HSP is non-irritating in human and animal studies up to 25%, non-sensitizing in human and animal studies up to 25%, and the typical commercial MW distribution clusters in the 300-2000 Da range (well below the ~3500 Da threshold required for IgE crosslinking). The CIR explicitly noted 'No occurrences of Type 1 (i.e., immediate) hypersensitivity reactions to personal care products that contain soy peptide ingredients were reported in the public literature' as of the report. NOTABLY, a single case report published the same month as the CIR FR (Yagami et al. 2015, J Dermatol, PMID 26332460) documented one patient with cosmetic-induced percutaneous soy sensitization leading to soy food anaphylaxis — the soy parallel to the wheat-protein 'Cha no Shizuku' epidemic, but at vastly smaller scale (single case versus >2000 Japanese patients for HWP). Importantly, NO SCCS opinion on hydrolyzed soy protein exists, in contrast to HWP which received SCCS/1534/14 in 2014 in response to the wheat epidemic. This packet is the second hydrolyzed-protein entry in TheDose corpus (after Hydrolyzed Wheat Protein) and demonstrates that the multi-jurisdiction (CIR + SCCS) regulatory pattern characteristic of HWP does NOT generalize across the hydrolyzed-protein class — soy received only the CIR review, with no SCCS escalation.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Heterogeneous mixture concern (CLASS-LEVEL): like all hydrolyzed proteins, HSP is not a single chemical entity — molecular weight distributions span 300 to <5000 Da depending on hydrolysis method. Unlike HWP, no MW restriction is mandated by CIR for HSP, but consumers and formulators cannot infer the MW profile from a label declaration alone. The general principle that polypeptides ≥30 amino acids (~3500 Da) carry IgE-crosslinking potency applies in theory to soy as it does to wheat.",
+      "Documented isolated case of cosmetic-induced soy percutaneous sensitization with food-soy anaphylaxis: Yagami et al. 2015 (PMID 26332460) reported a single Japanese patient with this pattern, published the same month as the CIR Final Report (and likely not integrated into the CIR's literature review). This case is mechanistically analogous to the HWP-WDEIA pattern but lacks the epidemic scale that drove regulatory action against HWP. Continued post-market surveillance is warranted.",
+      "Soy is a major food allergen: FDA (FALCPA, 21 USC §343) and EU (Regulation 1169/2011 Annex II) require allergen labeling for soybeans in foods. EU cosmetic regulation does NOT require soy allergen labeling. For the small population of pre-existing soy-allergic individuals, dermal exposure to HSP is a theoretical risk even though CIR found no dermal reactions in HSP-naive subjects up to 25%.",
+      "Phytoestrogen residues: soybeans contain isoflavones (genistein, daidzein) with weak estrogenic activity. CIR noted hydrolysis significantly reduces phytoestrogen content but did not quantify residuals in commercial HSP. Industry-reported heavy metal limits for HSP (≤10 ppm As, 1 ppm Hg, 10 ppm Fe) appear within typical cosmetic standards.",
+      "Aerosolized exposure: HSP is reported in body/hand sprays at up to 0.021% and incidental inhalation-spray uses up to 1.3%. CIR concluded incidental inhalation does not pose additional risk because 95-99% of aerosol droplets exceed 10 μm aerodynamic diameter and would deposit in the upper airway, not the deep lung."
+    ],
+    "known_benefits": [
+      "Established functional uses: hair conditioning agent, skin conditioning agent, film former. Widely used (862 reported uses in cosmetics per 2015 CIR/VCRP) at typical concentrations 0.0001-3.5%.",
+      "Strong cosmetic safety profile per CIR (2015, reaffirmed 2023): non-irritating in dermal studies up to 25% in animals and humans; non-sensitizing in dermal studies up to 25% in animals and humans; non-mutagenic in S. typhimurium TA 1535/pSK1002 assay up to 5000 μg/mL with and without S9 metabolic activation.",
+      "Unconditionally approved by CIR with no MW restriction (in contrast to HWP, which is conditionally approved only at MW ≤3500 Da). The typical commercial HSP MW distribution clusters at 300-2000 Da — well below the IgE-crosslinking threshold even without an explicit regulatory cap.",
+      "Demonstrated low systemic absorption: while CIR noted 'no experimental data were available for the dermal absorption of hydrolyzed soy protein,' the panel concluded systemic toxicity from cutaneous exposure would be negligible based on water solubility, MW profile, and oral GRAS status (FDA peptone substance, 21 CFR §184.1553)."
+    ]
+  }
+}

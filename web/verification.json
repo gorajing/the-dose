@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-26T21:22:43.982960+00:00",
+  "verified_at": "2026-04-26T23:34:16.189601+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -2257,17 +2257,18 @@
           "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
           "source_type": "cir_report",
           "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
-          "provenance": "cache",
+          "provenance": "archive",
           "size_bytes": 545461,
           "fetch_status": "ok"
         },
-        "src-sccs-1514": {
-          "url": "https://health.ec.europa.eu/publications/revised-opinion-parabens_en",
+        "src-sccs-1652": {
+          "url": "https://health.ec.europa.eu/system/files/2023-12/sccs_o_276_final.pdf",
           "source_type": "sccs_opinion",
-          "sha256": null,
-          "provenance": "unavailable",
-          "fetch_status": "error",
-          "error": "HTTP Error 404: Not Found"
+          "sha256": "ac7c5019c2ebaa486e8e96305dabd85fbd5c55ce8b8eb8de20c7e3cb823d7fa0",
+          "provenance": "live",
+          "archive": "ac7c5019c2ebaa48.pdf",
+          "size_bytes": 4288290,
+          "fetch_status": "ok"
         },
         "src-cir-2008-group": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/19101832/",
@@ -2277,58 +2278,62 @@
           "size_bytes": 126102,
           "fetch_status": "ok"
         },
-        "src-nohynek-2015": {
-          "url": "https://pubmed.ncbi.nlm.nih.gov/25857369/",
-          "source_type": "pubmed_study",
-          "sha256": "38997583eb770a09998d7f7a3fd0a1bbb0740840c7fb20b470694c740629f7e7",
-          "provenance": "archive",
-          "size_bytes": 148693,
-          "fetch_status": "ok"
-        },
         "src-darbre-2004": {
-          "url": "https://pubmed.ncbi.nlm.nih.gov/15208741/",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14745841/",
           "source_type": "pubmed_study",
           "sha256": "3fadc79665cc4be1470b31dea78ef1e253834c10cc0606beff64f6b046134150",
           "provenance": "archive",
           "size_bytes": 166356,
           "fetch_status": "ok"
         },
-        "src-broniowska-2021": {
-          "url": "https://pubmed.ncbi.nlm.nih.gov/34921565/",
+        "src-sanchez-perez-2006": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16487285/",
           "source_type": "pubmed_study",
-          "sha256": "e22471752ba025bc38b6980fd045822045beedac094a4af1c07ffb14d7c2716e",
-          "provenance": "archive",
-          "size_bytes": 131977,
+          "sha256": "a2e78841f3ce81b8f8cbf6faffa83c2b9c813b392d1e2c33a5b320119c35bab4",
+          "provenance": "live",
+          "archive": "a2e78841f3ce81b8.html",
+          "size_bytes": 143266,
+          "fetch_status": "ok"
+        },
+        "src-hafeez-2013": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24305662/",
+          "source_type": "pubmed_study",
+          "sha256": "d62fc336800131062692787267a143e877424d0ba4c46f434d26395f7af0d05d",
+          "provenance": "live",
+          "archive": "d62fc33680013106.html",
+          "size_bytes": 130758,
           "fetch_status": "ok"
         }
       },
       "excerpt_checks": [
         {
           "source_id": "src-cir-qrt",
-          "excerpt_text": "Methylparaben | S | [no detail column entry] | IJT 27(S4):1-82, 2008",
+          "excerpt_text": "Methylparaben | S | | IJT 27(S4): 1-82, 2008 JACT 3(5):147-209, 1984 (original report)",
           "page_reference": "QRT-122017revised072018.pdf, p. 75",
-          "old_hash": "qrtp84methylpars",
-          "content_hash": "2988c6ca369b1d6a",
+          "old_hash": "qrtp75methylpars",
+          "content_hash": "3f09ff3eee44b988",
           "verification": {
             "ingredient_found": true,
             "finding_found": true,
             "citation_found": true,
-            "status": "verified_live"
+            "status": "verified_archived"
           }
         },
         {
-          "source_id": "src-sccs-1514",
-          "excerpt_text": "SCCS/1514/13 (2013-12-10): Methylparaben safe for use as a preservative in cosmetic products up to a\u2026",
-          "page_reference": "SCCS/1514/13, conclusions section \u2014 methylparaben",
-          "old_hash": "sccs1514methpar13",
-          "content_hash": "903f1f6c6a83c522",
+          "source_id": "src-sccs-1652",
+          "excerpt_text": "the SCCS is of the opinion that the use of Methylparaben as a preservative in cosmetic products at c\u2026",
+          "page_reference": "SCCS/1652/23, p. 3 (Abstract, conclusion to Question 1)",
+          "old_hash": "sccs1652methpara",
+          "content_hash": "d4a9abbfe8b9e6c5",
           "verification": {
-            "status": "live_unavailable",
-            "error": "HTTP Error 404: Not Found"
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
           }
         }
       ],
-      "status": "partial"
+      "status": "verified_live"
     },
     "myristyl-alcohol": {
       "ingredient": "MYRISTYL ALCOHOL",
@@ -12674,6 +12679,495 @@
       },
       "excerpt_checks": [],
       "status": "unverifiable_legacy"
+    },
+    "cellulose-gum": {
+      "ingredient": "CELLULOSE GUM",
+      "file": "cellulose-gum.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-cir-cellulose-ethers-1986": {
+          "url": "https://journals.sagepub.com/doi/abs/10.3109/10915818609141925",
+          "source_type": "cir_report",
+          "sha256": null,
+          "provenance": "unavailable",
+          "fetch_status": "error",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        "src-pmid-34415254": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34415254/",
+          "source_type": "pubmed_study",
+          "sha256": "ab2c7f20788d3e06f7b3e8357f844b12c8fa3759c1aa4b5033b456be9748d464",
+          "provenance": "live",
+          "archive": "ab2c7f20788d3e06.html",
+          "size_bytes": 156514,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Cellulose Gum | S | | Amended safety assessment 03/09 - Available from CIR JACT 5(3):1-59, 1986 (ori\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 22",
+          "old_hash": "7fa38ffd10b0bea9",
+          "content_hash": "7fa38ffd10b0bea9",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "cucumis-sativus-cucumber-fruit-extract": {
+      "ingredient": "CUCUMIS SATIVUS (CUCUMBER) FRUIT EXTRACT",
+      "file": "cucumis-sativus-cucumber-fruit-extract.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-cir-fr-2012": {
+          "url": "https://www.cir-safety.org/sites/default/files/cucum062012final.pdf",
+          "source_type": "cir_report",
+          "sha256": "595a4e1ea3213da24839f3e2b1fb963222318c502f47b803dde6be577567aa08",
+          "provenance": "live",
+          "archive": "595a4e1ea3213da2.pdf",
+          "size_bytes": 413124,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-24861368": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24861368/",
+          "source_type": "pubmed_study",
+          "sha256": "2cbef8ee108e56cb60b4ce7dca61ce0cfe38071fbc2cf40edee26e9a0733c9e4",
+          "provenance": "live",
+          "archive": "2cbef8ee108e56cb.html",
+          "size_bytes": 110823,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-23098877": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23098877/",
+          "source_type": "pubmed_study",
+          "sha256": "0da0406283abaa54666096d70c3e8d1436c3ae80de0a0b9f6b001b2c7d3ae55c",
+          "provenance": "live",
+          "archive": "0da0406283abaa54.html",
+          "size_bytes": 118860,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-32656449": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32656449/",
+          "source_type": "pubmed_study",
+          "sha256": "174db9948cb16a2c76644a763e291a2f331245f81b3bdff1b6de2d597f15fe47",
+          "provenance": "live",
+          "archive": "174db9948cb16a2c.html",
+          "size_bytes": 140892,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Cucumis Sativus (Cucumber) Fruit Extract S IJT 33(Suppl. 2):47\u201064, 2014",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 160",
+          "old_hash": "f5e3a9c7b1d24806",
+          "content_hash": "353340e9d5e092fd",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": true,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "saccharum-officinarum-extract": {
+      "ingredient": "SACCHARUM OFFICINARUM (SUGARCANE) EXTRACT",
+      "file": "saccharum-officinarum-extract.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-41243165": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41243165/",
+          "source_type": "pubmed_study",
+          "sha256": "dcef8cef4ded37332f00518193246ccc3cdd0fddd61753ec72a7b649c5a2ad37",
+          "provenance": "live",
+          "archive": "dcef8cef4ded3733.html",
+          "size_bytes": 143370,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-38203191": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38203191/",
+          "source_type": "pubmed_study",
+          "sha256": "4faf885cfefdf43b00ce2f64485c6fe70f2f939b41c8719be1b0766f7678d994",
+          "provenance": "live",
+          "archive": "4faf885cfefdf43b.html",
+          "size_bytes": 149163,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Saccharum Officinarum (Sugarcane) Extract S Final Report 12/2021 Available from CIR",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 495",
+          "old_hash": "315efd3869dc6e3b",
+          "content_hash": "315efd3869dc6e3b",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "chamomilla-recutita-matricaria-flower-extract": {
+      "ingredient": "CHAMOMILLA RECUTITA (MATRICARIA) FLOWER EXTRACT",
+      "file": "chamomilla-recutita-matricaria-flower-extract.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-cir-fr-2016": {
+          "url": "https://www.cir-safety.org/sites/default/files/chamomilla%20recutita.pdf",
+          "source_type": "cir_report",
+          "sha256": "d78b8df0bd3aa55114a18419a5174f96998cff72de471c21fb11b8657f83960a",
+          "provenance": "live",
+          "archive": "d78b8df0bd3aa551.pdf",
+          "size_bytes": 2000317,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-20557339": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20557339/",
+          "source_type": "pubmed_study",
+          "sha256": "34817b3cb0c354dc3e13336970f91e3bebf3c684c5196617e6be9beca4d77dcb",
+          "provenance": "live",
+          "archive": "34817b3cb0c354dc.html",
+          "size_bytes": 152209,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-12492516": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12492516/",
+          "source_type": "pubmed_study",
+          "sha256": "d13f772ee5b760098027db6b6ac000067fcee13432de28c1faf5581421b41cf2",
+          "provenance": "live",
+          "archive": "d13f772ee5b76009.html",
+          "size_bytes": 146144,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-35454969": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35454969/",
+          "source_type": "pubmed_study",
+          "sha256": "3186d6822e6a10f56f0ba32583cc9fdd666fd9cf2b4b92f71a2fd225ad42fcf9",
+          "provenance": "live",
+          "archive": "3186d6822e6a10f5.html",
+          "size_bytes": 146130,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Chamomilla Recutita (Matricaria) Flower Extract | SQ | The CIR Expert Panel concluded that the follo\u2026",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 118 (Chamomilla Recutita section)",
+          "old_hash": "076402d557705d23",
+          "content_hash": "076402d557705d23",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "hedera-helix-extract": {
+      "ingredient": "HEDERA HELIX (IVY) EXTRACT",
+      "file": "hedera-helix-extract.json",
+      "sources": {
+        "src-pubmed-3652685": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3652685/",
+          "source_type": "pubmed_study",
+          "sha256": "8e1544173fa618b3015503cdcbc9f7b908223e9aafeb19f46bb6ea35c9180add",
+          "provenance": "live",
+          "archive": "8e1544173fa618b3.html",
+          "size_bytes": 149785,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-3180778": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3180778/",
+          "source_type": "pubmed_study",
+          "sha256": "b88d9ec2cbcd7a827e980a86425d84f4b0ff8deb91a37e93d48b96eef9685930",
+          "provenance": "live",
+          "archive": "b88d9ec2cbcd7a82.html",
+          "size_bytes": 137599,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-20236156": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20236156/",
+          "source_type": "pubmed_study",
+          "sha256": "2999e9f731291d5a0ec53fa42b1e1fd43f8e21c2b0769cade9aff30f368632b7",
+          "provenance": "live",
+          "archive": "2999e9f731291d5a.html",
+          "size_bytes": 144028,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
+    },
+    "isoeugenol": {
+      "ingredient": "ISOEUGENOL",
+      "file": "isoeugenol.json",
+      "sources": {
+        "src-sccs-1459-11": {
+          "url": "https://health.ec.europa.eu/system/files/2016-11/sccs_o_102_0.pdf",
+          "source_type": "sccs_opinion",
+          "sha256": "bed50ca106b5ed3aaf564194446bec7c20d0930d72c5f080ec48bbf97110bfb4",
+          "provenance": "live",
+          "archive": "bed50ca106b5ed3a.pdf",
+          "size_bytes": 4353982,
+          "fetch_status": "ok"
+        },
+        "src-eu-annex-iii-73": {
+          "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+          "source_type": "cosing_entry",
+          "sha256": "3a85a34316b6ac4d055572b2fd474f2e805a139de59e297919a615b7ee99e3d1",
+          "provenance": "live",
+          "archive": "3a85a34316b6ac4d.html",
+          "size_bytes": 892246,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-26723296": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26723296/",
+          "source_type": "pubmed_study",
+          "sha256": "396bd34397df9b3cf5aa13df75df2a80bee21f3c63089691e9ad312cb34914ea",
+          "provenance": "live",
+          "archive": "396bd34397df9b3c.html",
+          "size_bytes": 174433,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-9084914": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9084914/",
+          "source_type": "pubmed_study",
+          "sha256": "e5f1f5804e498b8fd68b8dd03f14a6b704e6801364750ba70610f8467e245a6a",
+          "provenance": "live",
+          "archive": "e5f1f5804e498b8f.html",
+          "size_bytes": 150025,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-10554062": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10554062/",
+          "source_type": "pubmed_study",
+          "sha256": "c26770568cb4bad8fc0f9a6b2dc1f7e11dc39f75980a684fea8621811f76b245",
+          "provenance": "live",
+          "archive": "c26770568cb4bad8.html",
+          "size_bytes": 138882,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-37042673": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37042673/",
+          "source_type": "pubmed_study",
+          "sha256": "8d59e5d2fc5ad039d454437bb4c8ff87ab6a94c77e6a16b0f17475ea896a9523",
+          "provenance": "live",
+          "archive": "8d59e5d2fc5ad039.html",
+          "size_bytes": 163144,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-sccs-1459-11",
+          "excerpt_text": "ISOEUGENOL* 97-54-1 +++",
+          "page_reference": "sccs_o_102_0.pdf, p. 107 (Table 13-1: Established contact allergens in humans)",
+          "old_hash": "sccs1459iso107",
+          "content_hash": "3066338b9b32e25c",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        },
+        {
+          "source_id": "src-eu-annex-iii-73",
+          "excerpt_text": "0,02 %",
+          "page_reference": "EU Reg 1223/2009 Annex III, Reference 73 (Isoeugenol), column (g) Maximum concentration in ready for use preparation",
+          "old_hash": "annex3entry73iso",
+          "content_hash": "7aa2c48e44cb23d9",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "lavandula-angustifolia-oil": {
+      "ingredient": "LAVANDULA ANGUSTIFOLIA (LAVENDER) OIL",
+      "file": "lavandula-angustifolia-oil.json",
+      "sources": {
+        "src-eu-annex-iii-360": {
+          "url": "https://web.archive.org/web/20250207121202/https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1545",
+          "source_type": "cosing_entry",
+          "sha256": "e848be42a18f8339c38ecadc668624d3b73390b84d901eaee38743758f1ea023",
+          "provenance": "live",
+          "archive": "e848be42a18f8339.html",
+          "size_bytes": 341285,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-18759894": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18759894/",
+          "source_type": "pubmed_study",
+          "sha256": "ac4b916a5b28f3b19c97f12a69ed7b86dcdc46ddd093cbe978d27f11f322c225",
+          "provenance": "archive",
+          "size_bytes": 166040,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-18154552": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18154552/",
+          "source_type": "pubmed_study",
+          "sha256": "689fd8a504a940d01f0f6f126361c5a165ae1834716984ad2a68bb82df279dc9",
+          "provenance": "archive",
+          "size_bytes": 172953,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-26671837": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26671837/",
+          "source_type": "pubmed_study",
+          "sha256": "80df788db5a6555aee19b034bdea027df8b9d7934691a0534ed6adfd02422033",
+          "provenance": "archive",
+          "size_bytes": 142109,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-eu-annex-iii-360",
+          "excerpt_text": "360 ... Lavandula angustifolia oil/extract ... Lavandula Angustifolia Oil; Lavandula Angustifolia Fl\u2026",
+          "page_reference": "EU Reg 2023/1545 (OJ L 188/1, 26.7.2023), Annex III Entry 360",
+          "old_hash": "b3a6d12f7e409e5a",
+          "content_hash": "8640a5df161e839f",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
+    },
+    "farnesol": {
+      "ingredient": "FARNESOL",
+      "file": "farnesol.json",
+      "sources": {
+        "src-sccs-1459-11": {
+          "url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_073.pdf",
+          "source_type": "sccs_opinion",
+          "sha256": "31c96a1c055f2152cf3bd47e66b5a16bcd5c1a69f250abbcb063d934f211132e",
+          "provenance": "live",
+          "archive": "31c96a1c055f2152.pdf",
+          "size_bytes": 1105708,
+          "fetch_status": "ok"
+        },
+        "src-eu-annex-iii-82": {
+          "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+          "source_type": "cosing_entry",
+          "sha256": "3a85a34316b6ac4d055572b2fd474f2e805a139de59e297919a615b7ee99e3d1",
+          "provenance": "archive",
+          "size_bytes": 892246,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-38008279": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38008279/",
+          "source_type": "pubmed_study",
+          "sha256": "77ad86f3019b3cdd511fb3bcda5b2a8045b2b4e54bf0b947003b1127692b100c",
+          "provenance": "archive",
+          "size_bytes": 146559,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-15153123": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15153123/",
+          "source_type": "pubmed_study",
+          "sha256": "84e366e7f6697f09637e8ab5f4184cbe74995ebfc648cda7f03ff0f31c23534d",
+          "provenance": "archive",
+          "size_bytes": 156260,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-20858058": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20858058/",
+          "source_type": "pubmed_study",
+          "sha256": "42c188a6a6837ddfe10ce79489b9016e6f2fa725d0175667a411b673ce4876b5",
+          "provenance": "archive",
+          "size_bytes": 144264,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-sccs-1459-11",
+          "excerpt_text": "FARNESOL*                                              4602-84-0                       ++ - +++",
+          "page_reference": "sccs_o_073.pdf, p. 104 (Table 13-1: Established contact allergens in humans)",
+          "old_hash": "sccs1459farnesol",
+          "content_hash": "7a9ed550e6cdd544",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        },
+        {
+          "source_id": "src-eu-annex-iii-82",
+          "excerpt_text": "The presence of the substance must be indicated in the list of ingredients referred to in Article 19\u2026",
+          "page_reference": "EU Reg 1223/2009 Annex III, Reference 82 (Farnesol / 2,6,10-Dodecatrien-1-ol, 3,7,11-trimethyl-), column (h)",
+          "old_hash": "annex3entry82farn",
+          "content_hash": "6b58660c277a80ff",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_document",
+            "reason": "html_source"
+          }
+        }
+      ],
+      "status": "verified_document"
     }
   }
 }
