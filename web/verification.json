@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-26T20:53:49.768975+00:00",
+  "verified_at": "2026-04-26T21:13:29.583909+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -9594,28 +9594,13 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/16492073/",
           "source_type": "pubmed_study",
           "sha256": "3c4e5d16570039f6106206aac3d03777bae267baee6de6418ed28802bdbbc864",
-          "provenance": "live",
-          "archive": "3c4e5d16570039f6.html",
+          "provenance": "archive",
           "size_bytes": 118723,
           "fetch_status": "ok"
         }
       },
-      "excerpt_checks": [
-        {
-          "source_id": "src-pubmed-16492073",
-          "excerpt_text": "triplet-state energy transfer from avobenzone to DESM and (b) scavenging of reactive species are res\u2026",
-          "page_reference": "PubMed PMID 16492073, Photochem Photobiol 2006 May-Jun;82(3):823-828, abstract",
-          "old_hash": "042cd72c16ae244f",
-          "content_hash": "042cd72c16ae244f",
-          "verification": {
-            "ingredient_found": false,
-            "finding_found": null,
-            "citation_found": null,
-            "status": "mismatch"
-          }
-        }
-      ],
-      "status": "mismatch"
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
     },
     "styrene-acrylates-copolymer": {
       "ingredient": "STYRENE/ACRYLATES COPOLYMER",
@@ -11009,8 +10994,7 @@
           "url": "https://www.law.cornell.edu/cfr/text/21/73.2095",
           "source_type": "fda_listing",
           "sha256": "2e7c56d3bb9ee19dfa1e6f431ec24f689034e10cdb55ebf1d42b82392be5fc40",
-          "provenance": "live",
-          "archive": "2e7c56d3bb9ee19d.html",
+          "provenance": "archive",
           "size_bytes": 30103,
           "fetch_status": "ok"
         },
@@ -11018,8 +11002,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/21255091/",
           "source_type": "pubmed_study",
           "sha256": "59e12d4eda90b1e68ab01868d2f4b171016e8a73d249eb3c266c88815bb0c19b",
-          "provenance": "live",
-          "archive": "59e12d4eda90b1e6.html",
+          "provenance": "archive",
           "size_bytes": 145679,
           "fetch_status": "ok"
         },
@@ -11027,8 +11010,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/15335356/",
           "source_type": "pubmed_study",
           "sha256": "de22a4932702ff86d34e1f5182724b9cabc87d0d9c62035fbac6e90499b3a677",
-          "provenance": "live",
-          "archive": "de22a4932702ff86.html",
+          "provenance": "archive",
           "size_bytes": 133506,
           "fetch_status": "ok"
         },
@@ -11036,8 +11018,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/23053552/",
           "source_type": "pubmed_study",
           "sha256": "d9faf63901c3c21b9d26cb8c0c2b2ad179e1d0dd228a62b86777690066b2c775",
-          "provenance": "live",
-          "archive": "d9faf63901c3c21b.html",
+          "provenance": "archive",
           "size_bytes": 128685,
           "fetch_status": "ok"
         },
@@ -11045,8 +11026,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/20516658/",
           "source_type": "pubmed_study",
           "sha256": "ca9a518a13b5f4d0c60a45aa725431a136052425040df9f6c09c9d17bb30d5cc",
-          "provenance": "live",
-          "archive": "ca9a518a13b5f4d0.html",
+          "provenance": "archive",
           "size_bytes": 185690,
           "fetch_status": "ok"
         }
@@ -11059,14 +11039,15 @@
           "old_hash": "99c97812cc9c965d",
           "content_hash": "99c97812cc9c965d",
           "verification": {
-            "ingredient_found": false,
+            "ingredient_found": true,
             "finding_found": null,
             "citation_found": null,
-            "status": "mismatch"
+            "status": "verified_document",
+            "reason": "html_source"
           }
         }
       ],
-      "status": "mismatch"
+      "status": "verified_document"
     },
     "caffeine": {
       "ingredient": "CAFFEINE",
