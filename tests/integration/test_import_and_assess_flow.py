@@ -251,6 +251,83 @@ class TestCASCollisionGuard:
         with pytest.raises(IdentityConflictError):
             use_case.execute(validated_third)
 
+    def test_synonym_guard_is_order_independent(
+        self, session: Session
+    ) -> None:
+        """Codex P1 (PR #6 2nd follow-up): identity resolution must not be
+        order-dependent. The prior implementation only consulted the
+        existing record's common_names, but import REPLACEs common_names
+        rather than UNIONing them — so the synonym list could be lost
+        across re-imports, causing false IdentityConflictError on the same
+        ingredient.
+
+        Reproduction:
+          1. Import packet A with common_names=[A, B] — succeeds, record
+             stored with both synonyms.
+          2. Import packet B with common_names=[B] — synonym guard sees
+             B in existing_synonyms, resolves cleanly. Save overwrites
+             common_names to [B], DROPPING A from the record.
+          3. Re-import packet A with common_names=[A] — A is no longer
+             in the existing record's common_names. Without the fix this
+             would raise IdentityConflictError, blocking a valid re-import
+             of the original synonym pair.
+
+        Fix: synonym recognition is bidirectional. EITHER side can declare
+        the synonym relationship via its common_names. The guard checks
+        both directions before raising.
+        """
+        from thedose.application.import_ingredient_research import (
+            IdentityConflictError,
+        )
+
+        use_case = ImportIngredientResearchUseCase(
+            ingredient_repo=SQLAlchemyIngredientRepository(session),
+            source_repo=SQLAlchemySourceRepository(session),
+            research_snapshot_repo=SQLAlchemyResearchSnapshotRepository(session),
+        )
+
+        # Step 1: import CERAMIDE NP with both synonyms in common_names.
+        first = _load_fixture("glycerin_research_v2.json")
+        first["ingredient"]["inci_name"] = "CERAMIDE NP"
+        first["ingredient"]["cas_number"] = "178436-06-1"
+        first["ingredient"]["common_names"] = ["Ceramide NP", "Ceramide 3"]
+        use_case.execute(validate_packet(first))
+        session.commit()
+
+        # Step 2: import CERAMIDE 3 with common_names=[Ceramide 3] only.
+        # This should resolve cleanly via synonym path, AND should NOT cause
+        # the bidirectional check to fail later by dropping NP from the record.
+        second = _load_fixture("glycerin_research_v2.json")
+        second["ingredient"]["inci_name"] = "CERAMIDE 3"
+        second["ingredient"]["cas_number"] = "178436-06-1"
+        second["ingredient"]["common_names"] = ["Ceramide 3"]
+        report2 = use_case.execute(validate_packet(second))
+        session.commit()
+        assert report2.was_new is False
+
+        # Step 3: re-import CERAMIDE NP. Without the bidirectional fix, this
+        # would raise IdentityConflictError because the record's common_names
+        # was just overwritten to ["Ceramide 3"] (NP no longer listed). With
+        # the fix, the new packet's common_names=["Ceramide NP", "Ceramide 3"]
+        # contains the existing INCI ("Ceramide 3") — so cross-recognition
+        # allows the resolve.
+        third = _load_fixture("glycerin_research_v2.json")
+        third["ingredient"]["inci_name"] = "CERAMIDE NP"
+        third["ingredient"]["cas_number"] = "178436-06-1"
+        third["ingredient"]["common_names"] = ["Ceramide NP", "Ceramide 3"]
+        report3 = use_case.execute(validate_packet(third))
+        session.commit()
+        assert report3.was_new is False
+
+        # And finally: a genuinely-new INCI with same CAS but no synonym
+        # cross-recognition still raises (the guard isn't disabled).
+        fourth = _load_fixture("glycerin_research_v2.json")
+        fourth["ingredient"]["inci_name"] = "CERAMIDE FAKE-3"
+        fourth["ingredient"]["cas_number"] = "178436-06-1"
+        fourth["ingredient"]["common_names"] = ["Ceramide Fake-3"]
+        with pytest.raises(IdentityConflictError):
+            use_case.execute(validate_packet(fourth))
+
     def test_synonym_guard_tolerates_whitespace(
         self, session: Session
     ) -> None:

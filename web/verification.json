@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-26T20:57:23.780645+00:00",
+  "verified_at": "2026-04-26T21:12:08.581226+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -9593,28 +9593,13 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/16492073/",
           "source_type": "pubmed_study",
           "sha256": "3c4e5d16570039f6106206aac3d03777bae267baee6de6418ed28802bdbbc864",
-          "provenance": "live",
-          "archive": "3c4e5d16570039f6.html",
+          "provenance": "archive",
           "size_bytes": 118723,
           "fetch_status": "ok"
         }
       },
-      "excerpt_checks": [
-        {
-          "source_id": "src-pubmed-16492073",
-          "excerpt_text": "triplet-state energy transfer from avobenzone to DESM and (b) scavenging of reactive species are res\u2026",
-          "page_reference": "PubMed PMID 16492073, Photochem Photobiol 2006 May-Jun;82(3):823-828, abstract",
-          "old_hash": "042cd72c16ae244f",
-          "content_hash": "042cd72c16ae244f",
-          "verification": {
-            "ingredient_found": false,
-            "finding_found": null,
-            "citation_found": null,
-            "status": "mismatch"
-          }
-        }
-      ],
-      "status": "mismatch"
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
     },
     "styrene-acrylates-copolymer": {
       "ingredient": "STYRENE/ACRYLATES COPOLYMER",
@@ -11575,8 +11560,7 @@
           "url": "https://www.law.cornell.edu/cfr/text/21/73.2095",
           "source_type": "fda_listing",
           "sha256": "2e7c56d3bb9ee19dfa1e6f431ec24f689034e10cdb55ebf1d42b82392be5fc40",
-          "provenance": "live",
-          "archive": "2e7c56d3bb9ee19d.html",
+          "provenance": "archive",
           "size_bytes": 30103,
           "fetch_status": "ok"
         },
@@ -11584,8 +11568,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/21255091/",
           "source_type": "pubmed_study",
           "sha256": "7beae0505b0ecc34ce6cad2c3c88914fa59ae6d5074f4b83d41fcfb2c1ff39ea",
-          "provenance": "live",
-          "archive": "7beae0505b0ecc34.html",
+          "provenance": "archive",
           "size_bytes": 145679,
           "fetch_status": "ok"
         },
@@ -11593,8 +11576,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/15335356/",
           "source_type": "pubmed_study",
           "sha256": "c0a4cd574716399b37cf955b66230916bbcf419d56f355647ee9ffad65d699dc",
-          "provenance": "live",
-          "archive": "c0a4cd574716399b.html",
+          "provenance": "archive",
           "size_bytes": 133506,
           "fetch_status": "ok"
         },
@@ -11602,8 +11584,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/23053552/",
           "source_type": "pubmed_study",
           "sha256": "41c76bb2f872c1e181362cbf63bb8a74b08808b901ed5446b3f21ce4d5913169",
-          "provenance": "live",
-          "archive": "41c76bb2f872c1e1.html",
+          "provenance": "archive",
           "size_bytes": 128685,
           "fetch_status": "ok"
         },
@@ -11611,8 +11592,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/20516658/",
           "source_type": "pubmed_study",
           "sha256": "8285a87e30a6df50e8a442b37d079c21b606975ee515f016153e3d3e5b719a1e",
-          "provenance": "live",
-          "archive": "8285a87e30a6df50.html",
+          "provenance": "archive",
           "size_bytes": 185699,
           "fetch_status": "ok"
         }
@@ -11625,14 +11605,15 @@
           "old_hash": "99c97812cc9c965d",
           "content_hash": "99c97812cc9c965d",
           "verification": {
-            "ingredient_found": false,
+            "ingredient_found": true,
             "finding_found": null,
             "citation_found": null,
-            "status": "mismatch"
+            "status": "verified_document",
+            "reason": "html_source"
           }
         }
       ],
-      "status": "mismatch"
+      "status": "verified_document"
     },
     "bakuchiol": {
       "ingredient": "BAKUCHIOL",

@@ -617,21 +617,47 @@ class ImportIngredientResearchUseCase:
             existing_inci = str(match_by_cas.inci_name)  # already normalized
             new_inci = str(INCIName(identity.inci_name))
             if existing_inci != new_inci:
-                # Build the synonym set defensively. INCIName(...) raises
-                # ValueError on blank/whitespace-only strings, but
-                # `common_names` entries are not item-validated before
-                # persistence, so legacy or packet-provided records can
-                # legitimately include such entries. A blank synonym is
-                # never a real INCI match — skip it rather than letting
-                # ValueError abort the controlled IdentityConflictError
-                # path (Codex P2 finding on PR #6, follow-up review).
-                existing_synonyms: set[str] = set()
-                for n in match_by_cas.common_names:
-                    try:
-                        existing_synonyms.add(str(INCIName(n)))
-                    except ValueError:
-                        continue  # skip blank/whitespace-only synonyms
-                if new_inci not in existing_synonyms:
+                # Bidirectional synonym recognition (Codex P1 finding on PR #6,
+                # 2nd follow-up review): the prior implementation only checked
+                # the existing record's common_names. But import REPLACEs
+                # common_names rather than UNIONing, so import-order can break
+                # the guard:
+                #   1. Import packet A with common_names=[A, B]
+                #   2. Import packet B with common_names=[B] — B is in
+                #      existing_synonyms, resolves cleanly. Save overwrites
+                #      common_names to [B], dropping A.
+                #   3. Re-import packet A with common_names=[A] — A is no
+                #      longer in existing_synonyms. False IdentityConflictError.
+                #
+                # Fix: synonym recognition is bidirectional. Either side can
+                # declare the relationship by listing the other's INCI in its
+                # common_names. The guard checks if EITHER:
+                #   - the new INCI appears in the existing record's common_names
+                #   - the existing INCI appears in the new packet's common_names
+                # Both directions are honest signals of synonymy.
+                #
+                # Build both synonym sets defensively. INCIName(...) raises
+                # ValueError on blank/whitespace-only strings; skip those.
+                def _normalize_synonyms(names: list[str]) -> set[str]:
+                    out: set[str] = set()
+                    for n in names:
+                        try:
+                            out.add(str(INCIName(n)))
+                        except ValueError:
+                            continue
+                    return out
+
+                existing_synonyms = _normalize_synonyms(
+                    list(match_by_cas.common_names)
+                )
+                new_synonyms = _normalize_synonyms(
+                    list(identity.common_names)
+                )
+                cross_recognized = (
+                    new_inci in existing_synonyms
+                    or existing_inci in new_synonyms
+                )
+                if not cross_recognized:
                     raise IdentityConflictError(
                         f"CAS {identity.cas_number} matches ingredient "
                         f"{match_by_cas.id} with canonical INCI "
