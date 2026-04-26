@@ -193,6 +193,64 @@ class TestCASCollisionGuard:
         assert "GLYCYRRHIZA INFLATA" in str(excinfo.value)
         assert "common_names" in str(excinfo.value)
 
+    def test_synonym_guard_skips_blank_common_names(
+        self, session: Session
+    ) -> None:
+        """Codex P2 (PR #6 follow-up): blank/whitespace common_names entries
+        must not crash the synonym guard with ValueError.
+
+        INCIName.__post_init__ rejects empty/whitespace-only strings. Legacy
+        or packet-provided common_names entries can include blanks (they're
+        not item-validated before persistence). The guard must skip them
+        rather than let ValueError abort the controlled IdentityConflictError
+        path.
+        """
+        from thedose.application.import_ingredient_research import (
+            IdentityConflictError,
+        )
+
+        # First import: CERAMIDE NP with a blank-string common_names entry
+        # AND the legitimate "Ceramide 3" synonym.
+        first_packet = _load_fixture("glycerin_research_v2.json")
+        first_packet["ingredient"]["inci_name"] = "CERAMIDE NP"
+        first_packet["ingredient"]["cas_number"] = "178436-06-1"
+        first_packet["ingredient"]["common_names"] = [
+            "Ceramide NP",
+            "   ",  # whitespace-only — would crash naive INCIName(n)
+            "Ceramide 3",
+        ]
+        validated_first = validate_packet(first_packet)
+        use_case = ImportIngredientResearchUseCase(
+            ingredient_repo=SQLAlchemyIngredientRepository(session),
+            source_repo=SQLAlchemySourceRepository(session),
+            research_snapshot_repo=SQLAlchemyResearchSnapshotRepository(session),
+        )
+        use_case.execute(validated_first)
+        session.commit()
+
+        # Second import: CERAMIDE 3 (recognized synonym). Guard must
+        # iterate common_names without crashing on the blank entry, find
+        # "Ceramide 3" as a valid synonym, and resolve cleanly.
+        second_packet = _load_fixture("glycerin_research_v2.json")
+        second_packet["ingredient"]["inci_name"] = "CERAMIDE 3"
+        second_packet["ingredient"]["cas_number"] = "178436-06-1"
+        second_packet["ingredient"]["common_names"] = ["Ceramide 3"]
+        validated_second = validate_packet(second_packet)
+        report = use_case.execute(validated_second)
+        session.commit()
+        assert report.was_new is False  # resolved via synonym path
+
+        # Third import: a genuinely new INCI with the same CAS. Guard must
+        # again iterate without crashing on the blank entry, NOT find the
+        # new INCI in synonyms, and raise IdentityConflictError as designed.
+        third_packet = _load_fixture("glycerin_research_v2.json")
+        third_packet["ingredient"]["inci_name"] = "CERAMIDE FAKE-3"
+        third_packet["ingredient"]["cas_number"] = "178436-06-1"
+        third_packet["ingredient"]["common_names"] = ["Ceramide Fake-3"]
+        validated_third = validate_packet(third_packet)
+        with pytest.raises(IdentityConflictError):
+            use_case.execute(validated_third)
+
     def test_synonym_guard_tolerates_whitespace(
         self, session: Session
     ) -> None:

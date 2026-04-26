@@ -617,9 +617,20 @@ class ImportIngredientResearchUseCase:
             existing_inci = str(match_by_cas.inci_name)  # already normalized
             new_inci = str(INCIName(identity.inci_name))
             if existing_inci != new_inci:
-                existing_synonyms = {
-                    str(INCIName(n)) for n in match_by_cas.common_names
-                }
+                # Build the synonym set defensively. INCIName(...) raises
+                # ValueError on blank/whitespace-only strings, but
+                # `common_names` entries are not item-validated before
+                # persistence, so legacy or packet-provided records can
+                # legitimately include such entries. A blank synonym is
+                # never a real INCI match — skip it rather than letting
+                # ValueError abort the controlled IdentityConflictError
+                # path (Codex P2 finding on PR #6, follow-up review).
+                existing_synonyms: set[str] = set()
+                for n in match_by_cas.common_names:
+                    try:
+                        existing_synonyms.add(str(INCIName(n)))
+                    except ValueError:
+                        continue  # skip blank/whitespace-only synonyms
                 if new_inci not in existing_synonyms:
                     raise IdentityConflictError(
                         f"CAS {identity.cas_number} matches ingredient "
