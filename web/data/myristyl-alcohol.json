@@ -14,9 +14,9 @@
   },
   "coverage_scope": ["cir", "pubmed"],
   "research_metadata": {
-    "last_researched_at": "2026-04-16T00:00:00Z",
+    "last_researched_at": "2026-04-26T00:00:00Z",
     "claude_run": {
-      "model": "claude-sonnet-4-6",
+      "model": "claude-opus-4-7",
       "session_id": null,
       "prompt_version": "research-ingredient/1.0"
     }
@@ -28,7 +28,7 @@
       "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Myristyl Alcohol row: Finding=S, Citation=JACT 7(3):359-413, 1988 confirmed 12/05",
       "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
       "publication_date": "2018-07-01",
-      "retrieved_at": "2026-04-16T00:00:00Z",
+      "retrieved_at": "2026-04-26T00:00:00Z",
       "authority_level": "peer_reviewed",
       "retrieval_method": "pdf_text",
       "verification_method": "pdf_text",
@@ -40,23 +40,23 @@
       "title": "CIR Final Report on the Safety Assessment of Cetearyl Alcohol, Cetyl Alcohol, Isostearyl Alcohol, Myristyl Alcohol, and Behenyl Alcohol (J Am Coll Toxicol 7(3):359-413, 1988)",
       "url": "https://www.cir-safety.org/sites/default/files/115_buff3a_suppl.pdf",
       "publication_date": "1988-01-01",
-      "retrieved_at": "2026-04-16T00:00:00Z",
+      "retrieved_at": "2026-04-26T00:00:00Z",
       "authority_level": "peer_reviewed",
-      "retrieval_method": "web_search",
-      "verification_method": "manual_read",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
       "source_specificity": "document_specific"
     },
     {
-      "id": "src-pmid-3358168",
+      "id": "src-pmid-3180775",
       "source_type": "pubmed_study",
-      "title": "Contact allergy to the components of a topical preparation in a patient with stasis dermatitis (de Groot, 1997)",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/3358168/",
-      "publication_date": "1988-01-01",
-      "retrieved_at": "2026-04-16T00:00:00Z",
+      "title": "Cosmetic allergy from myristyl alcohol (de Groot AC, Bruynzeel DP, van Joost T, Weyland JW; Contact Dermatitis 1988 Jul;19(1):76-7)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3180775/",
+      "publication_date": "1988-07-01",
+      "retrieved_at": "2026-04-26T00:00:00Z",
       "authority_level": "peer_reviewed",
       "retrieval_method": "web_search",
       "verification_method": "web_text",
-      "source_specificity": "document_specific"
+      "source_specificity": "ingredient_specific"
     }
   ],
   "regulatory_entries": [
@@ -81,12 +81,12 @@
   "byproducts": [],
   "evidence": {
     "pubmed_pmids": [
-      "3358168"
+      "3180775"
     ],
-    "evidence_summary": "Myristyl alcohol (1-tetradecanol; CAS 112-72-1; C14H30O) is a C14 saturated straight-chain fatty alcohol derived from myristic acid reduction. In cosmetic formulations it functions primarily as an emollient and emulsion co-stabiliser, contributing a waxy texture and skin-feel to creams and lotions at typical use concentrations of 0.5–5%. The CIR Expert Panel assessed myristyl alcohol as part of a group evaluation covering five fatty alcohols (JACT 7(3):359-413, 1988; reaffirmed December 2005) and concluded it is safe for use in cosmetics as currently practiced. The assessment reported negligible acute and subchronic toxicity in rodent studies, no primary skin irritation in rabbit models, and no sensitization in human repeat-insult patch tests. The CIR QRT lists Finding=S with no qualifying conditions. Allergic contact dermatitis attributed directly to myristyl alcohol is rare in the published literature; sensitization cases in the fatty alcohol class are more commonly attributed to cetyl and stearyl alcohols (typically in patients with stasis eczema or heavy topical medicament exposure), and even those may be partially driven by commercial-grade impurities rather than the pure fatty alcohol.",
+    "evidence_summary": "Myristyl alcohol (1-tetradecanol; CAS 112-72-1; C14H30O) is a C14 saturated straight-chain fatty alcohol derived from myristic acid reduction. In cosmetic formulations it functions primarily as an emollient and emulsion co-stabiliser, contributing a waxy texture and skin-feel to creams and lotions at typical use concentrations of 0.5-5%. The CIR Expert Panel assessed myristyl alcohol as part of a group evaluation covering five fatty alcohols (Cetearyl, Cetyl, Isostearyl, Myristyl, and Behenyl Alcohols; JACT 7(3):359-413, 1988; reaffirmed December 2005) and concluded it is safe as a cosmetic ingredient in the present practices of use. The assessment found that moisturizing lotions containing 0.8% myristyl alcohol were nonirritating to human skin and that moisturizers containing 0.25% myristyl alcohol were neither irritants nor sensitizers. The CIR QRT lists Finding=S with no qualifying conditions. Allergic contact dermatitis attributed directly to myristyl alcohol is rare in the published literature; a notable case report by de Groot et al. (Contact Dermatitis 1988;19(1):76-7) documented cosmetic-related contact allergy to myristyl alcohol, but class-level sensitization in the fatty alcohol family is more commonly attributed to cetyl and stearyl alcohols (typically in patients with stasis eczema or heavy topical-medicament exposure). Even those reactions may be partially driven by commercial-grade impurities rather than the pure fatty alcohol.",
     "evidence_quality": "limited",
     "known_concerns": [
-      "Allergic contact dermatitis is theoretically possible but rarely attributed specifically to myristyl alcohol; class-level sensitization risk is low and concentrated in patients with stasis eczema or heavy topical-medicament use",
+      "Allergic contact dermatitis is theoretically possible but rarely attributed specifically to myristyl alcohol; isolated case reports exist (de Groot 1988, PMID 3180775) but class-level sensitization risk is low and concentrated in patients with stasis eczema or heavy topical-medicament use",
       "Commercial-grade material may contain odd-chain alcohol and hydrocarbon impurities; sensitization in the fatty-alcohol class may be impurity-driven rather than due to the pure compound (CIR 1988)"
     ],
     "known_benefits": [

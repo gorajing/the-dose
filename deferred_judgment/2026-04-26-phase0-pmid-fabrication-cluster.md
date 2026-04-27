@@ -71,3 +71,31 @@ This is the **3rd architectural-class finding from the watch-list aging policy**
 **No matrix amendment.** The matrix is functioning correctly — admissibility decisions are not affected by PMID-correctness (the matrix consumes the support_origin/support_specificity classification, not the PMID itself). PMID correctness is an evidence-quality issue, not an admissibility issue.
 
 But the verifier should be extended to check PMID-claim alignment (compare packet's stated paper title against the actual fetched PubMed page title via fuzzy match). This is verifier-tooling work, not matrix work.
+
+---
+
+## Audit results (executed 2026-04-26 in Tranche 6)
+
+The audit pass proposed above was implemented as
+`docs/ops/scripts/audit_phase0_pmids.py` and run against all 90
+Phase-0-era packets (128 PubMed sources total).
+
+**Findings:**
+- **79 pass (62%)** — ingredient name verified in actual PubMed paper title
+- **42 drift (33%)** — heuristic false-positive class (paper IS about ingredient but title doesn't include the INCI; e.g., "BUTYL METHOXYDIBENZOYLMETHANE" rarely appears in paper titles even when papers are about it). NOT actionable.
+- **4 mismatch (3%)** — confirmed fabrications across 2 packets:
+  - **retinol.json: 3 fabricated PMIDs** (claimed tretinoin/melasma → actual haemopericardium; claimed retinol fine lines → actual ECG hypertension; claimed retinol biochemistry → actual nursing roles)
+  - **myristyl-alcohol.json: 1 fabricated PMID** (claimed contact allergy → actual neurosyphilis)
+- **3 non_pmid_legitimate (initially flagged no_pmid_in_url, reclassified after script fix)** — PMC URLs and SAGE Pub DOI URLs that don't fit the canonical PubMed pattern but are valid published sources. NOT actionable.
+
+**Action taken:**
+- Refreshed `retinol.json` and `myristyl-alcohol.json` with verified PMIDs (Tranche 6, sub-batch 14 commit pending)
+- Methylparaben (refreshed in Tranche 5) was the canary; the corpus-wide rate (3% mismatch) is much lower than feared but the failure mode is real and worth periodic audit
+
+**Calibration update on the failure mode:**
+Methylparaben's 75% fabrication rate (3 of 4 PMIDs wrong) was an OUTLIER, not the norm. The corpus-wide rate is ~3%. But Retinol's 60% rate (3 of 5 PMIDs wrong) shows that high-fabrication-rate cases DO exist beyond Methylparaben — they're just rare.
+
+**Heuristic limitation observed:**
+The "ingredient-INCI-in-title" heuristic over-flags drift. For higher precision, a future enhancement could fetch full abstracts via NCBI efetch and check ingredient name + key topic terms against the abstract body. For now, drift is treated as "needs human review, not refresh trigger" — pass/mismatch is the actionable signal.
+
+**Audit script lives at**: `docs/ops/scripts/audit_phase0_pmids.py`. Should be rerun after any Phase-0-era packet refresh to confirm cleanliness, and could be extended to all packets (not just Phase-0) as part of pre-launch sprint hardening.

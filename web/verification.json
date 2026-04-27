@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-27T01:42:26.027648+00:00",
+  "verified_at": "2026-04-27T05:11:11.610427+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -2343,7 +2343,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
           "source_type": "cir_report",
           "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
-          "provenance": "cache",
+          "provenance": "archive",
           "size_bytes": 545461,
           "fetch_status": "ok"
         },
@@ -2351,16 +2351,17 @@
           "url": "https://www.cir-safety.org/sites/default/files/115_buff3a_suppl.pdf",
           "source_type": "cir_report",
           "sha256": "436f6db9ed3b01c3629731bb01a8b311fac01691d9605065b88acb1695710c29",
-          "provenance": "cache",
+          "provenance": "archive",
           "size_bytes": 4084177,
           "fetch_status": "ok"
         },
-        "src-pmid-3358168": {
-          "url": "https://pubmed.ncbi.nlm.nih.gov/3358168/",
+        "src-pmid-3180775": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3180775/",
           "source_type": "pubmed_study",
-          "sha256": "65a2ca85ee6192c6676129c564f25d1805837800a3118820010a0b0d12a92805",
-          "provenance": "archive",
-          "size_bytes": 110905,
+          "sha256": "2428122a9dabecfb07f6d8ac11b15ce2b3b8a2301612ebe3e59aceaa18ec061f",
+          "provenance": "live",
+          "archive": "2428122a9dabecfb.html",
+          "size_bytes": 124462,
           "fetch_status": "ok"
         }
       },
@@ -2375,11 +2376,11 @@
             "ingredient_found": true,
             "finding_found": true,
             "citation_found": true,
-            "status": "verified_live"
+            "status": "verified_archived"
           }
         }
       ],
-      "status": "verified_live"
+      "status": "verified_archived"
     },
     "niacinamide": {
       "ingredient": "NIACINAMIDE",
@@ -3080,7 +3081,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
           "source_type": "cir_report",
           "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
-          "provenance": "cache",
+          "provenance": "archive",
           "size_bytes": 545461,
           "fetch_status": "ok"
         },
@@ -3100,28 +3101,31 @@
           "size_bytes": 547614,
           "fetch_status": "ok"
         },
-        "src-pubmed-9699111": {
-          "url": "https://pubmed.ncbi.nlm.nih.gov/9699111/",
+        "src-griffiths-1993": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8217756/",
           "source_type": "pubmed_study",
-          "sha256": "b219c61653d15477c9ef62be5136be4a50232eabf12c08e94bbefff27e72c170",
-          "provenance": "archive",
-          "size_bytes": 131548,
+          "sha256": "bee3c375a4a9d525c1829301e0a0ac451e1ac613733ea394509104b2cb3df589",
+          "provenance": "live",
+          "archive": "bee3c375a4a9d525.html",
+          "size_bytes": 148046,
           "fetch_status": "ok"
         },
-        "src-pubmed-10072990": {
-          "url": "https://pubmed.ncbi.nlm.nih.gov/10072990/",
+        "src-kafi-2007": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17515510/",
           "source_type": "pubmed_study",
-          "sha256": "ad958be891926f6f5b726426175858687e0fc4826fb3b2858574f52f5775ae81",
-          "provenance": "archive",
-          "size_bytes": 117888,
+          "sha256": "ef787a2381316678b0600810ad8274dc8d8c19e93b114462c3ebb8b45da59726",
+          "provenance": "live",
+          "archive": "ef787a2381316678.html",
+          "size_bytes": 180103,
           "fetch_status": "ok"
         },
-        "src-pubmed-16910140": {
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16910140/",
+        "src-obyrne-blaner-2013": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23625372/",
           "source_type": "pubmed_study",
-          "sha256": "2887efaa3432033feb7af0ef6778acdfc1cf3ec856919649c35b8d238b46e3f0",
-          "provenance": "archive",
-          "size_bytes": 141939,
+          "sha256": "8d2fa314614a01431e7f912693d29ae821f7ed0045e6691ea12467c33e2a8414",
+          "provenance": "live",
+          "archive": "8d2fa314614a0143.html",
+          "size_bytes": 155223,
           "fetch_status": "ok"
         }
       },
@@ -3129,23 +3133,22 @@
         {
           "source_id": "src-cir-qrt",
           "excerpt_text": "Retinol | S | | JACT 6(3):279-320, 1987 confirmed 06/05",
-          "page_reference": "QRT-122017revised072018.pdf, Retinol row (R section)",
-          "old_hash": "cir_retinol_s_jact1987",
+          "page_reference": "QRT-122017revised072018.pdf, p. 115 (R section)",
+          "old_hash": "qrtp115retinol_s",
           "content_hash": "7692fe4539d990fd",
           "verification": {
             "ingredient_found": true,
             "finding_found": true,
             "citation_found": true,
-            "status": "verified_document",
-            "reason": "page_ref_descriptive"
+            "status": "verified_archived"
           }
         },
         {
           "source_id": "src-sccs-1639-21",
-          "excerpt_text": "The SCCS concludes the following: In light of the data provided, does the SCCS consider that the con\u2026",
-          "page_reference": "sccs_o_261.pdf, p. 4 (Section 1 Abstract)",
-          "old_hash": "sccs163921_abstract_p4",
-          "content_hash": "a09e3fe915674a7e",
+          "excerpt_text": "The SCCS is of the opinion that vitamin A in cosmetics at the concentrations of 0.05% Retinol Equiva\u2026",
+          "page_reference": "sccs_o_261.pdf, p. 4 (Section 1 Abstract, conclusion to Question 1)",
+          "old_hash": "sccs163921p4abst",
+          "content_hash": "24c24d41ab351f02",
           "verification": {
             "ingredient_found": true,
             "finding_found": null,
@@ -3154,7 +3157,7 @@
           }
         }
       ],
-      "status": "verified_document"
+      "status": "verified_archived"
     },
     "salicylic-acid": {
       "ingredient": "SALICYLIC ACID",
@@ -6760,64 +6763,6 @@
       },
       "excerpt_checks": [],
       "status": "unverifiable_legacy"
-    },
-    "ceramide-3": {
-      "ingredient": "CERAMIDE 3",
-      "file": "ceramide-3.json",
-      "sources": {
-        "src-cir-qrt-2024": {
-          "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
-          "source_type": "cir_report",
-          "sha256": "2ca1b4a008b0e1b184d4dd8f80f3e8f48076fca36f6870dbc049f405ceeca98f",
-          "provenance": "live",
-          "archive": "2ca1b4a008b0e1b1.pdf",
-          "size_bytes": 2220010,
-          "fetch_status": "ok"
-        },
-        "src-choi-2015": {
-          "url": "https://pubmed.ncbi.nlm.nih.gov/26206496/",
-          "source_type": "pubmed_study",
-          "sha256": "4dbcbfd42fd2c8e276de70b8e8c22cb9c60557470387612feb7c4d95008dc8ea",
-          "provenance": "live",
-          "archive": "4dbcbfd42fd2c8e2.html",
-          "size_bytes": 162442,
-          "fetch_status": "ok"
-        },
-        "src-huang-2008": {
-          "url": "https://pubmed.ncbi.nlm.nih.gov/18717861/",
-          "source_type": "pubmed_study",
-          "sha256": "6d8a17dde403e13838db54d4933a5caa5657f55d88f6e22380860890f7cf63e7",
-          "provenance": "live",
-          "archive": "6d8a17dde403e138.html",
-          "size_bytes": 155545,
-          "fetch_status": "ok"
-        },
-        "src-kucharekova-2002": {
-          "url": "https://pubmed.ncbi.nlm.nih.gov/12190621/",
-          "source_type": "pubmed_study",
-          "sha256": "1f95983e721f170090bc125c0635187dee74d293bc82394de0ef1618b13fdba0",
-          "provenance": "live",
-          "archive": "1f95983e721f1700.html",
-          "size_bytes": 177420,
-          "fetch_status": "ok"
-        }
-      },
-      "excerpt_checks": [
-        {
-          "source_id": "src-cir-qrt-2024",
-          "excerpt_text": "Ceramide 3 | S | | IJT 39(S3):5-25,2020",
-          "page_reference": "QRT-Update-100824_0.pdf, p. 56",
-          "old_hash": "qrt2024p56cer3s",
-          "content_hash": "30386d814273cd13",
-          "verification": {
-            "ingredient_found": true,
-            "finding_found": true,
-            "citation_found": true,
-            "status": "verified_live"
-          }
-        }
-      ],
-      "status": "verified_live"
     },
     "myristic-acid": {
       "ingredient": "MYRISTIC ACID",
@@ -13194,27 +13139,27 @@
         "src-pubmed-37269084": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/37269084/",
           "source_type": "pubmed_study",
-          "sha256": "f54b017fe468683a84ac86fcea5779240c1612aa0e6daa2c702b91dbd1acbc2c",
+          "sha256": "2d425e44a6360d86e7c1cd07252c088015dcd0ff7d3af65b8313dbb25ba6ae6a",
           "provenance": "live",
-          "archive": "f54b017fe468683a.html",
+          "archive": "2d425e44a6360d86.html",
           "size_bytes": 129223,
           "fetch_status": "ok"
         },
         "src-pubmed-26332460": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/26332460/",
           "source_type": "pubmed_study",
-          "sha256": "a886d46f2eb7f7c59250c7749e4bda54a5ecf6996c7106c25acab38ab144499b",
+          "sha256": "aa57ffe39afec6cd1b7c57254db2a5cc42f29b24095c2b551990b5064d34adae",
           "provenance": "live",
-          "archive": "a886d46f2eb7f7c5.html",
+          "archive": "aa57ffe39afec6cd.html",
           "size_bytes": 135681,
           "fetch_status": "ok"
         },
         "src-pubmed-27593503": {
           "url": "https://pubmed.ncbi.nlm.nih.gov/27593503/",
           "source_type": "pubmed_study",
-          "sha256": "b783dc3881a6a39942808c99f188d0e9bfd9c4bb6307db9c4a6fb87078497f8e",
+          "sha256": "ae1a750d08f4efa3874ea10239e56dbc0a17594fef2cb0975b7b8e72626fba30",
           "provenance": "live",
-          "archive": "b783dc3881a6a399.html",
+          "archive": "ae1a750d08f4efa3.html",
           "size_bytes": 117914,
           "fetch_status": "ok"
         }
