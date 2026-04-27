@@ -6764,64 +6764,6 @@
       "excerpt_checks": [],
       "status": "unverifiable_legacy"
     },
-    "ceramide-3": {
-      "ingredient": "CERAMIDE 3",
-      "file": "ceramide-3.json",
-      "sources": {
-        "src-cir-qrt-2024": {
-          "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
-          "source_type": "cir_report",
-          "sha256": "2ca1b4a008b0e1b184d4dd8f80f3e8f48076fca36f6870dbc049f405ceeca98f",
-          "provenance": "live",
-          "archive": "2ca1b4a008b0e1b1.pdf",
-          "size_bytes": 2220010,
-          "fetch_status": "ok"
-        },
-        "src-choi-2015": {
-          "url": "https://pubmed.ncbi.nlm.nih.gov/26206496/",
-          "source_type": "pubmed_study",
-          "sha256": "4dbcbfd42fd2c8e276de70b8e8c22cb9c60557470387612feb7c4d95008dc8ea",
-          "provenance": "live",
-          "archive": "4dbcbfd42fd2c8e2.html",
-          "size_bytes": 162442,
-          "fetch_status": "ok"
-        },
-        "src-huang-2008": {
-          "url": "https://pubmed.ncbi.nlm.nih.gov/18717861/",
-          "source_type": "pubmed_study",
-          "sha256": "6d8a17dde403e13838db54d4933a5caa5657f55d88f6e22380860890f7cf63e7",
-          "provenance": "live",
-          "archive": "6d8a17dde403e138.html",
-          "size_bytes": 155545,
-          "fetch_status": "ok"
-        },
-        "src-kucharekova-2002": {
-          "url": "https://pubmed.ncbi.nlm.nih.gov/12190621/",
-          "source_type": "pubmed_study",
-          "sha256": "1f95983e721f170090bc125c0635187dee74d293bc82394de0ef1618b13fdba0",
-          "provenance": "live",
-          "archive": "1f95983e721f1700.html",
-          "size_bytes": 177420,
-          "fetch_status": "ok"
-        }
-      },
-      "excerpt_checks": [
-        {
-          "source_id": "src-cir-qrt-2024",
-          "excerpt_text": "Ceramide 3 | S | | IJT 39(S3):5-25,2020",
-          "page_reference": "QRT-Update-100824_0.pdf, p. 56",
-          "old_hash": "qrt2024p56cer3s",
-          "content_hash": "30386d814273cd13",
-          "verification": {
-            "ingredient_found": true,
-            "finding_found": true,
-            "citation_found": true,
-            "status": "verified_live"
-          }
-        }
-      ],
-      "status": "verified_live"
-    },
     "myristic-acid": {
       "ingredient": "MYRISTIC ACID",
       "file": "myristic-acid.json",

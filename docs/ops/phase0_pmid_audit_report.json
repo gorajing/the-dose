@@ -1,18 +1,14 @@
 {
-  "audited_at": "2026-04-27T01:36:24.832576Z",
+  "audited_at": "2026-04-27T05:28:09.190711Z",
   "phase0_cutoff": "2026-04-18T00:00:00",
-  "packet_count_audited": 90,
-  "source_count_audited": 128,
+  "packet_count_audited": 88,
+  "source_count_audited": 124,
   "by_status": {
     "drift": 42,
     "pass": 79,
-    "non_pmid_legitimate": 3,
-    "mismatch": 4
+    "non_pmid_legitimate": 3
   },
-  "packets_needing_refresh": [
-    "myristyl-alcohol.json",
-    "retinol.json"
-  ],
+  "packets_needing_refresh": [],
   "findings": [
     {
       "packet": "1-2-hexanediol.json",
@@ -717,17 +713,6 @@
       "rationale": "ingredient terms in actual title: ['lecithin']"
     },
     {
-      "packet": "myristyl-alcohol.json",
-      "ingredient": "MYRISTYL ALCOHOL",
-      "source_id": "src-pmid-3358168",
-      "pmid": "3358168",
-      "claimed_title": "Contact allergy to the components of a topical preparation in a patient with stasis dermatitis (de Groot, 1997)",
-      "actual_title": "Diagnosis of neurosyphilis: a critical assessment of current methods.",
-      "actual_authors": "Smikle MF James OB Prabhakar P",
-      "status": "mismatch",
-      "rationale": "actual_title=\"Diagnosis of neurosyphilis: a critical assessment of current methods....\" vs claimed=\"Contact allergy to the components of a topical preparation in a patient with sta...\" vs ingredient=\"MYRISTYL ALCOHOL\""
-    },
-    {
       "packet": "niacinamide.json",
       "ingredient": "NIACINAMIDE",
       "source_id": "src-andersen-2005",
@@ -1012,39 +997,6 @@
       "actual_authors": "Matwiejczuk N Galicka A Brz\u00f3ska MM",
       "status": "drift",
       "rationale": "weak overlap with claim: ['application', 'containing', 'cosmetic', 'matwiejczuk', 'parabens']"
-    },
-    {
-      "packet": "retinol.json",
-      "ingredient": "RETINOL",
-      "source_id": "src-pubmed-9699111",
-      "pmid": "9699111",
-      "claimed_title": "Topical tretinoin (retinoic acid) improves melasma. A vehicle-controlled, clinical trial (Griffiths et al., Br J Dermatol, 1993)",
-      "actual_title": "Haemopericardium: a rare fatal complication of attempted subclavian vein cannulation. A report of two cases.",
-      "actual_authors": "Hamilton DL Jackson RM",
-      "status": "mismatch",
-      "rationale": "actual_title=\"Haemopericardium: a rare fatal complication of attempted subclavian vein cannula...\" vs claimed=\"Topical tretinoin (retinoic acid) improves melasma. A vehicle-controlled, clinic...\" vs ingredient=\"RETINOL\""
-    },
-    {
-      "packet": "retinol.json",
-      "ingredient": "RETINOL",
-      "source_id": "src-pubmed-10072990",
-      "pmid": "10072990",
-      "claimed_title": "Topical retinol in the treatment of fine facial lines \u2014 a randomized controlled trial (Kligman et al., J Am Acad Dermatol, 1998)",
-      "actual_title": "[Electrocardiographic signs of atrial overload in hypertension].",
-      "actual_authors": "Ouyang BA Liu H Cao L",
-      "status": "mismatch",
-      "rationale": "actual_title=\"[Electrocardiographic signs of atrial overload in hypertension]....\" vs claimed=\"Topical retinol in the treatment of fine facial lines \u2014 a randomized controlled ...\" vs ingredient=\"RETINOL\""
-    },
-    {
-      "packet": "retinol.json",
-      "ingredient": "RETINOL",
-      "source_id": "src-pubmed-16910140",
-      "pmid": "16910140",
-      "claimed_title": "Retinol and retinyl esters: biochemistry and physiology (Blaner, J Lipid Res, 1989)",
-      "actual_title": "[Survey of nursing roles in anesthesiology, postoperative recovery care and pain management in Catalonia, Spain: analysis of the current situation].",
-      "actual_authors": "Canet J Gomar C Castro A Montero A",
-      "status": "mismatch",
-      "rationale": "actual_title=\"[Survey of nursing roles in anesthesiology, postoperative recovery care and pain...\" vs claimed=\"Retinol and retinyl esters: biochemistry and physiology (Blaner, J Lipid Res, 19...\" vs ingredient=\"RETINOL\""
     },
     {
       "packet": "salicylic-acid.json",
