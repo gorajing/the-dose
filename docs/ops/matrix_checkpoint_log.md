@@ -439,3 +439,133 @@ were uncovered).
 
 **Next checkpoint:** ~packet 320 (depending on Tranche 6 scope and
 trigger; likely 2-3 weeks).
+
+---
+
+## Checkpoint #6 — 2026-04-26
+
+**Corpus state:** 267 packets in DB (unchanged net count). Tranche 6 was
+an **integrity-pass tranche** rather than a research-volume tranche:
+2 packet REFRESHES (Retinol, Myristyl Alcohol — both Phase-0-era PMID
+fabrications discovered by audit), 0 new packets. The work was
+audit-and-cleanup, not corpus expansion.
+
+**Reviewer:** Claude Code (autonomous tranche close-out following
+"audit-then-grow" recommendation from Tranche 5 summary).
+
+**Deferred entries since last review:** 0 NEW files. Updated
+`deferred_judgment/2026-04-26-phase0-pmid-fabrication-cluster.md` with
+executed-audit results section (was created in Tranche 5 with proposed
+audit; Tranche 6 added the actual findings).
+
+### What Tranche 6 actually did (per the "audit-then-grow" recommendation)
+
+1. **Built the audit script** (`docs/ops/scripts/audit_phase0_pmids.py`):
+   - Iterates all packets with `last_researched_at < 2026-04-18`
+   - For each PubMed source, extracts PMID from URL
+   - Fetches paper metadata via NCBI esummary E-utilities
+   - Compares actual paper title vs packet's claimed source.title
+   - Buckets findings (pass / drift / mismatch / dead / non_pmid_legitimate)
+   - 0.4s NCBI rate-limit delay = ~50s wall time for 128 sources
+
+2. **Ran the audit** against 90 Phase-0 packets / 128 PubMed sources:
+   - 79 pass (62%)
+   - 42 drift (33%) — heuristic false positives
+   - 4 mismatch (3%) — confirmed fabrications across 2 packets
+   - 3 non_pmid_legitimate (2%) — PMC URLs + SAGE Pub DOI URLs
+
+3. **Refreshed the 2 affected packets**:
+   - **retinol.json**: 3 PMIDs replaced (Griffiths 1993, Kafi 2007, O'Byrne+Blaner 2013) plus compounding errors fixed (CIR page reference, SCCS excerpt, fabricated "Kligman 1998" citation in evidence_summary)
+   - **myristyl-alcohol.json**: 1 PMID replaced (de Groot 1988 — the paper the original packet HALF-cited correctly with wrong PMID)
+
+4. **Refined the failure-mode characterization**: Phase-0 agent had correct DOMAIN KNOWLEDGE (who studies what) but couldn't actually retrieve PubMed entries — generated plausible citations with confabulated PMIDs that happen to be valid 7-digit integers pointing at real but unrelated papers. **"Famous-paper hallucination tell"**: bad citations all named real, well-known dermatology authors writing on the topics they're known for, but with PMIDs pointing nowhere near.
+
+### Calibration: corpus-wide fabrication rate is ~3%, NOT widespread
+
+Methylparaben's 75% fabrication rate (Tranche 5 discovery) was an
+**OUTLIER**, not the corpus norm. The audit conclusively shows:
+- 79 of 128 PMIDs (62%) are pass — verified
+- Only 4 of 128 (3%) are confirmed fabrications
+- All concentrated in just 2 packets
+
+But specific packets DO have very high rates: **Methylparaben 75%
+(3/4), Retinol 60% (3/5)**. The pattern isn't "Phase-0 was sloppy uniformly";
+it's **"specific Phase-0 dispatches with hard-to-find PubMed evidence got
+hallucinated PMIDs"**. The targeted refresh approach (audit → refresh
+high-fab cases) is more efficient than re-researching all 90 packets.
+
+**Findings reviewed (categorized by matrix relevance):**
+
+| Finding | Type | Captured in | Matrix? |
+|---------|------|-------------|---------|
+| Retinol fabrication cluster (3 PMIDs) refreshed | research-quality refresh | Tranche 6 commit 31ec7b8 | NO — research data quality |
+| Myristyl Alcohol fabrication refreshed | research-quality refresh | Tranche 6 commit 31ec7b8 | NO |
+| Phase-0 PMID audit infrastructure delivered | operational tooling | `docs/ops/scripts/audit_phase0_pmids.py` | NO |
+| Failure-mode characterization refined | doctrine documentation | Updated deferred_judgment entry | NO |
+| PR #7 HSP verification gap (Codex P2) | operational fix | grind-tranche-5 commit 082f519 | NO |
+
+**Outcome: NO matrix changes.** SIX consecutive "no change" checkpoints
+(#1–#6). The matrix continues to perform as designed across the Grind
+Phase. The audit work in Tranche 6 surfaced no admissibility-decision
+issues — it was data-quality cleanup at the evidence-source layer.
+
+### Meta-finding update: the audit pass IS the next-step pattern
+
+Checkpoint #5 surfaced the watch-list aging policy as an **emergent
+structural-failure-mode-discovery mechanism**. Checkpoint #6 demonstrates
+the **next phase**: when the aging policy surfaces a class-level finding,
+the response is a **bounded, scriptable audit pass** that confirms or
+disconfirms the prevalence of the issue.
+
+Tranche 6's audit script is the template:
+- Programmatic check of all packets in a defined cohort
+- Pass/mismatch/drift bucketing for actionable triage
+- Targeted refresh for confirmed problems (not re-research everything)
+- Rerunnable as integrity smoke test
+
+This pattern should generalize to other failure modes the watch-list
+aging policy might surface in future tranches.
+
+### Watch list updates from prior checkpoints
+
+- **🟢 RESOLVED (this checkpoint) — Phase-0 PMID-audit pass**: implemented
+  in Tranche 6, ran against 90 packets, 2 packets refreshed. Audit script
+  is rerunnable for future periodic checks.
+
+- **STILL QUEUED for pre-launch sprint — Captcha-class fetcher hardening**.
+
+- **🟡 STILL QUEUED — SCCS PDF URL drift** (canonical 404, legacy works).
+  Update fragrance-allergens.md template default. Low-priority; should
+  resolve in Tranche 7.
+
+- **🟡 STILL QUEUED — EU Reg 2023/1545 source-availability gap**
+  (legislation.gov.uk Annex III mirror missing post-2023 entries).
+  Verifier should add archive.org as fallback URL pattern. Pre-launch sprint.
+
+- **🟢 OBSERVED — Anti-cellulite botanical class CIR-coverage gap**
+  (Hedera, Aesculus, Ruscus). Research-prioritization signal; not actionable
+  as single fix. Track but no action item.
+
+### New watch list items from Tranche 6
+
+- **🟡 NEW — verify_sources.py post-import hook**: Codex flagged HSP missing
+  verification.json entry on PR #7 (3rd time this pattern across PRs #5/#6/#7).
+  The fix is automatic-running of verify_sources.py after batch import. Add
+  to pre-launch sprint scope.
+
+- **🟢 OBSERVED — "Famous-paper hallucination tell" pattern**: Phase-0 packets
+  citing canonical foundational papers (Kligman, Griffiths, Blaner, de Groot
+  type author/topic stubs) deserve extra scrutiny in any future audit pass.
+  Already captured in deferred_judgment. Operational signal for future
+  audit-script refinements.
+
+**Cadence note:** Six consecutive "no change" checkpoints. The matrix
+continues to be stable AND the meta-pattern (aging policy surfaces
+structural issues; bounded audits confirm/disconfirm prevalence; targeted
+refreshes resolve the actionable cases) is becoming the standard
+operational loop.
+
+**Time to review:** ~25 min.
+
+**Next checkpoint:** Triggered by next tranche close-out OR after Phase-0
+PMID audit becomes part of the periodic integrity-smoke routine.
