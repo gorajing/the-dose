@@ -1,0 +1,101 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CELLULOSE GUM",
+    "cas_number": "9004-32-4",
+    "common_names": [
+      "Sodium Carboxymethyl Cellulose",
+      "Sodium Carboxymethylcellulose",
+      "Carboxymethylcellulose Sodium",
+      "NaCMC",
+      "CMC",
+      "Carmellose Sodium"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "thickener_polymer"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-26T23:25:27Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Cellulose Gum row: Finding=S, Citation='Amended safety assessment 03/09 - Available from CIR JACT 5(3):1-59, 1986 (original report)'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-26T23:25:27Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-cellulose-ethers-1986",
+      "source_type": "cir_report",
+      "title": "Final Report on the Safety Assessment of Hydroxyethylcellulose, Hydroxypropylcellulose, Methylcellulose, Hydroxypropyl Methylcellulose, and Cellulose Gum (Elder, J Am Coll Toxicol 5(3):1-59, 1986; amended safety assessment 03/2009 available from CIR)",
+      "url": "https://journals.sagepub.com/doi/abs/10.3109/10915818609141925",
+      "publication_date": "1986-05-01",
+      "retrieved_at": "2026-04-26T23:25:27Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-34415254",
+      "source_type": "pubmed_study",
+      "title": "Effectiveness of Semiocclusive Sodium Carboxymethyl Cellulose Fibers and Hydrocolloid Dressings for Irritant Peristomal Dermatitis: A Case Series (Collado-Boira et al., Adv Skin Wound Care 2021). PMID 34415254.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34415254/",
+      "publication_date": "2021-09-01",
+      "retrieved_at": "2026-04-26T23:25:27Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2009-03-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Cellulose Gum | S | | Amended safety assessment 03/09 - Available from CIR JACT 5(3):1-59, 1986 (original report)",
+        "page_reference": "QRT-122017revised072018.pdf, p. 22",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "7fa38ffd10b0bea9"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "34415254"
+    ],
+    "evidence_summary": "Cellulose Gum (CAS 9004-32-4), the INCI name for Sodium Carboxymethyl Cellulose (NaCMC, CMC), is an anionic, water-soluble cellulose ether produced by alkali-catalyzed reaction of cellulose with sodium monochloroacetate. In cosmetics it functions as a viscosity-increasing agent, thickener, emulsion stabilizer, suspending agent, and film-former, typically used at concentrations up to 10%. The CIR Expert Panel originally assessed Cellulose Gum together with four related cellulose ethers (Hydroxyethylcellulose, Hydroxypropylcellulose, Methylcellulose, and Hydroxypropyl Methylcellulose) in 1986 (Elder, JACT 5(3):1-59, 1986) and issued an amended safety assessment in March 2009, concluding that these cellulose derivatives are safe in the present practices of use and concentration in cosmetics. The 1986 assessment found Cellulose Gum to be practically nontoxic by oral, dermal, inhalation, intraperitoneal, and subcutaneous routes; passes essentially unchanged through the GI tract; nonirritating to slightly irritating to skin and minimally irritating to eyes when tested at concentrations up to 100%; non-mutagenic; and not associated with significant teratogenic or reproductive effects. Its high molecular weight (typically tens to hundreds of kDa) precludes meaningful skin penetration, so systemic exposure from topical cosmetic use is negligible. The same chemistry is approved as food additive E466 (with extensive food-grade safety record) and is in pharmacopeial use as Carmellose Sodium. PubMed evidence specific to the cosmetic-thickener role is limited; the broader topical-application literature (e.g., NaCMC fibers in hydrocolloid wound dressings on irritant peristomal skin, PMID 34415254) is consistent with low cutaneous reactivity.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "Rare IgE-mediated hypersensitivity reactions have been documented in injectable medical products (e.g., dermal fillers, certain corticosteroid suspensions) where CMC is used as a carrier; relevance to topical leave-on cosmetic exposure is low because intact stratum corneum is not breached, but documented as a low-frequency sensitization signal"
+    ],
+    "known_benefits": [
+      "Anionic water-soluble thickener, viscosity-increasing agent, emulsion stabilizer, suspending agent, and film-former across a wide pH range (typically pH 5-9)",
+      "High molecular weight prevents meaningful skin penetration; systemic exposure from topical cosmetic use is effectively zero",
+      "CIR Expert Panel concluded safe as used in cosmetics in the cellulose ethers group assessment (Elder, JACT 5(3):1-59, 1986; amended 03/2009)",
+      "Same chemistry is approved as food additive E466 (FDA GRAS, EU-approved) and is pharmacopeial as Carmellose Sodium, providing a very long history of safe human exposure at far higher dietary doses than any topical use",
+      "Practically nontoxic by all tested routes (oral, dermal, inhalation, intraperitoneal, subcutaneous); non-mutagenic; non-teratogenic; minimally to non-irritating to skin and eyes at concentrations up to 100% in animal models"
+    ]
+  }
+}

@@ -322,3 +322,120 @@ budget.** Future checkpoints should follow this depth pattern when the
 corpus has grown enough to warrant fresh examination.
 
 **Next checkpoint:** ~packet 320 (end of Grind Tranche 5, projected ~2 weeks).
+
+---
+
+## Checkpoint #5 — 2026-04-26
+
+**Corpus state:** 267 packets in DB / 267 files on disk / 267 web/data files (perfect
+alignment). Up from 258 at checkpoint #4 = +9 net packets in Tranche 5 (sub-batch 13).
+Smaller delta than the +30 of Tranche 4 because Tranche 5 was a **strategic
+mini-tranche focused on resolving overdue watch-list items + formalizing the 8th
+class template + surfacing a new failure-mode discovery**. Volume was not the goal.
+
+**Reviewer:** Claude Code (autonomous tranche close-out).
+
+**Deferred entries since last review:** 1 new file —
+`deferred_judgment/2026-04-26-phase0-pmid-fabrication-cluster.md` —
+documenting a **NEW failure-mode class** discovered during the Methylparaben
+refresh: PubMed PMID-fabrication in Phase-0-era packets.
+
+**Findings reviewed (categorized by matrix relevance):**
+
+| Finding | Type | Captured in | Matrix? |
+|---------|------|-------------|---------|
+| **Methylparaben SCCS miscitation resolved** | research-quality refresh | Tranche 5 sub-batch 13 commit 8f8093f | NO — research data quality, not matrix |
+| **PMID-fabrication cluster discovered** (3 of 4 PMIDs in Methylparaben were wrong papers) | NEW failure-mode class | `deferred_judgment/2026-04-26-phase0-pmid-fabrication-cluster.md` | NO — but motivates verifier extension to check PMID-claim alignment |
+| **8th class template formalized** (`hydrolyzed-protein.md`) | encoding pattern documentation | `research/templates/hydrolyzed-protein.md` | NO — encoding handled by F5E3 + ingredient_class enum |
+| **SCCS coverage of hydrolyzed proteins is event-driven, not class-driven** (HWP+HSP comparison) | architectural insight | hydrolyzed-protein.md template §3 | NO — class-rule documentation |
+| **SCCS PDF URL drift** (canonical pattern returns 404; legacy pattern works) | source-availability operational | Farnesol agent finding; deferred follow-up | NO — operational tooling |
+| **EU Reg 2023/1545 source-availability gap** (legislation.gov.uk missing Entries 327-380) | source-availability operational | Lavandula agent finding; deferred follow-up | NO — operational tooling |
+| **"Always-safe-across-parts" botanical pattern reconfirmed** (Cucumber adds to Vitis vinifera) | encoding pattern observation | Cucumis Sativus packet | NO — already in botanical-extract template |
+| **Anti-cellulite botanical class CIR-coverage gap** (Hedera Helix, Aesculus, Ruscus all uncovered) | corpus-pattern observation | Hedera Helix agent finding | NO — research-prioritization signal |
+| **Method-freeze discipline applied correctly** (Isoeugenol prehapten science vs SCCS classification) | doctrine validation | Isoeugenol packet | NO — but confirms method-freeze policy is calibrated correctly |
+
+**Outcome: NO matrix changes.** Five consecutive "no change" checkpoints (#1–#5).
+The matrix continues to perform as designed across the Grind Phase. **What
+this checkpoint actually surfaces** is a meta-pattern about the watch-list
+aging policy itself.
+
+### Meta-finding: The watch-list aging policy is a structural-issue-discovery mechanism
+
+Three checkpoints in a row, items that survived multiple cycles revealed
+**architectural failure modes**, not isolated bugs:
+
+| Tranche | Surfaced finding |
+|---|---|
+| 4 | CAS-collision identity bug (silent INCI overwrites in importer) |
+| 4 | Verifier substring-match limitation (Iron Oxides + Beta-Carotene + DESM) |
+| **5** | **PMID-fabrication cluster (Methylparaben surface; likely 50-80 Phase-0 packets affected)** |
+
+The aging policy isn't just calendar discipline — it's an **emergent
+structural-failure-mode-discovery mechanism**. Items that resist quick
+resolution turn out to be canaries for systemic problems, not isolated bugs.
+**This validates the policy's design AND suggests it should remain a
+permanent part of the operational loop**, even past the Grind Phase.
+
+**Watch list updates from prior checkpoints:**
+
+- **🟢 RESOLVED — Methylparaben SCCS miscitation** (4 checkpoints overdue,
+  resolved in Tranche 5 sub-batch 13): the original SCCS/1514/13 citation
+  was a fabrication-by-misattribution; agent found the correct
+  ingredient-specific opinion **SCCS/1652/23** (December 2023). Aging policy
+  worked exactly as designed.
+
+- **🟡 CLOSE — TiO2 nano-form sub-scope** (4 checkpoints, no new
+  motivating evidence accumulated through Tranche 5): per checkpoint #4's
+  "close at next checkpoint if no new evidence" disposition, **closing this
+  watch item now**. The original proposal rested on a single packet (TiO2);
+  4 tranches haven't produced 2-3 more grade-distinction cases. If a real
+  case appears later, re-open from the deferred_judgment entry.
+
+- **STILL QUEUED for pre-launch sprint — Captcha-class fetcher hardening**.
+
+- **🟡 ACTION DEFERRED — Verifier substring-match limitation** (3 confirmed
+  cases: Iron Oxides + Beta-Carotene + DESM; 5 surrogate fixes implemented
+  via `accepted_aliases` parameter in PR #5+#6). The fundamental fix landed;
+  what remains is broader integration testing. Move to pre-launch sprint
+  scope.
+
+**New watch list items from Tranche 5:**
+
+- **🔴 NEW — Phase-0 PMID-audit pass** (motivated by Methylparaben finding;
+  ~50-80 packets; ~1-2 hr agent time; should run BEFORE pre-launch sprint).
+  Trigger condition: as the next major operational task. Auto-promote if
+  it survives checkpoint #6 unaddressed.
+
+- **🟡 NEW — SCCS PDF URL drift** (canonical
+  `health.ec.europa.eu/system/files/2021-08/sccs_o_NNN.pdf` returns 404;
+  legacy `ec.europa.eu/health/scientific_committees/consumer_safety/docs/`
+  pattern still works). Update fragrance-allergens.md template default.
+  Low-priority operational fix.
+
+- **🟡 NEW — EU Reg 2023/1545 source-availability gap**
+  (legislation.gov.uk Annex III mirror stops around Entry 203; expanded
+  fragrance allergens at Entries 327-380 unverifiable through standard
+  source). Wayback Machine is the current workaround. Verifier should add
+  archive.org as fallback URL pattern. Pre-launch sprint scope.
+
+- **🟢 OBSERVED — Anti-cellulite botanical class CIR-coverage gap**
+  (Hedera, Aesculus, Ruscus, possibly Centella). Not actionable as a single
+  fix; this is research-prioritization signal for future tranches — these
+  are heavily-marketed actives that consumers face without CIR backing.
+  Track but no action item.
+
+**Cadence note:** Five consecutive "no change" checkpoints. The matrix is
+demonstrably stable across 267 packets and ~13 dispatch waves. Critically,
+**the matrix's stability does NOT mean the project is bug-free** — Tranches
+4+5 surfaced 3 architectural-class failure modes in adjacent layers
+(identity, verifier tooling, evidence-data integrity). The matrix is doing
+its narrow job (admissibility classification) correctly; the layers around
+it have surfaced real issues that the watch-list aging policy is bringing
+forward at a sustainable pace.
+
+**Time to review:** ~30 min (focused; the audit-depth pattern from
+checkpoint #4 wasn't repeated because no new live-data corruption cases
+were uncovered).
+
+**Next checkpoint:** ~packet 320 (depending on Tranche 6 scope and
+trigger; likely 2-3 weeks).

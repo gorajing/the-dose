@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SACCHARUM OFFICINARUM (SUGARCANE) EXTRACT",
+    "cas_number": "91722-22-4",
+    "common_names": [
+      "Sugarcane Extract",
+      "Sugar Cane Extract",
+      "Saccharum officinarum extract"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-26T00:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "botanical-extract/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — Saccharum Officinarum (Sugarcane) Extract row: Finding=S, Citation=Final Report 12/2021 Available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-26T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-41243165",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Saccharum officinarum (Sugarcane)-Derived Ingredients as Used in Cosmetics (Ferguson et al., Int J Toxicol 2025)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41243165/",
+      "publication_date": "2025-12-01",
+      "retrieved_at": "2026-04-26T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-38203191",
+      "source_type": "pubmed_study",
+      "title": "Anti-Aging Potential of a Novel Ingredient Derived from Sugarcane Straw Extract (SSE) (Carvalho et al., Int J Mol Sci 2023)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38203191/",
+      "publication_date": "2023-12-21",
+      "retrieved_at": "2026-04-26T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2021-12-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Saccharum Officinarum (Sugarcane) Extract S Final Report 12/2021 Available from CIR",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 495",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "315efd3869dc6e3b"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["41243165", "38203191"],
+    "evidence_summary": "The CIR Expert Panel assessed four Saccharum officinarum (sugarcane)-derived ingredients (Bagasse Powder, Extract, Juice Extract, Wax) and concluded all four are safe in present practices of use and concentration (Final Report 12/2021; peer-reviewed publication Ferguson et al., IJT 2025, PMID 41243165). Saccharum Officinarum (Sugarcane) Extract is the most-used member, reported in 211 cosmetic formulations (121 leave-on) at concentrations up to 2.4% in foot powders/sprays and up to 2.7% in facial moisturizer (HRIPT-tested non-irritating, non-sensitizing in 105 subjects). The Panel's conditions of safe use rest on cGMP control of heavy metals, pesticide residues, and PAH contamination from plantation burning — these are good-manufacturing-practice expectations rather than formal regulatory restrictions. The CIR assessment treats the extract as a complex botanical mixture; toxicity of single constituents (e.g., glycolic acid, polyphenols) was not used to predict whole-extract behavior.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Marketing claim of 'natural AHA exfoliation' is dose-misleading: sugarcane extract contains trace glycolic acid (literature suggests sub-percent levels in juice/extract) but at typical cosmetic use concentrations (0.36-2.7%), the resulting glycolic acid dose is orders of magnitude below the 8-15% concentrations that produce clinically meaningful AHA exfoliation from isolated Glycolic Acid formulations. Isolated Glycolic Acid is a separately CIR-assessed ingredient with its own concentration caps; conflating sugarcane extract with isolated AHA is marketing framing, not supported by peer-reviewed efficacy evidence.",
+      "Heavy metal and pesticide residue contamination — Panel-flagged; controlled via cGMP rather than restricted concentration",
+      "Polycyclic aromatic hydrocarbon (PAH) contamination from sugarcane plantation burning at harvest — Panel-flagged; controlled via cGMP",
+      "Sugarcane pollen sensitization documented in non-cosmetic exposure (Bengal skin-prick study: 54% positive in n=350); Panel concluded HRIPT data on the Extract (n=105 negative) was sufficient for cosmetic use, but botanical-allergen cross-reactivity is a general concern for sensitive-skin formulators"
+    ],
+    "known_benefits": [
+      "Skin-conditioning agent — primary cosmetic function per wINCI and CIR assessment",
+      "CIR-assessed safe in cosmetic use without conditions (Finding=S)",
+      "Sugarcane-straw-derived extracts have demonstrated in vitro elastase (55%), tyrosinase (47%), and collagenase (25%) inhibition with limited dermal penetration (PMID 38203191) — supports antioxidant/anti-aging marketing but with documented penetration limitations",
+      "Source plant: Saccharum officinarum L. (Poaceae); INCI extract is the whole-plant complex botanical mixture"
+    ]
+  }
+}
