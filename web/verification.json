@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-26T23:34:16.189601+00:00",
+  "verified_at": "2026-04-27T01:39:54.388715+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -13168,6 +13168,73 @@
         }
       ],
       "status": "verified_document"
+    },
+    "hydrolyzed-soy-protein": {
+      "ingredient": "HYDROLYZED SOY PROTEIN",
+      "file": "hydrolyzed-soy-protein.json",
+      "sources": {
+        "src-cir-qrt-2022": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-cir-fr-2015": {
+          "url": "https://www.cir-safety.org/sites/default/files/soypep092015final.pdf",
+          "source_type": "cir_report",
+          "sha256": "e91e6507da14933d62522630628d0bc5566673bc0f501c4aa699d16413d8f54c",
+          "provenance": "live",
+          "archive": "e91e6507da14933d.pdf",
+          "size_bytes": 829069,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-37269084": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37269084/",
+          "source_type": "pubmed_study",
+          "sha256": "2d425e44a6360d86e7c1cd07252c088015dcd0ff7d3af65b8313dbb25ba6ae6a",
+          "provenance": "live",
+          "archive": "2d425e44a6360d86.html",
+          "size_bytes": 129223,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-26332460": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26332460/",
+          "source_type": "pubmed_study",
+          "sha256": "aa57ffe39afec6cd1b7c57254db2a5cc42f29b24095c2b551990b5064d34adae",
+          "provenance": "live",
+          "archive": "aa57ffe39afec6cd.html",
+          "size_bytes": 135681,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-27593503": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27593503/",
+          "source_type": "pubmed_study",
+          "sha256": "ae1a750d08f4efa3874ea10239e56dbc0a17594fef2cb0975b7b8e72626fba30",
+          "provenance": "live",
+          "archive": "ae1a750d08f4efa3.html",
+          "size_bytes": 117914,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-fr-2015",
+          "excerpt_text": "The CIR Expert Panel concluded that the following soy-based ingredients are safe in cosmetics in the\u2026",
+          "page_reference": "soypep092015final.pdf, p. 8, CONCLUSION section",
+          "old_hash": "b9f4e2a317d85c61",
+          "content_hash": "92b5227f0c2e3f75",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
     }
   }
 }
