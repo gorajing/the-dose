@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-27T05:11:11.610427+00:00",
+  "verified_at": "2026-04-28T08:24:31.916630+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -1646,7 +1646,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
           "source_type": "cir_report",
           "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
-          "provenance": "cache",
+          "provenance": "archive",
           "size_bytes": 545461,
           "fetch_status": "ok"
         },
@@ -1694,11 +1694,11 @@
             "ingredient_found": true,
             "finding_found": true,
             "citation_found": null,
-            "status": "verified_live"
+            "status": "verified_archived"
           }
         }
       ],
-      "status": "verified_live"
+      "status": "verified_archived"
     },
     "glyceryl-stearate-se": {
       "ingredient": "GLYCERYL STEARATE SE",
@@ -5803,53 +5803,6 @@
         }
       ],
       "status": "verified_archived"
-    },
-    "rosmarinus-officinalis-leaf-extract": {
-      "ingredient": "ROSMARINUS OFFICINALIS (ROSEMARY) LEAF EXTRACT",
-      "file": "rosmarinus-officinalis-leaf-extract.json",
-      "sources": {
-        "src-cir-qrt": {
-          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
-          "source_type": "cir_report",
-          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
-          "provenance": "archive",
-          "size_bytes": 5023575,
-          "fetch_status": "ok"
-        },
-        "src-pubmed-22957812": {
-          "url": "https://pubmed.ncbi.nlm.nih.gov/22957812/",
-          "source_type": "pubmed_study",
-          "sha256": "fa939a08c2b242b21fabb1d7070ae33e72e1c9707e34feb6274200a7a3e92ff7",
-          "provenance": "archive",
-          "size_bytes": 162792,
-          "fetch_status": "ok"
-        },
-        "src-pubmed-36477988": {
-          "url": "https://pubmed.ncbi.nlm.nih.gov/36477988/",
-          "source_type": "pubmed_study",
-          "sha256": "96c53427dcb7724579e9b93f4dfa7fd84dbd564128e5787be0829203248936bd",
-          "provenance": "archive",
-          "size_bytes": 123544,
-          "fetch_status": "ok"
-        }
-      },
-      "excerpt_checks": [
-        {
-          "source_id": "src-cir-qrt",
-          "excerpt_text": "Rosmarinus Officinalis (Rosemary) Leaf Extract | SQ | The CIR Expert Panel concluded that the follow\u2026",
-          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, Rosmarinus Officinalis section",
-          "old_hash": "a6d400f39f28f5ee",
-          "content_hash": "aa624e81a5708e78",
-          "verification": {
-            "ingredient_found": true,
-            "finding_found": true,
-            "citation_found": null,
-            "status": "verified_document",
-            "reason": "page_ref_descriptive"
-          }
-        }
-      ],
-      "status": "verified_document"
     },
     "c13-14-isoparaffin": {
       "ingredient": "C13-14 ISOPARAFFIN",
@@ -12633,8 +12586,7 @@
           "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
           "source_type": "cir_report",
           "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
-          "provenance": "live",
-          "archive": "95653d5e52b34e1b.pdf",
+          "provenance": "archive",
           "size_bytes": 545461,
           "fetch_status": "ok"
         },
@@ -12650,8 +12602,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/34415254/",
           "source_type": "pubmed_study",
           "sha256": "ab2c7f20788d3e06f7b3e8357f844b12c8fa3759c1aa4b5033b456be9748d464",
-          "provenance": "live",
-          "archive": "ab2c7f20788d3e06.html",
+          "provenance": "archive",
           "size_bytes": 156514,
           "fetch_status": "ok"
         }
@@ -12667,11 +12618,11 @@
             "ingredient_found": true,
             "finding_found": true,
             "citation_found": true,
-            "status": "verified_live"
+            "status": "verified_archived"
           }
         }
       ],
-      "status": "verified_live"
+      "status": "verified_archived"
     },
     "cucumis-sativus-cucumber-fruit-extract": {
       "ingredient": "CUCUMIS SATIVUS (CUCUMBER) FRUIT EXTRACT",
@@ -13175,6 +13126,376 @@
             "ingredient_found": true,
             "finding_found": null,
             "citation_found": null,
+            "status": "verified_live"
+          }
+        }
+      ],
+      "status": "verified_live"
+    },
+    "aloe-barbadensis-flower-extract": {
+      "ingredient": "ALOE BARBADENSIS FLOWER EXTRACT",
+      "file": "aloe-barbadensis-flower-extract.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "archive",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-cir-ijt-2007": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17613130/",
+          "source_type": "pubmed_study",
+          "sha256": "19a76c3eaf72380f40b190fa8c5b43f4fa05cf4c522c47ff7b06468348e62671",
+          "provenance": "archive",
+          "size_bytes": 134286,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Aloe Barbadensis Flower Extract | SQ | The CIR Expert Panel concluded that Aloe Barbadensis Flower E\u2026",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 22",
+          "old_hash": "47afd464e4f65312",
+          "content_hash": "47afd464e4f65312",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
+    "rosa-canina-fruit-oil": {
+      "ingredient": "ROSA CANINA FRUIT OIL",
+      "file": "rosa-canina-fruit-oil.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "archive",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-31235400": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31235400/",
+          "source_type": "pubmed_study",
+          "sha256": "07bcdfbdd5b140e79dfa2db4f049453518ed1ed1eb881dc638b8c2387f6fca78",
+          "provenance": "archive",
+          "size_bytes": 167539,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-37605366": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37605366/",
+          "source_type": "pubmed_study",
+          "sha256": "52b2d5861b0987ad05b0ab3a0fa678fd1db4ad2e689351280aa92b1ddb633c10",
+          "provenance": "archive",
+          "size_bytes": 117517,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-38666029": {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11043540/",
+          "source_type": "pubmed_study",
+          "sha256": "247b8d1fd7f3b68166fd841b521700f55532187eea2582865841f083ec04eafc",
+          "provenance": "archive",
+          "size_bytes": 435962,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-12495585": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12495585/",
+          "source_type": "pubmed_study",
+          "sha256": "97e5db2a682a2aaaad33bf83eb3e999933295508d87e166c2449dd04fcf06831",
+          "provenance": "archive",
+          "size_bytes": 123070,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Rosa Canina Fruit Oil S IJT 36(Suppl. 3):51\u2010129, 2017",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 491",
+          "old_hash": "d3ca3cf0d8cd3165",
+          "content_hash": "d3ca3cf0d8cd3165",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": true,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
+    "passiflora-edulis-seed-oil": {
+      "ingredient": "PASSIFLORA EDULIS SEED OIL",
+      "file": "passiflora-edulis-seed-oil.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "archive",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-32388391": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32388391/",
+          "source_type": "pubmed_study",
+          "sha256": "56998d16402936a5ba1c1273c477324bfc947962f0f51fcb0a32da8fc4ec57b3",
+          "provenance": "archive",
+          "size_bytes": 145713,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-33713760": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33713760/",
+          "source_type": "pubmed_study",
+          "sha256": "1784027d08cabc13532d769b8d069e0e2ce98aa645fa8729882ea9e546159882",
+          "provenance": "archive",
+          "size_bytes": 134645,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-36269233": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36269233/",
+          "source_type": "pubmed_study",
+          "sha256": "f95a59cc73a575f562026d0fca1ff057575c16fdb5508ed43fe8acc6b5d56599",
+          "provenance": "archive",
+          "size_bytes": 177673,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Passiflora Edulis Seed Oil | S | | IJT 36(Suppl. 3):51-129, 2017",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 319",
+          "old_hash": "866396c366694b68",
+          "content_hash": "866396c366694b68",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
+    "rosmarinus-officinalis-rosemary-leaf-extract": {
+      "ingredient": "ROSMARINUS OFFICINALIS (ROSEMARY) LEAF EXTRACT",
+      "file": "rosmarinus-officinalis-rosemary-leaf-extract.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "archive",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-cir-fr-2014": {
+          "url": "https://www.cir-safety.org/sites/default/files/rosmarinus_2.pdf",
+          "source_type": "cir_report",
+          "sha256": "b6e936a7837330c2548501de4dc1d4224318fa9504f16a6b6b23399db634b555",
+          "provenance": "archive",
+          "size_bytes": 1761624,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-22957812": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22957812/",
+          "source_type": "pubmed_study",
+          "sha256": "23baf61f7f055fea00d0929f5c19210387012943cd8ebbe3920f09eee8cdbbe6",
+          "provenance": "archive",
+          "size_bytes": 162792,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-36477988": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36477988/",
+          "source_type": "pubmed_study",
+          "sha256": "35efa0f5ead79e5207a88d55e0ad6826bda21e3d782f78693dfe25ff5197dd35",
+          "provenance": "archive",
+          "size_bytes": 123544,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-fr-2014",
+          "excerpt_text": "The Panel also concluded that Rosmarinus Officinalis (Rosemary) Leaf Extract and Rosmarinus Officina\u2026",
+          "page_reference": "rosmarinus_2.pdf, p. 51 (CONCLUSION)",
+          "old_hash": "b02aed1d97b6e4c0",
+          "content_hash": "47b3f2372d39ca60",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": null,
+            "status": "verified_archived"
+          }
+        }
+      ],
+      "status": "verified_archived"
+    },
+    "arctium-lappa-root-extract": {
+      "ingredient": "ARCTIUM LAPPA ROOT EXTRACT",
+      "file": "arctium-lappa-root-extract.json",
+      "sources": {
+        "src-pubmed-39162715": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39162715/",
+          "source_type": "pubmed_study",
+          "sha256": "76c10680c705f3cd9f1deffbb3cfbf744aa4f0772ce9931eacf87d93b3c91d32",
+          "provenance": "archive",
+          "size_bytes": 159600,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-20981575": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20981575/",
+          "source_type": "pubmed_study",
+          "sha256": "26b1a459251e0866c3c3e33fc501327e50442f2ffc09943cf67e83a0b776dcbc",
+          "provenance": "archive",
+          "size_bytes": 177810,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-8549139": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8549139/",
+          "source_type": "pubmed_study",
+          "sha256": "e14335d12864b356d8c8c423f1e0a9fc0d8d5251791ee204f3bbb93892ddc83d",
+          "provenance": "archive",
+          "size_bytes": 130440,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-12492516": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12492516/",
+          "source_type": "pubmed_study",
+          "sha256": "516eacb823bf1e4ed4ce2885d54d76ca3af3057837f0ebf926254b721e1e0450",
+          "provenance": "archive",
+          "size_bytes": 146144,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
+    },
+    "houttuynia-cordata-extract": {
+      "ingredient": "HOUTTUYNIA CORDATA EXTRACT",
+      "file": "houttuynia-cordata-extract.json",
+      "sources": {
+        "src-cir-slr-2025": {
+          "url": "https://www.cir-safety.org/sites/default/files/SLR_HouttuyniaCordata_122025.pdf",
+          "source_type": "cir_report",
+          "sha256": "691b8e097c87a90e4eb611a002e6fc2cd5228f81db2823610bf5a10e83f47175",
+          "provenance": "archive",
+          "size_bytes": 489823,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-35204104": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35204104/",
+          "source_type": "pubmed_study",
+          "sha256": "399c9c06939415f3a0f38fc8296c382dd291a4d4946d8454d65e931ddec8b0b3",
+          "provenance": "archive",
+          "size_bytes": 146276,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-34961096": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34961096/",
+          "source_type": "pubmed_study",
+          "sha256": "ef2e5e326e5f32715e1c95f3a8b12b3662e9b90ceca8fc599213b0830a08204f",
+          "provenance": "archive",
+          "size_bytes": 154464,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-38790770": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38790770/",
+          "source_type": "pubmed_study",
+          "sha256": "4a1ce3f360753044acd6f9c011733d0ff1fde035a0f25753e875f2cc05dd42b4",
+          "provenance": "archive",
+          "size_bytes": 153720,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-31424962": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31424962/",
+          "source_type": "pubmed_study",
+          "sha256": "9e8df41d7a1e2dea4f35c630b7c0f1c74cbe60474bca629981c376a9d8fb41ac",
+          "provenance": "archive",
+          "size_bytes": 165495,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-32975339": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32975339/",
+          "source_type": "pubmed_study",
+          "sha256": "a049d9b55600feca6762ffd95e9e77968810612bbcd52f6018d405b3a7f2ada5",
+          "provenance": "archive",
+          "size_bytes": 104534,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-41267271": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41267271/",
+          "source_type": "pubmed_study",
+          "sha256": "f67f8d8e7b197eaee6e9760430f1cb6cb32f501eda7532c2e299b5990976de32",
+          "provenance": "archive",
+          "size_bytes": 153182,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [],
+      "status": "unverifiable_legacy"
+    },
+    "oryza-sativa-bran-extract": {
+      "ingredient": "ORYZA SATIVA (RICE) BRAN EXTRACT",
+      "file": "oryza-sativa-bran-extract.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "source_type": "cir_report",
+          "sha256": "251ab04248a28dcf1642dd63691f5520fc4d04f6c3db6ce7392a1511cf2de2aa",
+          "provenance": "live",
+          "archive": "251ab04248a28dcf.pdf",
+          "size_bytes": 5023575,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-17090480": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17090480/",
+          "source_type": "pubmed_study",
+          "sha256": "1422b696cf73dfa0fa08922455523b0b1c7bf8abcff2a66506c68912789ffc93",
+          "provenance": "live",
+          "archive": "1422b696cf73dfa0.html",
+          "size_bytes": 131290,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-35133117": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35133117/",
+          "source_type": "pubmed_study",
+          "sha256": "751637f89858c114ec2fdf8faa2ad2caae491186064dd4a8d4f06628ca9ea921",
+          "provenance": "live",
+          "archive": "751637f89858c114.html",
+          "size_bytes": 117714,
+          "fetch_status": "ok"
+        },
+        "src-pubmed-22235888": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22235888/",
+          "source_type": "pubmed_study",
+          "sha256": "e028deb6f9eeb59113d409d157b652f1a39964ddcd7e16cee3a0c2090ec2667e",
+          "provenance": "live",
+          "archive": "e028deb6f9eeb591.html",
+          "size_bytes": 170828,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Oryza Sativa (Rice) Bran Extract S Final Report 2/2000 Available from CIR;Final Report 6/2001 Availa\u2026",
+          "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 312",
+          "old_hash": "a73c1f8e92b045d7",
+          "content_hash": "afe9e4377d597761",
+          "verification": {
+            "ingredient_found": true,
+            "finding_found": null,
+            "citation_found": true,
             "status": "verified_live"
           }
         }

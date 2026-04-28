@@ -1,0 +1,97 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ALOE BARBADENSIS FLOWER EXTRACT",
+    "cas_number": null,
+    "common_names": [
+      "Aloe vera flower extract",
+      "Aloe barbadensis Mill. flower extract"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-26T00:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — Aloe Barbadensis Flower Extract row: Finding=SQ, Citation=IJT 26(Suppl. 2):1-50, 2007",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-26T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-ijt-2007",
+      "source_type": "pubmed_study",
+      "title": "Final report on the safety assessment of Aloe Andongensis Extract, Aloe Andongensis Leaf Juice, Aloe Arborescens Leaf Extract, Aloe Arborescens Leaf Juice, Aloe Arborescens Leaf Protoplasts, Aloe Barbadensis Flower Extract, Aloe Barbadensis Leaf, Aloe Barbadensis Leaf Extract, Aloe Barbadensis Leaf Juice, Aloe Barbadensis Leaf Polysaccharides, Aloe Barbadensis Leaf Water, Aloe Ferox Leaf Extract, Aloe Ferox Leaf Juice, and Aloe Ferox Leaf Juice Extract (CIR Expert Panel, Int J Toxicol 26(Suppl. 2):1-50, 2007, PMID 17613130)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17613130/",
+      "publication_date": "2007-01-01",
+      "retrieved_at": "2026-04-26T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe as cosmetic ingredients in the practices of use and concentrations as described in this safety assessment, if anthraquinone levels in the ingredients do not exceed 50 ppm",
+      "assessment_date": "2007-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Aloe Barbadensis Flower Extract | SQ | The CIR Expert Panel concluded that Aloe Barbadensis Flower Extract, Aloe Barbadensis Leaf, Aloe Barbadensis Leaf Extract, Aloe Barbadensis Leaf Juice, Aloe Barbadensis Polysaccharides, and Aloe Barbadensis Leaf Water are safe as cosmetic ingredients in the practices of use and concentrations as described in this safety assessment, if anthraquinone levels in the ingredients do not exceed 50 ppm. The available data are insufficient to support the safety of Aloe Andongensis Extract, Aloe Andongensis Leaf Juice, Aloe Arborescens Leaf Extract, Aloe Arborescens Leaf Juice, Aloe Ferox Leaf Extract, Aloe Ferox Leaf Juice, or Aloe Ferox Leaf Juice Extract in cosmetic products. | IJT 26(Suppl. 2):1-50, 2007",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 22",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "47afd464e4f65312"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [
+    {
+      "byproduct_name": "anthraquinones (including anthrone aglycons and anthrone-C-glycosyls)",
+      "byproduct_cas": null,
+      "formation_process": "Anthraquinone derivatives are present throughout the Aloe barbadensis plant, with the highest concentrations in the leaf rind/latex (principally aloin/barbaloin) but also documented in flowers and bracts as anthrone aglycons and diastereomeric anthrone-C-glycosyls (Phytochemistry literature). Because the CIR 2007 group assessment covered Aloe Barbadensis Flower Extract under the same conclusion as the leaf preparations, the same 50 ppm anthraquinone cap applies — flower extract is NOT exempted from the condition despite anthraquinone content in flowers being lower than in leaf rind. Cosmetic-grade Aloe Barbadensis Flower Extract must be processed/specified to keep anthraquinones below the 50 ppm CIR threshold.",
+      "typical_contamination_level": "<= 50 ppm (cosmetic-grade processing spec per CIR 2007 condition that explicitly includes Flower Extract)",
+      "safety_threshold": 50.0,
+      "detectable_on_label": false,
+      "source_id": "src-cir-ijt-2007",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": ["17613130"],
+    "evidence_summary": "The CIR Expert Panel's 2007 group safety assessment (IJT 26(Suppl. 2):1-50, PMID 17613130) explicitly names Aloe Barbadensis Flower Extract in the assessment title and groups it with Aloe Barbadensis Leaf, Leaf Extract, Leaf Juice, Leaf Polysaccharides, and Leaf Water as safe in cosmetic use provided anthraquinone levels do not exceed 50 ppm. The same 50 ppm condition applies to Flower Extract as to the leaf preparations — the Panel did NOT issue a flower-specific exemption from the anthraquinone cap, consistent with phytochemistry literature documenting anthrone aglycons and anthrone-C-glycosyls in Aloe flowers and bracts. The plant-part split exists between SPECIES rather than within Aloe Barbadensis: Aloe Andongensis, Aloe Arborescens, and Aloe Ferox preparations received Insufficient findings in the same report.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Anthraquinone content (anthrone aglycons and anthrone-C-glycosyls) — flowers and bracts of Aloe species are documented to contain anthraquinone derivatives, which is why the CIR Panel applied the same 50 ppm cap to Flower Extract that applies to leaf preparations",
+      "Flower-specific safety data are sparse compared to leaf preparations; the CIR conclusion for Flower Extract leverages the species-wide assessment rather than a dedicated flower-only data package",
+      "Aloe Barbadensis Flower Extract is much less commonly used in cosmetics than Leaf Extract / Leaf Juice; market-derived safety experience is correspondingly thinner",
+      "Sister-species note: Aloe Andongensis, Aloe Arborescens, and Aloe Ferox preparations received an Insufficient finding in the same 2007 CIR report — only Aloe BARBADENSIS preparations (including Flower Extract) cleared the safe-with-conditions threshold"
+    ],
+    "known_benefits": [
+      "Skin-conditioning active derived from Aloe barbadensis Mill. flowers; used in cosmetic formulations marketed for soothing and antioxidant claims",
+      "CIR Expert Panel found Aloe Barbadensis Flower Extract safe as a cosmetic ingredient under the same 50 ppm anthraquinone condition that governs the leaf preparations — same positive verdict as Leaf Extract and Leaf Juice",
+      "Long history of cosmetic use of Aloe barbadensis-derived ingredients with a favorable safety profile when anthraquinone content is controlled per the CIR condition",
+      "Flowers contain phenolic compounds and flavonoids in addition to lower levels of the anthraquinone derivatives concentrated in leaf rind, contributing to antioxidant cosmetic claims"
+    ]
+  }
+}

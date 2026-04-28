@@ -28,13 +28,29 @@ Botanical extracts are whole-extract preparations of named plant species (or spe
 - **What to expect:** Each whole-extract INCI typically has its own QRT row, named explicitly (e.g., "Aloe Barbadensis Leaf Extract" and "Aloe Barbadensis Leaf Juice" appear as distinct rows on the same page). Citation column references a single Final Report covering the whole genus complex. Finding is usually `S` for non-controversial extracts (Glycyrrhiza, Rosmarinus, Camellia Sinensis) or `SQ` for extracts with a specific safety condition (Aloe = anthraquinone ≤ 50 ppm).
 - **Group-vs-individual scope:** CIR's whole-extract reports group multiple preparation forms of one species (Glycyrrhiza Glabra Root + Root Extract + Root Juice + Root Powder + Root Water + Leaf Extract under one 09/08 report). Each preparation is named individually in the conclusion. Use the QRT row's title for `support_excerpt.excerpt_text` — it carries the named preparation form and is directly_stated/ingredient_specific.
 - **SQ verdicts in this class:** ALOE BARBADENSIS extracts have a real conditional approval (anthraquinone ≤ 50 ppm). ROSMARINUS OFFICINALIS extracts have "Safe when formulated to be non-sensitizing" (more prose-y but conditionally meaningful for sensitization-prone formulators). When SQ, populate `conditions` with the exact text from the QRT Conclusion column.
-- **CRITICAL: cross-check the Final Report when QRT shows SQ or I.** The QRT is a finding-table SUMMARY; the Final Report PDF is the SOURCE OF TRUTH. The Sept 2022 QRT has at least one documented data-entry error: page 499 swaps the Findings columns between `Scutellaria Baicalensis Extract` (whole plant — QRT lists S, FR says Insufficient) and `Scutellaria Baicalensis Root Extract` (QRT lists I, FR says Safe). When the QRT row shows SQ or I, **always read the FR PDF directly** and trust the FR. See `deferred_judgment/2026-04-25-cir-qrt-data-entry-error-scutellaria.md` for the documented case.
-- **Plant-part split-verdict pattern is real and common:** within ONE CIR group assessment, different plant-part INCIs of the same species can get different verdicts. Documented examples:
-  - Calendula Officinalis: whole-plant=Insufficient; Flower Extract/Extract/Flower/Flower Oil/Seed Oil=Safe
-  - Pyrus Malus: 21 of 26 plant-part INCIs are SQ; Root Extract and Stem Extract are Insufficient
-  - Scutellaria Baicalensis: Root Extract + Root Powder=Safe; whole-plant Extract + Sprout Extract=Insufficient
-  - Vitis vinifera (counter-example): all 24 plant-part INCIs are S — "always-safe-across-parts" species exists too
-  Verify your packet matches the SPECIFIC plant-part row, not the genus row.
+- **CRITICAL: cross-check the Final Report when QRT shows SQ or I.** The QRT is a finding-table SUMMARY; the Final Report PDF is the SOURCE OF TRUTH. Two distinct CIR QRT data-quality failure modes are documented:
+  1. **Column-swap** (Sept 2022 QRT page 499): `Scutellaria Baicalensis Extract` (whole plant — QRT lists S, FR says Insufficient) and `Scutellaria Baicalensis Root Extract` (QRT lists I, FR says Safe) — the Findings columns are swapped. See `deferred_judgment/2026-04-25-cir-qrt-data-entry-error-scutellaria.md`.
+  2. **Cap-omission** (Sept 2022 QRT page 494): `Rosmarinus Officinalis Leaf Extract` is shown as SQ with the generic "non-sensitizing" qualifier only — but the Final Report (Fiume et al. 2018, IJT 37(3_suppl):12S-50S) explicitly imposes a 0.2% leave-on cap. The QRT abbreviation drops the numerical cap. See `deferred_judgment/2026-04-28-cir-qrt-cap-omission-rosmarinus.md`.
+  When the QRT row shows SQ or I, **always read the FR PDF directly** and trust the FR.
+- **Plant-part patterns documented across the corpus** (six variants observed):
+  1. **Within-species split-verdict**: different plant-part INCIs of the same species get different verdicts in one group report.
+     - Calendula Officinalis: whole-plant=Insufficient; Flower Extract/Extract/Flower/Flower Oil/Seed Oil=Safe
+     - Pyrus Malus: 21 of 26 plant-part INCIs are SQ; Root Extract and Stem Extract are Insufficient
+     - Scutellaria Baicalensis: Root Extract + Root Powder=Safe; whole-plant Extract + Sprout Extract=Insufficient
+     - Rosmarinus Officinalis: Leaf Extract + Flower Extract get the 0.2% leave-on cap; 8 other plant-part preps (Leaf Powder, Leaf Water, etc.) get the qualifier-only verdict (more headroom)
+  2. **All-parts-safe** (counter-pattern): every plant-part INCI of the species gets unconditional S in one group.
+     - Vitis vinifera: all 24 plant-part INCIs = S
+     - Cucumis sativus: all 7 plant-part INCIs = S
+  3. **Across-species split-verdict**: same plant-part across different species get different verdicts in one group report.
+     - Aloe (2007 group): A. barbadensis preparations = SQ; A. andongensis / A. arborescens / A. ferox preparations = UNS / Insufficient
+  4. **Conservative-cross-preparation**: CIR applies a leaf-derived condition to non-leaf preparations of the same species.
+     - Aloe Barbadensis: leaf-derived 50 ppm anthraquinone cap is applied to FLOWER too, despite anthraquinones being concentrated in leaf rind/latex
+  5. **Plant-part split-COVERAGE**: some plant parts of a species are CIR-covered, others are completely uncovered.
+     - Arctium lappa: Seed Oil = S (covered by 2017 plant-oils mega-report); Root Extract = NOT ASSESSED (no CIR coverage at all)
+  6. **Cross-group-citation drift**: same species's plant-part INCIs are scattered across different CIR group reports with different verdicts.
+     - Rosa canina: Fruit Oil cited in 2017 plant-oils mega-report (unconditional S); Bud/Flower/Leaf/Seed all cited in 2022 Rosa group (SQ "non-sensitizing"). Same species, different group reports.
+
+  **Verify your packet matches the SPECIFIC plant-part row, not the genus row, AND confirm which group report covers it.** Don't assume sibling preparations share the same verdict just because they're the same species.
 - **Typical page locations in QRT:** A-section (Aloe ~p. 22), C-section (Camellia, Centella, Chamomilla ~pp. 25-30), G-section (Glycyrrhiza ~pp. 60-65), R-section (Rosmarinus, Rosa ~pp. 110-120). Verify by opening the PDF — don't speculate.
 - **`verification_method`:** `pdf_text`
 - **`source_specificity`:** `ingredient_specific` (the QRT row names the specific preparation form)
