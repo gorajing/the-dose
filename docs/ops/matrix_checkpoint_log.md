@@ -569,3 +569,140 @@ operational loop.
 
 **Next checkpoint:** Triggered by next tranche close-out OR after Phase-0
 PMID audit becomes part of the periodic integrity-smoke routine.
+
+---
+
+## Checkpoint #7 — 2026-04-28
+
+**Corpus state:** 273 packets in DB / 273 files / 273 web/data / 273
+verification entries — full 4-way alignment. Up from 267 at checkpoint #6
+= +6 net packets in Tranche 7 (sub-batch 15).
+
+**Reviewer:** Claude Code (autonomous tranche close-out following the
+"mixed Tranche 7" recommendation from Tranche 6 summary: side commit for
+verify_sources hook + research dispatches + frontend updates in parallel).
+
+**Deferred entries since last review:** 1 NEW file —
+`deferred_judgment/2026-04-28-cir-qrt-cap-omission-rosmarinus.md` —
+documenting a NEW class of CIR QRT data-quality issue distinct from
+Scutellaria's column-swap pattern.
+
+### What Tranche 7 actually did
+
+1. **Side commit: post-import hook landed.** `--auto-verify` flag default-on
+   for both `import-research` and `batch-import-research`. Resolves the
+   recurring "verification.json missing entries" Codex P2 pattern that
+   surfaced 5 times across PRs #5/#6/#7/#8. Validated end-to-end during
+   sub-batch 15 — every packet got its verification entry auto-generated.
+
+2. **Frontend Round 1 shipped in parallel.** 3 UI changes via background
+   subagent:
+   - InsufficientHeadline reframed (positive framing — "No regulator has
+     issued a verdict on this ingredient" + evidence_summary rendering for
+     empty-regulatory-entries packets)
+   - known_concerns variant rendering by length (≥200 chars → editorial
+     paragraph blocks; <200 → compact bullets)
+   - Per-source VerificationBadge on SourceCard
+
+3. **Sub-batch 15 research: 7 packets.** Botanical extracts + plant oils.
+   Notable: 1 critical REFRESH (Rosmarinus Officinalis Leaf Extract) that
+   corrected a 6-day-old encoding error.
+
+4. **NEW failure mode discovered: CIR QRT cap-omission.** Different from
+   Scutellaria's column-swap (Tranche 5). The QRT abbreviation drops
+   numerical caps into qualifier-only conditions. Documented in deferred
+   entry; proposed audit script architecture.
+
+5. **Botanical-extract template extended with 6 plant-part patterns.**
+   The corpus has now generated enough botanical examples to formalize
+   six observed patterns: within-species split-verdict, all-parts-safe,
+   across-species split-verdict, conservative-cross-preparation,
+   plant-part split-coverage, cross-group-citation drift.
+
+### Findings reviewed (categorized by matrix relevance)
+
+| Finding | Type | Captured in | Matrix? |
+|---------|------|-------------|---------|
+| Post-import hook landed; default-on | architecture | Tranche 7 commit b7915f0 | NO — operational tooling |
+| Frontend Round 1: 3 UI updates | architecture | Tranche 7 commit bb1b703 | NO — UX |
+| Sub-batch 15: 7 packets imported (zero validation failures) | research output | Tranche 7 commit 3e1c210 | NO |
+| Rosmarinus refresh: 0.2% leave-on cap encoding correction | research-quality refresh | Tranche 7 commit 3e1c210 | NO |
+| **NEW failure mode: CIR QRT cap-omission** | NEW failure-mode class | `deferred_judgment/2026-04-28-cir-qrt-cap-omission-rosmarinus.md` | NO — but motivates new audit script |
+| 6 plant-part patterns documented in botanical-extract template | encoding pattern documentation | `research/templates/botanical-extract.md` | NO — class-rule docs |
+| **Aloe Barbadensis Flower Extract finding**: leaf-derived 50 ppm anthraquinone cap applied to Flower too | encoding observation | Aloe Flower packet | NO — F5E3 byproducts handles correctly |
+| Anti-cellulite botanical CIR-coverage gap (Hedera + Arctium Root joins the pattern) | corpus-pattern observation | Arctium agent finding | NO — research-prioritization signal |
+| Old `rosmarinus-officinalis-leaf-extract` orphan removed from verification.json | cleanup | Tranche 7 commit 3e1c210 | NO |
+
+**Outcome: NO matrix changes.** SEVEN consecutive "no change" checkpoints
+(#1–#7). The matrix continues to perform as designed.
+
+### Meta-finding update: the bounded-audit-script pattern is REPEATABLE
+
+Tranche 6 demonstrated the cycle: aging-policy surfaces a class-level
+finding → bounded scriptable audit confirms/disconfirms prevalence →
+targeted refresh resolves actionable cases.
+
+**Tranche 7 reuses the same cycle for a NEW failure mode:**
+- Methylparaben PMID-fabrication discovered → audit_phase0_pmids.py written → 4 fabrications across 2 packets confirmed → refreshed
+- Rosmarinus QRT cap-omission discovered → `audit_qrt_cap_omission.py` proposed (same architecture) → would identify ~30-60 candidate packets → refresh actionable cases
+
+**The pattern has now generalized**: a class-level finding drives one
+audit script. Two scripts already (PMID-fabrication, proposed QRT
+cap-omission) — both follow the same template:
+
+```
+1. Filter packets matching a structural signal
+2. For each, fetch authoritative source
+3. Compare claimed vs actual
+4. Bucket findings (pass / mismatch / drift / non-applicable)
+5. Identify actionable refresh candidates
+```
+
+This is becoming the standard **"detect a research-quality bug class →
+audit script → targeted refresh"** loop. Should be part of the standard
+pre-launch sprint deliverables.
+
+### Watch list updates from prior checkpoints
+
+- **🟢 RESOLVED — verify_sources.py post-import hook** (5-PR-recurring P2,
+  committed in this tranche as b7915f0). Validated end-to-end in
+  sub-batch 15.
+- **STILL QUEUED for pre-launch sprint — Captcha-class fetcher hardening**.
+- **🟡 STILL QUEUED — SCCS PDF URL drift** (canonical 404, legacy works).
+  Update fragrance-allergens.md template default. Low-priority operational.
+- **🟡 STILL QUEUED — EU Reg 2023/1545 source-availability gap**
+  (legislation.gov.uk Annex III mirror missing post-2023 entries).
+  Pre-launch sprint scope.
+- **🟢 RESOLVED — Phase-0 PMID-audit pass** (Tranche 6).
+- **🟢 OBSERVED — Anti-cellulite botanical class CIR-coverage gap**:
+  Arctium Lappa Root joins Hedera Helix in the "popular cosmetic active
+  uncovered by CIR" category. Pattern is now firmly established —
+  research-prioritization signal for Phase 2.
+
+### New watch list items from Tranche 7
+
+- **🔴 NEW — Phase-0 QRT cap-omission audit pass** (motivated by Rosmarinus
+  refresh discovery; ~30-60 candidate packets; tractable scriptable). Should
+  run BEFORE pre-launch sprint per aging policy. Architectural template
+  already proven by audit_phase0_pmids.py.
+
+- **🟡 NEW — Houttuynia refresh trigger**: CIR Scientific Literature
+  Review (Dec 2025) is in flight; Tentative or Final Report likely in
+  2026-2027. Refresh-watch when CIR publishes.
+
+- **🟡 NEW — Plant-Derived Edible Oils CIR Draft Report (March 2026)**:
+  may add new conclusions for the ~10 plant-oil packets currently citing
+  the 2017 mega-report. Refresh-watch when finalized.
+
+**Cadence note:** Seven consecutive "no change" checkpoints. The matrix
+is demonstrably stable across 273 packets and ~15 dispatch waves. The
+operational discipline (aging policy + bounded audits + targeted
+refreshes + post-import auto-verify) has emerged as the project's
+"integrity infrastructure" — distinct from the matrix itself but
+complementary to it.
+
+**Time to review:** ~30 min (focused; included template documentation
+update).
+
+**Next checkpoint:** Triggered by Tranche 8 close-out, OR after the
+QRT cap-omission audit script lands (whichever comes first).
