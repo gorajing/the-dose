@@ -1,7 +1,9 @@
 // Shared editorial components for TheDose.
 // Ports the Claude Design system (`thedose/project/components.jsx`) to React/Next.js.
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
+import { getVerificationLabel } from "@/lib/packets";
 
 /* ————— MastheadNav ————— */
 
@@ -206,8 +208,103 @@ export interface ReceiptSource {
   excerpt: string;
   pageRef: string | null;
   verification: string;
+  // Per-source verification status from the verification report (e.g.
+  // "verified_live", "verified_archived", "unverifiable_legacy"). Distinct
+  // from `verification` above, which is the packet-declared retrieval
+  // METHOD (e.g., "web_text"). Null when the report has no excerpt-check
+  // entry for this source — typically legacy packets.
+  verificationStatus?: string | null;
   url: string;
   isPubmed: boolean;
+}
+
+/* ————— Verification badge (compact per-source pill) ————— */
+
+// Compact pill labels for the per-source badge. Distinct from the long-form
+// labels in getVerificationLabel() (which are used for the packet-level
+// aggregate sentence in the receipts-band byline). We reuse the SAME color
+// tokens from getVerificationLabel so the per-source pill and the aggregate
+// sentence visually agree.
+const COMPACT_VERIFICATION_LABELS: Record<string, string> = {
+  verified_live: "Live",
+  verified_archived: "Archived",
+  verified_document: "Document match",
+  page_drift_flagged: "Page drift",
+  partial: "Partial",
+  live_unavailable: "Unavailable",
+  unverifiable_legacy: "Legacy",
+  mismatch: "Mismatch",
+};
+
+function verificationPillStyle(color: string): CSSProperties {
+  // Map the text-color class from getVerificationLabel to a CSS variable so
+  // we can drive both the border and the foreground from one source of truth.
+  const tokens: Record<string, { fg: string; bg: string; border: string }> = {
+    "text-safe": {
+      fg: "var(--safe)",
+      bg: "var(--safe-bg)",
+      border: "var(--safe-border)",
+    },
+    "text-conditions": {
+      fg: "var(--conditions)",
+      bg: "var(--conditions-bg)",
+      border: "var(--conditions-border)",
+    },
+    "text-foreground-muted": {
+      fg: "var(--foreground-muted)",
+      bg: "var(--insufficient-bg)",
+      border: "var(--insufficient-border)",
+    },
+    "text-red-600": {
+      fg: "#B91C1C",
+      bg: "var(--concerns-bg)",
+      border: "var(--concerns-border)",
+    },
+  };
+  const t = tokens[color] ?? tokens["text-foreground-muted"];
+  return {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "0.3rem",
+    padding: "0.12rem 0.5rem",
+    fontSize: "0.7rem",
+    letterSpacing: "0.04em",
+    fontWeight: 500,
+    color: t.fg,
+    background: t.bg,
+    border: `1px solid ${t.border}`,
+    borderRadius: 2,
+    lineHeight: 1.4,
+    whiteSpace: "nowrap",
+  };
+}
+
+export function VerificationBadge({ status }: { status: string }) {
+  const { color } = getVerificationLabel(status);
+  const label = COMPACT_VERIFICATION_LABELS[status] ?? "Unverified";
+  const showCheck = status === "verified_live" || status === "verified_archived";
+  return (
+    <span style={verificationPillStyle(color)} title={status}>
+      {showCheck && (
+        <svg
+          width="9"
+          height="9"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M3 8.5L6.5 12L13 5"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )}
+      {label}
+    </span>
+  );
 }
 
 export function SourceCard({ source }: { source: ReceiptSource }) {
@@ -235,9 +332,22 @@ export function SourceCard({ source }: { source: ReceiptSource }) {
         [{source.n}]
       </div>
       <div style={{ minWidth: 0 }}>
-        <div className="smallcaps" style={{ marginBottom: "0.3rem" }}>
-          {source.authority}
-          {source.date && <> · {source.date}</>}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "0.5rem",
+            marginBottom: "0.3rem",
+          }}
+        >
+          <span className="smallcaps">
+            {source.authority}
+            {source.date && <> · {source.date}</>}
+          </span>
+          {source.verificationStatus && (
+            <VerificationBadge status={source.verificationStatus} />
+          )}
         </div>
         <h3 style={{ fontSize: "1.02rem", fontWeight: 600, marginBottom: "0.75rem" }}>
           {source.title}

@@ -69,6 +69,12 @@ export default async function IngredientPage({
     // Find the regulatory entry (if any) that cites this source for an excerpt.
     const matching = packet.regulatory_entries.find((e) => e.source_id === s.id);
     const excerpt = matching?.support_excerpt;
+    // Per-source verification status from the verification report. The packet-
+    // level vLabel is shown above; this surfaces which specific source was
+    // verified and how, so users don't have to take the aggregate on faith.
+    const excerptCheck = verification?.excerpt_checks.find(
+      (c) => c.source_id === s.id,
+    );
     return {
       n: i + 1,
       authority: authorityFromSource(s.source_type),
@@ -77,6 +83,7 @@ export default async function IngredientPage({
       excerpt: excerpt?.excerpt_text ?? "",
       pageRef: excerpt?.page_reference ?? null,
       verification: s.verification_method ?? "—",
+      verificationStatus: excerptCheck?.verification.status ?? null,
       url: s.url,
       isPubmed: s.source_type === "pubmed_study",
     };
@@ -221,7 +228,7 @@ export default async function IngredientPage({
             </div>
           </div>
         ) : (
-          <InsufficientHeadline />
+          <InsufficientHeadline packet={packet} />
         )}
       </section>
 
@@ -258,20 +265,7 @@ export default async function IngredientPage({
                 <>
                   <hr className="rule-short" style={{ marginTop: "2.75rem" }} />
                   <div className="eyebrow">Concerns</div>
-                  <div style={{ display: "grid", gap: "1.25rem", marginTop: "0.5rem" }}>
-                    {packet.evidence.known_concerns.map((c, i) => (
-                      <p
-                        key={i}
-                        style={{
-                          fontSize: "1.02rem",
-                          lineHeight: 1.65,
-                          margin: 0,
-                        }}
-                      >
-                        {cleanCitations(c)}
-                      </p>
-                    ))}
-                  </div>
+                  <ConcernsList concerns={packet.evidence.known_concerns} />
                 </>
               )}
 
@@ -430,7 +424,78 @@ export default async function IngredientPage({
 
 /* ————— Subcomponents ————— */
 
-function InsufficientHeadline() {
+// Length-based variant: short soft-signal entries render as compact bullets,
+// long claim-check / editorial entries render as paragraph blocks with more
+// breathing room. The substantive marketing-vs-evidence content shouldn't
+// look like a generic warning. Threshold: 200 chars (covers the divide
+// between one-liner soft signals and full editorial commentary).
+const CONCERN_LONG_THRESHOLD = 200;
+
+function ConcernsList({ concerns }: { concerns: string[] }) {
+  const cleaned = concerns.map((c) => cleanCitations(c));
+  const shortEntries: string[] = [];
+  const longEntries: string[] = [];
+  for (const c of cleaned) {
+    (c.length >= CONCERN_LONG_THRESHOLD ? longEntries : shortEntries).push(c);
+  }
+
+  return (
+    <div style={{ marginTop: "0.5rem" }}>
+      {shortEntries.length > 0 && (
+        <ul
+          style={{
+            margin: 0,
+            padding: 0,
+            listStyle: "none",
+            display: "grid",
+            gap: "0.55rem",
+          }}
+        >
+          {shortEntries.map((c, i) => (
+            <li
+              key={`s-${i}`}
+              style={{
+                fontSize: "0.95rem",
+                lineHeight: 1.55,
+                color: "var(--foreground)",
+                paddingLeft: "1rem",
+                textIndent: "-1rem",
+              }}
+            >
+              · {c}
+            </li>
+          ))}
+        </ul>
+      )}
+      {longEntries.length > 0 && (
+        <div
+          style={{
+            display: "grid",
+            gap: "1.5rem",
+            marginTop: shortEntries.length > 0 ? "1.5rem" : 0,
+          }}
+        >
+          {longEntries.map((c, i) => (
+            <p
+              key={`l-${i}`}
+              style={{
+                fontSize: "1.05rem",
+                lineHeight: 1.7,
+                margin: 0,
+                paddingLeft: "1rem",
+                borderLeft: "2px solid var(--border-strong)",
+              }}
+            >
+              {c}
+            </p>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function InsufficientHeadline({ packet }: { packet: Packet }) {
   return (
     <div className="doc">
       <aside className="col-byline">
@@ -455,9 +520,21 @@ function InsufficientHeadline() {
               fontWeight: 400,
             }}
           >
-            &ldquo;Insufficient data — no regulatory assessment found for this ingredient.&rdquo;
+            &ldquo;No regulator has issued a verdict on this ingredient.&rdquo;
           </p>
         </div>
+        {packet.evidence.evidence_summary && (
+          <p
+            style={{
+              marginTop: "2rem",
+              fontSize: "1.08rem",
+              lineHeight: 1.65,
+              maxWidth: "60ch",
+            }}
+          >
+            {packet.evidence.evidence_summary}
+          </p>
+        )}
       </div>
     </div>
   );
