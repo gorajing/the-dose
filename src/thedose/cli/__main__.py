@@ -77,7 +77,7 @@ from thedose.infrastructure.validation.product_intake_packet import (
 # Resulting symptom is always the same: ingredient pages render without
 # verification badges OR with stale per-source IDs.
 #
-# The hook below invokes verify_sources.py for the stem of any successfully
+# The hook below invokes the importable verifier for any successfully
 # imported (or replaced) packet. Default-on so the failure mode disappears
 # without user opt-in. Disable with --no-auto-verify when you explicitly
 # want fast batch imports without the per-packet verification cost (~5-10s
@@ -87,24 +87,24 @@ def _run_verify_for_packet(
     packet_stem: str | None = None,
     quiet: bool = False,
 ) -> str | None:
-    """Invoke docs/ops/scripts/verify_sources.py for a single packet.
+    """Invoke the importable source verifier for a single packet.
 
     Codex P2 (PR #9): the original implementation passed only --packet
-    <stem>, which the script resolves against ``REPO_ROOT/research/<stem>.json``.
+    <stem>, which the verifier resolves against ``REPO_ROOT/research/<stem>.json``.
     But import-research / batch-import-research accept arbitrary file/dir
     paths, so imports from staging folders (e.g. ``/tmp/sub-batch/*.json``)
     were silently failing verification with "Packet not found", reintroducing
     the drift the hook was meant to prevent.
 
     Fix: prefer ``packet_path`` (passed via --file) when available so the
-    script verifies the actual imported file regardless of where it lives.
+    verifier reads the actual imported file regardless of where it lives.
     Fall back to ``packet_stem`` (--packet, research/-relative) only when
     no path is available — this is the historical behavior, kept for
     backward compatibility.
 
     Returns a one-word packet status string ("verified_live", "partial",
-    "live_unavailable", "mismatch", etc.) parsed from the script's stdout,
-    or None if the script could not be invoked.
+    "live_unavailable", "mismatch", etc.) parsed from the verifier's stdout,
+    or None if the verifier could not be invoked.
     Does not raise: the verify hook is best-effort, never blocks import.
 
     Test isolation: when running under pytest (PYTEST_CURRENT_TEST is set
@@ -121,6 +121,25 @@ def _run_verify_for_packet(
     import re
     import subprocess
 
+    def workspace_root_for_verify(packet_file: Path | None = None) -> Path:
+        """Find the workspace that owns research/ and web/verification.json."""
+        candidates: list[Path] = []
+        if packet_file is not None:
+            resolved_packet = packet_file.expanduser().resolve()
+            candidates.extend([resolved_packet.parent, *resolved_packet.parents])
+
+        cwd = Path.cwd().resolve()
+        candidates.extend([cwd, *cwd.parents])
+
+        # Source-tree fallback for the local authoring workflow.
+        module_path = Path(__file__).resolve()
+        candidates.extend(module_path.parents)
+
+        for root in candidates:
+            if (root / "research").is_dir() and (root / "web").is_dir():
+                return root
+        return cwd
+
     # Test-isolation guard. pytest sets PYTEST_CURRENT_TEST for every test;
     # if it's set, we are inside a test run and must not touch production
     # verification state. Returning None matches the "hook unavailable"
@@ -129,19 +148,28 @@ def _run_verify_for_packet(
     if os.environ.get("PYTEST_CURRENT_TEST"):
         return None
 
-    repo_root = Path(__file__).resolve().parents[3]
-    script = repo_root / "docs/ops/scripts/verify_sources.py"
-    if not script.exists():
-        return None
-
     if packet_path is not None:
         # Resolve before subprocess.run(cwd=repo_root). click.Path preserves
         # relative inputs, and without this a valid relative path from a
         # non-repo cwd would be reinterpreted relative to the repo root.
         packet_file = packet_path.expanduser().resolve()
-        cmd = ["uv", "run", "python", str(script), "--file", str(packet_file)]
+        repo_root = workspace_root_for_verify(packet_file)
+        cmd = [
+            sys.executable,
+            "-m",
+            "thedose.ops.verify_sources",
+            "--file",
+            str(packet_file),
+        ]
     elif packet_stem is not None:
-        cmd = ["uv", "run", "python", str(script), "--packet", packet_stem]
+        repo_root = workspace_root_for_verify()
+        cmd = [
+            sys.executable,
+            "-m",
+            "thedose.ops.verify_sources",
+            "--packet",
+            packet_stem,
+        ]
     else:
         return None
 
@@ -158,7 +186,14 @@ def _run_verify_for_packet(
             click.echo(f"      verify: SKIPPED ({type(exc).__name__})", err=True)
         return None
 
-    # Parse status from stdout. The script emits summary lines like:
+    if result.returncode != 0:
+        if not quiet:
+            detail = (result.stderr or result.stdout).strip().splitlines()
+            message = detail[-1] if detail else f"exit {result.returncode}"
+            click.echo(f"      verify: FAILED ({message})", err=True)
+        return None
+
+    # Parse status from stdout. The verifier emits summary lines like:
     #   "  verified_live: 1"
     #   "  verified_archived: 1"
     #   "  unverifiable_legacy: 1"

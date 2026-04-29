@@ -6,6 +6,7 @@ that do path / stem derivation, plus the test-isolation guard that prevents
 the hook from polluting production verification.json during pytest runs.
 """
 import os
+import sys
 from contextlib import contextmanager
 from pathlib import Path
 from types import SimpleNamespace
@@ -108,6 +109,14 @@ class TestPytestIsolationGuard:
                 "subprocess.run — otherwise the production CLI workflow "
                 "skips verification entirely."
             )
+            cmd = run_spy.call_args.args[0]
+            assert cmd[:3] == [
+                sys.executable,
+                "-m",
+                "thedose.ops.verify_sources",
+            ]
+            assert "uv" not in cmd
+            assert "docs/ops/scripts/verify_sources.py" not in cmd
 
     def test_resolves_relative_packet_path_before_changing_cwd(
         self, monkeypatch, tmp_path
@@ -132,6 +141,7 @@ class TestPytestIsolationGuard:
             _run_verify_for_packet(packet_path=Path("staging/relative-packet.json"))
 
         cmd = run_spy.call_args.args[0]
+        assert cmd[:3] == [sys.executable, "-m", "thedose.ops.verify_sources"]
         assert cmd[-2:] == ["--file", str(packet.resolve())]
         assert Path(cmd[-1]).is_absolute()
 
