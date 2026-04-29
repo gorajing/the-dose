@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import type { Metadata } from "next";
 import {
   getAllPackets,
@@ -11,6 +12,7 @@ import {
   getJurisdictionLabel,
   formatDate,
 } from "@/lib/packets";
+import type { PacketVerification } from "@/lib/packets";
 import type { Packet, RegulatoryEntry } from "@/lib/types";
 import {
   MastheadNav,
@@ -50,6 +52,38 @@ const STATUS_RANK: Record<string, number> = {
   not_assessed: 1,
 };
 
+const VERIFIED_SOURCE_STATUSES = new Set([
+  "verified_archived",
+  "verified_live",
+  "verified_document",
+]);
+
+function aggregateSourceVerificationStatus(
+  excerptChecks: PacketVerification["excerpt_checks"] | undefined,
+  sourceId: string,
+): string | null {
+  const statuses = (excerptChecks ?? [])
+    .filter((c) => c.source_id === sourceId)
+    .map((c) => c.verification?.status)
+    .filter((status): status is string => Boolean(status));
+
+  if (statuses.length === 0) return null;
+  if (statuses.includes("mismatch")) return "mismatch";
+  if (statuses.includes("page_drift_flagged")) return "page_drift_flagged";
+
+  const allVerified = statuses.every((status) =>
+    VERIFIED_SOURCE_STATUSES.has(status),
+  );
+  if (allVerified) {
+    if (statuses.includes("verified_document")) return "verified_document";
+    if (statuses.includes("verified_live")) return "verified_live";
+    return "verified_archived";
+  }
+
+  const allSameStatus = statuses.every((status) => status === statuses[0]);
+  return allSameStatus ? statuses[0] : "partial";
+}
+
 export default async function IngredientPage({
   params,
 }: {
@@ -73,12 +107,13 @@ export default async function IngredientPage({
     // level vLabel is shown above; this surfaces which specific source was
     // verified and how, so users don't have to take the aggregate on faith.
     //
-    // Codex P2 (PR #9): verify_sources.py writes ERROR records as
-    // {"status": "error", "error": "..."} when packet verification throws —
-    // those records have NO excerpt_checks array. The defensive `?? []` makes
-    // the lookup safe so an error-record packet doesn't 500 the page render.
-    const excerptCheck = (verification?.excerpt_checks ?? []).find(
-      (c) => c.source_id === s.id,
+    // Codex P2 (PR #9): verify_sources.py can write ERROR records with no
+    // excerpt_checks array, so this lookup must tolerate missing checks. Also
+    // aggregate all checks for this source rather than using the first one:
+    // one green excerpt should not hide a later mismatch or page drift.
+    const verificationStatus = aggregateSourceVerificationStatus(
+      verification?.excerpt_checks,
+      s.id,
     );
     return {
       n: i + 1,
@@ -88,7 +123,7 @@ export default async function IngredientPage({
       excerpt: excerpt?.excerpt_text ?? "",
       pageRef: excerpt?.page_reference ?? null,
       verification: s.verification_method ?? "—",
-      verificationStatus: excerptCheck?.verification.status ?? null,
+      verificationStatus,
       url: s.url,
       isPubmed: s.source_type === "pubmed_study",
     };
@@ -136,7 +171,7 @@ export default async function IngredientPage({
                 color: "var(--foreground-muted)",
               }}
             >
-              <a href="/" className="link-internal">Directory</a>
+              <Link href="/" className="link-internal">Directory</Link>
               {packet.ingredient.ingredient_class && (
                 <>
                   <span style={{ margin: "0 0.5rem" }}>/</span>
