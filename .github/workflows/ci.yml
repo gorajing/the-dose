@@ -1,0 +1,144 @@
+name: CI
+
+# CI gate for TheDose. Runs on every PR and on push to main.
+#
+# What this gate enforces (in tightening order, per the lessons from PR #9):
+#   1. pytest passes
+#   2. The auto-verify hook does NOT mutate web/verification.json or web/data
+#      during the test run (regression guard for the test-isolation pollution
+#      that surfaced as Codex P1 on commit ba6d6c2 — the PYTEST_CURRENT_TEST
+#      guard in src/thedose/cli/__main__.py exists for this reason).
+#   3. verify-projection reports zero packets drifted between research/ and
+#      the projected accepted-truth state in the SQLite DB.
+#   4. audit reports zero errors. Warnings are tolerated for now — the 27
+#      active warnings are all `active_snapshot_empty_truth`, the by-design
+#      honest-insufficiency category. A future PR will add an explicit
+#      whitelist so "warnings" means "something new to investigate."
+#   5. Frontend lint + build pass. The build runs `prebuild → sync-packets.sh`
+#      which mirrors research/*.json -> web/data/*.json. After build, a
+#      `git diff --exit-code` over web/data and web/verification.json catches
+#      the case where someone updated research/ but forgot to commit the
+#      web/data/ mirror change. The sync-packets script is idempotent on
+#      synchronized state, so the diff only surfaces preexisting incoherence.
+#
+# Not in scope (intentionally, to keep the gate cheap and meaningful):
+#   - Coverage thresholds. Coverage games incentivize bad tests.
+#   - Performance benchmarks. The benchmark CLI is for manual investigation.
+#   - Audit warning gating. Defer until honest-insufficiency whitelist exists.
+#
+# Workflow injection safety: the only `${{ ... }}` expression in this file is
+# `github.ref` in the concurrency group, which is a git ref name (safe). No
+# `run:` block interpolates untrusted user input (PR titles, commit messages,
+# issue bodies, etc.) — see https://github.blog/security/vulnerability-research/
+# how-to-catch-github-actions-workflow-injections-before-attackers-do/
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Cancel in-progress runs on the same ref when new commits land.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python (pytest + integrity)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+
+      - name: Set up Python (matches pyproject.toml requires-python)
+        run: uv python install 3.12
+
+      - name: Install dependencies
+        run: uv sync --all-extras
+
+      - name: Run pytest
+        run: uv run pytest tests/ -q
+
+      # Regression guard for the test-isolation pollution. If the
+      # PYTEST_CURRENT_TEST guard in _run_verify_for_packet ever regresses,
+      # pytest will mutate web/verification.json (test fixtures use src-1/
+      # src-2 placeholder source IDs that overwrite canonical entries). The
+      # diff catches that the same way Codex P1 caught it manually.
+      #
+      # This also catches accidental writes to web/data from any test path.
+      - name: Assert tests did not mutate tracked corpus
+        run: git diff --exit-code -- web/data web/verification.json
+
+      - name: Verify projection (must report 0 drifted)
+        run: |
+          uv run thedose verify-projection --json-output > /tmp/projection.json
+          cat /tmp/projection.json
+          python3 -c "
+          import json, sys
+          r = json.load(open('/tmp/projection.json'))
+          drifted = r.get('drifted', -1)
+          if drifted != 0:
+              print(f'FAIL: {drifted} packets drifted', file=sys.stderr)
+              sys.exit(1)
+          print(f'OK: {r[\"total_checked\"]} checked, 0 drifted')
+          "
+
+      - name: Audit corpus (errors must be 0; warnings tolerated)
+        run: |
+          uv run thedose audit --json-output > /tmp/audit.json
+          python3 -c "
+          import json, sys
+          r = json.load(open('/tmp/audit.json'))
+          errors = r.get('errors', -1)
+          warnings = r.get('warnings', 0)
+          if errors != 0:
+              print(f'FAIL: {errors} audit errors', file=sys.stderr)
+              for f in r.get('findings', []):
+                  if f.get('severity') == 'error':
+                      print(f'  {f}', file=sys.stderr)
+              sys.exit(1)
+          print(f'OK: 0 errors, {warnings} warnings (tolerated)')
+          "
+
+  web:
+    name: Web (lint + build + sync drift)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      # `npm run build` triggers prebuild → bash scripts/sync-packets.sh,
+      # which mirrors research/*.json into web/data/*.json. On a synchronized
+      # tree the script is a no-op and the next step's diff is empty.
+      - name: Build (includes prebuild sync-packets)
+        run: npm run build
+
+      # If research/ and web/data/ are out of sync at HEAD, the prebuild
+      # sync above will have written changes here. Surface that as a CI
+      # failure rather than silently shipping a frontend that doesn't match
+      # what's tracked. Run from repo root via `working-directory: ..`
+      # because the diff is over repo-relative paths.
+      - name: Assert research/ and web/data/ are in sync
+        working-directory: .
+        run: git diff --exit-code -- web/data web/verification.json
