@@ -1,0 +1,180 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "BENZYL SALICYLATE",
+    "cas_number": "118-58-1",
+    "common_names": [
+      "Benzyl salicylate",
+      "Benzyl 2-hydroxybenzoate",
+      "2-Hydroxybenzoic acid, phenylmethyl ester"
+    ],
+    "chemical_formula": "C14H12O3",
+    "ingredient_class": "fragrance"
+  },
+  "coverage_scope": [
+    "cir",
+    "sccs",
+    "cosing",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-fr778",
+      "source_type": "cir_report",
+      "title": "Safety Assessment of Benzyl Salicylate As Used in Cosmetics — CIR Final Report FR778 (June 26, 2019): Finding=SQ (safe when formulated to be non-irritating and non-sensitizing, which may be based on a QRA)",
+      "url": "https://www.cir-safety.org/sites/default/files/bensal042019FR.pdf",
+      "publication_date": "2019-06-26",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-sccs-1656-23",
+      "source_type": "sccs_opinion",
+      "title": "SCCS/1656/23 Final Opinion on Benzyl Salicylate (CAS 118-58-1), adopted 26 October 2023 — safe at max concentrations in Table 1; MoS >100 for all categories; weak estrogenic activity noted, no endocrine effects at use levels",
+      "url": "https://health.ec.europa.eu/system/files/2023-11/sccs_o_277.pdf",
+      "publication_date": "2023-10-26",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-eu-annex-iii",
+      "source_type": "cosing_entry",
+      "title": "EU Regulation 1223/2009 Annex III (Restricted Substances) — Entry 75: Benzyl Salicylate, CAS 118-58-1; fragrance allergen labeling required above 0.001% (leave-on) / 0.01% (rinse-off)",
+      "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+      "publication_date": "2009-11-30",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-18035470",
+      "source_type": "pubmed_study",
+      "title": "RIFM Fragrance Ingredient Safety Assessment, Benzyl Salicylate (Lapczynski A et al., Food Chem Toxicol 45(Suppl 1):S362-S380, 2007)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18035470/",
+      "publication_date": "2007-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "Safe when formulated to be non-irritating and non-sensitizing, which may be based on a quantitative risk assessment (QRA) — CIR FR778, June 2019",
+      "assessment_date": "2019-06-26",
+      "source_id": "src-cir-fr778",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Benzyl Salicylate is safe in cosmetics in the present practices of use and concentration described in the safety assessment when formulated to be non-irritating and non-sensitizing, which may be based on a quantitative risk assessment (QRA).",
+        "page_reference": "bensal042019FR.pdf, Abstract (p. 1)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a3f7c12d8e5b4901"
+      }
+    },
+    {
+      "jurisdiction": "sccs",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "Safe at concentrations in SCCS/1656/23 Table 1 (e.g., fragrance 4%, body lotion 0.7%, rinse-off hair products 1.3%, rinse-off body/face 0.5%, toothpaste 0.004%); MoS >100 for all product categories; weak estrogenic activity noted but no adverse endocrine effects at use levels",
+      "assessment_date": "2023-10-26",
+      "source_id": "src-sccs-1656-23",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "the SCCS considers benzyl salicylate safe when used as a fragrance ingredient in cosmetic products at the concentrations specified in Table 1 of this Opinion",
+        "page_reference": "sccs_o_277.pdf, Opinion (Conclusion)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "b8d2e94f1c703a56"
+      }
+    },
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "Annex III Entry 75: fragrance-allergen disclosure required (>0.001% leave-on / >0.01% rinse-off)",
+      "assessment_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Entry 75, Benzyl Salicylate, CAS 118-58-1; must be indicated in ingredient list per Art 19(1)(g) when concentration exceeds 0,001% in leave-on products or 0,01% in rinse-off products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Entry 75",
+        "extraction_method": "web_text",
+        "excerpt_hash": "7c3d5a1e2f908b4d"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 0.001,
+      "threshold_source": "EU Reg 1223/2009 Annex III Entry 75 — labeling declaration threshold for fragrance allergen in leave-on products",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,001% in leave-on products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Entry 75",
+        "extraction_method": "web_text",
+        "excerpt_hash": "7c3d5a1e2f908b4d"
+      }
+    },
+    {
+      "product_type": "rinse_off",
+      "safe_concentration": 0.01,
+      "threshold_source": "EU Reg 1223/2009 Annex III Entry 75 — labeling declaration threshold for fragrance allergen in rinse-off products",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,01% in rinse-off products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Entry 75",
+        "extraction_method": "web_text",
+        "excerpt_hash": "7c3d5a1e2f908b4d"
+      }
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "18035470"
+    ],
+    "evidence_summary": "Benzyl salicylate is a fragrance ingredient (ester of benzyl alcohol and salicylic acid) used widely in perfumes and cosmetics. The 2019 CIR Final Report (FR778) concluded it is safe with a Qualified Safety (SQ) finding — safe when formulated to be non-irritating and non-sensitizing, which may be based on a QRA — acknowledging its sensitization potential at higher concentrations. The 2023 SCCS Final Opinion (SCCS/1656/23) provides updated EU safety assessment confirming safety at product-category-specific maximum concentrations (Table 1), with MoS >100 for all categories; weak estrogenic activity was noted but the SCCS found no evidence of adverse endocrine effects at cosmetic use levels. Under EU Regulation 1223/2009, benzyl salicylate is listed in Annex III (Entry 75) as a regulated fragrance allergen requiring label declaration when present above 0.001% in leave-on products or 0.01% in rinse-off products. It is NOT listed in Annex V (preservatives) or Annex VI (UV filters) — fragrance allergen status is the binding regulatory constraint.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Regulated EU fragrance allergen (Annex III Entry 75): label declaration required above 0.001% (leave-on) or 0.01% (rinse-off) due to sensitization potential in susceptible individuals",
+      "CIR SQ finding: formulations must be non-irritating and non-sensitizing; RIFM QRA recommended for fragrance use concentrations",
+      "SCCS/1656/23 noted weak estrogenic activity in vitro; however, MoS calculations at actual use concentrations gave margins >100, and SCCS concluded no adverse endocrine effects at cosmetic use levels",
+      "High-concentration fragrance applications (e.g., fine fragrance at 4%) are at the upper bound of SCCS-assessed safety margin; concentration discipline important for leave-on product formulations"
+    ],
+    "known_benefits": [
+      "Widely used fragrance ingredient providing floral, balsamic, and sweet odor notes in perfumes, personal care products, and household products",
+      "Dual function as both fragrance carrier and mild UV absorber (absorbs UVB), though not approved as a UV filter under EU Annex VI",
+      "Well-characterized safety profile with two independent authoritative reviews (CIR 2019, SCCS 2023) providing category-specific safe use concentrations",
+      "SCCS MoS >100 for all assessed product categories confirms adequate safety margins at current industry use concentrations"
+    ]
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PEG-40 HYDROGENATED CASTOR OIL",
+    "cas_number": "61788-85-0",
+    "common_names": [
+      "Polyoxyl 40 Hydrogenated Castor Oil",
+      "Cremophor RH 40",
+      "Ethoxylated hydrogenated castor oil (40 EO)",
+      "Hydrogenated castor oil ethoxylate"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "surfactant"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — PEG-40 Hydrogenated Castor Oil row: Finding=SQ, Citation=IJT 16(S3):269-306, 1997; IJT 33(S4):13-39, 2014",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-pegyloils-2013",
+      "source_type": "cir_report",
+      "title": "Amended Safety Assessment of PEGylated Oils as Used in Cosmetics — CIR Final Amended Report, January 2013",
+      "url": "https://www.cir-safety.org/sites/default/files/pegoil122012final_faa-final%20for%20posting.pdf",
+      "publication_date": "2013-01-18",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "document_specific"
+    },
+    {
+      "id": "src-pubmed-28362322",
+      "source_type": "pubmed_study",
+      "title": "The In Vitro-In Vivo Safety Confirmation of PEG-40 Hydrogenated Castor Oil as a Surfactant for Oral Nanoemulsion Formulation (Rachmawati H et al., 2017)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28362322/",
+      "publication_date": "2017-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-26191379",
+      "source_type": "pubmed_study",
+      "title": "Safety Evaluation of Polyethylene Glycol (PEG) Compounds for Cosmetic Use (Jang HJ et al., 2015)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26191379/",
+      "publication_date": "2015-06-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe for use in cosmetics when formulated to be non-irritating",
+      "assessment_date": "2014-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "PEG-40 Hydrogenated Castor Oil | SQ | safe for use in cosmetics when formulated to be none-irritating | IJT 16(S3):269-306, 1997; IJT 33(S4):13-39, 2014",
+        "page_reference": "QRT-122017revised072018.pdf, p. 87",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "f5e3a2b7c4d91e08"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [
+    {
+      "byproduct_name": "1,4-Dioxane",
+      "byproduct_cas": "123-91-1",
+      "formation_process": "Trace impurity generated during the ethoxylation reaction used to synthesize PEG-40 Hydrogenated Castor Oil. Ethylene oxide is reacted with hydrogenated castor oil glycerides in the presence of a catalyst to build the polyethylene glycol chains; cyclization of ethylene oxide units produces 1,4-dioxane as an unavoidable side reaction. It is not intentionally added. The CIR Expert Panel stressed in their 2013 Amended Safety Assessment of PEGylated Oils that the cosmetic industry should continue to use the necessary purification procedures to remove these impurities from the ingredient before blending into cosmetic formulations.",
+      "typical_contamination_level": "Trace; industry practice applies additional purification steps prior to blending into cosmetic formulations",
+      "safety_threshold": null,
+      "detectable_on_label": false,
+      "source_id": "src-cir-pegyloils-2013",
+      "support_origin": "directly_stated",
+      "support_specificity": "class_specific"
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": [
+      "28362322",
+      "26191379"
+    ],
+    "evidence_summary": "PEG-40 Hydrogenated Castor Oil is a nonionic surfactant/emulsifier produced by ethoxylating hydrogenated castor oil with approximately 40 moles of ethylene oxide. The CIR Expert Panel assessed this ingredient twice (IJT 16(S3):269-306, 1997 and IJT 33(S4):13-39, 2014) and concluded it is safe qualified (SQ): safe for use in cosmetics when formulated to be non-irritating, with no upper concentration limit specified. A 2017 in vitro/in vivo safety study (PMID 28362322) confirmed acceptable safety of high-concentration PEG-40 hydrogenated castor oil in oral nanoemulsion formulations. The principal manufacturing impurity concern is trace 1,4-dioxane from the ethoxylation process, which the CIR Panel addressed in the 2013 Amended Safety Assessment of PEGylated Oils, emphasizing continued industry use of purification procedures.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "1,4-Dioxane is an unavoidable trace byproduct of the ethoxylation manufacturing process; not listed on the ingredient label. The CIR Expert Panel (2013 Amended Safety Assessment of PEGylated Oils) stressed that the cosmetic industry should continue using necessary purification procedures to remove it before blending into cosmetic formulations.",
+      "CIR qualified approval (SQ): must be formulated to be non-irritating; some irritation potential noted for the PEGylated castor oil class at undiluted concentrations.",
+      "As a penetration enhancer class, PEGylated castor oils may increase dermal absorption of co-formulated ingredients; the CIR Panel noted care should be taken when combining with ingredients whose safety depends on lack of dermal absorption."
+    ],
+    "known_benefits": [
+      "Highly effective nonionic emulsifier and solubilizer for oils, fragrances, and lipophilic actives in aqueous systems",
+      "Among the most-used PEGylated castor oils in cosmetics (2,107 reported uses as of the 2013 CIR re-review), demonstrating broad industry acceptance",
+      "Non-ionic character provides excellent compatibility across a wide range of formulation pH and co-ingredient types",
+      "Safe at concentrations used in cosmetics without an upper limit restriction; the original 1997 CIR assessment established safety up to 100% for PEG-40 Hydrogenated Castor Oil"
+    ]
+  }
+}

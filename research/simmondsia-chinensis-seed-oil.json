@@ -1,0 +1,110 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SIMMONDSIA CHINENSIS (JOJOBA) SEED OIL",
+    "cas_number": "90045-98-0",
+    "common_names": [
+      "Jojoba Oil",
+      "Jojoba Seed Oil",
+      "Jojoba Liquid Wax"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Simmondsia Chinensis (Jojoba) Seed Oil row: Finding=S, Citation=Amended Final Report 09/08 - available from CIR JACT 11(1):57-74, 1992 (original report)",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-34073772",
+      "source_type": "pubmed_study",
+      "title": "Jojoba Oil: An Updated Comprehensive Review on Chemistry, Pharmaceutical Uses, and Toxicity",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34073772/",
+      "publication_date": "2021-05-24",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-38344180",
+      "source_type": "pubmed_study",
+      "title": "Topical application of jojoba (Simmondsia chinensis L.) wax enhances the synthesis of pro-collagen III and hyaluronic acid and reduces inflammation in the ex-vivo human skin organ culture model",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38344180/",
+      "publication_date": "2024-01-26",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-19146603",
+      "source_type": "pubmed_study",
+      "title": "Evaluation of additive effects of hydrolyzed jojoba (Simmondsia chinensis) esters and glycerol: a preliminary study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19146603/",
+      "publication_date": "2008-12-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Simmondsia Chinensis (Jojoba) Seed Oil | S | | Amended Final Report 09/08 - available from CIR JACT 11(1):57-74, 1992 (original report)",
+        "page_reference": "QRT-122017revised072018.pdf, p. 117",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "3060fdd542a8857f"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["34073772", "38344180", "19146603"],
+    "evidence_summary": "Simmondsia Chinensis (Jojoba) Seed Oil is technically a liquid wax composed of long-chain monoesters (primarily C20-C22 fatty acids esterified with C20-C22 fatty alcohols), distinguishing it from conventional triglyceride-based plant oils; this unique composition mimics human sebum and gives it excellent oxidative stability. A 2021 comprehensive review (PMID 34073772) documents its antioxidant, anti-inflammatory, anti-acne, and antifungal properties alongside a well-established toxicity profile supporting cosmetic use. A 2024 ex-vivo human skin organ culture study (PMID 38344180) demonstrated that topical application reduced pro-inflammatory cytokines by approximately 30% and markedly increased collagen III and hyaluronic acid synthesis, confirming both safety and cosmetic efficacy.",
+    "evidence_quality": "extensive",
+    "known_concerns": [
+      "Rare contact dermatitis and allergic sensitization reported in the literature, typically in individuals with pre-existing plant-derived wax sensitivities",
+      "Simmondsins (anti-nutritional factors) are present in jojoba meal but are not detected in the refined oil or wax used in cosmetics",
+      "Non-edible — internal consumption is unsafe due to indigestible wax ester structure, but this is irrelevant for topical cosmetic use"
+    ],
+    "known_benefits": [
+      "Liquid wax ester composition closely mimics human sebum; fully miscible with sebum and non-comedogenic",
+      "Exceptional oxidative stability (no significant triglyceride content) — resists rancidity better than conventional plant oils",
+      "Anti-inflammatory: reduces pro-inflammatory cytokines in ex-vivo human skin models (PMID 38344180)",
+      "Emollient and occlusive; improves skin hydration and barrier function; sebum-mimetic action suitable for oily/acne-prone skin",
+      "High-tolerance profile across skin types including sensitive skin; plant-oil class with no known hormone disruption or systemic toxicity at cosmetic use levels"
+    ]
+  }
+}

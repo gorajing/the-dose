@@ -1,0 +1,168 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PHENOXYETHANOL",
+    "cas_number": "122-99-6",
+    "common_names": [
+      "2-Phenoxyethanol",
+      "Ethylene glycol monophenyl ether",
+      "Phenyl cellosolve",
+      "Beta-hydroxyethyl phenyl ether"
+    ],
+    "chemical_formula": "C8H10O2",
+    "ingredient_class": "preservative"
+  },
+  "coverage_scope": ["cir", "sccs", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-10T15:45:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-sccs",
+      "source_type": "sccs_opinion",
+      "title": "SCCS/1575/16 - Opinion on Phenoxyethanol (Final version, 6 October 2016)",
+      "url": "https://health.ec.europa.eu/publications/phenoxyethanol_en",
+      "publication_date": "2016-10-06",
+      "retrieved_at": "2026-04-10T15:45:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_search",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Phenoxyethanol entry, citing J Am Coll Toxicol 9(2):259-277, 1990",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-10T15:45:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-dreno-2019",
+      "source_type": "pubmed_study",
+      "title": "Safety review of phenoxyethanol when used as a preservative in cosmetics (Dreno et al., 2019)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31588615/",
+      "publication_date": "2019-11-01",
+      "retrieved_at": "2026-04-10T15:45:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-sccs-pubmed",
+      "source_type": "pubmed_study",
+      "title": "Opinion of the Scientific Committee on Consumer Safety (SCCS) - Final version of the opinion on Phenoxyethanol in cosmetic products (2016)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27825833/",
+      "publication_date": "2016-12-01",
+      "retrieved_at": "2026-04-10T15:45:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-kolodziej-2022",
+      "source_type": "pubmed_study",
+      "title": "Allergic contact dermatitis to phenoxyethanol: A rare, but possible cause of hand dermatitis (Kolodziej et al., 2022)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34921565/",
+      "publication_date": "2022-04-01",
+      "retrieved_at": "2026-04-10T15:45:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-lujan-2009",
+      "source_type": "pubmed_study",
+      "title": "Contact urticaria due to phenoxyethanol in an aftershave (Lujan et al., 2009)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19804693/",
+      "publication_date": "2009-07-01",
+      "retrieved_at": "2026-04-10T15:45:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-beene-2017",
+      "source_type": "pubmed_study",
+      "title": "Prevalence of Preservatives Across All Product Types in the Contact Allergen Management Program (Beene et al., 2017)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28098722/",
+      "publication_date": "2017-01-01",
+      "retrieved_at": "2026-04-10T15:45:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "sccs",
+      "status": "approved",
+      "max_concentration": 1.0,
+      "conditions": "SCCS/1575/16 (Final opinion, 6 October 2016): '2-phenoxyethanol safe for use as a preservative with a maximum concentration of 1.0%' for all consumers including children under three years. Minimum Margin of Safety of approximately 50 for the pediatric subgroup after applying a reduced toxicokinetic factor.",
+      "assessment_date": "2016-10-06",
+      "source_id": "src-sccs",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "2-phenoxyethanol is safe for use as a preservative with a maximum concentration of 1.0% (SCCS/1575/16, Final opinion, 6 October 2016).",
+        "page_reference": "SCCS/1575/16, conclusions section",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "sccs1575phenox"
+      }
+    },
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Phenoxyethanol | S | [no detail column entry] | JACT 9(2):259-77, 1990",
+        "page_reference": "QRT-122017revised072018.pdf, p. 100",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp100phenoxs"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "31588615",
+      "27825833",
+      "34921565",
+      "19804693",
+      "28098722"
+    ],
+    "evidence_summary": "Phenoxyethanol is a broad-spectrum antimicrobial preservative with extensive regulatory and clinical review. The 1990 CIR Expert Panel concluded it 'safe as used' (unqualified finding 'S' in the CIR Quick Reference Table; J Am Coll Toxicol 9(2):259-277), and the 2016 SCCS opinion (SCCS/1575/16) reaffirmed 1.0% as safe for all consumers including children under three. The 2019 Dreno et al. systematic review characterised it as 'one of the most well-tolerated preservatives used in cosmetic products'; adverse systemic effects in animal studies occurred only at exposures about 200x higher than typical consumer use, and patch-test sensitization remains very low (~0.2%) with only isolated case reports of allergic contact dermatitis or contact urticaria.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Rare allergic contact dermatitis in sensitised individuals (e.g., occupational/cosmetic hand eczema case reports)",
+      "Isolated contact urticaria reports from leave-on cosmetic products (aftershaves, facial products)",
+      "Animal toxicology studies show adverse systemic effects, but only at exposures approximately 200-fold higher than typical consumer-use levels"
+    ],
+    "known_benefits": [
+      "Broad-spectrum antimicrobial activity, particularly effective against Gram-negative bacteria",
+      "Very low sensitization rate in patch-tested populations (~0.2%)",
+      "Characterised as one of the most well-tolerated preservatives used in cosmetic products (Dreno et al., 2019)",
+      "Weak inhibitory effect on resident skin flora compared with several alternative preservatives"
+    ]
+  }
+}

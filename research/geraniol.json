@@ -1,0 +1,193 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "GERANIOL",
+    "cas_number": "106-24-1",
+    "common_names": [
+      "Geraniol",
+      "(2E)-3,7-Dimethyl-2,6-octadien-1-ol",
+      "trans-3,7-Dimethyl-2,6-octadien-1-ol",
+      "(E)-Geraniol"
+    ],
+    "chemical_formula": "C10H18O",
+    "ingredient_class": "fragrance"
+  },
+  "coverage_scope": [
+    "sccs",
+    "cosing",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-25T18:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-sccs-1459-11",
+      "source_type": "sccs_opinion",
+      "title": "SCCS/1459/11 Opinion on Fragrance Allergens in Cosmetic Products (adopted 13-14 December 2011) — Geraniol (CAS 106-24-1) classified as established contact allergen in humans, allergenicity tier +++ (101-1000 reported reactions); pre-hapten and pro-hapten activated by air oxidation and skin metabolism",
+      "url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_073.pdf",
+      "publication_date": "2011-12-14",
+      "retrieved_at": "2026-04-25T18:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-eu-annex-iii",
+      "source_type": "cosing_entry",
+      "title": "EU Regulation 1223/2009 Annex III (Restricted Substances) — Entry 78: Geraniol, CAS 106-24-1; fragrance allergen labeling required above 0,001% (leave-on) / 0,01% (rinse-off)",
+      "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+      "publication_date": "2009-11-30",
+      "retrieved_at": "2026-04-25T18:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-rifm-2022",
+      "source_type": "pubmed_study",
+      "title": "RIFM Fragrance Ingredient Safety Assessment, Geraniol, CAS Registry Number 106-24-1 (Api AM, Belsito D, Botelho D, Bruze M, Burton GA Jr, et al., Food Chem Toxicol 167 Suppl 1, September 2022)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35940332/",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-25T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-29926925",
+      "source_type": "pubmed_study",
+      "title": "Contact allergy to oxidized geraniol among Swedish dermatitis patients — A multicentre study by the Swedish Contact Dermatitis Research Group (Hagvall L et al., Contact Dermatitis 79(4):229-235, October 2018)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29926925/",
+      "publication_date": "2018-10-01",
+      "retrieved_at": "2026-04-25T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-22681463",
+      "source_type": "pubmed_study",
+      "title": "Contact allergy to air-exposed geraniol: clinical observations and report of 14 cases (Hagvall L, Karlberg AT, Bråred Christensson J, Contact Dermatitis 67(1):20-27, July 2012)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22681463/",
+      "publication_date": "2012-07-01",
+      "retrieved_at": "2026-04-25T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-17428070",
+      "source_type": "pubmed_study",
+      "title": "Fragrance compound geraniol forms contact allergens on air exposure. Identification and quantification of oxidation products and effect on skin sensitization (Hagvall L, Bäcktorp C, Svensson S, Nyman G, Börje A, Karlberg AT, Chem Res Toxicol 20(5):807-814, May 2007)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17428070/",
+      "publication_date": "2007-05-01",
+      "retrieved_at": "2026-04-25T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "sccs",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "SCCS/1459/11 (December 2011) classifies Geraniol as established contact allergen in humans with allergenicity tier +++ (101-1000 documented reactions); pre-hapten and pro-hapten activated by air oxidation and skin metabolism — requires Annex III disclosure threshold compliance and concentration discipline in leave-on formulations",
+      "assessment_date": "2011-12-14",
+      "source_id": "src-sccs-1459-11",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "GERANIOL                                   106-24-1              +++",
+        "page_reference": "sccs_o_073.pdf, Table 13-1 (Established contact allergens in humans)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "0d76d7703e1d04fc"
+      }
+    },
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "Annex III Entry 78: fragrance-allergen disclosure required (>0.001% leave-on / >0.01% rinse-off)",
+      "assessment_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Entry 78, Geraniol, CAS 106-24-1, EC 203-377-1; the presence of the substance must be indicated in the list of ingredients referred to in Article 19(1)(g) when its concentration exceeds 0,001 % in leave-on products or 0,01 % in rinse-off products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Entry 78",
+        "extraction_method": "web_text",
+        "excerpt_hash": "5164e482f9c5a41f"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 0.001,
+      "threshold_source": "EU Reg 1223/2009 Annex III Entry 78 — labeling declaration threshold for fragrance allergen in leave-on products",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,001 % in leave-on products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Entry 78",
+        "extraction_method": "web_text",
+        "excerpt_hash": "7b69c2802b5e9c59"
+      }
+    },
+    {
+      "product_type": "rinse_off",
+      "safe_concentration": 0.01,
+      "threshold_source": "EU Reg 1223/2009 Annex III Entry 78 — labeling declaration threshold for fragrance allergen in rinse-off products",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,01 % in rinse-off products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Entry 78",
+        "extraction_method": "web_text",
+        "excerpt_hash": "ea5a1fad57f15888"
+      }
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "35940332",
+      "29926925",
+      "22681463",
+      "17428070"
+    ],
+    "evidence_summary": "Geraniol is a monoterpene alcohol used as a fragrance ingredient, naturally occurring in rose, palmarosa, citronella, and many essential oils. It is one of the original 26 EU fragrance allergens of mandatory disclosure under EU Regulation 1223/2009 Annex III (Entry 78), requiring label declaration above 0.001% in leave-on products or 0.01% in rinse-off products. SCCS Opinion 1459/11 (December 2011) classified Geraniol in allergenicity tier +++ (101-1000 documented patch-test reactions), placing it among established human contact allergens alongside Cinnamal, Citral, Coumarin, Eugenol, Farnesol, Hydroxycitronellal, and Isoeugenol. The 2022 RIFM safety assessment (Api et al., Food Chem Toxicol 167 Suppl 1) concluded geraniol use as a fragrance ingredient is supported by existing data with a No Expected Sensitization Induction Level (NESIL) of 11000 μg/cm², not genotoxic, MoE >100 for repeated-dose and reproductive endpoints, not phototoxic. PubMed evidence (Hagvall et al. 2007, 2012, 2018) demonstrates geraniol functions as a pre-hapten and pro-hapten — autoxidation in air forms hydroperoxides, geranial, and neral (the actual sensitizers), and skin metabolism produces analogous reactive species. The 2018 Swedish multicentre study (n=1,476 dermatitis patients) found 8% positive patch reactions to oxidized geraniol at 11% test concentration vs only 1% to pure geraniol at 6%, confirming that oxidation products drive most clinical sensitization. CIR has not issued a standalone safety assessment for Geraniol — fragrance ingredients are typically deferred to RIFM by CIR practice; Geraniol is referenced as a sensitizing constituent in CIR botanical group assessments (e.g., Rosa damascena 2022, Rosa centifolia 2023).",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Regulated EU fragrance allergen (Annex III Entry 78): label declaration mandatory above 0.001% (leave-on) or 0.01% (rinse-off) due to documented sensitization in susceptible individuals",
+      "SCCS/1459/11 allergenicity tier +++ (101-1000 reported reactions): Geraniol is an established contact allergen in humans, ranked among the higher-prevalence fragrance sensitizers",
+      "Pre-hapten/pro-hapten dual-pathway activation: pure geraniol has weak intrinsic sensitization potency, but autoxidation in air (during product storage and use) produces hydroperoxides, geranial, and neral that are the actual clinical sensitizers — formulators must consider antioxidant systems and shelf-life storage stability",
+      "Cross-reactivity with citral (geranial+neral mixture) and geranyl acetate documented — patch-test positive patients to one terpene-aldehyde commonly react to others in the metabolic chain",
+      "Oxidized geraniol patch-test prevalence (8% at 11% conc., Swedish 2018 multicentre study) substantially exceeds pure geraniol prevalence (1%) — most clinical sensitization in real consumers is to oxidation products formed in product, not the pure ingredient",
+      "No standalone CIR safety assessment exists (fragrances deferred to RIFM by CIR practice); regulatory weight rests on SCCS opinion and EU Annex III listing, with RIFM 2022 update providing toxicology endpoints"
+    ],
+    "known_benefits": [
+      "Widely used natural fragrance ingredient providing characteristic rose-floral, sweet, and slightly citrus odor notes; principal odor component of rose oil and palmarosa oil",
+      "Naturally occurring constituent of geranium, rose, palmarosa, citronella, and lemongrass essential oils — used in fragrance formulations targeting natural-product positioning",
+      "RIFM 2022 NESIL of 11000 μg/cm² provides quantitative skin sensitization induction threshold for QRA-based formulation; concentrations below this with appropriate antioxidant protection can be designed to be non-sensitizing",
+      "RIFM 2022 confirmed not genotoxic, not phototoxic/photoallergenic, MoE >100 for systemic toxicity at typical fragrance use concentrations"
+    ]
+  }
+}

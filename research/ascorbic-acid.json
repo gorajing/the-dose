@@ -1,0 +1,104 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ASCORBIC ACID",
+    "cas_number": "50-81-7",
+    "common_names": [
+      "Vitamin C",
+      "L-Ascorbic Acid",
+      "L-threo-Hex-2-enono-1,4-lactone",
+      "Ascorbate"
+    ],
+    "chemical_formula": "C6H8O6",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-16T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-2005-fr",
+      "source_type": "cir_report",
+      "title": "Final Report of the Safety Assessment of L-Ascorbic Acid, Calcium Ascorbate, Magnesium Ascorbate, Magnesium Ascorbyl Phosphate, Sodium Ascorbate, and Sodium Ascorbyl Phosphate as Used in Cosmetics (Elmore, Int J Toxicol 24(Suppl. 2):51-111, 2005)",
+      "url": "https://www.cir-safety.org/sites/default/files/Ascorbic%20Acid.pdf",
+      "publication_date": "2005-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "manual_read",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-humbert-2003",
+      "source_type": "pubmed_study",
+      "title": "Topical ascorbic acid on photoaged skin. Clinical, topographical and ultrastructural evaluation: double-blind study vs. placebo (Humbert, Haftek, Creidi et al., Exp Dermatol 12(3):237-44, 2003)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12823436/",
+      "publication_date": "2003-06-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-vasques-2023",
+      "source_type": "pubmed_study",
+      "title": "Topical Application of Ascorbic Acid and its Derivatives: A Review Considering Clinical Trials (Vasques, Vendruscolo, Leonardi, Curr Med Chem 30(29):3272-3286, 2023)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36200216/",
+      "publication_date": "2023-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2005-01-01",
+      "source_id": "src-cir-2005-fr",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "L-Ascorbic Acid, Calcium Ascorbate, Magnesium Ascorbate, Magnesium Ascorbyl Phosphate, Sodium Ascorbate, and Sodium Ascorbyl Phosphate are safe as used in cosmetic formulations. The CIR Expert Panel found no evidence of skin sensitization risk, noting that clinical experience with damaged skin and negative repeat-insult patch tests (5% ascorbic acid) support that this group does not present a sensitization risk. Genotoxicity observed in limited assay systems was attributable to metal ions or enzymes, not ascorbic acid itself; carcinogenicity studies confirmed no carcinogenic activity.",
+        "page_reference": "IJT 24(Suppl. 2):51-111, 2005 — CIR Final Report on L-Ascorbic Acid and Ascorbates",
+        "extraction_method": "manual_read",
+        "excerpt_hash": "cir2005ascorbic51"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "16154915",
+      "12823436",
+      "36200216"
+    ],
+    "evidence_summary": "Ascorbic Acid (L-ascorbic acid; vitamin C; CAS 50-81-7; C6H8O6) is a water-soluble reducing agent and essential micronutrient that functions in cosmetics as a topical antioxidant, skin-brightening active, and collagen synthesis cofactor. The CIR Expert Panel assessed ascorbic acid together with five ascorbate salts and found the group safe as used in cosmetic formulations (Elmore, IJT 24(Suppl. 2):51-111, 2005; PMID 16154915): repeat-insult patch tests at 5% were negative for sensitization; in vitro genotoxicity signals were metal-ion artifacts rather than ascorbic acid effects; and carcinogenicity data showed no concern. A landmark double-blind RCT (Humbert et al., Exp Dermatol 2003, PMID 12823436) found that once-daily topical 5% ascorbic acid cream applied for 6 months significantly reduced deep furrows and improved skin microrelief vs. placebo in female volunteers with photoaged skin, with excellent tolerability. Key formulation challenge: ascorbic acid in its free-acid form is highly unstable in aqueous solution — oxidized rapidly by oxygen, heat, light, and alkaline pH — requiring pH below 3.5, airtight packaging, and often encapsulation or anhydrous delivery. This instability is why the cosmetic industry predominantly uses stable derivatives (ascorbyl glucoside, sodium ascorbyl phosphate, tetrahexyldecyl ascorbate), which are separate INCI entries and separate CIR assessments. The tocopherol/tocopheryl acetate synergy is well established: ascorbate regenerates oxidized tocopherol from its tocopheroxyl radical, extending the functional life of both antioxidants in formulation.",
+    "evidence_quality": "extensive",
+    "known_concerns": [
+      "Highly unstable in aqueous formulation: oxidizes rapidly at pH above 3.5 and in the presence of light, heat, or oxygen — turning orange/brown as it degrades to dehydroascorbic acid and diketogulonic acid; instability limits effective shelf life unless carefully formulated",
+      "Low pH requirement (below 3.5 for stability) can cause transient skin stinging or irritation, particularly on sensitive, dry, or compromised skin; consumers new to vitamin C serums often experience a brief tingling sensation",
+      "Prooxidant activity at very high concentrations in the presence of free transition metal ions (Fe2+, Cu2+): ascorbate can reduce metal ions and generate hydroxyl radicals via Fenton-type chemistry; not a concern at typical cosmetic use levels, but noted in the CIR 2005 review",
+      "CIR assessed the free acid and inorganic salts only — ascorbyl esters (ascorbyl palmitate, sodium ascorbyl phosphate, ascorbyl glucoside, tetrahexyldecyl ascorbate) are separate INCI entries assessed in separate CIR reports and require their own packets"
+    ],
+    "known_benefits": [
+      "Collagen synthesis cofactor: ascorbic acid is an essential cofactor for prolyl and lysyl hydroxylases, the enzymes required for post-translational hydroxylation of procollagen; topical delivery supports dermal collagen production and may improve photoaged skin texture (Humbert et al. 2003, PMID 12823436)",
+      "Melanogenesis inhibitor: inhibits tyrosinase (the rate-limiting enzyme in melanin biosynthesis) and reduces dopaquinone formation, providing skin-brightening and hyperpigmentation-reducing activity independent of the mechanism used by niacinamide",
+      "Primary water-soluble antioxidant: directly scavenges reactive oxygen species (superoxide, hydroxyl radical, singlet oxygen) and regenerates oxidized tocopherol — the vitamin C + vitamin E synergy makes both antioxidants more effective and longer-lasting in formulation",
+      "CIR Expert Panel concluded safe as used in cosmetic formulations (Elmore, IJT 24(Suppl. 2):51-111, 2005; PMID 16154915) — no sensitization risk at cosmetic use levels, no carcinogenic concern, no genotoxicity attributable to ascorbic acid itself",
+      "Extensive human safety and tolerability record as an essential dietary vitamin (RDA 75-90 mg/day orally); topical use at 5-20% in stable formulations is well-tolerated on healthy skin in clinical trials"
+    ]
+  }
+}

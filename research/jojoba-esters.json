@@ -1,0 +1,95 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "JOJOBA ESTERS",
+    "cas_number": null,
+    "common_names": [
+      "Jojoba Esters",
+      "Jojoba Wax",
+      "Hydrogenated Jojoba Oil Esters"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Jojoba Esters row: Finding=S, Citation=Amended Final Report 09/08 - available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-19146603",
+      "source_type": "pubmed_study",
+      "title": "Evaluation of additive effects of hydrolyzed jojoba (Simmondsia chinensis) esters and glycerol: a preliminary study",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19146603/",
+      "publication_date": "2008-12-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    },
+    {
+      "id": "src-pubmed-24442052",
+      "source_type": "pubmed_study",
+      "title": "Jojoba in dermatology: a succinct review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24442052/",
+      "publication_date": "2013-12-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Jojoba Esters                       S                                                                               Amended Final Report 09/08 - available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 67",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a3586ab549c8897b"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["19146603", "24442052"],
+    "evidence_summary": "Jojoba Esters are the solid wax fraction produced by hydrogenation or interesterification of Simmondsia Chinensis (Jojoba) Seed Oil; they share the same long-chain wax ester chemistry as the parent oil but are solid at room temperature due to saturation. The CIR Expert Panel evaluated Jojoba Esters within the same Amended Final Report (09/2008) that covers jojoba seed oil and jojoba alcohol, concluding the ingredient is safe for cosmetic use without conditions. A 2008 clinical study (PMID 19146603) demonstrated that hydrolyzed jojoba esters synergize with glycerol to provide 24-hour skin moisturization, supporting the emollient efficacy profile of the jojoba ester family. A 2013 dermatology review (PMID 24442052) documents anti-inflammatory, anti-infective, and moisturizing properties of jojoba-derived ingredients in topical applications.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Rare contact sensitization has been documented for jojoba-derived ingredients in individuals with pre-existing plant-wax sensitivities; Jojoba Esters share this low-level risk with the parent oil"
+    ],
+    "known_benefits": [
+      "Solid wax ester emollient that provides a dry, non-greasy skin feel; widely used as a natural wax alternative in balms, lip products, and solid formulations",
+      "Same sebum-mimetic long-chain wax ester chemistry as jojoba oil; non-comedogenic and compatible with skin lipids",
+      "Excellent oxidative stability due to saturated wax ester structure; longer shelf life than conventional plant-oil emollients",
+      "Covered under the same CIR safety assessment (Amended Final Report 09/08) as Jojoba Alcohol and Jojoba Seed Oil — well-characterized ingredient family"
+    ]
+  }
+}

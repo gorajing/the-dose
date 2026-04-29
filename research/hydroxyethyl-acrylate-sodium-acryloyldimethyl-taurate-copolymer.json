@@ -1,0 +1,72 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "HYDROXYETHYL ACRYLATE/SODIUM ACRYLOYLDIMETHYL TAURATE COPOLYMER",
+    "cas_number": null,
+    "common_names": [
+      "HEA/SAT Copolymer",
+      "Simulgel 600",
+      "Simulgel NS",
+      "Simulgel EG",
+      "Aristoflex AVC",
+      "Hydroxyethyl acrylate/sodium acryloyldimethyl taurate copolymer"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "surfactant"
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer row: Finding=S, Citation=Final report 3/2017 available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2017-03-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer | S | | Final report 3/2017 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 62",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp57heasat2017s"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer (commonly marketed as Simulgel 600, Simulgel NS, Simulgel EG by Seppic, and Aristoflex AVC by Clariant) is a synthetic anionic copolymer of 2-hydroxyethyl acrylate and the sodium salt of 2-acrylamido-2-methylpropanesulfonic acid (AMPS). It functions as a rheology modifier, thickener, and emulsion stabilizer in cosmetic formulations, producing stable, transparent or translucent gels and emulsions across a wide pH range (4–9) without the need for neutralization — a key formulation advantage over carbomer-type polymers. The Cosmetic Ingredient Review Expert Panel assessed Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer and related acryloyldimethyltaurate copolymers in a March 2017 final report. The QRT row for this ingredient carries Finding 'S' (Safe) with no qualification or use conditions. No independent PubMed literature specifically addressing the safety of this ingredient by name was identified; the CIR final report is the primary authoritative source.",
+    "evidence_quality": "limited",
+    "known_concerns": [],
+    "known_benefits": [
+      "Thickener and emulsion stabilizer that builds viscosity and yield stress without requiring neutralization, unlike carbomer-family polymers — simplifying formulation and enabling stable gels across pH 4–9",
+      "Electrolyte-tolerant rheology modifier; the sulfonate groups on the AMPS monomer confer better compatibility with salts and ionic actives compared to polyacrylic acid-based thickeners",
+      "CIR Expert Panel assessed safe with no conditions or concentration limits (Final report 3/2017)",
+      "High molecular weight synthetic polymer; not expected to penetrate intact skin"
+    ]
+  }
+}

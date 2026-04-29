@@ -1,0 +1,126 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CERAMIDE NP",
+    "cas_number": "178436-06-1",
+    "common_names": [
+      "Ceramide 3",
+      "N-stearoyl phytosphingosine",
+      "N-(1,3,4-trihydroxyoctadecyl)stearamide"
+    ],
+    "chemical_formula": "C36H73NO4",
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T12:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Ceramide NP row: Finding=S, Citation='Final report 03/2015 available from CIR'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T12:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-choi-2015",
+      "source_type": "pubmed_study",
+      "title": "Safety and risk assessment of ceramide 3 in cosmetic products (Choi SM, Lee BM, Food Chem Toxicol 84:8-17, 2015)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26206496/",
+      "publication_date": "2015-10-01",
+      "retrieved_at": "2026-04-17T12:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-su-2025",
+      "source_type": "pubmed_study",
+      "title": "The Effectiveness and Safety of a Skin Care Product With Centella asiatica Leaf Extract, Ceramide NP, and Panthenol in Subjects With Sensitive Skin (Su Z et al., J Cosmet Dermatol 24(7), 2025)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40682399/",
+      "publication_date": "2025-07-01",
+      "retrieved_at": "2026-04-17T12:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-choi-2022",
+      "source_type": "pubmed_study",
+      "title": "Ceramide NPs derived from natural oils of Korean traditional plants enhance skin barrier functions and stimulate expressions of genes for epidermal homeostasis (Choi HK et al., J Cosmet Dermatol, 2022)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35262269/",
+      "publication_date": "2022-03-01",
+      "retrieved_at": "2026-04-17T12:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-lim-2022",
+      "source_type": "pubmed_study",
+      "title": "A Lipid Mixture Enriched by Ceramide NP with Fatty Acids of Diverse Chain Lengths Contributes to Restore the Skin Barrier Function Impaired by Topical Corticosteroid (Lim SH et al., Skin Pharmacol Physiol, 2022)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34348350/",
+      "publication_date": "2022-01-01",
+      "retrieved_at": "2026-04-17T12:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2015-03-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Ceramide NP | S | | Final report 03/2015 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 22",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp22ceramidnps"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "26206496",
+      "40682399",
+      "35262269",
+      "34348350"
+    ],
+    "evidence_summary": "Ceramide NP (N-stearoyl phytosphingosine; formerly Ceramide 3; CAS 178436-06-1) is a naturally-occurring skin lipid used as a skin-conditioning emollient and barrier-repair active. The CIR Expert Panel concluded it safe for cosmetic use in its March 2015 Final Report. Choi and Lee (Food Chem Toxicol 2015, PMID 26206496) performed a margin-of-safety analysis across cosmetic product types and confirmed no safety concerns at concentrations below 1% and assessed lipsticks with up to 10% as safe (MOS = 4111). Multiple clinical and in vitro studies confirm Ceramide NP's role in restoring skin barrier function: Lim et al. (2022, PMID 34348350) showed a Ceramide NP-enriched lipid mixture restores barrier function impaired by topical corticosteroids, and Choi et al. (2022, PMID 35262269) demonstrated barrier-gene upregulation and improved barrier metrics with plant-derived Ceramide NP. Su et al. (2025, PMID 40682399) reported significant reductions in sensitive skin symptom scores (SS-10 down 66–76% over 4 weeks) and improved transepidermal water loss in a 88-subject observational study with a Ceramide NP-containing facial cream, with only mild, self-limiting adverse events.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "No primary safety concerns identified at cosmetically-relevant concentrations; MOS values are large across all product types assessed (Choi & Lee 2015)",
+      "Like all lipid skin-barrier ingredients, may contribute to comedogenicity in acne-prone individuals at high concentrations — not substantiated as a clinical issue in reviewed literature"
+    ],
+    "known_benefits": [
+      "Key endogenous stratum corneum lipid; replenishes depleted ceramide levels in dry, sensitive, or compromised skin (Choi & Lee 2015)",
+      "Restores skin barrier function impaired by topical corticosteroids when formulated in a mixed lipid system (Lim et al. 2022)",
+      "Upregulates epidermal homeostasis genes and improves trans-epidermal water loss and skin hydration (Choi et al. 2022)",
+      "Significant improvement in sensitive skin symptoms (SS-10 score reduction 66–76%) over 4 weeks with good tolerability (Su et al. 2025)",
+      "Broad safety profile confirmed across leave-on, rinse-off, and lip product types (Choi & Lee 2015; CIR 2015)"
+    ]
+  }
+}

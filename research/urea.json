@@ -1,0 +1,128 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "UREA",
+    "cas_number": "57-13-6",
+    "common_names": [
+      "Carbamide",
+      "Urea",
+      "Carbonyl diamine",
+      "Carbonic acid diamide"
+    ],
+    "chemical_formula": "CH4N2O",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T12:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Urea row: Finding=S (Safe), Citation=IJT 24(S3):1-56, 2005",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T12:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2005-fr",
+      "source_type": "cir_report",
+      "title": "Final report of the safety assessment of Urea (Int J Toxicol 24(S3):1-56, 2005; PMID 16422263)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16422263/",
+      "publication_date": "2005-01-01",
+      "retrieved_at": "2026-04-22T12:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-piquero-2021",
+      "source_type": "pubmed_study",
+      "title": "Urea in Dermatology: A Review of its Emollient, Moisturizing, Keratolytic, Skin Barrier Enhancing and Antimicrobial Properties (Piquero-Casals et al., Dermatol Ther 11(6):1905-1915, 2021; PMID 34596890)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34596890/",
+      "publication_date": "2021-12-01",
+      "retrieved_at": "2026-04-22T12:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-friedman-2016",
+      "source_type": "pubmed_study",
+      "title": "Urea: A Clinically Oriented Overview from Bench to Bedside (Friedman, von Grote, Meckfessel, J Drugs Dermatol 15(5):633-639, 2016; PMID 27168272)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27168272/",
+      "publication_date": "2016-05-01",
+      "retrieved_at": "2026-04-22T12:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-dalloglio-2020",
+      "source_type": "pubmed_study",
+      "title": "Clinical evidences of urea at medium concentration (Dall'Oglio et al., Int J Clin Pract, 2020; PMID 33249708)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33249708/",
+      "publication_date": "2020-12-01",
+      "retrieved_at": "2026-04-22T12:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2005-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Urea | S | | IJT 24(S3):1-56, 2005",
+        "page_reference": "QRT-122017revised072018.pdf, p. 137",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp137ureas2005"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "16422263",
+      "34596890",
+      "27168272",
+      "33249708"
+    ],
+    "evidence_summary": "Urea (carbamide; CAS 57-13-6; CH4N2O) is a small-molecule nitrogen compound that occurs endogenously in skin as a component of the natural moisturizing factor (NMF). Its cosmetic safety was comprehensively assessed by the CIR Expert Panel in 2005 (IJT 24(S3):1-56, PMID 16422263), which concluded it is safe as used in cosmetic products across concentrations of 0.01–10%; the panel noted no in vivo genotoxic activity despite in vitro DNA-uncoiling observations, and flagged that urea can increase percutaneous absorption of co-applied chemicals. Urea displays well-documented dose-dependent skin activity: at low concentrations (~2–5%) it functions as a humectant through its hygroscopic nature and its role as a component of the NMF (Friedman et al. 2016, PMID 27168272; Piquero-Casals et al. 2021, PMID 34596890); at medium concentrations (15–30%) it also exhibits keratolytic activity by loosening epidermal keratin and can act as a penetration enhancer for co-formulated actives (Dall'Oglio et al. 2020, PMID 33249708); at higher concentrations (~40%) it is used medically for softening and removal of thickened nails. This dose-dependent behavior is a biological property of urea, not a regulatory restriction — the CIR issued an unconditional Safe finding applicable to cosmetic use concentrations. EU CosIng was not directly verified (JS-rendered SPA); no Annex restriction was identified for urea in a search of EU cosmetics legislation.",
+    "evidence_quality": "extensive",
+    "known_concerns": [
+      "Urea can increase the percutaneous absorption of co-applied chemicals; formulators should account for this penetration-enhancing effect (CIR 2005, PMID 16422263)",
+      "Burning or stinging sensations may occur, particularly in formulations applied to compromised or diseased skin, and are more frequent at high concentrations (CIR 2005; Piquero-Casals et al. 2021)",
+      "At very high concentrations (above ~30–40%), urea transitions from a cosmetic humectant to a keratolytic/medicinal agent — products at these levels may be regulated as drugs rather than cosmetics in some jurisdictions"
+    ],
+    "known_benefits": [
+      "Humectant: hygroscopic small molecule that draws and retains moisture in the stratum corneum; endogenous component of the skin's natural moisturizing factor (NMF) (Friedman et al. 2016; Piquero-Casals et al. 2021)",
+      "Keratolytic at higher concentrations (10–30%): loosens epidermal keratin, reduces hyperkeratosis, used clinically for atopic dermatitis, psoriasis, ichthyosis, and keratosis pilaris (Dall'Oglio et al. 2020)",
+      "Penetration enhancer: can improve bioavailability of co-formulated actives (e.g., antifungals) at medium concentrations (Dall'Oglio et al. 2020)",
+      "Antimicrobial and skin barrier-enhancing properties: regulates keratinocyte differentiation and antimicrobial peptide gene expression (Piquero-Casals et al. 2021)",
+      "CIR-assessed safe with no concentration ceiling for cosmetic use; over 100-year history of safe topical application (CIR 2005; Friedman et al. 2016)"
+    ]
+  }
+}

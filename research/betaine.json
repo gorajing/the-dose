@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "BETAINE",
+    "cas_number": "107-43-7",
+    "common_names": [
+      "Trimethylglycine",
+      "TMG",
+      "Glycine betaine",
+      "N,N,N-Trimethylglycine",
+      "Lycine"
+    ],
+    "chemical_formula": "C5H11NO2",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T20:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — BETAINE row: Finding=SQ, Citation=Final report 03/2014 available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T20:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-filatov-2024",
+      "source_type": "pubmed_study",
+      "title": "Synergetic Effects of Aloe Vera Extract with Trimethylglycine for Targeted Aquaporin 3 Regulation and Long-Term Skin Hydration (Filatov et al., Molecules 29(7):1540, 2024)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38611819/",
+      "publication_date": "2024-03-01",
+      "retrieved_at": "2026-04-17T20:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cho-2017",
+      "source_type": "pubmed_study",
+      "title": "Betaine reduces cellular melanin content via suppression of microphthalmia-associated transcription factor in B16-F1 murine melanocytes (Cho et al., Food Sci Biotechnol 26(5):1391-1397, 2017)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30263674/",
+      "publication_date": "2017-09-01",
+      "retrieved_at": "2026-04-17T20:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe for use in cosmetics when formulated to be non-irritating",
+      "assessment_date": "2014-03-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Betaine | SQ | safe for use in cosmetics when formulated to be non-irritating | Final report 03/2014 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 12",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "b3ta1ne5qc1rqrt"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["38611819", "30263674"],
+    "evidence_summary": "Betaine (trimethylglycine, TMG; CAS 107-43-7) is a natural zwitterionic compound that functions as an osmoprotectant, humectant, and skin-conditioning agent. The CIR Expert Panel reviewed betaine in a March 2014 final report and classified it as Safe Qualified (SQ) — safe for use in cosmetics when formulated to be non-irritating. Filatov et al. (Molecules 2024, PMID 38611819) demonstrated that trimethylglycine at a maximum tolerated concentration of 39% upregulates aquaporin-3 (AQP3) expression in skin cells, with significant improvements in skin hydration sustained over 28 days in human volunteers. Cho et al. (Food Sci Biotechnol 2017, PMID 30263674) showed betaine reduces melanin content in murine melanocytes by approximately 21% at 1 mM via suppression of tyrosinase and MITF, with no adverse effects on cell viability, positioning betaine as a potential skin-brightening agent. The ingredient has a long history of safe use as both a dietary compound (abundant in beets, wheat germ, spinach) and a cosmetic active.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "CIR SQ classification requires formulation to be non-irritating; neat or improperly formulated concentrations may be irritating",
+      "High concentrations (tested up to 39%) have not raised safety signals in the Filatov 2024 study but long-term systemic dermal absorption data at such concentrations are limited"
+    ],
+    "known_benefits": [
+      "Natural osmoprotectant and humectant; draws and retains moisture in the stratum corneum",
+      "Upregulates aquaporin-3 expression in skin cells, supporting trans-membrane water transport and long-term skin hydration (Filatov et al. 2024, PMID 38611819)",
+      "Anti-melanogenic activity in vitro: reduces melanin content ~21% at 1 mM via MITF/tyrosinase suppression (Cho et al. 2017, PMID 30263674)",
+      "Naturally occurring in beets, wheat germ, and spinach; long history of human dietary exposure with favorable safety profile",
+      "CIR-approved (SQ) for cosmetic use as of 03/2014 final report"
+    ]
+  }
+}

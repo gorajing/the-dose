@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "COCO-CAPRYLATE/CAPRATE",
+    "cas_number": null,
+    "common_names": [
+      "Coco caprylate caprate",
+      "Coconut caprylate/caprate ester",
+      "C8/C10 coconut fatty acid ester"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 COCO-CAPRYLATE/CAPRATE row: Finding=SQ, Detail='safe for use in cosmetics when formulated to be non-irritating', Citation='IJT 34(Suppl.2):5-69, 2015'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe for use in cosmetics when formulated to be non-irritating",
+      "assessment_date": "2015-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Coco-Caprylate/Caprate | SQ | safe for use in cosmetics when formulated to be non-irritating | IJT 34(Suppl.2):5-69, 2015",
+        "page_reference": "QRT-122017revised072018.pdf, p. 38",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp38cocacapcap"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "COCO-CAPRYLATE/CAPRATE is a mixed ester of coconut fatty alcohols with caprylic (C8) and capric (C10) acids, functioning as a lightweight emollient and silicone substitute in clean beauty formulations. The CIR Expert Panel assessed it as part of the 2015 amended fatty acid esters safety assessment (IJT 34(Suppl.2):5-69, 2015), assigning Finding=SQ: safe when formulated to be non-irritating. No dedicated PubMed studies specifically on this ingredient were identified; the CIR group assessment constitutes the primary safety basis. Its saturated C8/C10 fatty acid profile is analogous to Caprylic/Capric Triglyceride, suggesting low comedogenicity risk, though no formal rabbit ear assay data was located for this specific ester.",
+    "evidence_quality": "limited",
+    "known_concerns": [],
+    "known_benefits": [
+      "Lightweight, low-viscosity emollient derived from coconut fatty acids \u2014 widely positioned as a silicone substitute in clean beauty formulations",
+      "Non-greasy skin feel with good spreadability; compatible with a broad range of cosmetic actives",
+      "Saturated C8/C10 fatty acid profile analogous to Caprylic/Capric Triglyceride suggests low comedogenic potential",
+      "CIR Expert Panel found safe as used in cosmetics (2015 amended fatty esters assessment)"
+    ]
+  }
+}

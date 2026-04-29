@@ -1,0 +1,91 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "METHYL GLUCETH-20",
+    "cas_number": "68239-42-9",
+    "common_names": ["Methyl Gluceth-20", "Glucam E-20", "methyl glucoside ethoxylate (20 EO)"],
+    "chemical_formula": null,
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T20:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt-2024",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (October 2024) — METHYL GLUCETH-20 row: Finding=S, Citation=IJT 35(Suppl. 2):12-40, 2016",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+      "publication_date": "2024-10-01",
+      "retrieved_at": "2026-04-24T20:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2016-group",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Methyl Glucose Polyethers and Esters as Used in Cosmetics (Johnson et al., Int J Toxicol 35(2 suppl):12S-40S, 2016; PMID 27913771)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27913771/",
+      "publication_date": "2016-11-01",
+      "retrieved_at": "2026-04-24T20:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2016-11-01",
+      "source_id": "src-cir-qrt-2024",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Methyl Gluceth-20 | S | | IJT 35(Suppl. 2):12-40, 2016",
+        "page_reference": "QRT-Update-100824_0.pdf, p. 167",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "b78917b9b27154f2"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [
+    {
+      "byproduct_name": "1,4-Dioxane",
+      "byproduct_cas": "123-91-1",
+      "formation_process": "Trace impurity generated during the ethoxylation reaction used to synthesize Methyl Gluceth-20. Methyl glucoside (derived from natural sugars) is reacted with ethylene oxide (20 EO units) in the presence of a catalyst to build the polyoxyethylene chain; cyclization of ethylene oxide units produces 1,4-dioxane as an unavoidable side reaction. It is not intentionally added and is not detectable on the ingredient label. Modern manufacturing applies vacuum stripping to reduce residual levels.",
+      "typical_contamination_level": "Trace; industry practice targets removal of ethylene oxide and 1,4-dioxane residuals via vacuum stripping prior to blending into cosmetic formulations",
+      "safety_threshold": null,
+      "detectable_on_label": false,
+      "source_id": "src-cir-2016-group",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": ["27913771"],
+    "evidence_summary": "The CIR Expert Panel assessed the safety of Methyl Glucose Polyethers and Esters (including Methyl Gluceth-20) in 2016 and concluded these ingredients are safe in cosmetics in the present practices of use and concentration, with no significant systemic exposure expected from topical cosmetic use. Methyl Gluceth-20 is an ethoxylated derivative and therefore carries a trace 1,4-dioxane byproduct concern inherent to the ethoxylation process; no ingredient-specific PubMed studies beyond the CIR group assessment were identified.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "1,4-dioxane trace contaminant from ethoxylation manufacturing process (not intentionally added; removable by vacuum stripping)"
+    ],
+    "known_benefits": [
+      "Effective humectant — attracts and retains moisture in skin",
+      "Sugar-based (methyl glucoside backbone) with favorable skin compatibility",
+      "Good formulation compatibility; improves texture and spreadability",
+      "Non-comedogenic; suitable for sensitive skin"
+    ]
+  }
+}

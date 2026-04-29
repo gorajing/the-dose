@@ -1,0 +1,165 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CITRAL",
+    "cas_number": "5392-40-5",
+    "common_names": [
+      "Citral",
+      "3,7-Dimethyl-2,6-octadienal",
+      "Geranial/Neral mixture",
+      "Lemonal"
+    ],
+    "chemical_formula": "C10H16O",
+    "ingredient_class": "fragrance"
+  },
+  "coverage_scope": [
+    "sccs",
+    "cosing",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-25T00:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-sccs-1666-24",
+      "source_type": "sccs_opinion",
+      "title": "SCCS/1666/24 Final Opinion on Citral (CAS No. 5392-40-5, EC No. 226-394-6) - sensitisation endpoint, adopted 29 July 2024 — QRA2-derived safe use levels considered safe with caveats on methodology",
+      "url": "https://health.ec.europa.eu/document/download/1d28405e-f5f9-4ee2-ac1c-465407e3b569_en?filename=sccs_o_287.pdf",
+      "publication_date": "2024-07-29",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-eu-annex-iii-70",
+      "source_type": "cosing_entry",
+      "title": "EU Regulation 1223/2009 Annex III (Restricted Substances) — Reference 70: 3,7-Dimethyl-2,6-octadienal (INCI: Citral, CAS 5392-40-5); fragrance allergen labeling required above 0,001% (leave-on) / 0,01% (rinse-off)",
+      "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+      "publication_date": "2009-11-30",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-32439587",
+      "source_type": "pubmed_study",
+      "title": "RIFM Fragrance Ingredient Safety Assessment, Citral, CAS Registry Number 5392-40-5 (Api AM, Belsito D, Biserta S, et al., Food Chem Toxicol 141 Suppl 1:111339, 2020)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32439587/",
+      "publication_date": "2020-07-15",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-18353514",
+      "source_type": "pubmed_study",
+      "title": "Citral: identifying a threshold for induction of dermal sensitization (Lalko J, Api AM, Regul Toxicol Pharmacol 52(1):62-73, 2008)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18353514/",
+      "publication_date": "2008-10-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "sccs",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "QRA2 methodology indicates Citral safe in relation to induction of sensitisation at concentrations proposed for use in cosmetic products; however, SCCS identified aspects of QRA2 methodology needing clarification — refinement needed before firm conclusion can be drawn (SCCS/1666/24 Final Opinion, 29 July 2024). NESIL of 1400 µg/cm² agreed for Citral.",
+      "assessment_date": "2024-07-29",
+      "source_id": "src-sccs-1666-24",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The SCCS has noted that the QRA2 methodology has indicated that Citral can be considered safe in relation to the induction of sensitisation at the concentrations proposed for use in cosmetic products. However, the SCCS has identified some aspects of the QRA2 methodology that still need clarification and therefore, some refinement is needed before a firm conclusion on the safety of Citral could be drawn.",
+        "page_reference": "sccs_o_287.pdf, Section 4 CONCLUSION (p. 44); also Section 1 ABSTRACT (p. 3)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "c4a2e7d913f508b6"
+      }
+    },
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "Annex III Reference 70: fragrance-allergen disclosure required when concentration exceeds 0,001% in leave-on products or 0,01% in rinse-off products (EU Reg 1223/2009; Citral grouping for label declaration set by Reg (EU) 2023/1545)",
+      "assessment_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii-70",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The presence of the substance must be indicated in the list of ingredients referred to in Article 19(1)(g) when its concentration exceeds: 0,001 % in leave-on products 0,01 % in rinse-off products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Reference 70 (Citral / 3,7-Dimethyl-2,6-octadienal), column (h)",
+        "extraction_method": "web_text",
+        "excerpt_hash": "8b1f6e29d740a3c5"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 0.001,
+      "threshold_source": "EU Reg 1223/2009 Annex III Reference 70 — labeling declaration threshold for Citral fragrance allergen in leave-on products",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii-70",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,001 % in leave-on products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Reference 70 column (h)",
+        "extraction_method": "web_text",
+        "excerpt_hash": "8b1f6e29d740a3c5"
+      }
+    },
+    {
+      "product_type": "rinse_off",
+      "safe_concentration": 0.01,
+      "threshold_source": "EU Reg 1223/2009 Annex III Reference 70 — labeling declaration threshold for Citral fragrance allergen in rinse-off products",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii-70",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,01 % in rinse-off products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Reference 70 column (h)",
+        "extraction_method": "web_text",
+        "excerpt_hash": "8b1f6e29d740a3c5"
+      }
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "32439587",
+      "18353514"
+    ],
+    "evidence_summary": "Citral (CAS 5392-40-5) is a well-characterized fragrance allergen — a mixture of two acyclic monoterpenoid isomers, geranial (E) and neral (Z), responsible for lemon/citrus odor in essential oils (lemongrass, lemon, lime, citronella). It is regulated as a fragrance allergen under EU Cosmetics Regulation 1223/2009 Annex III (Reference 70), requiring label declaration above 0.001% in leave-on products and 0.01% in rinse-off products. The 2024 SCCS Final Opinion (SCCS/1666/24) reviewed industry-derived QRA2 safety levels for the sensitisation endpoint and concluded that QRA2-derived concentrations can be considered safe in relation to induction of sensitisation, while flagging methodological refinements still needed before a firm conclusion could be drawn; SCCS agreed a NESIL (No Expected Sensitisation Induction Level) of 1400 µg/cm² for Citral. The RIFM Fragrance Ingredient Safety Assessment (Api et al. 2020, FCT) and earlier dermal sensitization threshold review (Lalko & Api 2008) provide the underlying toxicology dataset. Citral is NOT listed in the CIR Quick Reference Table (verified absent in QRT versions Dec 2017/Jul 2018, Sept 2022, and Dec 2025) — fragrance materials are typically assessed by RIFM/IFRA/SCCS rather than CIR. Beyond sensitisation, animal eye-toxicity studies have reported lens opacity / cataract effects at high doses (mechanism: Citral inhibits ALDH1A1 retinoic-acid metabolism in lens tissue), but this is not a routine cosmetic-use concern at fragrance-level concentrations.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Regulated EU fragrance allergen (Annex III Reference 70): label declaration required above 0.001% (leave-on) or 0.01% (rinse-off); Citral is on the original list of 26 fragrance allergens with documented sensitisation potential in clinical patch-test studies",
+      "Pre-oxidized Citral is more sensitising than fresh material — air-oxidation of geranial/neral generates secondary reactive products; storage and product-stability matter for real-world allergen exposure",
+      "SCCS/1666/24 (29 July 2024) considered Citral safe at QRA2-derived levels for sensitisation endpoint induction, but flagged methodological aspects of QRA2 needing refinement; final conclusion provisional pending those clarifications",
+      "Citral inhibits ALDH1A1 (aldehyde dehydrogenase 1A1) and has been associated with lens opacity / cataract formation in high-dose animal eye studies; not a typical concern at fragrance use levels but a documented mechanistic finding",
+      "No CIR safety assessment exists (Citral absent from CIR QRT Dec 2017/Jul 2018, Sept 2022, and Dec 2025 versions) — toxicology coverage relies on SCCS and RIFM rather than CIR"
+    ],
+    "known_benefits": [
+      "Major fragrance ingredient providing lemon/citrus aroma; principal odor component of lemongrass, lemon, lime, citronella, and many citrus essential oils",
+      "Authoritative SCCS sensitisation review (2024) plus comprehensive RIFM safety assessment (2020) and dermal-sensitisation threshold derivation (Lalko & Api 2008) provide a data-rich exposure-and-toxicology dataset",
+      "QRA2-based safe use levels established by industry methodology and accepted by SCCS as safe for sensitisation induction at proposed cosmetic concentrations (with methodology caveats)"
+    ]
+  }
+}

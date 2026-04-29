@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ETHOXYDIGLYCOL",
+    "cas_number": "111-90-0",
+    "common_names": [
+      "Diethylene Glycol Monoethyl Ether",
+      "DEGEE",
+      "Carbitol",
+      "2-(2-Ethoxyethoxy)ethanol"
+    ],
+    "chemical_formula": "C6H14O3",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": [
+    "cir"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Ethoxydiglycol row: Finding 'S' (Safe), Citation 'JACT 4(5):223-48, 1985 confirmed 02/04 IJT 25(S2), 2006'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2006-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Ethoxydiglycol | S | | JACT 4(5):223-48, 1985 confirmed 02/04 IJT 25(S2), 2006",
+        "page_reference": "QRT-122017revised072018.pdf, p. 48",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp48ethoxydiglycol1985"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "Ethoxydiglycol (Diethylene Glycol Monoethyl Ether, DEGEE; CAS 111-90-0; C6H14O3) is a glycol ether used in cosmetic formulations as a solvent and humectant, valued for its ability to dissolve both water-soluble and oil-soluble actives. It is chemically distinct from diethylene glycol (DEG, CAS 111-46-6), which is toxic — ethoxydiglycol is the ethyl ether of diethylene glycol and carries a different safety profile. The CIR Expert Panel assessed ethoxydiglycol together with butylene glycol, hexylene glycol, and dipropylene glycol and concluded all four are safe as cosmetic ingredients in the present practices of use (JACT 4(5):223-48, 1985; reaffirmed 2004; republished IJT 25(Suppl 2), 2006). The QRT row carries Finding=S with no conditions or concentration limits.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "Must not be confused with diethylene glycol (DEG, CAS 111-46-6), which is acutely toxic via oral route and was responsible for historical mass poisonings as a pharmaceutical adulterant — ethoxydiglycol is the ethyl ether form and has a distinct, well-characterized safety profile",
+      "As a glycol ether, ethoxydiglycol functions as a penetration enhancer and may increase the dermal absorption of co-formulated actives; this is relevant when formulating with potent or sensitizing actives"
+    ],
+    "known_benefits": [
+      "Effective solvent for both hydrophilic and lipophilic cosmetic actives, enabling stable formulation of ingredients with disparate solubility profiles",
+      "Humectant that contributes to moisture retention in skin-contact formulations",
+      "Low odor and good skin feel at typical cosmetic use concentrations",
+      "CIR Expert Panel concluded safe as used in cosmetics (JACT 4(5):223-48, 1985; reaffirmed 2004) — same assessment also clears butylene glycol, hexylene glycol, and dipropylene glycol"
+    ]
+  }
+}

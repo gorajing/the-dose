@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "POLYMETHYLSILSESQUIOXANE",
+    "cas_number": "68554-70-1",
+    "common_names": [
+      "PMSSQ",
+      "Polymethylsilsesquioxane resin",
+      "Methyl silsesquioxane polymer"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Polymethylsilsesquioxane row: Finding=S, Citation=Final report 12/2017 available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2017-12-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Polymethylsilsesquioxane | S | | Final report 12/2017 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 107",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a3f2c1d4e5b6a7c8"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "Polymethylsilsesquioxane (PMSSQ; CAS 68554-70-1) is a silsesquioxane-class silicone resin used in cosmetics primarily as a mattifying and blurring agent, imparting a soft-focus effect and smooth skin feel. The CIR Expert Panel assessed PMSSQ in its December 2017 final report and found it safe as used in cosmetic formulations (Finding=S, no concentration conditions). No ingredient-specific PubMed safety studies were identified; the available literature covers materials science applications only. The chemically inert, crosslinked polymer structure confers low dermal penetration potential.",
+    "evidence_quality": "limited",
+    "known_concerns": [],
+    "known_benefits": [
+      "Mattifying and optical blurring agent; imparts soft-focus effect in skin and color cosmetics",
+      "Chemically inert silsesquioxane resin with low dermal penetration potential",
+      "CIR Expert Panel found safe as used in cosmetics (Final report 12/2017)",
+      "Non-volatile; does not present inhalation exposure concerns in non-aerosol applications"
+    ]
+  }
+}

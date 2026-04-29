@@ -1,0 +1,80 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "VALINE",
+    "cas_number": "72-18-4",
+    "common_names": [
+      "L-Valine",
+      "2-Amino-3-methylbutanoic acid"
+    ],
+    "chemical_formula": "C5H11NO2",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Valine row: Finding=S, Citation=IJT 32(S4):41-64, 2013",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-24335967",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of α-Amino Acids as Used in Cosmetics (Burnett et al., Int J Toxicol 32(6 Suppl):41S-64S, 2013)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24335967/",
+      "publication_date": "2013-11-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2013-11-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Valine | S | | IJT 32(S4):41-64, 2013",
+        "page_reference": "QRT-122017revised072018.pdf, p. 137",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "eb8ef82a7e08dc03"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["24335967"],
+    "evidence_summary": "Valine (CAS 72-18-4) is a branched-chain proteinogenic α-amino acid used in cosmetics as a natural moisturizing factor (NMF) component and humectant. The CIR Expert Panel group assessment of all 21 α-amino acids (Burnett et al., IJT 32(S4):41-64, 2013; PMID 24335967) explicitly names Valine in the conclusion as safe in the present practices of use and concentration. The QRT records Valine with Finding=S (Safe, unconditional) and no qualifying conditions.",
+    "evidence_quality": "moderate",
+    "known_concerns": [],
+    "known_benefits": [
+      "Proteinogenic branched-chain α-amino acid; essential amino acid (cannot be biosynthesized by humans)",
+      "Natural moisturizing factor (NMF) component — free amino acids including valine are endogenous constituents of the stratum corneum that maintain skin hydration and plasticity",
+      "Humectant and skin-conditioning agent: low molecular weight (117.15 g/mol) branched-chain structure contributes to water-binding capacity in the stratum corneum",
+      "CIR Expert Panel concluded valine is safe as used in cosmetics in the present practices of use and concentration (IJT 32(S4):41-64, 2013; QRT Finding=S, no conditions)"
+    ]
+  }
+}

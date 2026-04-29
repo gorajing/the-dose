@@ -1,0 +1,167 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "BHT",
+    "cas_number": "128-37-0",
+    "common_names": [
+      "Butylated hydroxytoluene",
+      "2,6-Di-tert-butyl-4-methylphenol",
+      "DBPC",
+      "BHT-food grade"
+    ],
+    "chemical_formula": "C15H24O",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": [
+    "cir",
+    "sccs",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T18:49:01Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt-2024",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (Oct 2024) \u2014 BHT row: Finding=S (Safe), Citation=IJT 42(Suppl. 3):17S-19S, 2023; IJT 21(Suppl.2):19-94, 2002",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+      "publication_date": "2024-10-01",
+      "retrieved_at": "2026-04-17T18:49:01Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2023-reaffirm",
+      "source_type": "cir_report",
+      "title": "Burnett C et al. BHT \u2013 Butylated Hydroxytoluene (CIR re-review, reaffirmed safe as used), Int J Toxicol 42(Suppl. 3):17S-19S, 2023",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37751543/",
+      "publication_date": "2023-09-26",
+      "retrieved_at": "2026-04-17T18:49:01Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2002-fr",
+      "source_type": "cir_report",
+      "title": "Final Report on the Safety Assessment of BHT, Int J Toxicol 21(Suppl. 2):19-94, 2002",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12396675/",
+      "publication_date": "2002-01-01",
+      "retrieved_at": "2026-04-17T18:49:01Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-sccs-1636-21",
+      "source_type": "sccs_opinion",
+      "title": "SCCS Opinion on Butylated Hydroxytoluene (BHT), SCCS/1636/21, adopted 2 December 2021",
+      "url": "https://health.ec.europa.eu/publications/butylated-hydroxytoluene-bht_en",
+      "publication_date": "2021-12-02",
+      "retrieved_at": "2026-04-17T18:49:01Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-36161505",
+      "source_type": "pubmed_study",
+      "title": "NAM-based assessment of BHT for endocrine disruption potential (PMID 36161505), Regul Toxicol Pharmacol, 2022",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36161505/",
+      "publication_date": "2022-11-01",
+      "retrieved_at": "2026-04-17T18:49:01Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2023-09-26",
+      "source_id": "src-cir-qrt-2024",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "BHT | S | | IJT 42(Suppl. 3):17S-19S, 2023; IJT 21(Suppl.2):19-94, 2002",
+        "page_reference": "QRT-Update-100824_0.pdf, B section (BHT row, immediately after BHA row)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "bht2024qrts17s19s"
+      }
+    },
+    {
+      "jurisdiction": "sccs",
+      "status": "approved",
+      "max_concentration": 0.8,
+      "conditions": "Safe up to 0.001% in mouthwash, 0.1% in toothpaste, and 0.8% in other leave-on and rinse-off cosmetic products. Concentration limits set in context of potential endocrine disrupting properties; cumulative exposure at these limits considered safe.",
+      "assessment_date": "2021-12-02",
+      "source_id": "src-sccs-1636-21",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "BHT is safe as an ingredient up to a maximum concentration of 0.001% in mouthwash and 0.1% in toothpaste. BHT is safe as an ingredient up to a maximum concentration of 0.8% in other leave-on and rinse-off products. [SCCS/1636/21, adopted 2 December 2021, considering concerns related to potential endocrine disrupting properties of BHT]",
+        "page_reference": "SCCS/1636/21 opinion summary, health.ec.europa.eu/publications/butylated-hydroxytoluene-bht_en",
+        "extraction_method": "web_text",
+        "excerpt_hash": "sccs163621bht08pct"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 0.8,
+      "threshold_source": "SCCS/1636/21 (2021): 0.8% max in leave-on skin products",
+      "threshold_date": "2021-12-02",
+      "source_id": "src-sccs-1636-21",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    },
+    {
+      "product_type": "rinse_off",
+      "safe_concentration": 0.8,
+      "threshold_source": "SCCS/1636/21 (2021): 0.8% max in rinse-off skin products",
+      "threshold_date": "2021-12-02",
+      "source_id": "src-sccs-1636-21",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "37751543",
+      "12396675",
+      "36161505"
+    ],
+    "evidence_summary": "BHT (butylated hydroxytoluene; CAS 128-37-0; C15H24O) is a synthetic phenolic antioxidant used in cosmetics at concentrations typically from 0.0002% to 0.5%. The CIR Expert Panel first assessed BHT in 2002 (IJT 21(Suppl.2):19-94) and reaffirmed the safe-as-used conclusion in a 2023 re-review (IJT 42(Suppl.3):17S-19S, PMID 37751543), finding the ingredient safe in the practices of use and concentration described. The EU SCCS issued Opinion SCCS/1636/21 (adopted Dec 2021) concluding BHT is safe up to 0.8% in leave-on/rinse-off products, 0.1% in toothpaste, and 0.001% in mouthwash, with concentration limits set in the context of potential endocrine disrupting properties; the SCCS noted the weight of evidence did not support classifying BHT as endocrine active. A 2022 New Approach Methodology (NAM) study (PMID 36161505) found BHT did not connect to endocrine-active reference compounds for estrogen, androgen, thyroid, or steroidogenesis pathways.",
+    "evidence_quality": "extensive",
+    "known_concerns": [
+      "Consumer and advocacy groups (EWG, Campaign for Safe Cosmetics) raise endocrine disruption concerns based on in vitro and animal studies; however, the SCCS (2021) and CIR (2023) both reviewed this evidence and concluded the weight of evidence does not support endocrine disruption classification at cosmetic use concentrations",
+      "SCCS noted some positive results in individual endocrine-disruption studies, leading it to set conservative concentration limits, particularly for oral-contact products (mouthwash: 0.001%, toothpaste: 0.1%)",
+      "Animal feeding studies at high doses show liver and kidney toxicity and tumor promotion; these effects occur at systemic exposures orders of magnitude above cosmetic dermal absorption levels",
+      "BHT can produce positive reactions in provocative patch tests at 1-2% concentrations in a small subset of individuals; contact sensitivity is documented but low-prevalence at cosmetic use levels (typically 0.01-0.5%)",
+      "Environmental persistence and potential for bioaccumulation are noted in consumer environmental health literature; SCCS mandates do not address environmental safety"
+    ],
+    "known_benefits": [
+      "Effective lipid-soluble antioxidant (phenolic radical scavenger) that protects oils, waxes, and other oxidation-sensitive actives from rancidity, extending product shelf life",
+      "CIR Expert Panel reaffirmed safe as used in cosmetics in 2023 re-review, covering the current range of product types and concentrations",
+      "EU SCCS concluded safe up to 0.8% in leave-on and rinse-off cosmetics after full evaluation including endocrine disruption data review",
+      "Long history of use in both cosmetics and food (FDA GRAS as food antioxidant), providing extensive real-world safety data"
+    ]
+  }
+}

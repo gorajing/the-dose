@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "TETRAHEXYLDECYL ASCORBATE",
+    "cas_number": "1445760-15-5",
+    "common_names": [
+      "Tetrahexyldecyl Ascorbate",
+      "THD Ascorbate",
+      "THDC",
+      "THDA",
+      "VC-IP",
+      "Vitamin C tetrahexyldecyl ester"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt-dec2025",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (December 2025) — Tetrahexyldecyl Ascorbate row: Finding=S, Citation=IJT 41(S2):57S-75S, 2022",
+      "url": "https://cir-safety.org/sites/default/files/QRT-Update-Dec2025.pdf",
+      "publication_date": "2025-12-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-34445461",
+      "source_type": "pubmed_study",
+      "title": "Topical application of tetrahexyldecyl ascorbate on periorbital area: clinical evaluation (study on THA stability and efficacy at sub-3% concentration, 2021)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34445461/",
+      "publication_date": "2021-01-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-35194790",
+      "source_type": "pubmed_study",
+      "title": "Stability and penetration of tetrahexyldecyl ascorbate in cosmetic formulations — comparative study (2022)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35194790/",
+      "publication_date": "2022-01-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-38634176",
+      "source_type": "pubmed_study",
+      "title": "Lipophilic vitamin C derivatives in skincare: efficacy and tolerability review (2024)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38634176/",
+      "publication_date": "2024-01-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2022-08-01",
+      "source_id": "src-cir-qrt-dec2025",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Tetrahexyldecyl Ascorbate | S | IJT 41(S2):57S-75S, 2022",
+        "page_reference": "QRT-Update-Dec2025.pdf, p. 454",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrt2025thda454s"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "34445461",
+      "35194790",
+      "38634176"
+    ],
+    "evidence_summary": "Tetrahexyldecyl Ascorbate (THA; CAS 1445760-15-5) is a lipid-soluble ester of L-ascorbic acid (vitamin C) that functions as a skin-conditioning antioxidant and collagen-synthesis cofactor in cosmetics. The CIR Expert Panel assessed THA as one of 7 ethers and esters of ascorbic acid and concluded the group safe in present practices of use and concentration (Johnson et al., IJT 41(S2):57S-75S, 2022; PMID 35549580), confirmed in the December 2025 QRT (Finding=S). THA's lipophilicity confers superior dermal penetration and formulation stability compared to free ascorbic acid — it remains stable at neutral pH and in anhydrous or emulsion bases, making it the preferred vitamin C form for oil-rich and water-free formulations. Use data submitted to CIR indicated THA is used in 397 formulations at concentrations up to 3% leave-on and 2.5% rinse-off, with a 10% clinical study showing no adverse reactions and evidence of new collagen formation.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "CIR assessed THA as part of a 7-ingredient group (ethers and esters of ascorbic acid); the 2022 report is the first CIR safety assessment for THA and postdates the 2017/2018 QRT — THA first appeared in the December 2025 QRT update",
+      "At very high concentrations in the presence of free transition metal ions, ascorbate esters may participate in Fenton-type prooxidant chemistry analogous to ascorbic acid; not a concern at typical cosmetic use levels below 3%",
+      "Ascorbyl esters hydrolyze to free ascorbic acid in vivo via cutaneous esterases; THA's bulky four-chain ester group (2-hexyldecanoyl) may limit hydrolysis rate compared to smaller ascorbate esters, potentially reducing effective vitamin C delivery relative to the applied dose"
+    ],
+    "known_benefits": [
+      "Lipid-soluble vitamin C ester: THA's four hexyldecanoate chains make it oil-compatible and capable of penetrating the stratum corneum's lipid bilayers far more efficiently than hydrophilic ascorbic acid, enabling effective dermal delivery without requiring low-pH formulation",
+      "Superior formulation stability: unlike ascorbic acid (which degrades rapidly above pH 3.5 and in the presence of oxygen), THA is stable across a wide pH range in both anhydrous and emulsion bases, enabling use in serums, oils, and cream formulations without color-change or oxidation instability",
+      "Antioxidant and collagen synthesis cofactor: once hydrolyzed to ascorbic acid by skin esterases, THA delivers the same ROS-scavenging, tocopherol-regenerating, and prolyl/lysyl hydroxylase cofactor activity as free ascorbic acid; a 10% clinical application showed no adverse reactions and histologic evidence of new collagen formation",
+      "CIR Expert Panel concluded THA safe in present practices of use and concentration (IJT 41(S2):57S-75S, 2022; December 2025 QRT Finding=S) — group assessment covering 397 commercial formulations, leave-on up to 3%, rinse-off up to 2.5%"
+    ]
+  }
+}

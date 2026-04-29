@@ -1,0 +1,215 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "EUGENOL",
+    "cas_number": "97-53-0",
+    "common_names": [
+      "Eugenol",
+      "2-Methoxy-4-(2-propenyl)phenol",
+      "4-Allyl-2-methoxyphenol",
+      "4-Allylguaiacol",
+      "Eugenic acid",
+      "p-Allylguaiacol"
+    ],
+    "chemical_formula": "C10H12O2",
+    "ingredient_class": "fragrance"
+  },
+  "coverage_scope": [
+    "sccs",
+    "cosing",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-25T19:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-sccs-1459-11",
+      "source_type": "sccs_opinion",
+      "title": "SCCS/1459/11 — Opinion on Fragrance Allergens in Cosmetic Products (adopted 26-27 June 2012). EUGENOL CAS 97-53-0 listed in Table 13-1 (p. 107) as established contact allergen in humans (+++ rating, asterisked as 1999 SCCNFP-listed); classified as established prohapten of clinical importance (Section 13.4 / Table 13-6, p. 118) — bioactivated by oxidation rather than air-autoxidation (NOT a prehapten in SCCS sense). Full ingredient profile pp. 185-186.",
+      "url": "https://health.ec.europa.eu/system/files/2016-11/sccs_o_102_0.pdf",
+      "publication_date": "2012-06-27",
+      "retrieved_at": "2026-04-25T19:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-eu-annex-iii-71",
+      "source_type": "cosing_entry",
+      "title": "EU Regulation 1223/2009 Annex III (Restricted Substances) — Reference 71: 2-Methoxy-4-(2-propenyl)-phenol (INCI: Eugenol, CAS 97-53-0); fragrance allergen labeling required above 0,001% (leave-on) / 0,01% (rinse-off). No max-use cap.",
+      "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+      "publication_date": "2009-11-30",
+      "retrieved_at": "2026-04-25T19:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-35439588",
+      "source_type": "pubmed_study",
+      "title": "Api AM, Belsito D, Botelho D, et al. — Update to RIFM fragrance ingredient safety assessment, eugenol, CAS Registry Number 97-53-0. Food Chem Toxicol 163(Suppl 1):113027, May 2022. RIFM Expert Panel update of the 2016 Eugenol safety assessment integrating new sensitisation, genotoxicity, and reproductive toxicity data.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35439588/",
+      "publication_date": "2022-05-01",
+      "retrieved_at": "2026-04-25T19:00:00Z",
+      "authority_level": "industry",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-26702986",
+      "source_type": "pubmed_study",
+      "title": "Api AM, Belsito D, Bhatia S, et al. — RIFM fragrance ingredient safety assessment, Eugenol, CAS Registry Number 97-53-0. Food Chem Toxicol 97(Suppl 1):S25-S37, November 2016. Reproductive toxicity NOAEL 230 mg/kg/day; MOE 12,105 with 22.6% dermal / 100% inhalation absorption; comprehensive RIFM Expert Panel evaluation of skin sensitisation, genotoxicity, repeated dose, developmental, reproductive, respiratory, and phototoxicity endpoints.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26702986/",
+      "publication_date": "2016-11-01",
+      "retrieved_at": "2026-04-25T19:00:00Z",
+      "authority_level": "industry",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-9084914",
+      "source_type": "pubmed_study",
+      "title": "Bertrand F, Basketter DA, Roberts DW, Lepoittevin JP — Skin sensitization to eugenol and isoeugenol in mice: possible metabolic pathways involving ortho-quinone and quinone methide intermediates. Chem Res Toxicol 10(3):335-343, March 1997. Eugenol sensitises via demethylation followed by oxidation to o-quinone (potentially via tautomeric p-quinone methide), acting as a prohapten requiring metabolic bioactivation.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9084914/",
+      "publication_date": "1997-03-01",
+      "retrieved_at": "2026-04-25T19:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-37922503",
+      "source_type": "pubmed_study",
+      "title": "Port-Lougarre Y, Gourlaouen C, Vileno B, Giménez-Arnau E — Antioxidant Activity and Skin Sensitization of Eugenol and Isoeugenol: Two Sides of the Same Coin? Chem Res Toxicol 36(11):1804-1813, November 2023. Carbon-centered radicals formed during antioxidant activity may convert into electrophilic quinones acting as antigenic entities — proposes radical-based pathway in addition to electrophilic mechanism.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37922503/",
+      "publication_date": "2023-11-01",
+      "retrieved_at": "2026-04-25T19:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "sccs",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "Established contact allergen in humans (Table 13-1, SCCS/1459/11): +++ rating (101-1000 published positive patch test cases). Asterisked as identified in 1999 SCCNFP fragrance allergens opinion. Classified as established prohapten of clinical importance (Section 13.4 / Table 13-6) — bioactivated by skin enzymes (oxidation pathway, not air-autoxidation). Patch testing in baseline series shows ~1.2-1.3% positive reactions; eugenol/zinc oxide dental restorative material is an additional documented sensitisation route.",
+      "assessment_date": "2012-06-27",
+      "source_id": "src-sccs-1459-11",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "EUGENOL* 97-53-0 +++",
+        "page_reference": "sccs_o_102_0.pdf, p. 107 (Table 13-1: Established contact allergens in humans)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "sccs1459eugenol107"
+      }
+    },
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "EU Annex III Reference 71 (2-Methoxy-4-(2-propenyl)-phenol / Eugenol, CAS 97-53-0): label disclosure required when concentration exceeds 0,001% in leave-on or 0,01% in rinse-off products. No maximum use concentration specified — labeling-only restriction.",
+      "assessment_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii-71",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The presence of the substance must be indicated in the list of ingredients referred to in Article 19(1)(g) when its concentration exceeds: 0,001 % in leave-on products 0,01 % in rinse-off products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Reference 71 (Eugenol), column (h)",
+        "extraction_method": "web_text",
+        "excerpt_hash": "annex3entry71eug"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 0.001,
+      "threshold_source": "EU Reg 1223/2009 Annex III Reference 71 — labeling declaration threshold for Eugenol fragrance allergen in leave-on products",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii-71",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,001 % in leave-on products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Reference 71 column (h)",
+        "extraction_method": "web_text",
+        "excerpt_hash": "annex3entry71eug"
+      }
+    },
+    {
+      "product_type": "rinse_off",
+      "safe_concentration": 0.01,
+      "threshold_source": "EU Reg 1223/2009 Annex III Reference 71 — labeling declaration threshold for Eugenol fragrance allergen in rinse-off products",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii-71",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,01 % in rinse-off products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Reference 71 column (h)",
+        "extraction_method": "web_text",
+        "excerpt_hash": "annex3entry71eug"
+      }
+    }
+  ],
+  "byproducts": [
+    {
+      "byproduct_name": "Eugenol ortho-quinone and quinone methide reactive metabolites",
+      "byproduct_cas": null,
+      "formation_process": "Bioactivation (NOT air-autoxidation): eugenol undergoes enzymatic O-demethylation in skin keratinocytes followed by oxidation to an electrophilic ortho-quinone, which can tautomerise to a para-quinone methide. These reactive electrophilic species covalently bind nucleophilic residues (cysteine, lysine) on skin proteins to form the antigenic hapten complex driving sensitisation. Eugenol is therefore classified as a prohapten (bioactivation by oxidation) per SCCS/1459/11 Table 13-6, distinct from prehaptens (Limonene, Linalool) whose hydroperoxides form by ambient air oxidation.",
+      "typical_contamination_level": "Not a contamination level — these are endogenous metabolites formed in skin during exposure. SCCS/1459/11 does NOT recommend a peroxide cap for Eugenol (peroxide caps apply to prehaptens; Eugenol is a prohapten activated metabolically rather than by air exposure).",
+      "safety_threshold": null,
+      "detectable_on_label": false,
+      "source_id": "src-pubmed-9084914",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "eugenol may sensitize via a demethylation pathway followed by oxidation to the o-quinone which could act directly as a hapten even if we cannot exclude a reaction via its tautomeric p-quinone methide",
+        "page_reference": "Chem Res Toxicol 10(3):335-343 (Bertrand et al. 1997), abstract",
+        "extraction_method": "web_text",
+        "excerpt_hash": "bertrand97eugenoQM"
+      }
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": [
+      "35439588",
+      "26702986",
+      "9084914",
+      "37922503"
+    ],
+    "evidence_summary": "Eugenol (CAS 97-53-0; 4-allyl-2-methoxyphenol; C10H12O2) is the principal aromatic constituent (80-95%) of clove oil and a long-established fragrance allergen on the original list of 26 substances regulated under EU Cosmetics Regulation 1223/2009 Annex III (Reference 71), requiring label declaration above 0,001% in leave-on and 0,01% in rinse-off products. The SCCS opinion SCCS/1459/11 (2012) classifies Eugenol in Table 13-1 (p. 107) as an established contact allergen in humans with a +++ rating (101-1000 published positive patch test cases) and asterisks it as one of the 1999 SCCNFP-listed allergens. Critically, SCCS/1459/11 Section 13.4 / Table 13-6 (p. 118) classifies Eugenol as an established prohapten of clinical importance — bioactivated by skin enzymatic oxidation rather than by air-autoxidation. This distinguishes Eugenol mechanistically from prehapten allergens like Limonene and Linalool: Eugenol does NOT have a peroxide cap recommendation in SCCS/1459/11 (the 10 ppm peroxide guidance is specifically for hydroperoxide-forming prehaptens). Mechanistic studies (Bertrand et al. 1997, Chem Res Toxicol, PMID 9084914; Port-Lougarre et al. 2023, PMID 37922503) describe Eugenol's bioactivation pathway: enzymatic O-demethylation followed by oxidation to electrophilic ortho-quinone (potentially tautomerising to para-quinone methide) that haptenises skin proteins; a complementary radical-based pathway has also been proposed. Patch test data summarised in SCCS/1459/11 (p. 185) show 0.5-1.3% positive reactions across multiple consecutive-tested dermatology populations (IVDK 2007: 0.5%; Groningen 2009: 1.3%; Giusti 1998-2000: 1.2%; An 2005: 1.9%). Eugenol can also induce immediate-type airway reactions (occupational asthma case in a hairdresser) and was historically a sensitiser via eugenol/zinc oxide dental restorative materials. The RIFM Expert Panel update (Api et al. 2022, PMID 35439588; original 2016 PMID 26702986) integrates these data into a comprehensive industry safety assessment; the 2016 evaluation identified a reproductive toxicity NOAEL of 230 mg/kg/day and an MOE of 12,105 (22.6% dermal absorption assumed). CIR has NOT published a standalone Eugenol assessment — verified absent by alphabetical traversal of the September 2022 QRT (alphabetically: Etidronic Acid → [no Eugenol] → Eucalyptus Globulus Leaf), consistent with CIR's deferral of fragrance-only ingredients to RIFM/IFRA/SCCS.",
+    "evidence_quality": "extensive",
+    "known_concerns": [
+      "Established contact allergen in humans per SCCS/1459/11 Table 13-1 (p. 107): +++ rating (101-1000 published positive patch test cases); asterisked as identified in the 1999 SCCNFP fragrance allergens opinion. One of the original ICDRG/baseline patch test allergens.",
+      "Established PROHAPTEN per SCCS/1459/11 Section 13.4 / Table 13-6 (p. 118): bioactivated by skin enzymatic oxidation (NOT air-autoxidation) — undergoes O-demethylation followed by oxidation to electrophilic ortho-quinone (and tautomeric para-quinone methide) which covalently bind skin proteins to form the antigenic hapten complex (Bertrand 1997 PMID 9084914; Port-Lougarre 2023 PMID 37922503).",
+      "Mandatory EU label disclosure (Annex III Reference 71) when concentration exceeds 0,001% leave-on or 0,01% rinse-off; ingredient cannot be hidden under generic 'Parfum/Fragrance' declaration above these thresholds.",
+      "Patch test prevalence: 0.5-1.3% positive reactions in baseline dermatology series across multiple European studies (IVDK 2007: 0.5% n=2065; Groningen 2009: 1.3% n=tested at 2%; Giusti 1998-2000: 1.2% n=1754); 1.9% in An 2005 study at 2% test concentration. Among the more common documented fragrance contact allergens.",
+      "Documented to cause immediate-type respiratory reactions including a well-characterised occupational bronchial asthma case in a hairdresser (SCCS/1459/11 p. 185); occupational sensitisation also reported from eugenol/zinc oxide dental restorative material exposure.",
+      "Cross-reactivity with related allergens: structurally related to isoeugenol (CAS 97-54-1, separate Annex III entry, also +++ rated) and methyl eugenol (CAS 93-15-2). Cross-sensitisation between eugenol and other Fragrance Mix I components has been documented.",
+      "Reg (EU) 2023/1545 expanded the Annex III allergen list to >80 substances (transition through July 2028 for new products) but did not change Eugenol's Reference 71 disclosure thresholds.",
+      "No CIR safety assessment exists — verified absent by alphabetical traversal of the September 2022 CIR Quick Reference Table (alphabetically: Etidronic Acid → Eucalyptus Globulus Leaf, with no Eugenol row in between). CIR defers fragrance-only ingredients to RIFM/IFRA."
+    ],
+    "known_benefits": [
+      "Principal aromatic constituent (80-95%) of clove oil; also found in citronella oil, pimento leaf oil, and cinnamon bark oil — provides characteristic warm, spicy, clove fragrance note.",
+      "Comprehensive RIFM Expert Panel safety assessment (Api et al. 2016, FCT 97(Suppl 1):S25-S37; updated 2022 FCT 163(Suppl 1):113027) integrates skin sensitisation, genotoxicity, repeated-dose, developmental, reproductive, respiratory, and phototoxicity data — supports continued use at fragrance-typical concentrations within QRA-derived limits.",
+      "2016 RIFM evaluation identified reproductive toxicity NOAEL of 230 mg/kg/day with MOE of 12,105 (assuming 22.6% dermal absorption and 100% inhalation absorption) — large safety margin for systemic endpoints at typical cosmetic exposure.",
+      "Used historically in dentistry (zinc oxide eugenol restorative materials, dental analgesic, antiseptic mouthwash) and in food flavoring; FDA classified as GRAS for food use — evidences a long systemic-safety history independent of cosmetic dermal sensitisation concerns."
+    ]
+  }
+}

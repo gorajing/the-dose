@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CYCLOPENTASILOXANE",
+    "cas_number": "541-02-6",
+    "common_names": [
+      "D5",
+      "Decamethylcyclopentasiloxane",
+      "Pentacyclomethicone",
+      "DC 245 Fluid"
+    ],
+    "chemical_formula": "C10H30O5Si5",
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": [
+    "cir",
+    "sccs"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-16T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Cyclopentasiloxane row: Finding=S, Citation=IJT 30(S3):149-227, 2011",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-sccs-1241",
+      "source_type": "sccs_opinion",
+      "title": "SCCS/1241/10 \u2014 Opinion on Cyclomethicone (D4, D5): Octamethylcyclotetrasiloxane and Decamethylcyclopentasiloxane, adopted 22 June 2010",
+      "url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_029.pdf",
+      "publication_date": "2010-06-22",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2011-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Cyclopentasiloxane | S | [no detail column entry] | IJT 30(S3):149-227, 2011",
+        "page_reference": "QRT-122017revised072018.pdf, p. 40 (Cy section)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtcyclopentasiloxa"
+      }
+    },
+    {
+      "jurisdiction": "sccs",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2010-06-22",
+      "source_id": "src-sccs-1241",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The SCCS is of the opinion that cyclomethicone (D4, D5) does not pose a risk for human health when used in cosmetic products. Other uses were not considered in this risk assessment.",
+        "page_reference": "SCCS/1241/10, p. 102 (Section 4. Conclusion)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "sccs1241conclusiond5"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [
+    {
+      "byproduct_name": "Cyclotetrasiloxane (D4)",
+      "byproduct_cas": "556-67-2",
+      "formation_process": "D4 is classified as a reprotoxic substance category 3 (ECB 2006) and is present as a trace impurity in commercial D5. SCCS/1241/10 notes D4 reprotoxic classification; subsequent EU REACH restriction banned D4 and D5 in rinse-off cosmetics >=0.1% (Commission Regulation EU 2018/35, effective 2020-01-31) and extended restriction to leave-on products >=0.1% (effective 2026-06-06).",
+      "typical_contamination_level": null,
+      "safety_threshold": null,
+      "detectable_on_label": false,
+      "source_id": "src-sccs-1241",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": [
+      "22247236"
+    ],
+    "evidence_summary": "Cyclopentasiloxane (D5; CAS 541-02-6) is a cyclic volatile methyl siloxane (cVMS) used as a lightweight emollient and carrier in hair and skin formulations. The CIR Expert Panel assessed D5 as part of the cyclic siloxane group (IJT 30(S3):149-227, 2011) and found it safe as used in cosmetics, with minimal percutaneous absorption due to rapid volatilization from the skin surface. The SCCS likewise concluded in SCCS/1241/10 (22 June 2010) that D5 does not pose a risk for human health when used in cosmetic products. Despite the human-safety clearance, D5 is subject to EU environmental restriction: Commission Regulation (EU) 2018/35 restricted D4 and D5 in rinse-off cosmetics at concentrations >=0.1% (effective 31 January 2020) based on PBT/vPvB criteria under REACH; an extended restriction covering leave-on products at >=0.1% was adopted in 2024 and takes effect 6 June 2026.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "EU REACH-based restriction: D5 banned in rinse-off cosmetics >=0.1% since 31 January 2020 (Commission Regulation EU 2018/35); extended restriction for leave-on products >=0.1% effective 6 June 2026 \u2014 driven by environmental persistence and bioaccumulation (PBT/vPvB), not human toxicity",
+      "Trace D4 (cyclotetrasiloxane) impurity in commercial D5; D4 classified as reprotoxic category 3 (ECB 2006) in EU",
+      "Environmental persistence: D5 detected in aquatic environments and biota; identified as very persistent and very bioaccumulative (vPvB) by ECHA under REACH"
+    ],
+    "known_benefits": [
+      "Lightweight volatile emollient and slip agent; evaporates cleanly without residue, imparting silky skin feel",
+      "CIR Expert Panel found safe as used in cosmetics based on minimal systemic absorption (IJT 30(S3):149-227, 2011)",
+      "SCCS found no human health risk at in-use cosmetic concentrations (SCCS/1241/10, 22 June 2010)",
+      "Widely used in hair conditioners, antiperspirants, and skin primers as a volatilizing carrier"
+    ]
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PROPYLPARABEN",
+    "cas_number": "94-13-3",
+    "common_names": [
+      "Propyl parahydroxybenzoate",
+      "Propyl p-hydroxybenzoate",
+      "Nipasol",
+      "Propylparaben"
+    ],
+    "chemical_formula": "C10H12O3",
+    "ingredient_class": "preservative"
+  },
+  "coverage_scope": [
+    "cir",
+    "sccs",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 PROPYLPARABEN row: Finding=S, Citation=IJT 27(S4):1-82, 2008; JACT 3(5):147-209, 1984 (original report)",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-sccs-1514",
+      "source_type": "sccs_opinion",
+      "title": "SCCS/1514/13 \u2014 Revised Opinion on Parabens (10 December 2013): propylparaben-specific sections restricting use in nappy/diaper-area products for children under 3 years",
+      "url": "https://health.ec.europa.eu/publications/revised-opinion-parabens_en",
+      "publication_date": "2013-12-10",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-sccs-1623",
+      "source_type": "sccs_opinion",
+      "title": "SCCS/1623/20 \u2014 Final Opinion on Propylparaben (CAS 94-13-3), published Regul Toxicol Pharmacol 2021 (PMID 34274358): safe as preservative up to 0.14% (as acid)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34274358/",
+      "publication_date": "2021-10-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2008-group",
+      "source_type": "pubmed_study",
+      "title": "Final amended report on the safety assessment of Methylparaben, Ethylparaben, Propylparaben, Isopropylparaben, Butylparaben, Isobutylparaben, and Benzylparaben as used in cosmetics (Int J Toxicol 27(S4):1-82, 2008; PMID 19101832)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19101832/",
+      "publication_date": "2008-11-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-boberg-2010",
+      "source_type": "pubmed_study",
+      "title": "Possible endocrine disrupting effects of parabens and their metabolites (Boberg et al., Reprod Toxicol 2010; PMID 20381602)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20381602/",
+      "publication_date": "2010-09-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-matwiejczuk-2020",
+      "source_type": "pubmed_study",
+      "title": "Review of the safety of application of cosmetic products containing parabens (Matwiejczuk et al., J Appl Toxicol 2020; PMID 31903662)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31903662/",
+      "publication_date": "2020-01-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "class_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2008-11-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Propylparaben S IJT 27(S4): 1-82, 2008 JACT 3(5):147-209, 1984 (original report)",
+        "page_reference": "QRT-122017revised072018.pdf, p. 113",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp113propylpar"
+      }
+    },
+    {
+      "jurisdiction": "sccs",
+      "status": "approved",
+      "max_concentration": 0.14,
+      "conditions": "Maximum 0.14% as acid. When combined with butylparaben, the sum of individual concentrations of propylparaben and butylparaben and their salts should not exceed 0.14%. Not to be used in products intended for application to the nappy/diaper area of children under 3 years (SCCS/1514/13, 2013; retained in SCCS/1623/20, 2021).",
+      "assessment_date": "2021-10-01",
+      "source_id": "src-sccs-1623",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "propylparaben is safe when used as a preservative in cosmetic products up to a maximum concentration of 0.14%",
+        "page_reference": "PMID 34274358 (SCCS/1623/20) abstract / conclusions",
+        "extraction_method": "web_text",
+        "excerpt_hash": "sccs1623propyl21"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "baby",
+      "safe_concentration": 0.0,
+      "threshold_source": "SCCS/1514/13 (2013) and SCCS/1623/20 (2021): propylparaben must not be used in products intended for the nappy/diaper area of children under 3 years; effectively zero permitted concentration for that application",
+      "threshold_date": "2021-10-01",
+      "source_id": "src-sccs-1623",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Not to be used in products intended for application to the nappy/diaper area of children under 3 years",
+        "page_reference": "SCCS/1514/13, propylparaben restrictions section; cited in SCCS/1623/20",
+        "extraction_method": "manual_read",
+        "excerpt_hash": "sccs1514pedrestr"
+      }
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "19101832",
+      "34274358",
+      "20381602",
+      "31903662"
+    ],
+    "evidence_summary": "Propylparaben (propyl p-hydroxybenzoate; CAS 94-13-3; C10H12O3) is a mid-chain paraben ester with extensive regulatory review history. CIR's 2008 group re-review (IJT 27(S4):1-82, PMID 19101832) concluded propylparaben safe as used in cosmetics (unconditional 'S' in QRT). The 2013 SCCS revised opinion (SCCS/1514/13) found propylparaben safe at up to 0.4% (as acid) for general consumer use but imposed a pediatric restriction: not to be used in products intended for the nappy/diaper area in children under 3 years \u2014 a restriction that does not apply to methylparaben or ethylparaben. A 2021 SCCS Final Opinion specifically on propylparaben (SCCS/1623/20, PMID 34274358) further tightened the limit to 0.14% (as acid), noting some indications of potential endocrine effects while concluding insufficient data to classify it as an endocrine disruptor. Both CIR and SCCS explicitly addressed estrogenicity; SCCS's progressive tightening from 0.4% (2013) to 0.14% (2021) reflects precautionary action on the endocrine signal rather than a finding of harm at cosmetic-use concentrations.",
+    "evidence_quality": "extensive",
+    "known_concerns": [
+      "Endocrine disruption concern: propylparaben has measurably higher estrogenic potency than short-chain parabens (methyl, ethyl); Boberg et al. 2010 (PMID 20381602) flagged that safety margins may be inadequate under worst-case exposure scenarios; SCCS/1623/20 (2021) acknowledged indications of potential endocrine effects but stopped short of classifying propylparaben as an endocrine disruptor",
+      "SCCS/1514/13 pediatric restriction: propylparaben is prohibited in leave-on products applied to the nappy/diaper area of children under 3 years due to precautionary concern about endocrine sensitivity in infants; this restriction does not apply to methylparaben or ethylparaben",
+      "Progressive regulatory tightening: SCCS reduced the permitted concentration from 0.4% (2013) to 0.14% (2021), signaling ongoing regulatory concern about cumulative paraben exposure and endocrine effects; formulators should use the 0.14% limit as the operative cap",
+      "Paraben detection in breast tissue: Darbre et al. 2004 (PMID 15208741) reported paraben detection in breast tumor tissue; this finding has been widely discussed in consumer and advocacy contexts; regulatory bodies evaluated it and did not find it sufficient to establish causation or warrant banning propylparaben, but it contributes to ongoing consumer wariness"
+    ],
+    "known_benefits": [
+      "One of the most extensively studied cosmetic preservatives globally; long CIR and SCCS review history with detailed toxicological dataset",
+      "Broad-spectrum antimicrobial activity; effective against bacteria, molds, and yeasts; often used in combination with methylparaben for synergistic coverage",
+      "Oil-soluble; compatible with a wide pH range; useful in both emulsion phases and anhydrous systems",
+      "CIR unconditional 'S' finding (2008) and SCCS approved status (with concentration and pediatric restrictions) make regulatory status for adult products in general use clear"
+    ]
+  }
+}

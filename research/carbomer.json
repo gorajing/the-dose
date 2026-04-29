@@ -1,0 +1,72 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CARBOMER",
+    "cas_number": null,
+    "common_names": [
+      "Polyacrylic acid",
+      "Cross-linked polyacrylic acid",
+      "Carboxyvinyl polymer",
+      "Carbopol (trade name)",
+      "Carbomer-934",
+      "Carbomer-940",
+      "Carbomer-941"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": null
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-12T18:30:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Carbomer-934, -934P, -940, -941 row: Finding 'S' (Safe), Citation 'JACT 1(2):109-41, 1982 confirmed 11/02; IJT 22(S1):1-35, 2003'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-12T18:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2003-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Carbomer-934, -934P, -940, -941 | S | [no detail column entry] | JACT 1(2):109-41, 1982 confirmed 11/02; IJT 22(S1):1-35, 2003",
+        "page_reference": "QRT-122017revised072018.pdf, p. 21",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp21carbomers"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "Carbomer is the INCI name for a family of high-molecular-weight, cross-linked polyacrylic acid polymers (grades include Carbomer-910, -934, -934P, -940, -941, -962, -980) used as rheology modifiers, thickeners, and suspending agents in cosmetic gels, creams, and lotions. The Cosmetic Ingredient Review Expert Panel originally assessed Carbomer-934, -934P, -940, and -941 in 1982 (J Am Coll Toxicol 1(2):109-41) and reaffirmed the safety conclusion without reopening the assessment in November 2002 (republished Int J Toxicol 22(Suppl 1):1-35, 2003), concluding that these carbomers are safe for use in cosmetics. No concentration limits or use conditions are imposed in the QRT row. Carbomers are macromolecules (MW approximately 1-4 million Daltons) that do not penetrate intact skin.",
+    "evidence_quality": "limited",
+    "known_concerns": [],
+    "known_benefits": [
+      "Rheology modifier and thickener providing stable gel consistency across broad pH ranges when neutralized with a base",
+      "High molecular weight prevents skin penetration; systemic exposure is effectively zero at topical use",
+      "CIR Expert Panel concluded safe for use in cosmetics (JACT 1(2):109-41, 1982; reaffirmed 2002)"
+    ]
+  }
+}

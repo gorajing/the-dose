@@ -1,0 +1,137 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SORBIC ACID",
+    "cas_number": "110-44-1",
+    "common_names": [
+      "2,4-Hexadienoic acid",
+      "Hexa-2,4-dienoic acid",
+      "(2E,4E)-hexa-2,4-dienoic acid",
+      "E200"
+    ],
+    "chemical_formula": "C6H8O2",
+    "ingredient_class": "preservative"
+  },
+  "coverage_scope": ["cir", "cosing", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-26T06:50:54Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — SORBIC ACID row: Finding=S, Citation=JACT 7(6):837-80, 1988 confirmed 04/06",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-26T06:50:54Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cosing-annexv",
+      "source_type": "cosing_entry",
+      "title": "EU Cosmetics Regulation (EC) No 1223/2009, Annex V (preservatives), Reference 4 — Hexa-2,4-dienoic acid and its salts (Sorbic acid, calcium sorbate, sodium sorbate, potassium sorbate); max concentration 0.6% (as acid)",
+      "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/V",
+      "publication_date": "2009-11-30",
+      "retrieved_at": "2026-04-26T06:50:54Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-walker-1990",
+      "source_type": "pubmed_study",
+      "title": "Walker R. Toxicology of sorbic acid and sorbates. Food Additives and Contaminants. 1990;7(5):671-676. PMID 2253811",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2253811/",
+      "publication_date": "1990-09-01",
+      "retrieved_at": "2026-04-26T06:50:54Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-dendooven-2021",
+      "source_type": "pubmed_study",
+      "title": "Dendooven E, Kerre S, Foubert K, et al. Allergic contact dermatitis from potassium sorbate and sorbic acid in topical pharmaceuticals and medical devices. Contact Dermatitis. 2021;85(2):171-178. PMID 33656744",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33656744/",
+      "publication_date": "2021-03-02",
+      "retrieved_at": "2026-04-26T06:50:54Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "1988-12-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Sorbic Acid",
+        "page_reference": "QRT-122017revised072018.pdf, p. 124",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "f5a090fd8c5866ba"
+      }
+    },
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": 0.6,
+      "conditions": "EU Annex V Reference 4: Hexa-2,4-dienoic acid and its salts (Sorbic acid, calcium sorbate, sodium sorbate, potassium sorbate). Maximum concentration in ready-for-use preparation: 0.6% (calculated as the free acid). No product-type restrictions or additional warnings specified.",
+      "assessment_date": "2009-11-30",
+      "source_id": "src-cosing-annexv",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Hexa-2,4-dienoic acid and its salts",
+        "page_reference": "EU Reg 1223/2009 Annex V, Reference 4 (current consolidated)",
+        "extraction_method": "web_text",
+        "excerpt_hash": "3737c2ddd65eccf0"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 0.6,
+      "threshold_source": "EU Annex V Reference 4 — maximum permitted concentration in ready-for-use cosmetic preparation, calculated as the free acid; cap applies whether sorbic acid is present alone or as the sodium/potassium/calcium salt.",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-cosing-annexv",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["2253811", "33656744"],
+    "evidence_summary": "Sorbic acid is a polyunsaturated organic acid preservative (E200) approved by CIR (1988, confirmed 2006) as safe in current cosmetic practice and listed in EU Annex V (Reference 4) at a maximum of 0.6% calculated as the free acid. Walker (1990) reviewed extensive toxicological data showing very low mammalian toxicity, no carcinogenicity, and metabolism via fatty-acid pathways, while noting rare idiosyncratic non-immunological contact urticaria and pseudo-allergy. Dendooven et al. (2021) report that allergic contact dermatitis from sorbic acid and potassium sorbate is uncommon but likely underestimated, with patch-test sensitization rates historically reported around 0–0.8% in repeat-insult patch tests.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Non-immunological contact urticaria — transient stinging or wheal reaction, particularly perioral; mechanism is non-IgE-mediated histamine release rather than true allergy (Walker 1990; PMID 7067435).",
+      "Allergic contact dermatitis — uncommon but documented (sensitization rates ~0–0.8% in repeat-insult patch tests; Dendooven 2021 notes likely underestimation; cross-reactivity with potassium sorbate).",
+      "pH-dependent activity — antimicrobial efficacy drops sharply above pH ~6.5 (pKa 4.76), so finished products with higher pH may be under-preserved despite the ingredient being present.",
+      "Oxidative discoloration — sorbic acid is prone to atmospheric oxidation, which can cause yellowing of the finished product; chelators or co-formulation with citric acid are commonly used to manage this."
+    ],
+    "known_benefits": [
+      "Effective against yeasts and molds; useful adjunct preservative at acidic pH (active form: undissociated sorbic acid).",
+      "Long history of safe use in cosmetics and as food additive E200; metabolized like other dietary fatty acids.",
+      "Practically nontoxic in acute and subchronic mammalian studies; no evidence of carcinogenicity, mutagenicity, or teratogenicity at relevant exposures (Walker 1990; CIR 1988).",
+      "Approved at the same EU Annex V cap as its salts, allowing formulators to choose acid vs. salt form based on solubility and pH without changing the regulatory ceiling."
+    ]
+  }
+}

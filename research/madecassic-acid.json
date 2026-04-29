@@ -1,0 +1,84 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "MADECASSIC ACID",
+    "cas_number": "18449-41-7",
+    "common_names": [
+      "Madecassic Acid",
+      "Brahmic Acid",
+      "Centella asiatica triterpene aglycone",
+      "2alpha,3beta,6beta,23-tetrahydroxyurs-12-en-28-oic acid"
+    ],
+    "chemical_formula": "C30H48O5",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-yang-2016",
+      "source_type": "pubmed_study",
+      "title": "Madecassic Acid protects against hypoxia-induced oxidative stress in retinal microvascular endothelial cells via ROS-mediated endoplasmic reticulum stress (Yang et al., Biomed Pharmacother 84:845-852, 2016)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27728894/",
+      "publication_date": "2016-12-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-dycha-2025",
+      "source_type": "pubmed_study",
+      "title": "Chemopreventive and Anticancer Activity of Selected Triterpenoids in Melanoma (Dycha et al., Cancers (Basel), 2025)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40427124/",
+      "publication_date": "2025-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-bandopadhyay-2023",
+      "source_type": "pubmed_study",
+      "title": "Therapeutic properties and pharmacological activities of asiaticoside and madecassoside: A review (Bandopadhyay et al., J Cell Mol Med 27(5):593-608, 2023)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36756687/",
+      "publication_date": "2023-03-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "27728894",
+      "40427124",
+      "36756687"
+    ],
+    "evidence_summary": "Madecassic Acid is a pentacyclic ursane-type triterpenoid aglycone isolated from Centella asiatica and the deglycosylated form of madecassoside. Published studies confirm anti-inflammatory, antioxidant, and wound-healing properties; in vitro work at 0–50 µM showed cytoprotective effects without reported toxicity (PMID 27728894). No standalone CIR safety assessment exists for Madecassic Acid as a cosmetic ingredient: direct inspection of the CIR Quick Reference Table (QRT-122017revised072018.pdf) confirms it is absent from the alphabetical M-section, placing it in the same not-assessed status as its glycoside form madecassoside.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "No CIR cosmetic safety assessment on record for Madecassic Acid as an isolated ingredient; the 2015 CIR Centella asiatica group report (IJT) covers 9 whole-plant extracts and cell cultures, not isolated triterpene aglycones",
+      "Contact dermatitis has been documented with topical madecassol preparations containing related Centella asiatica triterpenes; sensitization potential at higher concentrations warrants evaluation"
+    ],
+    "known_benefits": [
+      "Anti-inflammatory: established wound-healing and anti-inflammatory agent; inhibits inflammatory pathways in multiple cell types (PMID 27728894)",
+      "Antioxidant/cytoprotective: significantly reduces oxidative stress and endoplasmic reticulum stress in microvascular endothelial cells (PMID 27728894)",
+      "Collagen synthesis: stimulates maturation of scar tissue via type I collagen production; supports skin barrier and wound healing",
+      "Anticancer potential: evaluated for cell viability inhibition and apoptosis induction in melanoma models as a chemopreventive triterpenoid (PMID 40427124)"
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "GLYCERIN",
+    "cas_number": "56-81-5",
+    "common_names": [
+      "Glycerol",
+      "Glycerine",
+      "1,2,3-Propanetriol",
+      "Propane-1,2,3-triol",
+      "Trihydroxypropane"
+    ],
+    "chemical_formula": "C3H8O3",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-12T18:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Glycerin row: Finding 'S' (Safe), Citation 'Final report 12/2014 available from CIR'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-12T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2014-fr",
+      "source_type": "cir_report",
+      "title": "CIR Final Report on the Safety Assessment of Glycerin as Used in Cosmetics (December 2014)",
+      "url": "https://www.cir-safety.org/sites/default/files/glycer_122014_FR.pdf",
+      "publication_date": "2014-12-01",
+      "retrieved_at": "2026-04-12T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-becker-2019",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Glycerin as Used in Cosmetics (Becker, Bergfeld, Belsito et al., Int J Toxicol 38(3_suppl):6S-22S, 2019)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31840548/",
+      "publication_date": "2019-11-01",
+      "retrieved_at": "2026-04-12T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-loden-2001",
+      "source_type": "pubmed_study",
+      "title": "The influence of a cream containing 20% glycerin and its vehicle on skin barrier properties (Loden and Wessman, Int J Cosmet Sci 23(2):115-9, 2001)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18498456/",
+      "publication_date": "2001-04-01",
+      "retrieved_at": "2026-04-12T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-fluhr-2008",
+      "source_type": "pubmed_study",
+      "title": "Glycerol and the skin: holistic approach to its origin and functions (Fluhr, Darlenski, Surber, Br J Dermatol 159(1):23-34, 2008)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18510666/",
+      "publication_date": "2008-07-01",
+      "retrieved_at": "2026-04-12T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2014-12-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Glycerin | S | [no detail column entry] | Final report 12/2014 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 51",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp51glycerins"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "31840548",
+      "18498456",
+      "18510666"
+    ],
+    "evidence_summary": "Glycerin (glycerol; 1,2,3-propanetriol; CAS 56-81-5) is a simple polyol used as a humectant, skin conditioning agent, and skin protectant. It is one of the most widely used cosmetic ingredients — the CIR 2014 final report notes it was the third most frequently reported ingredient in the US VCRP database (after water and fragrance), with 15,654 reported product uses including 7,756 skin care products, 862 products for use near the eye, and 125 baby products. The Cosmetic Ingredient Review Expert Panel concluded glycerin is 'safe as a cosmetic ingredient in the practices of use and concentration described' (Becker et al., Int J Toxicol 2019, PMID 31840548). Animal and human data cited in the assessment show glycerin is not dermally irritating in rabbits at concentrations up to 100%, not irritating at 50% in human dermatitis patients, and only a mild irritant at 100% in guinea pigs. Mechanistically, Fluhr, Darlenski & Surber (Br J Dermatol 2008, PMID 18510666) describe glycerol as a multifunctional skin agent that enhances stratum corneum hydration, strengthens epidermal barrier function, supports skin elasticity via aquaporin-3 transport, and accelerates wound healing. A 20% glycerin cream in Lodén & Wessman (Int J Cosmet Sci 2001, PMID 18498456) significantly increased skin hydration after 10 days of daily application without affecting transepidermal water loss or SLS-induced irritant response. Glycerin is also FDA Generally Recognized As Safe (GRAS) for food use.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Mild dermal irritation observed at undiluted (100%) concentration in guinea pigs in the CIR 2014 safety assessment",
+      "Theoretical risk at very high topical concentrations in low-humidity environments that glycerin may draw moisture from deeper skin layers rather than from the air — raised in consumer-education literature, not substantiated as a clinical safety issue by the CIR panel or the Fluhr 2008 review"
+    ],
+    "known_benefits": [
+      "Humectant and skin conditioning agent — draws and retains moisture in the stratum corneum (Fluhr 2008; CIR 2014)",
+      "20% glycerin cream significantly increased skin hydration after 10 days of daily use without affecting TEWL or SLS-induced irritant response (Loden & Wessman 2001)",
+      "Strengthens epidermal barrier function and supports endogenous aquaporin-3-mediated water transport in the skin (Fluhr 2008)",
+      "Accelerates wound healing; beneficial for atopic dermatitis and winter xerosis (Fluhr 2008)",
+      "FDA Generally Recognized As Safe (GRAS) for food use; long history of safe cosmetic use across 15,654 reported product applications in the US VCRP database (CIR 2014)"
+    ]
+  }
+}

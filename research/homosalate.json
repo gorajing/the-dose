@@ -1,0 +1,136 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "HOMOSALATE",
+    "cas_number": "118-56-9",
+    "common_names": [
+      "Homosalate",
+      "HMS",
+      "3,3,5-trimethylcyclohexyl salicylate",
+      "homomenthyl salicylate"
+    ],
+    "chemical_formula": "C16H22O3",
+    "ingredient_class": "uv_filter"
+  },
+  "coverage_scope": ["sccs", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T22:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-sccs-1622-20",
+      "source_type": "sccs_opinion",
+      "title": "SCCS Opinion on Homosalate (CAS No 118-56-9, EC No 204-260-8) — SCCS/1622/20, Final Opinion adopted 24-25 June 2021",
+      "url": "https://health.ec.europa.eu/system/files/2022-08/sccs_o_244.pdf",
+      "publication_date": "2021-06-25",
+      "retrieved_at": "2026-04-17T22:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-38485782",
+      "source_type": "pubmed_study",
+      "title": "Ebert KE et al., Toxicokinetics of homosalate in humans after dermal application: applicability of oral-route data for exposure assessment by human biomonitoring (PMID 38485782), Arch Toxicol, 2024",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38485782/",
+      "publication_date": "2024-03-01",
+      "retrieved_at": "2026-04-17T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-37758070",
+      "source_type": "pubmed_study",
+      "title": "Lee S et al., Single and mixture toxicity evaluation of avobenzone and homosalate to male zebrafish and H295R cells (PMID 37758070), Chemosphere, 2023",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37758070/",
+      "publication_date": "2023-10-01",
+      "retrieved_at": "2026-04-17T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-33991024",
+      "source_type": "pubmed_study",
+      "title": "Kwon B, Choi K, Occurrence of major organic UV filters in aquatic environments and their endocrine disruption potentials: A mini-review (PMID 33991024), Integr Environ Assess Manag, 2021",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33991024/",
+      "publication_date": "2021-05-01",
+      "retrieved_at": "2026-04-17T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "sccs",
+      "status": "restricted",
+      "max_concentration": 0.5,
+      "conditions": "Safe as UV filter in cosmetic products up to a maximum concentration of 0.5% in the final product. Not safe at concentrations of up to 10%. Endocrine disruption evidence considered inconclusive but sufficient to reduce safe-use threshold. Combined exposure from multiple product types reduces the safe concentration further.",
+      "assessment_date": "2021-06-25",
+      "source_id": "src-sccs-1622-20",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "In the SCCS's opinion, the use of homosalate as a UV filter in cosmetic products is safe for the consumer up to a maximum concentration of 0.5% homosalate in the final product.",
+        "page_reference": "SCCS/1622/20 Final Opinion, p. 3 (Abstract section)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "sccs162220hms0p5pct"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 0.5,
+      "threshold_source": "SCCS/1622/20 (2021): 0.5% max in any single cosmetic product (sunscreen lotion, face cream) — MoS 100 target; sunscreen-only single-use SED-derived safe level is 0.63%",
+      "threshold_date": "2021-06-25",
+      "source_id": "src-sccs-1622-20",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    },
+    {
+      "product_type": "lip",
+      "safe_concentration": 0.5,
+      "threshold_source": "SCCS/1622/20 (2021): 0.5% max applies across product types including lip products; lipstick at 10% yields MoS 222 for dermal but oral ingestion route adds systemic exposure",
+      "threshold_date": "2021-06-25",
+      "source_id": "src-sccs-1622-20",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "38485782",
+      "37758070",
+      "33991024"
+    ],
+    "evidence_summary": "Homosalate (CAS 118-56-9) is an organic UVB filter with documented systemic absorption after topical application. SCCS/1622/20 (Final Opinion, June 2021) concluded homosalate is not safe at the previously permitted 10% level, establishing 0.5% as the maximum safe single-product concentration based on a LOAEL of 60 mg/kg bw/d from a combined repeated dose/reproductive screening study, adjusted NOAEL of 10 mg/kg bw/d, and 5.3% dermal absorption. Endocrine disruption evidence was assessed as inconclusive and equivocal: in vitro studies indicate anti-androgenic and estrogenic activity; in vivo data showed thyroid, sperm, and hormone-level changes but under study conditions of limited reliability. The evidence base is moderate: human biomonitoring confirms systemic absorption (PMID 38485782), zebrafish/H295R studies show endocrine-active effects at environmentally relevant concentrations (PMID 37758070), and UV filter reviews note sex-hormone disruption signals (PMID 33991024).",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "SCCS/1622/20 concluded homosalate is not safe as a UV filter at concentrations up to 10%; EU Regulation 2022/2195 subsequently restricted homosalate to face products only (excluding propellant sprays) at a maximum of 7.34% — a regulatory compromise above the SCCS science-based 0.5% limit, reflecting a phased transition",
+      "Potential endocrine disruption: SCCS/1622/20 found evidence from in vitro and in vivo studies suggesting anti-androgenic and estrogenic activity; evidence is inconclusive but could not be ruled out, preventing derivation of an endocrine-specific point of departure",
+      "Systemic absorption confirmed in humans after whole-body sunscreen application (5.3% dermal absorption in vitro; plasma detection and human milk detection in vivo); margin of safety at 10% use concentration was only 6.3 — far below the target MoS of 100",
+      "Metabolic conversion to salicylic acid in vitro; salicylic acid is itself considered an endocrine disruptor by the Danish EPA, adding combined-exposure concern not fully resolved in SCCS/1622/20",
+      "Reproductive and developmental signals in animal studies (increased post-implantation loss, thyroid hypertrophy, sperm changes) under OECD TG 422; study reliability limited by constant-lighting conditions during conduct",
+      "ECHA compliance check under REACH (March 2018) requested sub-chronic toxicity, pre-natal developmental toxicity, and extended one-generation reproductive toxicity studies — data gap not closed at time of SCCS opinion"
+    ],
+    "known_benefits": [
+      "Effective UVB filter with broad absorption in the UVB range (295-315 nm); historically used at up to 10% in sunscreens providing meaningful photoprotection",
+      "Low acute oral and dermal toxicity (LD50 > 5000 mg/kg in rats and rabbits); not a skin sensitiser; no genotoxic potential in standard GLP battery",
+      "No photo-genotoxic or photo-clastogenic potential in bacterial gene mutation and chromosomal aberration tests with and without UV irradiation",
+      "Clear, colourless to pale yellow liquid with good formulation compatibility, widely used as a solvent for other UV filters in sunscreen formulations"
+    ]
+  }
+}

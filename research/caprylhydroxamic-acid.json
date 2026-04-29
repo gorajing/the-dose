@@ -1,0 +1,90 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CAPRYLHYDROXAMIC ACID",
+    "cas_number": "7377-03-9",
+    "common_names": [
+      "N-Hydroxyoctanamide",
+      "Octanohydroxamic acid",
+      "CHA"
+    ],
+    "chemical_formula": "C8H17NO2",
+    "ingredient_class": "preservative"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-fr-2020",
+      "source_type": "cir_report",
+      "title": "Safety Assessment of Caprylhydroxamic Acid as Used in Cosmetics — CIR Final Report (Panel Meeting September 14–15, 2020; published October 8, 2020)",
+      "url": "https://www.cir-safety.org/sites/default/files/caphyd092020FR.pdf",
+      "publication_date": "2020-10-08",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-ackermann-2017",
+      "source_type": "pubmed_study",
+      "title": "Ackermann L et al. — Caprylhydroxamic acid: a new cosmetic preservative causing contact allergy (Contact Dermatitis 2017;77(3):159-162, PMID 28421670)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28421670/",
+      "publication_date": "2017-09-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2020-10-08",
+      "source_id": "src-cir-fr-2020",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The Expert Panel for Cosmetic Ingredient Safety concluded that Caprylhydroxamic Acid is safe in cosmetics in the present practices of use and concentration described in this safety assessment.",
+        "page_reference": "caphyd092020FR.pdf, p. 10",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a3f1c9e2b7d4e601"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "28421670",
+      "40673532",
+      "40563129"
+    ],
+    "evidence_summary": "Caprylhydroxamic acid (CAS 7377-03-9; N-hydroxyoctanamide) is a newer-class preservative booster and chelating agent used in cosmetics at up to 0.3% (leave-on and rinse-off products). The CIR Expert Panel for Cosmetic Ingredient Safety conducted a dedicated safety assessment and issued a Final Report in October 2020 concluding the ingredient is safe in the present practices of use and concentration. The Panel reviewed genotoxicity data (largely negative), dermal absorption data, inhalation exposure in aerosol products (judged not a significant route of systemic exposure), and a QRA yielding a NESIL of 1056 µg/cm². A key clinical concern is sensitization potential on damaged or compromised skin: Ackermann et al. (Contact Dermatitis 2017, PMID 28421670) documented an epidemic of allergic contact dermatitis in Finland following reformulation of a moisturizer to include CHA, with positive patch test reactions at concentrations as low as 0.01% in compromised-skin patients; normal-skin controls tested negative. A 2025 update (PMID 40673532) revisiting the CIR assessment was also identified.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Sensitization potential on damaged or compromised skin: positive patch test reactions at ≥0.01% in Finnish patients with compromised-skin conditions (Ackermann et al. 2017, PMID 28421670); normal-skin controls did not react",
+      "Reported as cause of an epidemic of allergic contact dermatitis in Finland when a moisturizer was reformulated with CHA as a preservative alternative",
+      "CIR Panel noted genotoxicity data were largely negative but carcinogenicity data were absent; lack of structural alerts mitigated carcinogenicity concern",
+      "CIR Panel flagged that QRA did not account for penetration enhancers or damaged skin; manufacturers must consider this upon formulation"
+    ],
+    "known_benefits": [
+      "Effective preservative booster with chelating and antimicrobial activity at low concentrations (0.075–0.3%), enabling reduced total preservative loads",
+      "Valued as a paraben-free and formaldehyde-free preservation option for 'clean beauty' formulations",
+      "CIR Expert Panel concluded safe as used in cosmetics (Final Report, October 2020) — unconditional S finding with no concentration cap imposed",
+      "Works synergistically with phenoxyethanol, caprylyl glycol, and ethylhexylglycerin to broaden antimicrobial spectrum"
+    ]
+  }
+}

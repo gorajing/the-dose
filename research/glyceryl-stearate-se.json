@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "GLYCERYL STEARATE SE",
+    "cas_number": null,
+    "common_names": [
+      "Glyceryl monostearate SE",
+      "Self-emulsifying glyceryl stearate",
+      "GMS SE",
+      "Glyceryl stearate self-emulsifying"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "surfactant"
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — GLYCERYL STEARATE SE row: Finding=S, Detail=(blank), Citation='JACT 1(4):169-92, 1982; Final report 12/2015 available from CIR'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2015-12-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Glyceryl Stearate SE | S | | JACT 1(4):169-92, 1982; Final report 12/2015 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 53",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a3f8c1d2e5b7f094"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["15513825"],
+    "evidence_summary": "Glyceryl Stearate SE is the self-emulsifying grade of glyceryl monostearate; unlike plain Glyceryl Stearate, it contains a small proportion of alkali metal soaps (sodium and/or potassium stearate) that give it built-in self-emulsifying behavior in water. The CIR Expert Panel assessed Glyceryl Stearate SE as a distinct INCI in the original 1982 safety assessment (JACT 1(4):169-92) alongside plain Glyceryl Stearate, concluding it is safe for topical cosmetic use at present practices of use and concentration. The 2015 CIR amended re-review (Final report 12/2015) confirmed this finding. No concentration limit or use conditions were specified. The PMID 15513825 amended safety assessment (IJT 23(S2):55-94, 2004) covers related glyceryl monoesters but does not individually evaluate Glyceryl Stearate SE; the primary SE-specific record is the QRT row citing the 1982 JACT report.",
+    "evidence_quality": "limited",
+    "known_concerns": [],
+    "known_benefits": [
+      "Self-emulsifying emulsifier: the alkali soap content allows stable oil-in-water emulsification without requiring a co-emulsifier such as PEG-100 stearate",
+      "CIR Expert Panel concluded safe for topical application as part of the 1982 assessment (JACT 1(4):169-92) confirmed in the 2015 CIR amended re-review",
+      "Widely used in creams and lotions at typical concentrations of 1–5%; compatible with a broad range of cosmetic ingredients"
+    ]
+  }
+}

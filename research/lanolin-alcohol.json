@@ -1,0 +1,105 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "LANOLIN ALCOHOL",
+    "cas_number": "8027-33-6",
+    "common_names": ["Wool Wax Alcohols", "Lanolin Alcohols", "Wool Alcohol"],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T22:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — LANOLIN ALCOHOL row: Finding=S, Citation=JEPT 4(4):63-92, 1980 confirmed 02/03 IJT 24(S1):2-10, 2005",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-9771981",
+      "source_type": "pubmed_study",
+      "title": "The myth of lanolin allergy (Kligman, Contact Dermatitis, 1998)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9771981/",
+      "publication_date": "1998-01-01",
+      "retrieved_at": "2026-04-24T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-35481824",
+      "source_type": "pubmed_study",
+      "title": "Lanolin Allergic Reactions: North American Contact Dermatitis Group Experience, 2001 to 2018 (Silverberg et al., Dermatitis, 2022)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35481824/",
+      "publication_date": "2022-05-01",
+      "retrieved_at": "2026-04-24T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-30624788",
+      "source_type": "pubmed_study",
+      "title": "Diagnosing lanolin contact allergy with lanolin alcohol and Amerchol L101 (Knijp et al., Contact Dermatitis, 2019)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30624788/",
+      "publication_date": "2019-05-01",
+      "retrieved_at": "2026-04-24T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Lanolin Alcohol S JEPT 4(4):63 -92, 1980 confirmed 02/03 IJT 24(S1):2-10, 2005",
+        "page_reference": "QRT-122017revised072018.pdf, p. 68",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "b63d8dad87c345ad"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["9771981", "35481824", "30624788"],
+    "evidence_summary": "CIR has found Lanolin Alcohol safe (Finding=S) in its original 1980 safety assessment and confirmed that finding in 2003 and 2005. The primary safety concern documented in the peer-reviewed literature is contact sensitization, though the magnitude of this risk is contested: Kligman (1998) argued that lanolin is at most a weak sensitizer on intact skin and that many reported cases reflect false positives, while Silverberg et al. (2022) found a 3.3% overall positive patch test rate in 43,691 patients (rising to 4.63% in 2011-2018), with risk concentrated in patients with damaged or compromised skin barriers. Patch test methodology itself is disputed for this ingredient, as testing normal skin may underdetect sensitization in patients with damaged skin (the 'lanolin paradox').",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Contact sensitization risk: patch test positivity rates of approximately 3-5% in dermatology clinic populations, with highest risk in patients with compromised or damaged skin barriers (venous stasis dermatitis, eczema, post-surgical skin). Known as the 'lanolin paradox': sensitization rates differ significantly between intact and damaged skin, and testing on intact skin may produce false negatives for patients with damaged skin.",
+      "Pesticide/contaminant residues historically present in crude lanolin from sheep dipping. Modern pharmaceutical-grade (USP/Ph.Eur.) Lanolin Alcohol is subject to refining standards that control for these residues; the concern applies primarily to unrefined or low-grade material. No equivalent structural EU Annex restriction for Lanolin Alcohol has been identified (contrast with some refined petrolatum conditions).",
+      "Patch test reproducibility for lanolin alcohol is modest (approximately 27-31%), complicating clinical assessment."
+    ],
+    "known_benefits": [
+      "Effective emollient and occlusive agent in heavy creams and ointments (e.g., Nivea, Eucerin formulations); reduces transepidermal water loss.",
+      "Functions as emulsifier and co-emulsifier, stabilizing water-in-oil emulsions at low concentrations.",
+      "Sterol-rich fraction of lanolin provides skin-compatible lipid composition that mimics aspects of the skin's own lipid barrier.",
+      "Hair conditioning and anti-static properties."
+    ]
+  }
+}

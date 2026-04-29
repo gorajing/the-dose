@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "STEARYL ALCOHOL",
+    "cas_number": "112-92-5",
+    "common_names": [
+      "1-Octadecanol",
+      "Octadecan-1-ol",
+      "n-Octadecanol",
+      "C18 fatty alcohol"
+    ],
+    "chemical_formula": "C18H38O",
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Stearyl Alcohol row: Finding=S, Citation=JACT 4(5):1-29, 1985 confirmed 03/04 IJT 25(S2), 2006",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-35174533",
+      "source_type": "pubmed_study",
+      "title": "Seven cases of contact dermatitis due to stearyl alcohol contained in topical medications (Nishioka, Koizumi, Takita, 2022)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35174533/",
+      "publication_date": "2022-05-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-33759209",
+      "source_type": "pubmed_study",
+      "title": "Allergic contact dermatitis from stearyl alcohol in ketoconazole cream (Ruggiero, Shaver, Hylwa, 2021)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33759209/",
+      "publication_date": "2021-01-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Stearyl Alcohol | S | | JACT 4(5):1-29, 1985 confirmed 03/04 IJT 25(S2), 2006",
+        "page_reference": "QRT-122017revised072018.pdf, p. 127",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "b3e9c4a71f2d5e8a"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["35174533", "33759209"],
+    "evidence_summary": "Stearyl alcohol (1-octadecanol, C18 straight-chain saturated fatty alcohol, CAS 112-92-5) is a widely used cosmetic emollient, co-emulsifier, and viscosity builder derived from natural fats or synthetic reduction of stearic acid. The CIR Expert Panel assessed it as safe in cosmetics (JACT 4(5):1-29, 1985), a finding confirmed without reopening in March 2004 and again per IJT 25(S2), 2006. Unlike most other C14-C22 fatty alcohols which share the 1988 group assessment, stearyl alcohol has its own individual CIR safety assessment. Published patch-test literature documents rare but confirmed cases of allergic contact dermatitis: Nishioka et al. (2022) reported seven patch-test-confirmed cases from topical medications, and Ruggiero et al. (2021) reported a case from ketoconazole cream, indicating stearyl alcohol itself — not just impurities — can act as a contact sensitiser in a subset of patients with heavy topical medication exposure.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "Allergic contact dermatitis confirmed by patch testing in individuals with repeated topical medication exposure; seven cases documented from ointments and antifungal creams (Nishioka et al. 2022, PMID 35174533)",
+      "Case report of patch-test-confirmed sensitisation from stearyl alcohol in ketoconazole cream (Ruggiero et al. 2021, PMID 33759209)",
+      "Sensitisation risk appears higher in patients using topical medications containing stearyl alcohol than in general cosmetic users; risk in healthy populations is low"
+    ],
+    "known_benefits": [
+      "Emollient providing skin smoothness and occlusivity in creams, lotions, and conditioners",
+      "Co-emulsifier and viscosity builder in oil-in-water emulsion systems",
+      "CIR Expert Panel found safe as used in cosmetics (JACT 4(5):1-29, 1985; confirmed 03/04, IJT 25(S2) 2006)",
+      "Long history of safe cosmetic use; practically non-toxic on dermal and oral exposure at cosmetic use levels"
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PYRUS MALUS (APPLE) FRUIT EXTRACT",
+    "cas_number": "84082-34-8",
+    "common_names": [
+      "Apple Fruit Extract",
+      "Malus Domestica Fruit Extract",
+      "Apple extract"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-25T00:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — Pyrus Malus (Apple) Fruit Extract row: Finding=SQ, Citation=Final Report 4/2016 Available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-36809230",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Apple-Derived Ingredients as Used in Cosmetics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36809230/",
+      "publication_date": "2023-02-21",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-11194183",
+      "source_type": "pubmed_study",
+      "title": "Investigation of topical application of procyanidin B-2 from apple to identify its potential use as a hair growing agent",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11194183/",
+      "publication_date": "2000-12-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-32294883",
+      "source_type": "pubmed_study",
+      "title": "Administration of Apple Polyphenol Supplements for Skin Conditions in Healthy Women: A Randomized, Double-Blind, Placebo-Controlled Clinical Trial",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32294883/",
+      "publication_date": "2020-04-13",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "Safe in the present practices of use and concentration as described in the safety assessment, when formulated to be non-irritating and non-sensitizing.",
+      "assessment_date": "2016-04-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Pyrus Malus (Apple) Fruit Extract | SQ | The CIR Expert Panel concluded that the following 21 apple-derived ingredients are safe in the present practices of use and concentration as described in this safety assessment, when formulated to be non-irritating and non-sensitizing...Pyrus Malus (Apple) Fruit Extract... | Final Report 4/2016 Available from CIR",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, Pyrus Malus (Apple) Fruit Extract section",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a7d2f1c3b9e8642a"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["36809230", "11194183", "32294883"],
+    "evidence_summary": "The CIR Expert Panel reviewed 26 apple-derived ingredients in the 2016 Final Report (republished in IJT 42(1S):36S-56S, 2023; PMID 36809230) and concluded that 21 of them — including Pyrus Malus (Apple) Fruit Extract — are Safe Qualified (SQ) in cosmetic use when formulated to be non-irritating and non-sensitizing. Reported maximum use concentrations are up to 9% in leave-on products (apple fruit water) and 0.8% in rinse-off products (apple fruit extract). Five preparations (apple root extract, apple stem extract, apple callus culture extract, apple oil, and one other) had insufficient data and received an Insufficient (I) verdict. A 2000 double-blind clinical trial (PMID 11194183) of 1% topical procyanidin B-2 (an oligomeric apple polyphenol) applied to scalp for 6 months in 29 subjects reported no adverse side effects in either treatment or control groups. A 2020 randomized placebo-controlled trial (PMID 32294883, n=65 healthy women) of oral apple polyphenol supplementation demonstrated significant prevention of UV-induced facial pigmentation over 12 weeks with no reported adverse events.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "CIR's SQ verdict requires formulation to be non-irritating and non-sensitizing — formulators must verify their finished product against irritation/sensitization endpoints, particularly given variable polyphenol content across extraction methods and apple cultivars",
+      "Pyrus Malus (Apple) Root Extract and Pyrus Malus (Apple) Stem Extract received Insufficient (I) verdicts in the same 2016 CIR assessment — the favorable Fruit Extract verdict does NOT extend to these other anatomical preparations",
+      "Apple polyphenols include quercetin, catechins, epicatechin, procyanidin B-2, and dihydrochalcones (phloridzin); skin penetration of these constituents is generally low (Quercetin specifically has poor solubility limiting dermal penetration), so topical bioactivity may be modest at typical use concentrations",
+      "Variable composition by cultivar, ripeness, peel-vs-flesh ratio, and extraction solvent (water, glycerin, propylene glycol, ethanol) — the CIR assessment covers the named INCI category but individual extract batches may differ substantially in polyphenol profile and any safety-relevant trace constituents"
+    ],
+    "known_benefits": [
+      "CIR-assessed Safe Qualified (SQ) for cosmetic use in the 2016 Final Report (republished IJT 42(1S):36S-56S, 2023) — covers 21 apple-derived ingredients with reported use up to 9% leave-on (fruit water) and 0.8% rinse-off (fruit extract)",
+      "Polyphenol antioxidant content: flavan-3-ols (catechin, epicatechin), flavonols (quercetin and glycosides), procyanidin oligomers, and dihydrochalcones (phloridzin) — supports antioxidant cosmetic claims",
+      "Naturally contains malic acid (an alpha-hydroxy acid) at trace-to-modest levels in fruit extracts, contributing to mild keratolytic / skin-conditioning effects",
+      "Topical procyanidin B-2 (a major apple polyphenol) at 1% applied for 6 months in a 29-subject double-blind clinical trial showed measurable hair-growth effects with no adverse events reported (PMID 11194183)",
+      "Plant: Pyrus malus L. / Malus domestica Borkh. (Rosaceae family, pome fruit); the fruit extract differs in safety verdict from root and stem extracts of the same species per the 2016 CIR assessment"
+    ]
+  }
+}

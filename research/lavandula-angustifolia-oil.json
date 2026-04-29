@@ -1,0 +1,165 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "LAVANDULA ANGUSTIFOLIA (LAVENDER) OIL",
+    "cas_number": "8000-28-0",
+    "common_names": [
+      "Lavender oil",
+      "True lavender essential oil",
+      "English lavender oil",
+      "Lavandula angustifolia oil",
+      "LAVANDULA ANGUSTIFOLIA OIL"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "fragrance"
+  },
+  "coverage_scope": [
+    "cosing",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-26T23:30:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-eu-annex-iii-360",
+      "source_type": "cosing_entry",
+      "title": "EU Regulation 1223/2009 Annex III (as amended by Regulation 2023/1545) — Entry 360: Lavandula hybrida / intermedia / angustifolia oil/extract group, INCI 'Lavandula Angustifolia Oil; Lavandula Angustifolia Flower/Leaf/Stem Extract', CAS 84776-65-8 / 8000-28-0 / 90063-37-9; fragrance allergen labeling required above 0.001% (leave-on) / 0.01% (rinse-off)",
+      "url": "https://web.archive.org/web/20250207121202/https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1545",
+      "publication_date": "2023-07-26",
+      "retrieved_at": "2026-04-26T23:30:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-18759894",
+      "source_type": "pubmed_study",
+      "title": "Lavender oil lacks natural protection against autoxidation, forming strong contact allergens on air exposure (Hagvall L, Sköld M, Bråred-Christensson J, Börje A, Karlberg AT — Contact Dermatitis 59(3):143-50, 2008)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18759894/",
+      "publication_date": "2008-09-01",
+      "retrieved_at": "2026-04-26T23:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-18154552",
+      "source_type": "pubmed_study",
+      "title": "Autoxidation of linalyl acetate, the main component of lavender oil, creates potent contact allergens (Sköld M, Hagvall L, Karlberg AT — Contact Dermatitis 58(1):9-14, 2008)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18154552/",
+      "publication_date": "2008-01-01",
+      "retrieved_at": "2026-04-26T23:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-26671837",
+      "source_type": "pubmed_study",
+      "title": "Patch Testing with Main Sensitizers Does Not Detect All Cases of Contact Allergy to Oxidized Lavender Oil (Hagvall L, Bråred-Christensson J — Acta Derm Venereol, 2016): 2.8% of consecutive patients positive to oxidized lavender oil; only 56% of those reacted to oxidized linalool/linalyl acetate components individually",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26671837/",
+      "publication_date": "2016-01-01",
+      "retrieved_at": "2026-04-26T23:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "Annex III Entry 360 (added by Reg 2023/1545): Lavandula angustifolia oil/extract — fragrance-allergen disclosure required as 'Lavandula Oil/Extract' when concentration exceeds 0.001% leave-on / 0.01% rinse-off",
+      "assessment_date": "2023-07-26",
+      "source_id": "src-eu-annex-iii-360",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "360 ... Lavandula angustifolia oil/extract ... Lavandula Angustifolia Oil; Lavandula Angustifolia Flower/Leaf/Stem Extract ... 84776-65-8 / 8000-28-0 / 90063-37-9 ... The presence of the substance or substances shall be indicated 'Lavandula Oil/ Extract' in the list of ingredients referred to in Article 19(1), point (g), when the concentration of the substance or substances exceeds: — 0,001 % in leave-on products — 0,01 % in rinse-off products.",
+        "page_reference": "EU Reg 2023/1545 (OJ L 188/1, 26.7.2023), Annex III Entry 360",
+        "extraction_method": "web_text",
+        "excerpt_hash": "b3a6d12f7e409e5a"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 0.001,
+      "threshold_source": "EU Reg 1223/2009 Annex III Entry 360 (added by Reg 2023/1545) — labeling declaration threshold for Lavandula angustifolia oil as a fragrance allergen in leave-on products",
+      "threshold_date": "2023-07-26",
+      "source_id": "src-eu-annex-iii-360",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,001 % in leave-on products",
+        "page_reference": "EU Reg 2023/1545, Annex III Entry 360",
+        "extraction_method": "web_text",
+        "excerpt_hash": "b3a6d12f7e409e5a"
+      }
+    },
+    {
+      "product_type": "rinse_off",
+      "safe_concentration": 0.01,
+      "threshold_source": "EU Reg 1223/2009 Annex III Entry 360 (added by Reg 2023/1545) — labeling declaration threshold for Lavandula angustifolia oil as a fragrance allergen in rinse-off products",
+      "threshold_date": "2023-07-26",
+      "source_id": "src-eu-annex-iii-360",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,01 % in rinse-off products",
+        "page_reference": "EU Reg 2023/1545, Annex III Entry 360",
+        "extraction_method": "web_text",
+        "excerpt_hash": "b3a6d12f7e409e5a"
+      }
+    }
+  ],
+  "byproducts": [
+    {
+      "byproduct_name": "Lavender oil hydroperoxides (predominantly linalool hydroperoxides and linalyl acetate hydroperoxides)",
+      "byproduct_cas": null,
+      "formation_process": "Autoxidation: Lavender oil's two major monoterpene constituents, linalool (~30-40%) and linalyl acetate (~30-50%), both react with atmospheric oxygen on prolonged air exposure (opened formulations, partially used products), forming primary and secondary hydroperoxides. Hagvall et al. (2008, PMID 18759894) demonstrated that lavender oil 'lacks natural protection against autoxidation' — terpene constituents oxidize at the same rate and form the same products as the pure isolated compounds. Sköld et al. (2008, PMID 18154552) showed 10-week air-oxidized linalyl acetate is approximately 7x more sensitizing than the unoxidized form. The hydroperoxide oxidation products are the major skin sensitizers, not the pure (unoxidized) oil.",
+      "detectable_on_label": false,
+      "safety_threshold": null,
+      "typical_contamination_level": "Variable; depends on age of formulation, packaging (air exposure), antioxidant content, storage conditions. Hagvall & Bråred-Christensson (2016, PMID 26671837) found 2.8% of consecutive dermatitis patients positive to a standardized oxidized lavender oil patch test preparation — only 56% of those also reacted to oxidized linalool/linalyl acetate individually, suggesting additional unidentified allergenic oxidation products in the whole oil.",
+      "source_id": "src-pubmed-18759894",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": [
+      "18759894",
+      "18154552",
+      "26671837"
+    ],
+    "evidence_summary": "Lavandula angustifolia (lavender) oil is the volatile essential oil steam-distilled from the flowers of true (English) lavender, Lavandula angustifolia (Lamiaceae), composed predominantly of linalool (~30-40%) and linalyl acetate (~30-50%) with minor amounts of 1,8-cineole, lavandulol, terpinen-4-ol, and other monoterpenes. Distinct from Lavandula stoechas (Spanish lavender), Lavandula hybrida (lavandin), and Lavandula intermedia — different chemistry and different safety profiles. The oil was added to EU Annex III as Entry 360 by Regulation (EU) 2023/1545 (effective 26 July 2023), grouped with L. hybrida and L. intermedia under combined 'Lavandula Oil/Extract' labeling — fragrance-allergen disclosure required above 0.001% leave-on / 0.01% rinse-off. Lavender oil is NOT covered by the CIR Expert Panel as of either the September 2022 or December 2025 Quick Reference Tables (verified by alphabetical traversal — the L-section jumps from 'Lanolin' / 'Lauramidopropyl Hydroxysultaine' with no Lavandula entries; CIR defers fragrance-only ingredients to RIFM). The dominant safety concern is documented prehapten autoxidation: Hagvall 2008 (PMID 18759894) showed lavender oil's terpenes autoxidize at the same rate as pure isolates, with substantially increased allergenic potency after air exposure; Sköld 2008 (PMID 18154552) showed 10-week air-oxidized linalyl acetate is ~7x more sensitizing than unoxidized; Hagvall 2016 (PMID 26671837) reported 2.8% positive patch test rate to oxidized lavender oil among consecutive dermatitis patients, with imperfect overlap to individual oxidized linalool/linalyl acetate reactions — implying additional unidentified allergenic oxidation products in the whole oil. The constituent-level fragrance-allergen content (linalool Annex III Entry 84, linalyl acetate Annex III Entry 337) applies separately to those FREE forms in formulation; the lavender oil entry covers the whole oil.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Regulated EU fragrance allergen (Annex III Entry 360 added by Reg 2023/1545): label declaration required as 'Lavandula Oil/Extract' above 0.001% (leave-on) or 0.01% (rinse-off); transition period for new products through July 2026, all products through July 2028",
+      "Prehapten chemistry — both major constituents (linalool ~30-40%, linalyl acetate ~30-50%) autoxidize on air exposure forming hydroperoxide sensitizers; pure fresh oil is significantly less allergenic than oxidized oil (Hagvall 2008 PMID 18759894, Sköld 2008 PMID 18154552 demonstrated ~7x increased potency after 10 weeks air exposure)",
+      "Oxidized lavender oil yielded 2.8% positive patch test rate in consecutive dermatitis patients (Hagvall & Bråred-Christensson 2016 PMID 26671837) — among the highest frequencies of contact allergy to studied essential oils in that cohort",
+      "Imperfect cross-detection: only 56% of patients positive to oxidized lavender oil also reacted to oxidized linalool or linalyl acetate individually (Hagvall 2016) — suggesting additional unidentified allergenic oxidation products in the whole oil beyond the two flagged constituents",
+      "No CIR Expert Panel safety assessment as of Dec 2025 QRT — leaves a US regulatory coverage gap; the oil is fragrance-class and CIR defers fragrance-only ingredients to RIFM/IFRA",
+      "Constituent fragrance allergens linalool (Annex III Entry 84) and linalyl acetate (Annex III Entry 337) trigger their own label declaration thresholds when present as FREE form in formulation — using lavender oil pushes both toward reporting thresholds rapidly even at low oil concentrations",
+      "NOT interchangeable with Lavandula stoechas (Spanish lavender — different chemistry, very different ketone/cineole profile) or Lavandula hybrida/intermedia (lavandin — though grouped in Annex III Entry 360, has higher camphor content); this packet covers L. angustifolia (true/English lavender) specifically"
+    ],
+    "known_benefits": [
+      "Distinctive floral-herbal fragrance widely used in perfumery, skincare, haircare, and aromatherapy formulations",
+      "Long history of use in traditional European cosmetics dating to Roman antiquity",
+      "Antimicrobial activity attributed to monoterpene constituents (linalool, linalyl acetate, terpinen-4-ol) — relevant to product preservation rather than direct skin benefit",
+      "Pure (fresh, unoxidized) lavender oil is significantly less sensitizing than aged/oxidized oil — formulation with antioxidants, opaque packaging, and reasonable expiration dating can substantially reduce real-world allergenicity"
+    ]
+  }
+}

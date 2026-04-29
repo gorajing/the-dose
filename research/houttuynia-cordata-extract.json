@@ -1,0 +1,149 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "HOUTTUYNIA CORDATA EXTRACT",
+    "cas_number": "164288-50-0",
+    "common_names": [
+      "Yu Xing Cao extract",
+      "Fish mint extract",
+      "Fish wort extract",
+      "Heartleaf extract",
+      "Chameleon plant extract",
+      "Dokudami extract"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-28T08:19:32Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "botanical-extract/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-slr-2025",
+      "source_type": "cir_report",
+      "title": "Safety Assessment of Houttuynia cordata-Derived Ingredients as Used in Cosmetics — Scientific Literature Review for Public Comment (CIR; Status: SLR; Release Date: December 16, 2025; Earliest Possible Review: March 12-13, 2026; prepared by Litta Paulson, M.P.H., Scientific Analyst/Writer; covers 6 ingredients incl. Houttuynia Cordata Extract)",
+      "url": "https://www.cir-safety.org/sites/default/files/SLR_HouttuyniaCordata_122025.pdf",
+      "publication_date": "2025-12-16",
+      "retrieved_at": "2026-04-28T08:19:32Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-35204104",
+      "source_type": "pubmed_study",
+      "title": "Hyperoside and Quercitrin in Houttuynia cordata Extract Attenuate UVB-Induced Human Keratinocyte Cell Damage and Oxidative Stress via Modulation of MAPKs and Akt Signaling Pathway (Charachit et al., Antioxidants (Basel) 11(2):221, January 24, 2022; PMID 35204104)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35204104/",
+      "publication_date": "2022-01-24",
+      "retrieved_at": "2026-04-28T08:19:32Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-34961096",
+      "source_type": "pubmed_study",
+      "title": "Photoprotective Effects of a Hyperoside-Enriched Fraction Prepared from Houttuynia cordata Thunb. on Ultraviolet B-Induced Skin Aging in Human Fibroblasts through the MAPK Signaling Pathway (Mapoung et al., Plants (Basel) 10(12):2628, November 29, 2021; PMID 34961096)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34961096/",
+      "publication_date": "2021-11-29",
+      "retrieved_at": "2026-04-28T08:19:32Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-38790770",
+      "source_type": "pubmed_study",
+      "title": "Inhibition of LPS-Induced Skin Inflammatory Response and Barrier Damage via MAPK/NF-kB Signaling Pathway by Houttuynia cordata Thunb Fermentation Broth (Foods, May 10, 2024; PMID 38790770)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38790770/",
+      "publication_date": "2024-05-10",
+      "retrieved_at": "2026-04-28T08:19:32Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-31424962",
+      "source_type": "pubmed_study",
+      "title": "Clinical efficacy of herbal extracts in treatment of mild to moderate acne vulgaris: an 8-week, double-blinded, randomized, controlled trial (J Dermatolog Treat, online October 16, 2019; print 32(5):473-478, July 2021; PMID 31424962; tests a 4-herb formulation including Houttuynia cordata Thunb)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31424962/",
+      "publication_date": "2019-10-16",
+      "retrieved_at": "2026-04-28T08:19:32Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-32975339",
+      "source_type": "pubmed_study",
+      "title": "Analysis of aristolochic acids in Houttuynia cordata by liquid chromatography-tandem mass spectrometry (Chan, Pan, Chan; J Mass Spectrom 56(4):e4652, April 2021; PMID 32975339; aristolochic acids I/II below detection limit of 2 ng/g in fresh and sun-dried samples)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32975339/",
+      "publication_date": "2021-04-01",
+      "retrieved_at": "2026-04-28T08:19:32Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-41267271",
+      "source_type": "pubmed_study",
+      "title": "Safety evaluation of aristolactams from the edible herb Houttuynia cordata: implications for dietary exposure and food safety (Xue et al., Food Res Int 222(Pt 1):117663, December 2025; PMID 41267271; aristolactam oral bioavailability 39.6-52.7% vs aristolochic-acid-I 99.8%; conclusion supports safe dietary consumption)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41267271/",
+      "publication_date": "2025-10-20",
+      "retrieved_at": "2026-04-28T08:19:32Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "not_assessed",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-slr-2025",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": null
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["35204104", "34961096", "38790770", "31424962", "32975339", "41267271"],
+    "evidence_summary": "HOUTTUYNIA CORDATA EXTRACT (CAS 164288-50-0; Yu Xing Cao / fish mint / dokudami) is a whole-aerial-parts extract of Houttuynia cordata Thunb. (family Saururaceae), a perennial herb native to East and Southeast Asia and a hallmark K-beauty soothing/anti-inflammatory active. The CIR Expert Panel for Cosmetic Ingredient Safety has NOT yet rendered a Panel-issued safety conclusion: a Scientific Literature Review (SLR) covering 6 Houttuynia cordata-derived ingredients (Extract, Flower/Leaf/Stem Water, Leaf Extract, Leaf Water, Powder, Water) was released for public comment on December 16, 2025 with earliest possible Panel review at the March 12-13, 2026 meeting; review of the published 175th Panel agenda confirms the Houttuynia assessment was NOT taken up at that meeting, so as of authoring (April 2026) only the SLR exists — no Tentative Report and no Final Report. The corpus therefore carries this ingredient as not_assessed in the cir scope and confidence falls accordingly. Per the SLR (RLD 2024 + Council 2025 survey data), Houttuynia Cordata Extract is the most-used of the 6 forms — reported in 1032 cosmetic formulations at maximum concentrations up to 1.5% in leave-on face/neck products. Marketed function is skin-conditioning. Active phytochemistry includes >30 flavonoids (quercitrin, hyperin/hyperoside, isoquercitrin, rutin, kaempferol-3-O-rutinoside), volatile oils dominated by decanoyl acetaldehyde and methyl-n-nonyl ketone (the 'fishy-odor' constituents), polysaccharides, organic acids (p-coumaric acid is the most abundant), and aporphine/aristolactam alkaloids in the aerial parts. Topical-relevant in vitro evidence: PMID 35204104 (Charachit 2022, Antioxidants) shows the ethyl-acetate fraction (HC-EA) at up to 100 ug/mL is non-cytotoxic to HaCaT keratinocytes and attenuates UVB-induced ROS, MMP-1, IL-6, IL-8, COX-2, and iNOS via MAPK/Akt modulation. PMID 34961096 (Mapoung 2021, Plants) reports a hyperoside-enriched fraction is non-cytotoxic to human dermal fibroblasts and exerts photoprotective and collagen-sparing effects against UVB. PMID 38790770 (Foods 2024) reports a fermentation broth (HCT-f) at 1.25-20% v/v is non-cytotoxic, reduces LPS-induced IL-6/IL-8/TNF-alpha, and the authors conclude 'high safety profile' from hemolysis and chick-embryo testing. PMID 31424962 (J Dermatolog Treat 2019/2021) is a 60-patient 8-week double-blinded RCT of a 4-herb topical formulation including Houttuynia cordata in mild-to-moderate acne; significant decrease in inflammatory and non-inflammatory lesion counts and IL-1alpha/IL-8/keratin-16; 'no serious adverse events in both groups' (the 4-herb formulation precludes attributing benefit to Houttuynia alone). Aristolactam-alkaloid safety thread: PMID 32975339 (Chan 2021, J Mass Spectrom) detected NO aristolochic acid I or II in fresh or sun-dried Houttuynia samples (LOD 2 ng/g) — directly addresses the recurring confusion with the nephrotoxic aristolochic acids; PMID 41267271 (Xue 2025, Food Res Int) demonstrates structurally related aristolactams (AL-I, AL-BII) in Houttuynia have substantially lower oral bioavailability (39.6-52.7%) than aristolochic-acid-I (99.83%) and modest renal-marker effects, supporting safe DIETARY consumption (the study did not evaluate topical/cosmetic exposure).",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "CIR safety assessment is INCOMPLETE: only an SLR (December 16, 2025) exists. The Panel had not taken up the Houttuynia assessment at the 175th meeting (March 12-13, 2026), so no Panel-issued Tentative or Final conclusion is yet on record. Information explicitly sought by CIR per the SLR includes chemical properties, manufacturing data, dermal toxicity data, reproductive/developmental data, and DERMAL IRRITATION AND SENSITIZATION DATA AT MAXIMUM CONCENTRATION OF USE — these endpoints are MISSING from the cosmetic-ingredient literature",
+      "Aristolactam alkaloids (aristolactam B-II, aristolactam A) are present in the aerial parts — these are structural analogues of the IARC Group 1 carcinogen and renal toxin aristolochic acid I. Two recent papers triangulate the issue but do not resolve it for cosmetic use: PMID 32975339 (2021) found NO aristolochic acid I/II at LOD 2 ng/g in fresh/sun-dried plant material; PMID 41267271 (2025) shows aristolactams have lower oral bioavailability and 'favorable safety profile' for DIETARY exposure, but neither paper evaluates dermal absorption or chronic topical exposure. Topical-route risk has not been formally characterized",
+      "Heavy metal accumulation: the SLR explicitly notes Houttuynia cordata is 'highly prone to accumulating heavy metals such as lead and cadmium, based on the soil and environment in which it is grown' (no quantitative cosmetic-grade limit set). Sourcing from contaminated soils is a quality-assurance concern that finished-product testing should cover but ingredient-grade specifications do not always require",
+      "Embryotoxicity signals in early-development models: hiPSC-derived embryoid bodies were reduced in diameter at all tested aqueous-extract concentrations (150-350 ug/mL) and embryoid body formation was inhibited at 350 ug/mL (per SLR); zebrafish embryo LC50 = 2052 ug/mL with cardiovascular system affected most strongly. These are screening-level developmental signals, not human pregnancy-exposure data, but they are why CIR specifically requested reproductive/developmental data",
+      "Distinct from the Houttuynia cordata INJECTABLE: SFDA has suspended several injectable Houttuynia formulations in China after adverse events including respiratory symptoms, rash, anaphylactic shock, and death (per SLR). These events are route-of-administration-specific (parenteral) and do not transfer to topical cosmetic use, but the trade-name confusion in marketing literature is a frequent source of inflated safety claims in either direction",
+      "Strong fishy odor from decanoyl acetaldehyde and methyl-n-nonyl ketone is a formulation/aesthetic challenge but not a safety concern; processed extracts (deodorized, fermented) may have markedly different volatile-oil and flavonoid profiles than crude extracts, with implications for both efficacy and the topical-safety inferences drawn from any one published study"
+    ],
+    "known_benefits": [
+      "Skin-conditioning function per CIR Dictionary; widely used in K-beauty soothing/calming positioning. RLD 2024 data report 1032 formulations at up to 1.5% in leave-on face and neck products — by far the most-used of the 6 Houttuynia INCI forms",
+      "UVB-photoprotective and antioxidant activity demonstrated in HaCaT keratinocytes (PMID 35204104) — quercitrin and hyperoside attenuate UVB-induced inflammatory mediators (IL-6, IL-8, COX-2, iNOS, MMP-1) via MAPK/Akt modulation, non-cytotoxic up to 100 ug/mL",
+      "Anti-skin-aging activity in human dermal fibroblasts via the MAPK pathway (PMID 34961096) — hyperoside-enriched fraction reduces ROS and inflammatory cytokines, increases collagen synthesis, downregulates MMP-1 with no observed cytotoxicity",
+      "Anti-inflammatory and barrier-restoring activity in LPS-stimulated keratinocytes via MAPK/NF-kB suppression (PMID 38790770) — fermentation broth at 1.25-20% v/v non-cytotoxic; authors conclude 'high safety profile' from hemolysis and chick-embryo (HET-CAM) testing",
+      "Clinical signal in mild-to-moderate acne in an 8-week RCT (PMID 31424962, n=60 randomized, double-blind, vehicle-controlled): a 4-herb topical formulation containing Houttuynia cordata reduced inflammatory and non-inflammatory lesion counts and decreased IL-1alpha, IL-8, and keratin 16 expression; no serious adverse events. Caveat: 4-herb formulation precludes single-ingredient attribution",
+      "Reassuring aristolochic-acid screening (PMID 32975339): the most directly nephrotoxic compounds in the aristolochic-acid family (AA-I and AA-II) were below detection in fresh and sun-dried Houttuynia samples across multiple Chinese sourcing regions, separating Houttuynia from the documented Aristolochia-genus nephropathy outbreaks",
+      "Plant: Houttuynia cordata Thunb. (Saururaceae); aerial parts (stems, leaves, flowers) are the source for cosmetic extracts. Native to China, Japan, Korea, and Southeast Asia. Long traditional Chinese / Korean / Japanese culinary and medicinal history; called dokudami in Japan, eo seong cho in Korea, Yu Xing Cao in Mandarin"
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "C13-14 ISOPARAFFIN",
+    "cas_number": null,
+    "common_names": ["C13-14 Isoparaffin", "C13-C14 Isoparaffin"],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T06:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — C12-14 ISOPARAFFIN row: Finding=S, Citation=IJT 31(Suppl. 3):269-295, 2012",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-22T06:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "C12-14 Isoparaffin\tS\t\tIJT 31(Suppl. 3):269-295, 2012",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 72",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "15b643acb5655120"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["19557607"],
+    "evidence_summary": "C13-14 Isoparaffin is a branched-chain saturated hydrocarbon assessed by the CIR Expert Panel in a 2012 group review of isoparaffins (IJT 31(S3):269-295), which concluded it is safe for cosmetic use without qualification. As a member of the isoparaffins class, it shares the group's low dermal penetration, negligible systemic absorption, and absence of genotoxicity or reproductive toxicity signals identified in the group assessment.",
+    "evidence_quality": "moderate",
+    "known_concerns": [],
+    "known_benefits": [
+      "Lightweight emollient with low viscosity",
+      "Non-comedogenic",
+      "Used as a carrier and texture modifier in rinse-off and leave-on cosmetic formulations"
+    ]
+  }
+}

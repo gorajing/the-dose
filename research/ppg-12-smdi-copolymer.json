@@ -1,0 +1,42 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PPG-12/SMDI COPOLYMER",
+    "cas_number": "9042-82-4",
+    "common_names": [
+      "PPG-12/SMDI copolymer",
+      "polypropylene glycol-saturated MDI copolymer",
+      "polyurethane (PPG-12 based)"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": null
+  },
+  "coverage_scope": [
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [],
+  "regulatory_entries": [],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "No ingredient-specific safety data found. PPG-12/SMDI Copolymer does not appear in the CIR Quick Reference Table (Dec 2025) and is not among the 66 polyurethane-numbered ingredients covered by the CIR Final Report on Safety Assessment of Polyurethanes (Sept 2017). PubMed searches for 'PPG-12 SMDI copolymer safety cosmetic' and 'polypropylene glycol SMDI copolymer skin safety dermal' returned zero results. The CIR polyurethane report confirms that for its 66 covered Polyurethane-N ingredients, the panel determined no detectable residual isocyanate or monomers; however, this finding cannot be attributed to PPG-12/SMDI Copolymer as a distinct INCI not covered by that report.",
+    "evidence_quality": "none",
+    "known_concerns": [
+      "SMDI (saturated methylene diphenyl diisocyanate) is a diisocyanate precursor; residual diisocyanates are known sensitizers, though polyurethane end-products are generally considered low-risk when fully reacted",
+      "No ingredient-specific CIR safety assessment found for this INCI"
+    ],
+    "known_benefits": [
+      "Functions as a film-former and texture modifier in cosmetics",
+      "Polyurethane chemistry generally provides skin-substantive film-forming properties"
+    ]
+  }
+}

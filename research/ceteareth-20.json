@@ -1,0 +1,95 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CETEARETH-20",
+    "cas_number": "68439-49-6",
+    "common_names": [
+      "Ethoxylated cetearyl alcohol (20 EO)",
+      "Polyoxyethylene (20) cetearyl ether",
+      "Cetearyl alcohol ethoxylate"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "surfactant"
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Ceteareth-20 row: Finding=SQ, Detail='Safe as used in cosmetics when formulated to be non-irritating', Citation='IJT 18(S3):41-49, 1999; IJT 31(S2):169-244 (2012)'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-16011869",
+      "source_type": "pubmed_study",
+      "title": "Safety assessment on polyethylene glycols (PEGs) and their derivatives as used in cosmetic products (Fruijtier-P\u00f6lloth C, 2005)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16011869/",
+      "publication_date": "2005-01-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "Safe as used in cosmetics when formulated to be non-irritating",
+      "assessment_date": "2012-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Ceteareth-20 | SQ | Safe as used in cosmetics when formulated to be non- irritating | IJT 18(S3):41-49, 1999; IJT 31(S2):169-244 (2012)",
+        "page_reference": "QRT-122017revised072018.pdf, p. 23",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "ce20sq32qrt2017r"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [
+    {
+      "byproduct_name": "1,4-Dioxane",
+      "byproduct_cas": "123-91-1",
+      "formation_process": "Trace impurity generated during the ethoxylation reaction used to synthesize ceteareth-20. Ethylene oxide units are added to cetearyl alcohol (a mixture of cetyl and stearyl alcohol) in the presence of a catalyst to build the polyoxyethylene chain; cyclization of ethylene oxide units produces 1,4-dioxane as an unavoidable side reaction. It is not intentionally added and is not detectable on the ingredient label. Modern manufacturing applies vacuum stripping to reduce residual levels.",
+      "typical_contamination_level": "Trace; industry practice targets removal of ethylene oxide and 1,4-dioxane residuals; vacuum stripping is standard",
+      "safety_threshold": null,
+      "detectable_on_label": false,
+      "source_id": "src-pubmed-16011869",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "CETEARETH-20 is a nonionic ethoxylated emulsifier formed by reacting cetearyl alcohol (a mixture of cetyl C16 and stearyl C18 fatty alcohols) with approximately 20 ethylene oxide units, yielding a polyoxyethylene ether with an HLB of approximately 15.7. It functions as a primary O/W emulsifier in creams and lotions at typical concentrations of 1\u20135%. The CIR Expert Panel originally assessed Ceteareths (the full ethoxylate series) in 1999 (IJT 18(S3):41-49) and issued an amended assessment in 2012 (IJT 31(S2):169-244), finding all assessed Ceteareths \u2014 including Ceteareth-20 \u2014 to be safe as used when formulated to be non-irritating (QRT Finding=SQ). The non-irritating formulation qualification is standard for nonionic surfactant emulsifiers. The principal safety concern for all ethoxylated ingredients is trace 1,4-dioxane contamination arising from the ethoxylation manufacturing process; a 2005 safety review of PEGs and their derivatives (Fruijtier-P\u00f6lloth, PMID 16011869), which explicitly covers ceteareths as a PEG ether class, confirms that 1,4-dioxane and ethylene oxide are byproducts requiring removal and recommends continued manufacturer effort to eliminate these impurities.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "1,4-Dioxane is an unavoidable trace byproduct of the ethoxylation process used to manufacture Ceteareth-20; it is not listed on the label. Vacuum stripping during manufacturing is the standard control (Fruijtier-P\u00f6lloth 2005, PMID 16011869).",
+      "CIR SQ qualification: formulation must be non-irritating; as a surfactant/emulsifier, Ceteareth-20 can disrupt barrier function at high concentrations or in sensitive individuals."
+    ],
+    "known_benefits": [
+      "Effective O/W emulsifier (HLB ~15.7): creates stable, fine-droplet emulsions in creams and lotions at typical 1\u20135% use levels",
+      "Non-ionic character provides broad compatibility with anionic, cationic, and amphoteric co-ingredients",
+      "CIR Expert Panel assessed Ceteareth-20 as safe as used (Finding=SQ), with the 2012 amended assessment reaffirming the original 1999 conclusion"
+    ]
+  }
+}

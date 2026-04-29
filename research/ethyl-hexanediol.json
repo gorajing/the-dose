@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ETHYL HEXANEDIOL",
+    "cas_number": "94-96-2",
+    "common_names": [
+      "2-Ethyl-1,3-hexanediol",
+      "Ethylhexylene glycol",
+      "EHD",
+      "Ethyl hexylene glycol"
+    ],
+    "chemical_formula": "C8H18O2",
+    "ingredient_class": "preservative"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Ethyl Hexanediol row: Finding=S (Safe), Citation=JACT 13(6):418-36, 1994 confirmed 09/09",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-ballantyne-2005",
+      "source_type": "pubmed_study",
+      "title": "2-Ethyl-1,3-hexanediol (Ballantyne B, J Appl Toxicol 2005 May-Jun;25(3):248-59)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15856531/",
+      "publication_date": "2005-05-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-slesinski-1988",
+      "source_type": "pubmed_study",
+      "title": "In vitro and in vivo evaluation of the genotoxic potential of 2-ethyl-1,3-hexanediol (Slesinski et al., Toxicology 1988)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3212782/",
+      "publication_date": "1988-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-vanmiller-1995",
+      "source_type": "pubmed_study",
+      "title": "Repeated exposure toxicity of 2-ethyl-1,3-hexanediol by cutaneous applications (Van Miller et al., Vet Hum Toxicol 1995 Feb;37(1):11-4)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7709587/",
+      "publication_date": "1995-02-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2009-09-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Ethyl Hexanediol | S | | JACT 13(6):418-36, 1994 confirmed 09/09",
+        "page_reference": "QRT-122017revised072018.pdf, p. 49",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "be3b4eb4412d9e52"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "15856531",
+      "3212782",
+      "7709587",
+      "8566473",
+      "4082459"
+    ],
+    "evidence_summary": "Ethyl Hexanediol (2-ethyl-1,3-hexanediol; CAS 94-96-2; C8H18O2) is a C8 branched-chain diol used in cosmetics as a preservative booster and solvent. The CIR Expert Panel reviewed it (JACT 13(6):418-36, 1994, re-confirmed September 2009) and determined it is safe — no conditions or concentration limits were imposed. Genotoxicity studies (Slesinski et al. 1988, PMID 3212782) found no mutagenic or clastogenic activity in Ames, CHO/HGPRT, mouse micronucleus, or rat bone marrow chromosome assays, indicating negligible genotoxic hazard. Repeated cutaneous exposure in rats at up to 4 ml/kg/day for 13 weeks produced no skin irritation, no hematological changes, and no organ-specific toxicity (Van Miller et al. 1995, PMID 7709587). Skin penetration studies (Frantz et al. 1995, PMID 8566473) showed undiluted EHD does not substantially penetrate human skin, supporting a favorable dermal safety profile. The compound is distinct from 1,2-Hexanediol (CAS 6920-22-5, a different structural isomer) and from Octanediol (1,8-octanediol, a different INCI), despite superficially similar names.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Historical use as an insect repellent at high concentrations; cosmetic use levels are substantially lower and CIR found no safety concerns",
+      "Eye contact with undiluted material caused conjunctivitis in animal studies (Ballantyne et al. 1985, PMID 4082459) — not relevant at rinse-off or diluted cosmetic concentrations",
+      "Poorly water-soluble (4.2% at 20°C); typically used at low concentrations in formulations where solubility is managed by the formulator"
+    ],
+    "known_benefits": [
+      "Preservative booster: enhances the efficacy of conventional preservatives, allowing lower total preservative loads in cosmetic formulations",
+      "Solvent function: useful as a coupling agent in shampoos and liquid cleansers due to dual hydrophilic/lipophilic character",
+      "No genotoxicity across multiple assays (Slesinski et al. 1988); low dermal absorption of undiluted material (Frantz et al. 1995)",
+      "CIR Expert Panel concluded safe as used in cosmetics with no conditions or concentration limits (JACT 13(6):418-36, 1994, confirmed 09/09)"
+    ]
+  }
+}

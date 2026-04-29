@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "LECITHIN",
+    "cas_number": "8002-43-5",
+    "common_names": [
+      "Phosphatidylcholine (primary component)",
+      "Soybean lecithin",
+      "Soy lecithin",
+      "Egg lecithin",
+      "E322",
+      "Phospholipids from soybean/egg yolk"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "surfactant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-14T02:30:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Lecithin row: Finding 'S' (Safe), Citation 'IJT 20(S1):21-45, 2001; Final report 03/2015 available from CIR'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-14T02:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-phosphoglycerides-2015",
+      "source_type": "cir_report",
+      "title": "CIR Safety Assessment of Lecithin and Other Phosphoglycerides as Used in Cosmetics (Final Report, March 2015). Scope covers 17 phosphoglyceride ingredients including Lecithin, Hydrogenated Lecithin, Lysolecithin, Phospholipids, Phosphatidylcholine, and others.",
+      "url": "https://www.cir-safety.org/sites/default/files/lecith032015rep.pdf",
+      "publication_date": "2015-03-01",
+      "retrieved_at": "2026-04-14T02:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-johnson-2020",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Lecithin and Other Phosphoglycerides as Used in Cosmetics (Johnson, Bergfeld, Belsito et al., Int J Toxicol 2020) - published version of the 2015 amended assessment",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32975152/",
+      "publication_date": "2020-09-01",
+      "retrieved_at": "2026-04-14T02:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2001-original",
+      "source_type": "pubmed_study",
+      "title": "Final Report on the Safety Assessment of Lecithin and Hydrogenated Lecithin (CIR Expert Panel, Int J Toxicol 20(Suppl 1):21-45, 2001) - original assessment",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11358109/",
+      "publication_date": "2001-01-01",
+      "retrieved_at": "2026-04-14T02:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2015-03-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Lecithin | S | [no detail column entry] | IJT 20(S1):21-45, 2001; Final report 03/2015 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 70",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp70lecithin15"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "32975152",
+      "11358109"
+    ],
+    "evidence_summary": "Lecithin (CAS 8002-43-5) is a naturally-occurring mixture of phospholipids extracted from soybean or egg yolk, primarily composed of phosphatidylcholine with smaller amounts of phosphatidylethanolamine, phosphatidylinositol, and phosphatidic acid. In cosmetic formulations it functions as a natural amphiphilic emulsifier, liposome-forming agent (for delivery of lipid-soluble actives), and skin conditioning agent. The phospholipid bilayer structure mimics the stratum corneum intercellular lipid matrix, giving lecithin excellent skin compatibility. The Cosmetic Ingredient Review Expert Panel originally assessed Lecithin and Hydrogenated Lecithin in 2001 (Int J Toxicol 20(Suppl 1):21-45, PMID 11358109) and concluded that Lecithin and Hydrogenated Lecithin are safe as used in rinse-off products and safe in leave-on products at concentrations up to 15% (the highest concentration tested in clinical irritation and sensitization studies). The 2015 amended assessment (CIR Final Report March 2015, subsequently published as Johnson, Bergfeld, Belsito et al., Int J Toxicol 2020, PMID 32975152) expanded the scope to 17 phosphoglyceride ingredients (lecithin, hydrogenated lecithin, lysolecithin, phospholipids, hydrolyzed phospholipids, phosphatidic acid, lysophosphatidic acid, phosphatidylglycerol, lysophosphatidylglycerol, phosphatidylserine, ammonium phosphatidyl rapeseedate, phosphatidylcholine, hydrogenated phosphatidylcholine, hydrogenated lysophosphatidylcholine, lysophosphatidylethanolamine, and phosphatidylinositol) and concluded they are all safe in the present practices of use and concentration. The QRT row records 'S' without a concentration qualifier, reflecting the updated 2015 conclusion. The 2015 assessment flagged one formulation-context restriction: because of the theoretical possibility of nitrosamine formation, lecithin should not be used in cosmetic products in which N-nitroso compounds may be formed (a standard caution that applies to many nitrogen-containing cosmetic ingredients). Lecithin is FDA GRAS as a direct food additive (E322 in the EU) and is widely consumed in its natural form as a component of egg yolk, soybeans, and other dietary phospholipid sources.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Theoretical nitrosamine formation risk in products containing nitrite-donating ingredients — the CIR 2015 assessment flagged that lecithin should not be used in cosmetic formulations in which N-nitroso compounds may be formed",
+      "The 2001 original assessment included a 15% concentration cap for leave-on products based on the highest tested concentration; the 2015 amended re-review concluded safe without carrying forward that numeric cap — the QRT reflects the updated 'safe as used' finding",
+      "Inhalation exposure was noted in the 2001 assessment as not substantiated; inhaled cosmetic products (sprays, aerosols) warrant formulator attention even though topical use is broadly safe"
+    ],
+    "known_benefits": [
+      "Natural amphiphilic emulsifier — the phosphatidylcholine backbone has both hydrophilic (phosphate/choline head) and lipophilic (fatty acid tails) character, making it an effective natural alternative to synthetic emulsifiers",
+      "Liposome former — lecithin is the basis of many cosmetic liposome delivery systems, enabling encapsulation and targeted release of lipid-soluble actives like retinol and tocopherol",
+      "Skin-identical phospholipids — the phospholipid bilayer structure mimics the stratum corneum intercellular lipid matrix, giving lecithin excellent skin compatibility and barrier-support properties",
+      "CIR Expert Panel concluded safe as used in cosmetics across three assessments (2001 original PMID 11358109, 2015 amended, 2020 published version PMID 32975152) — 2015 assessment extended to 17 related phosphoglycerides",
+      "FDA Generally Recognized As Safe (GRAS) as a direct food additive; approved as food additive E322 in the European Union; natural component of egg yolk and soybeans"
+    ]
+  }
+}

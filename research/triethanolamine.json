@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "TRIETHANOLAMINE",
+    "cas_number": "102-71-6",
+    "common_names": [
+      "TEA",
+      "Trolamine",
+      "Triethylolamine"
+    ],
+    "chemical_formula": "C6H15NO3",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 TRIETHANOLAMINE row: Finding=SQ, Citation=JACT 2(7):183-235, 1983; IJT 32(S1): 59-81, 2013",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-23696578",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Triethanolamine and Triethanolamine-Containing Ingredients as Used in Cosmetics (Fiume et al., 2013)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23696578/",
+      "publication_date": "2013-06-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe for use in rinse-off products; but 5% in leave-on cosmetic products; and should not be used in products containing N-nitrosating agents",
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Triethanolamine | SQ | safe for use in rinse-off products; but 5% in leave-on cosmetic products; and should not be used in products containing N-nitrosating agents | JACT 2(7):183-235, 1983; IJT 32(S1): 59-81, 2013",
+        "page_reference": "QRT-122017revised072018.pdf, p. 135",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "c3a248dfa6cfc648"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 5.0,
+      "threshold_source": "CIR Final Report on Triethanolamine and TEA-containing ingredients (IJT 32(S1): 59-81, 2013): max 5% in leave-on cosmetic products",
+      "threshold_date": "2013-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "23696578"
+    ],
+    "evidence_summary": "Triethanolamine (TEA) is a tertiary amine used as a pH buffer and neutralizer in cosmetics. The CIR Expert Panel concluded TEA and TEA-containing ingredients are safe as used when formulated to be nonirritating, with a 5% limit in leave-on products and a prohibition on use with N-nitrosating agents. TEA itself does not directly form nitrosamines as a tertiary amine, but secondary-amine impurities (chiefly diethanolamine/DEA) in TEA raw materials can react with nitrosating agents to form N-nitrosodiethanolamine (NDELA), a recognized concern; CIR and EU Annex III entry 62 for trialkylamines/trialkolamines both address this via raw material purity and N-nitrosating agent exclusion conditions.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Secondary-amine impurities (primarily diethanolamine/DEA) present as manufacturing byproducts in TEA raw materials can react with nitrosating agents to form N-nitrosodiethanolamine (NDELA), a potential carcinogen; TEA itself is a tertiary amine and does not directly nitrosate",
+      "Must not be used in formulations containing N-nitrosating agents (e.g., nitrites, nitrogen oxides) to prevent in-situ nitrosamine formation from DEA impurities",
+      "EU Cosmetics Regulation Annex III entry 62 (trialkylamines/trialkolamines) restricts the class: max 2.5% in rinse-off finished products, raw material purity \u226599%, secondary amine impurity \u22640.5%, nitrosamine content \u226450 \u03bcg/kg",
+      "Potential for mild skin and eye irritation at elevated concentrations"
+    ],
+    "known_benefits": [
+      "Effective pH buffer and neutralizer widely used to adjust formulation pH to skin-compatible range",
+      "Used to form TEA-soaps (anionic surfactants) via neutralization of fatty acids",
+      "Long safety history in cosmetics with well-characterized toxicology profile"
+    ]
+  }
+}
