@@ -69,11 +69,20 @@ jobs:
       # PYTEST_CURRENT_TEST guard in _run_verify_for_packet ever regresses,
       # pytest will mutate web/verification.json (test fixtures use src-1/
       # src-2 placeholder source IDs that overwrite canonical entries). The
-      # diff catches that the same way Codex P1 caught it manually.
+      # check catches that the same way Codex P1 caught it manually.
       #
-      # This also catches accidental writes to web/data from any test path.
-      - name: Assert tests did not mutate tracked corpus
-        run: git diff --exit-code -- web/data web/verification.json
+      # Codex P2 (PR #10): use `git status --porcelain` rather than `git diff
+      # --exit-code` — diff only sees tracked modifications, not new untracked
+      # files. If a test writes a new file under web/data/, diff is clean
+      # (false pass) but porcelain reports it as `??` (correct fail).
+      - name: Assert tests did not mutate or add to tracked corpus
+        run: |
+          status=$(git status --porcelain -- web/data web/verification.json)
+          if [ -n "$status" ]; then
+              echo "FAIL: changes detected under web/data or web/verification.json:" >&2
+              echo "$status" >&2
+              exit 1
+          fi
 
       # Note: `thedose verify-projection` and `thedose audit` are intentionally
       # NOT run here yet. Both query the SQLite DB (data/thedose.db, gitignored
@@ -130,6 +139,21 @@ jobs:
       # failure rather than silently shipping a frontend that doesn't match
       # what's tracked. Run from repo root via `working-directory: ..`
       # because the diff is over repo-relative paths.
-      - name: Assert research/ and web/data/ are in sync
+      #
+      # Codex P1 (PR #10): use `git status --porcelain` instead of
+      # `git diff --exit-code`. The diff path misses the most common
+      # mismatch: a NEW packet is committed under research/ but no entry
+      # exists under web/data/ yet. sync-packets.sh creates the mirror file
+      # as a NEW untracked file — diff exits 0 (false pass), porcelain
+      # reports it as `??` (correct fail).
+      - name: Assert research/ and web/data/ are in sync (no modifications, no new files)
         working-directory: .
-        run: git diff --exit-code -- web/data web/verification.json
+        run: |
+          status=$(git status --porcelain -- web/data web/verification.json)
+          if [ -n "$status" ]; then
+              echo "FAIL: research/ and web/data/ out of sync at HEAD:" >&2
+              echo "$status" >&2
+              echo "" >&2
+              echo "Run \`(cd web && npm run sync-packets)\` locally and commit the diff." >&2
+              exit 1
+          fi
