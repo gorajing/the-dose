@@ -82,8 +82,25 @@ from thedose.infrastructure.validation.product_intake_packet import (
 # without user opt-in. Disable with --no-auto-verify when you explicitly
 # want fast batch imports without the per-packet verification cost (~5-10s
 # per packet, dominated by NCBI / source-PDF fetches).
-def _run_verify_for_packet(packet_stem: str, quiet: bool = False) -> str | None:
-    """Invoke docs/ops/scripts/verify_sources.py --packet <stem>.
+def _run_verify_for_packet(
+    packet_path: Path | None = None,
+    packet_stem: str | None = None,
+    quiet: bool = False,
+) -> str | None:
+    """Invoke docs/ops/scripts/verify_sources.py for a single packet.
+
+    Codex P2 (PR #9): the original implementation passed only --packet
+    <stem>, which the script resolves against ``REPO_ROOT/research/<stem>.json``.
+    But import-research / batch-import-research accept arbitrary file/dir
+    paths, so imports from staging folders (e.g. ``/tmp/sub-batch/*.json``)
+    were silently failing verification with "Packet not found", reintroducing
+    the drift the hook was meant to prevent.
+
+    Fix: prefer ``packet_path`` (passed via --file) when available so the
+    script verifies the actual imported file regardless of where it lives.
+    Fall back to ``packet_stem`` (--packet, research/-relative) only when
+    no path is available — this is the historical behavior, kept for
+    backward compatibility.
 
     Returns a one-word status string ("verified_live", "verified_archived",
     "verified_document", "unverifiable_legacy", "mismatch", etc.) parsed
@@ -97,9 +114,17 @@ def _run_verify_for_packet(packet_stem: str, quiet: bool = False) -> str | None:
     script = repo_root / "docs/ops/scripts/verify_sources.py"
     if not script.exists():
         return None
+
+    if packet_path is not None:
+        cmd = ["uv", "run", "python", str(script), "--file", str(packet_path)]
+    elif packet_stem is not None:
+        cmd = ["uv", "run", "python", str(script), "--packet", packet_stem]
+    else:
+        return None
+
     try:
         result = subprocess.run(
-            ["uv", "run", "python", str(script), "--packet", packet_stem],
+            cmd,
             capture_output=True,
             text=True,
             timeout=120,
@@ -250,9 +275,13 @@ def import_research(file: Path, auto_verify: bool = True) -> None:
     # state. Skip on no-op (nothing changed) and on rejected (the snapshot
     # didn't supersede prior accepted state, so verification.json shouldn't
     # update either).
+    #
+    # Codex P2 (PR #9): pass the actual imported file path so verify_sources.py
+    # can read the packet from wherever it was imported from (e.g., a staging
+    # dir like /tmp/sub-batch/), not just from research/<stem>.json. Otherwise
+    # imports from staging folders silently fail verification.
     if auto_verify and not report.no_op and report.snapshot_status != "rejected":
-        stem = _packet_stem_from_inci(report.inci_name, packet_path=file)
-        status = _run_verify_for_packet(stem, quiet=False)
+        status = _run_verify_for_packet(packet_path=file, quiet=False)
         if status:
             click.echo(f"  verify: {status}")
         else:
@@ -626,8 +655,13 @@ def _run_batch_import(
                 # imported / replaced packets, regenerate the
                 # web/verification.json entry so per-source records
                 # stay aligned with the imported state.
+                #
+                # Codex P2 (PR #9): pass the actual file path (`f`) — not
+                # just `f.stem` — so verify_sources.py reads from the
+                # staging dir, not from research/<stem>.json which may
+                # not exist when batch-importing from /tmp/.
                 if auto_verify:
-                    status = _run_verify_for_packet(f.stem, quiet=quiet)
+                    status = _run_verify_for_packet(packet_path=f, quiet=quiet)
                     if status:
                         summary["verify_run"] += 1
                         if not quiet:

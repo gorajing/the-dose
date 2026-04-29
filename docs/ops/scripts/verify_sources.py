@@ -719,11 +719,36 @@ def main():
     import argparse
 
     parser = argparse.ArgumentParser(description="Verify source traceability")
-    parser.add_argument("--packet", help="Verify a single packet by stem name")
+    parser.add_argument(
+        "--packet",
+        help=(
+            "Verify a single packet by stem name (resolves against the "
+            "research/ directory). Use --file when the packet file lives "
+            "outside research/ — for example, when the post-import hook "
+            "verifies a packet from a staging directory."
+        ),
+    )
+    parser.add_argument(
+        "--file",
+        type=Path,
+        help=(
+            "Verify a single packet by direct file path. Use this when "
+            "the packet file isn't in research/ (e.g., post-import hook "
+            "called from batch-import-research with a staging-dir source). "
+            "The file's basename stem is used as the verification entry key."
+        ),
+    )
     parser.add_argument(
         "--report", action="store_true", help="Show existing report summary"
     )
     args = parser.parse_args()
+    # Codex P2 (PR #9): --packet and --file are mutually exclusive entry
+    # points to the same single-packet verification path. --packet was the
+    # original (assumed packets live in research/); --file makes the script
+    # honest about packets imported from arbitrary locations.
+    if args.packet and args.file:
+        print("--packet and --file are mutually exclusive", file=sys.stderr)
+        sys.exit(2)
 
     if args.report:
         if REPORT_PATH.exists():
@@ -750,7 +775,17 @@ def main():
         prev_report = json.loads(REPORT_PATH.read_text())
 
     packets = []
-    if args.packet:
+    single_mode = bool(args.packet or args.file)
+    if args.file:
+        p = args.file
+        if not p.exists():
+            print(f"Packet file not found: {p}")
+            sys.exit(1)
+        if not p.is_file() or p.suffix != ".json":
+            print(f"--file must point to a .json packet file: {p}")
+            sys.exit(1)
+        packets = [p]
+    elif args.packet:
         p = PACKET_DIR / f"{args.packet}.json"
         if not p.exists():
             print(f"Packet not found: {p}")
@@ -762,10 +797,10 @@ def main():
     print(f"Verifying {len(packets)} packets...")
     print()
 
-    # Single-packet mode preserves the rest of the existing report so the
-    # authoring-time workflow doesn't truncate verification state for the
-    # other 47 packets.
-    if args.packet and prev_report:
+    # Single-packet mode (either --packet or --file) preserves the rest of
+    # the existing report so the authoring-time workflow doesn't truncate
+    # verification state for the other 270+ packets.
+    if single_mode and prev_report:
         report = {
             "verified_at": datetime.now(timezone.utc).isoformat(),
             "packets": dict(prev_report.get("packets", {})),

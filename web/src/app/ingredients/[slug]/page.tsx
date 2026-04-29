@@ -72,7 +72,12 @@ export default async function IngredientPage({
     // Per-source verification status from the verification report. The packet-
     // level vLabel is shown above; this surfaces which specific source was
     // verified and how, so users don't have to take the aggregate on faith.
-    const excerptCheck = verification?.excerpt_checks.find(
+    //
+    // Codex P2 (PR #9): verify_sources.py writes ERROR records as
+    // {"status": "error", "error": "..."} when packet verification throws —
+    // those records have NO excerpt_checks array. The defensive `?? []` makes
+    // the lookup safe so an error-record packet doesn't 500 the page render.
+    const excerptCheck = (verification?.excerpt_checks ?? []).find(
       (c) => c.source_id === s.id,
     );
     return {

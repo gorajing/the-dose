@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-04-28T08:24:31.916630+00:00",
+  "verified_at": "2026-04-29T00:42:41.684099+00:00",
   "packets": {
     "1-2-hexanediol": {
       "ingredient": "1,2-HEXANEDIOL",
@@ -1642,63 +1642,50 @@
       "ingredient": "GLYCERIN",
       "file": "glycerin.json",
       "sources": {
-        "src-cir-qrt": {
-          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+        "src-1": {
+          "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/34669",
+          "source_type": "cosing_entry",
+          "sha256": "a5c6e45e8470859413b037e10be48c205e0a61fae83fae91ddfa421870b39156",
+          "provenance": "archive",
+          "size_bytes": 22392,
+          "fetch_status": "ok"
+        },
+        "src-2": {
+          "url": "https://online.personalcarecouncil.org/ctfa-static/online/lists/cir-pdfs/FR659.pdf",
           "source_type": "cir_report",
-          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
-          "provenance": "archive",
-          "size_bytes": 545461,
-          "fetch_status": "ok"
-        },
-        "src-cir-2014-fr": {
-          "url": "https://www.cir-safety.org/sites/default/files/glycer_122014_FR.pdf",
-          "source_type": "cir_report",
-          "sha256": "feda10277fd8965be0d7a420452c25ff6f3777bde7203965e6f268712536de60",
-          "provenance": "archive",
-          "size_bytes": 438592,
-          "fetch_status": "ok"
-        },
-        "src-becker-2019": {
-          "url": "https://pubmed.ncbi.nlm.nih.gov/31840548/",
-          "source_type": "pubmed_study",
-          "sha256": "688cbf431e71e09f47ebed485658d265554d5a7cc68f0addfb73e2455d3d5108",
-          "provenance": "archive",
-          "size_bytes": 139763,
-          "fetch_status": "ok"
-        },
-        "src-loden-2001": {
-          "url": "https://pubmed.ncbi.nlm.nih.gov/18498456/",
-          "source_type": "pubmed_study",
-          "sha256": "5871d02d9ee5ed0f54b9485591df201bb51477fab8c0600255a716cb00a6d54a",
-          "provenance": "archive",
-          "size_bytes": 98521,
-          "fetch_status": "ok"
-        },
-        "src-fluhr-2008": {
-          "url": "https://pubmed.ncbi.nlm.nih.gov/18510666/",
-          "source_type": "pubmed_study",
-          "sha256": "e57ea0b9994bf28583e9dcad8dce515472e29b11355a0d191c7f403130187f60",
-          "provenance": "archive",
-          "size_bytes": 147595,
-          "fetch_status": "ok"
+          "sha256": null,
+          "provenance": "unavailable",
+          "fetch_status": "error",
+          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'online.personalcarecouncil.org'. (_ssl.c:1081)>"
         }
       },
       "excerpt_checks": [
         {
-          "source_id": "src-cir-qrt",
-          "excerpt_text": "Glycerin | S | [no detail column entry] | Final report 12/2014 available from CIR",
-          "page_reference": "QRT-122017revised072018.pdf, p. 51",
-          "old_hash": "qrtp51glycerins",
-          "content_hash": "21e161dd7b8e6ecd",
+          "source_id": "src-1",
+          "excerpt_text": "Glycerin is listed in the CosIng general ingredient inventory with no Annex restrictions.",
+          "page_reference": "details/34669",
+          "old_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "content_hash": "efde35b900a3308b",
           "verification": {
-            "ingredient_found": true,
-            "finding_found": true,
+            "ingredient_found": false,
+            "finding_found": null,
             "citation_found": null,
-            "status": "verified_archived"
+            "status": "mismatch"
+          }
+        },
+        {
+          "source_id": "src-2",
+          "excerpt_text": "The CIR Expert Panel concluded glycerin is safe as used.",
+          "page_reference": "FR659.pdf, p. 1",
+          "old_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "content_hash": "f25e6fda951cb39a",
+          "verification": {
+            "status": "live_unavailable",
+            "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'online.personalcarecouncil.org'. (_ssl.c:1081)>"
           }
         }
       ],
-      "status": "verified_archived"
+      "status": "mismatch"
     },
     "glyceryl-stearate-se": {
       "ingredient": "GLYCERYL STEARATE SE",
@@ -13501,6 +13488,54 @@
         }
       ],
       "status": "verified_live"
+    },
+    "test-only-in-tmp": {
+      "ingredient": "CELLULOSE GUM TEST",
+      "file": "test-only-in-tmp.json",
+      "sources": {
+        "src-cir-qrt": {
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "source_type": "cir_report",
+          "sha256": "95653d5e52b34e1ba51b955ba52cb34e4863805da68ad3d14c74a4caa551e863",
+          "provenance": "live",
+          "archive": "95653d5e52b34e1b.pdf",
+          "size_bytes": 545461,
+          "fetch_status": "ok"
+        },
+        "src-cir-cellulose-ethers-1986": {
+          "url": "https://journals.sagepub.com/doi/abs/10.3109/10915818609141925",
+          "source_type": "cir_report",
+          "sha256": null,
+          "provenance": "unavailable",
+          "fetch_status": "error",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        "src-pmid-34415254": {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34415254/",
+          "source_type": "pubmed_study",
+          "sha256": "99861ae621e34b627db450b29b55a206328183a7d8ae9760c7be46c2a3ff7b05",
+          "provenance": "live",
+          "archive": "99861ae621e34b62.html",
+          "size_bytes": 156514,
+          "fetch_status": "ok"
+        }
+      },
+      "excerpt_checks": [
+        {
+          "source_id": "src-cir-qrt",
+          "excerpt_text": "Cellulose Gum | S | | Amended safety assessment 03/09 - Available from CIR JACT 5(3):1-59, 1986 (ori\u2026",
+          "page_reference": "QRT-122017revised072018.pdf, p. 22",
+          "old_hash": "7fa38ffd10b0bea9",
+          "content_hash": "7fa38ffd10b0bea9",
+          "verification": {
+            "ingredient_found": false,
+            "finding_found": true,
+            "citation_found": true,
+            "status": "mismatch"
+          }
+        }
+      ],
+      "status": "mismatch"
     }
   }
 }
