@@ -62,7 +62,8 @@ Every PR must pass these gates. They exist because PR #9 surfaced the same revie
 
 - **Pytest passes** (`uv run pytest tests/ -q`).
 - **Tests must not mutate `web/verification.json` or `web/data/`.** The auto-verify hook in `_run_verify_for_packet` short-circuits when `PYTEST_CURRENT_TEST` is set — without that guard, integration tests using fixtures with placeholder source IDs (`src-1`, `src-2`) overwrite canonical entries. CI asserts a clean `git diff --exit-code` over those paths after pytest. If you ever need to disable the guard for a test, override behavior at the test level, never by removing the guard.
-- **`verify-projection`: zero drifted packets** (`uv run thedose verify-projection --json-output`).
-- **`audit`: zero errors.** Warnings are tolerated for now (the 27 active warnings are by-design honest-insufficiency for ingredients like Aqua/Parfum/Alcohol). When the honest-insufficiency whitelist lands, this will tighten.
 - **`research/` and `web/data/` stay in sync.** `npm run build` runs `prebuild → sync-packets.sh`, which mirrors `research/*.json → web/data/*.json`. CI asserts a clean `git diff --exit-code` after build — the mirror script is idempotent on synchronized state, so a dirty diff means "research was updated without committing the web/data/ mirror change."
 - **Frontend lint + build pass** (`npm run lint`, `npm run build`).
+
+Deferred to a follow-up PR (need DB bootstrap step):
+- **`verify-projection`: zero drifted packets** and **`audit`: zero errors** both query `data/thedose.db` (gitignored, per-developer state), which doesn't exist on a clean clone. The follow-up adds `alembic upgrade head` + `batch-import-research research/ --no-auto-verify` before running these checks. Until then, run them locally before opening a PR — `uv run thedose verify-projection --json-output` and `uv run thedose audit --json-output`.
