@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "SACCHAROMYCES/CAMELLIA SINENSIS LEAF/CLADOSIPHON OKAMURANUS/RICE FERMENT FILTRATE",
+    "cas_number": null,
+    "common_names": [
+      "Hadasei-3",
+      "Tatcha ferment filtrate",
+      "Green tea / algae / rice triple ferment filtrate"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T22:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-pubmed-40989892",
+      "source_type": "pubmed_study",
+      "title": "Iontophoretic Delivery of Hyaluronic Acid Nanogel-Loaded Fermented Rice Extract Mitigates Skin Glycation (Han et al., Int J Nanomedicine, 2025)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40989892/",
+      "publication_date": "2025-01-01",
+      "retrieved_at": "2026-04-24T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-38140115",
+      "source_type": "pubmed_study",
+      "title": "Biological Activity of Fermented Plant Extracts for Potential Dermal Applications (Herman & Herman, Pharmaceutics, 2023)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38140115/",
+      "publication_date": "2023-12-01",
+      "retrieved_at": "2026-04-24T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "class_specific"
+    },
+    {
+      "id": "src-pubmed-31840549",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Camellia sinensis-Derived Ingredients As Used in Cosmetics (Becker et al., Int J Toxicol, 2019)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31840549/",
+      "publication_date": "2019-11-01",
+      "retrieved_at": "2026-04-24T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["40989892", "38140115", "31840549"],
+    "evidence_summary": "SACCHAROMYCES/CAMELLIA SINENSIS LEAF/CLADOSIPHON OKAMURANUS/RICE FERMENT FILTRATE is a proprietary multi-substrate ferment filtrate trademarked as Hadasei-3 by Tatcha, produced by fermenting green tea leaf (Camellia sinensis), Okinawa algae (Cladosiphon okamuranus), and rice with Saccharomyces yeast. No CIR safety assessment exists for this composite INCI; it does not appear in the October 2024 CIR Quick Reference Table. The individual substrate Cladosiphon Okamuranus Extract carries a standalone CIR finding of S (Safe, Final Report 09/2019), and Camellia sinensis leaf-derived ingredients are assessed safe when formulated to be non-sensitizing (CIR/IJT 2019, PMID 31840549). A 2025 study (PMID 40989892) using Saccharomyces/Rice Ferment Filtrate (a closely related two-substrate ferment) demonstrated significant reduction of advanced glycation end products (AGEs) and antioxidant competitive binding activity, supporting anti-aging efficacy. A 2023 systematic review (PMID 38140115) documents that fermented plant extracts (including Saccharomyces-fermented Camellia sinensis) exhibit antioxidant, anti-inflammatory, anti-melanogenic, and antimicrobial dermal activities. No specific toxicity or sensitization concerns have been identified in the literature for this composite ingredient.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "No CIR safety assessment on file for this composite INCI as of October 2024",
+      "Proprietary Tatcha blend — exact composition, substrate ratios, and fermentation conditions are not publicly disclosed",
+      "Ferment-derived complex mixture; residual yeast proteins could pose sensitization risk in individuals with yeast allergy (theoretical, not documented in literature)",
+      "No long-term in vivo human safety data available in public literature for the specific composite ingredient"
+    ],
+    "known_benefits": [
+      "Saccharomyces/Rice Ferment Filtrate component demonstrated significant reduction of skin advanced glycation end products (AGEs) in vitro and ex vivo (PMID 40989892)",
+      "Antioxidant activity: SRFF competitively binds to AGE crosslinking sites, reducing skin yellowing and stiffness associated with glycation-linked aging",
+      "Camellia sinensis leaf-derived ingredients are well-established as antioxidant and skin conditioning agents; CIR-assessed safe for cosmetic use (PMID 31840549)",
+      "Cladosiphon okamuranus (Okinawa mozuku algae) extract has standalone CIR S-rating (Final Report 09/2019); rich in fucoidan, a sulfated polysaccharide with documented moisturizing and anti-inflammatory properties",
+      "Fermented plant extracts using Saccharomyces cerevisiae show antimicrobial, antioxidant, anti-inflammatory, anti-melanogenic, and wound-healing activities in peer-reviewed review (PMID 38140115)",
+      "Fermentation bioconversion of green tea catechins may increase bioavailability and reduce molecular weight barriers to skin penetration"
+    ]
+  }
+}

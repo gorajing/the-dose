@@ -1,0 +1,87 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CHONDRUS CRISPUS EXTRACT",
+    "cas_number": null,
+    "common_names": [
+      "Irish moss extract",
+      "Red algae extract",
+      "Carragheen extract"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-25T00:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — Chondrus Crispus Extract row: Finding=S, Citation=Final Report Available from CIR 09/2021",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-36355018",
+      "source_type": "pubmed_study",
+      "title": "Physicochemical Evaluation of Personal Care Products Developed with Chondrus crispus Fractions Processed by Ecofriendly Methodologies. Mar Drugs. 2022. PMID 36355018.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36355018/",
+      "publication_date": "2022-11-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2021-09-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Chondrus Crispus Extract | S |  | Final Report Available from CIR 09/2021",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 121",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "ecff40ea048f1efb"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["36355018"],
+    "evidence_summary": "CHONDRUS CRISPUS EXTRACT is a whole-extract preparation of the red marine algae Chondrus crispus (Irish moss), containing sulfated polysaccharides (the precursor matrix from which carrageenan is isolated), proteins, mineral content, and water-soluble bioactives. The CIR Expert Panel concluded the extract is Safe (S, no qualifying conditions) in the September 2021 marine red algae group assessment — distinct from the broader marine algae cohort in that same assessment, which received Insufficient (I) findings (Asparagopsis Armata Extract, Calliblepharis Ciliata Extract, Ceramium Kondoi/Rubrum Extract, Chondracanthus Teedei Powder all rated I). Chondrus Crispus, Chondrus Crispus Extract, and Chondrus Crispus Powder all received the Safe finding, likely reflecting the species's centuries-long food and cosmetic use history. López-Hortas et al. (2022, PMID 36355018) characterized hydrothermal, microwave, and ultrasound extracts in body milks, oils, shampoos, and scrubs, finding viscosity and skin-applicability properties comparable to or better than synthetic-antioxidant controls. This packet covers the WHOLE extract — distinct from CARRAGEENAN (the isolated sulfated polysaccharide; separate INCI, CAS 9000-07-1, separate CIR 09/2015 assessment).",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Distinct INCI from CARRAGEENAN (the isolated sulfated polysaccharide derived from Chondrus crispus and other red algae). Carrageenan has its own CIR 09/2015 assessment, separate poligeenan controversy, and food-safety debate not directly applicable to whole-extract topical cosmetic use",
+      "Iodine content — red marine algae naturally accumulate iodine; PMID 32803579 documents oral-intake risk assessment for dietary Chondrus crispus consumption (Environ Sci Pollut Res 2020). Topical cosmetic exposure is orders of magnitude lower than dietary intake and is not a documented dermal concern in the CIR S finding",
+      "Whole-leaf macroalgae may also contain trace heavy metals (arsenic, cadmium) per the LactMed 'Sea Moss' entry (PMID 41730053) — relevant to oral 'sea moss' supplements, not directly to processed cosmetic-grade extract",
+      "The CIR 09/2021 marine red algae group assessment rated MOST other red algae species as Insufficient data (I) — the Safe finding is specific to Chondrus crispus and does not generalize to other red algae INCIs"
+    ],
+    "known_benefits": [
+      "Sulfated polysaccharide-rich whole extract — provides film-forming, mild thickening, and humectant properties in cosmetic formulations",
+      "CIR Expert Panel concluded Safe (S) in the September 2021 marine red algae group assessment, with no qualifying conditions — among the strongest possible CIR verdicts for a botanical extract",
+      "Chondrus crispus has a long history of food and cosmetic use (Irish moss, carrageen) supporting biocompatibility at topical exposures",
+      "Ecofriendly hydrothermal/microwave/ultrasound-extracted fractions perform comparably to synthetic antioxidant additives (BHT, alpha-tocopherol) in body care formulations (PMID 36355018)",
+      "Marketed for moisturization, soothing, and skin-conditioning — consistent with the polysaccharide and mineral content profile"
+    ]
+  }
+}

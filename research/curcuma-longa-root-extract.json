@@ -1,0 +1,113 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CURCUMA LONGA (TURMERIC) ROOT EXTRACT",
+    "cas_number": "84775-52-0",
+    "common_names": [
+      "Turmeric root extract",
+      "Curcuma longa extract",
+      "Turmeric extract"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-25T00:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "botanical-extract/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-2024-priorities",
+      "source_type": "cir_report",
+      "title": "CIR 2024 Final Priority List — Curcuma Longa (Turmeric) Root Extract listed for new safety assessment, FOU=177, CAS 84775-52-0; group of 5 Curcuma longa preparations proposed (total FOU=220)",
+      "url": "https://www.cir-safety.org/sites/default/files/2024_Final_Priorities.pdf",
+      "publication_date": "2023-09-15",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-38008088",
+      "source_type": "pubmed_study",
+      "title": "Di Lorenzo R, Forgione F, Bernardi A, Sacchi A, Laneri S, Greco G. Clinical Studies on Topical Curcumin (PMID 38008088), Skin Pharmacol Physiol. 2023;36(5):235-248",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38008088/",
+      "publication_date": "2023-11-26",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-27213821",
+      "source_type": "pubmed_study",
+      "title": "Vaughn AR, Branum A, Sivamani RK. Effects of Turmeric (Curcuma longa) on Skin Health: A Systematic Review of the Clinical Evidence (PMID 27213821), Phytother Res. 2016 Aug;30(8):1243-64",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27213821/",
+      "publication_date": "2016-08-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-22151933",
+      "source_type": "pubmed_study",
+      "title": "Kaur CD, Saraf S. Topical vesicular formulations of Curcuma longa extract on recuperating the ultraviolet radiation-damaged skin (PMID 22151933), J Cosmet Dermatol. 2011 Dec;10(4):260-5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22151933/",
+      "publication_date": "2011-12-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-2024-priorities",
+      "support_origin": "regulatory_inference",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Curcuma Longa (Turmeric) Root Extract                                             FOU = 177\nDefinition: Curcuma Longa (Turmeric) Root Extract is the extract of the roots of Curcuma longa.",
+        "page_reference": "2024_Final_Priorities.pdf, p. 9",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "c4a7e51d8b9f2306"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["38008088", "27213821", "22151933"],
+    "evidence_summary": "Curcuma Longa (Turmeric) Root Extract (CAS 84775-52-0) is the whole-extract preparation of the rhizomes of Curcuma longa L. (family Zingiberaceae). The principal bioactive constituents are the curcuminoids (curcumin, demethoxycurcumin, bisdemethoxycurcumin) plus essential-oil sesquiterpenes (turmerones); curcumin is responsible for the deep yellow color and most claimed cosmetic bioactivity. No CIR final safety assessment is currently published for this INCI: Curcuma Longa (Turmeric) Root Extract appears on the CIR 2024 Final Priority List (FOU=177, the highest of 5 Curcuma longa preparations grouped for a planned assessment with total FOU=220), and is verified absent from the September 2022, October 2024, and December 2017/July 2018 Quick Reference Tables. The packet conservatively codes the cir regulatory status as 'restricted' pending the CIR final report — paralleling the SODIUM HYALURONATE CROSSPOLYMER and Acacia Senegal Gum priority-list pattern. Topical clinical evidence is moderate: a systematic review of 18 clinical studies (Vaughn 2016, PMID 27213821) found 10/18 turmeric/curcumin trials reported statistically significant improvement across acne, psoriasis, atopic dermatitis, vitiligo, and hyperpigmentation; a 2023 review focused on topical curcumin (Di Lorenzo et al., PMID 38008088) characterizes topical curcumin as a 'safe and well-tolerated natural substance' with documented antioxidant, anti-inflammatory, and antimicrobial activity. A topical Curcuma longa whole-extract formulation study (Kaur & Saraf 2011, PMID 22151933) demonstrated improved skin hydration and sebum content in transfersomal cream over 6 weeks. The well-documented yellow-staining property of curcuminoids (skin and fabric) is a real cosmetic-formulation concern but not a toxicological hazard.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "No CIR final safety assessment published — Curcuma Longa (Turmeric) Root Extract is on the CIR 2024 Final Priority List for new assessment (FOU=177, group of 5 Curcuma longa preparations, total FOU=220). Verified absent from the September 2022, October 2024, and December 2017/July 2018 Quick Reference Tables. Packet conservatively codes cir status as 'restricted' pending final report.",
+      "Yellow staining: curcuminoids strongly stain skin (transient) and fabric (persistent). This is a documented cosmetic-formulation handling concern, not a toxicological hazard.",
+      "Contact dermatitis and sensitization potential reported in the literature — turmeric/curcumin has been implicated in occupational and patch-test-positive contact allergic reactions, though incidence in cosmetic use is low. A 2025 randomized controlled HRIPT clinical protocol (PMID 40721249, BMJ Open) is currently evaluating turmeric/EGCG emulgel sensitization in 60 healthy volunteers — results pending.",
+      "Plant-part identity discipline: Curcuma longa has multiple distinct INCI preparations (Root Extract, Root Oil, Root Powder, Rhizome Extract, Leaf Extract) with different FOUs (177, 17, 15, 6, 5 respectively per CIR 2024 priorities). This packet covers ROOT EXTRACT specifically — formulators using other Curcuma longa preparations should not inherit this packet's evidence wholesale.",
+      "Curcumin oral bioavailability is famously poor; the extract's whole-curcuminoid profile (with co-extracted turmerones) is documented in research literature as a different pharmacological profile than isolated curcumin alone."
+    ],
+    "known_benefits": [
+      "Antioxidant activity: curcuminoids are potent radical scavengers and chelators; documented in topical UV-protection research (PMID 22151933 demonstrates photoprotective effect of topical Curcuma longa extract vesicular formulation).",
+      "Anti-inflammatory activity: curcumin modulates NF-kB, COX-2, and pro-inflammatory cytokine pathways; supports topical claims for acne, psoriasis, atopic dermatitis (Vaughn 2016 PMID 27213821 systematic review found 10/18 clinical trials with statistically significant skin-condition improvement).",
+      "Anti-microbial activity: curcuminoids show in vitro activity against acne-relevant bacteria; supports cosmetic positioning for blemish-prone skin (Di Lorenzo 2023 PMID 38008088).",
+      "Skin brightening / hyperpigmentation: curcumin inhibits melanin synthesis pathways; a recurring topical-clinical-trial endpoint with mixed-but-positive efficacy across small studies (Vaughn 2016 review).",
+      "Skin hydration / barrier: whole-extract formulation (transfersomal cream) improved hydration and sebum content over 6 weeks of topical application (Kaur & Saraf 2011 PMID 22151933).",
+      "Plant: Curcuma longa L., family Zingiberaceae (ginger family); cosmetic INCI preparation is the whole-rhizome extract (curcuminoids + turmerones + polysaccharides) — distinguished from isolated CURCUMIN (single-molecule, separate INCI)."
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "STEARIC ACID",
+    "cas_number": "57-11-4",
+    "common_names": [
+      "Octadecanoic acid",
+      "n-Octadecanoic acid",
+      "Stearophanic acid",
+      "C18:0 fatty acid"
+    ],
+    "chemical_formula": "C18H36O2",
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-14T02:45:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Stearic Acid row: Finding 'S' (Safe), Citation 'JACT 6(3):321-401, 1987 confirmed 06/05 IJT 25(S2), 2006'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-14T02:45:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-1987",
+      "source_type": "cir_report",
+      "title": "CIR Final Report on the Safety Assessment of Oleic Acid, Lauric Acid, Palmitic Acid, Myristic Acid, and Stearic Acid (J Am Coll Toxicol 6(3):321-401, 1987; reaffirmed June 2005, republished Int J Toxicol 25(Suppl 2), 2006)",
+      "url": "https://www.cir-safety.org/sites/default/files/115_draft_steary_suppl3.pdf",
+      "publication_date": "1987-09-01",
+      "retrieved_at": "2026-04-14T02:45:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2006-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Stearic Acid | S | [no detail column entry] | JACT 6(3):321-401, 1987 confirmed 06/05 IJT 25(S2), 2006",
+        "page_reference": "QRT-122017revised072018.pdf, p. 127",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp127stear06"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "Stearic Acid (octadecanoic acid; CAS 57-11-4; C18H36O2) is a C18 saturated fatty acid — one of the most abundant saturated fatty acids in animal and vegetable fats, and a primary component of cocoa butter, shea butter, and palm oil. In cosmetic formulations it functions as an emulsion stabilizer, pH adjuster (via saponification with alkaline ingredients to form in-situ stearate soaps), emollient, and opacifier. Stearic acid is particularly important in 'self-emulsifying' cream bases where it is neutralized with sodium hydroxide or triethanolamine to form sodium stearate or TEA-stearate, which then acts as the primary surfactant for oil-in-water emulsification. The Cosmetic Ingredient Review Expert Panel originally assessed Stearic Acid together with Oleic, Lauric, Palmitic, and Myristic Acid in 1987 (J Am Coll Toxicol 6(3):321-401) and concluded all five fatty acids are safe as used in cosmetics. The 1987 conclusion was reaffirmed in June 2005 (republished Int J Toxicol 25(Suppl 2), 2006). The Panel noted that Stearic Acid was reported to be used at up to 37.4% in rinse-off products (bath soaps and detergents) and up to 21% in leave-on products (eyebrow pencil). Clinical repeated insult patch tests, maximization tests, and prophetic patch tests with cosmetic formulations containing Stearic Acid at concentrations ranging from less than 1% to 13% showed no primary or cumulative irritation or sensitization. Acute and chronic toxicity studies demonstrated negligible adverse effects. Stearic Acid is FDA Generally Recognized As Safe (GRAS) as a direct and indirect food substance and is a natural component of many edible fats. The QRT row carries no conditions or concentration limits.",
+    "evidence_quality": "limited",
+    "known_concerns": [],
+    "known_benefits": [
+      "Emulsion stabilizer and co-emulsifier — the de facto fatty acid for self-emulsifying cream base formulations via in-situ saponification with NaOH or TEA",
+      "Opacifier and pearlizing agent that provides the characteristic opaque white appearance of cream formulations",
+      "Emollient with skin-compatible profile — naturally present in human sebum and dietary fats",
+      "CIR Expert Panel concluded safe as used in cosmetics (JACT 6(3):321-401, 1987; reaffirmed 2005) — assessment also covers oleic, lauric, palmitic, and myristic acids",
+      "FDA Generally Recognized As Safe (GRAS) as a direct and indirect food substance; used up to 37.4% in rinse-off bath soaps without safety concerns in the CIR assessment"
+    ]
+  }
+}

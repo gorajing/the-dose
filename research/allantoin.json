@@ -1,0 +1,85 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ALLANTOIN",
+    "cas_number": "97-59-6",
+    "common_names": [
+      "5-Ureidohydantoin",
+      "(2,5-Dioxo-4-imidazolidinyl)urea",
+      "Glyoxyldiureide",
+      "Alantan"
+    ],
+    "chemical_formula": "C4H6N4O3",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-13T06:30:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Allantoin row: Finding 'S' (Safe), Citation 'IJT 29(Suppl. 2):84-97, 2010'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-13T06:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-becker-2010",
+      "source_type": "pubmed_study",
+      "title": "Final Report of the Safety Assessment of Allantoin and Its Related Complexes (Becker, Bergfeld, Belsito et al., Int J Toxicol 29(Suppl 2):84-97, 2010)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20448269/",
+      "publication_date": "2010-05-01",
+      "retrieved_at": "2026-04-13T06:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2010-05-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Allantoin | S | [no detail column entry] | IJT 29(Suppl. 2): 84-97, 2010",
+        "page_reference": "QRT-122017revised072018.pdf, p. 4",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp4allantoin10"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "20448269"
+    ],
+    "evidence_summary": "Allantoin (5-ureidohydantoin; (2,5-dioxo-4-imidazolidinyl)urea; CAS 97-59-6; C4H6N4O3) is a small heterocyclic molecule that occurs naturally in comfrey root, chamomile, and as a metabolite of uric acid in most mammals (but not humans, who lack urate oxidase and instead excrete uric acid directly). In cosmetic formulations it functions as a skin conditioning agent with well-documented soothing, keratolytic, and wound-healing-support properties. The CIR Expert Panel assessed allantoin together with 6 related complexes (allantoin ascorbate, allantoin biotin, allantoin galacturonic acid, allantoin glycyrrhetinic acid, allantoin panthenol, and allantoin polygalacturonic acid) and concluded that these ingredients are safe in the product categories and concentrations reviewed (Becker, Bergfeld, Belsito et al., Final Report of the Safety Assessment of Allantoin and Its Related Complexes, Int J Toxicol 29(Suppl 2):84-97, 2010, PMID 20448269). At the time of the assessment, allantoin was reported in 1,376 cosmetic products at concentrations up to 2%. The assessment noted that several of the complexes (allantoin ascorbate, allantoin biotin, allantoin glycyrrhetinic acid, allantoin panthenol) incorporate active ingredients that had already been individually determined safe by the CIR Panel in prior assessments. The QRT row carries no conditions or concentration limits. Allantoin is widely used in post-procedure skincare, diaper rash products, after-sun formulations, sensitive-skin moisturizers, and wound care — it pairs well with other soothing actives like panthenol and bisabolol.",
+    "evidence_quality": "moderate",
+    "known_concerns": [],
+    "known_benefits": [
+      "Skin-soothing active with documented keratolytic, moisturizing, and wound-healing-support properties — commonly used in post-procedure skincare, diaper rash products, and sensitive-skin formulations",
+      "Naturally occurs in comfrey root, chamomile, and other botanicals; also synthesized for cosmetic use at predictable purity",
+      "CIR Expert Panel concluded safe as used in cosmetics (Becker et al., IJT 2010, PMID 20448269) — same assessment clears six related allantoin complexes",
+      "Widely formulated: 1,376 cosmetic products reported in the CIR 2010 assessment at concentrations up to 2%",
+      "Pairs synergistically with other soothing actives like panthenol, bisabolol, and centella/madecassoside for barrier-repair formulations"
+    ]
+  }
+}

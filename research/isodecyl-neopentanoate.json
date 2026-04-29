@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ISODECYL NEOPENTANOATE",
+    "cas_number": "60209-82-7",
+    "common_names": [
+      "Isodecyl pivalate",
+      "Ceraphyl SLK",
+      "8-methylnonyl 2,2-dimethylpropanoate"
+    ],
+    "chemical_formula": "C15H30O2",
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — ISODECYL NEOPENTANOATE row: Finding=SQ, Detail=safe for use in cosmetics when formulated to be non-irritating, Citation=IJT 34(Suppl.2):5-69, 2015",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe for use in cosmetics when formulated to be non-irritating",
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Isodecyl Neopentanoate  SQ  safe for use in cosmetics when formulated to be non-irritating  IJT 34(Suppl.2):5-69, 2015",
+        "page_reference": "QRT-122017revised072018.pdf, p. 64",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a3f1c9d2e847b506"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "Isodecyl Neopentanoate (CAS 60209-82-7) is a branched-chain alkyl ester formed by esterification of isodecyl alcohol with pivalic acid (neopentanoic acid / 2,2-dimethylpropanoic acid). It functions as a lightweight, non-greasy emollient and skin-conditioning agent. The CIR Expert Panel assessed this ingredient as part of its 2013 Amended Safety Assessment of Alkyl Esters (IJT 34 Suppl. 2, 2015), assigning a qualified-safe (SQ) verdict: safe for use in cosmetics when formulated to be non-irritating. No dedicated PubMed literature on safety of this specific ingredient was identified. The ingredient is listed in the EU CosIng general inventory but verification was not possible via the JS-rendered SPA.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "EU SDS classification (H410): very toxic to aquatic life with long lasting effects — environmental hazard relevant to rinse-off formulations and manufacturing waste, not a consumer dermal safety concern at cosmetic use levels"
+    ],
+    "known_benefits": [
+      "Lightweight, low-viscosity branched ester emollient providing a dry, non-greasy skin feel",
+      "Excellent spreadability and compatibility with UV filters; commonly used in sunscreen and skin-care formulations",
+      "Commercially available as Ceraphyl SLK (Ashland); structurally stable branched-chain ester with good oxidative stability",
+      "Assessed safe for cosmetic use by CIR Expert Panel under the Alkyl Esters group assessment (IJT 34 Suppl. 2, 2015)"
+    ]
+  }
+}

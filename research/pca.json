@@ -1,0 +1,122 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PCA",
+    "cas_number": "98-79-3",
+    "common_names": [
+      "Pyrrolidone Carboxylic Acid",
+      "Pyroglutamic Acid",
+      "Pidolic Acid",
+      "2-Pyrrolidone-5-Carboxylic Acid",
+      "L-PCA"
+    ],
+    "chemical_formula": "C5H7NO3",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — PCA row: Finding=SQ, Citation=IJT 18(S2):25-34, 1999; Final report 12/2014 available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-31522652",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of PCA (2-Pyrrolidone-5-Carboxylic Acid) and Its Salts as Used in Cosmetics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31522652/",
+      "publication_date": "2019-09-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-19469932",
+      "source_type": "pubmed_study",
+      "title": "Pyrrolidone carboxylic acid and the skin",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19469932/",
+      "publication_date": "1981-06-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-19857209",
+      "source_type": "pubmed_study",
+      "title": "Natural moisturizing factor components in the stratum corneum as biomarkers of filaggrin genotype: evaluation of minimally invasive methods",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19857209/",
+      "publication_date": "2009-11-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-27028209",
+      "source_type": "pubmed_study",
+      "title": "Variation in the activities of late stage filaggrin processing enzymes, calpain-1 and bleomycin hydrolase, together with pyrrolidone carboxylic acid levels, corneocyte phenotypes and plasmin activities in non-sun-exposed and sun-exposed facial stratum corneum of different ethnicities",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27028209/",
+      "publication_date": "2016-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "should not be used in cosmetic products in which N-nitroso compounds can be formed",
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "PCA\tSQ\tsafe as used; should not be used in cosmetic products in which N-nitroso compounds can be formed\tIJT 18(S2):25-34, 1999; Final report 12/2014 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 82",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "eb93f7b2fdbb36cd"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["31522652", "19469932", "19857209", "27028209"],
+    "evidence_summary": "The CIR Expert Panel (2019, IJT 38(S2):5S-11S) reassessed PCA (the free acid) and its salts together, confirming they are safe in cosmetics at present practices of use and concentration, provided they are not used in formulations where N-nitroso compounds can form. PCA is the second most abundant component of the skin's natural moisturizing factor (NMF), derived from filaggrin proteolysis; stratum corneum PCA levels track filaggrin genotype and serve as a validated biomarker. As a humectant, formulations containing at least 2% PCA in an appropriate vehicle improve dry skin conditions.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Should not be incorporated into formulations where N-nitroso compound formation is possible"
+    ],
+    "known_benefits": [
+      "Major component of the skin's natural moisturizing factor (NMF); second most abundant NMF constituent at ~12% of total",
+      "Highly hygroscopic humectant derived endogenously from filaggrin proteolysis in the stratum corneum",
+      "Effective skin conditioning agent; formulations with >=2% PCA in appropriate vehicles improve dry skin",
+      "Nonirritating and nonsensitizing at cosmetic use concentrations per CIR assessment",
+      "Stratum corneum PCA levels are a validated biomarker of filaggrin gene status"
+    ]
+  }
+}

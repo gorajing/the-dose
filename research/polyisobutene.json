@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "POLYISOBUTENE",
+    "cas_number": "9003-27-4",
+    "common_names": [
+      "Polyisobutene",
+      "PIB",
+      "Polyisobutylene"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T20:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (October 2024) — POLYISOBUTENE row: Finding=S, Citation=IJT 27 (Suppl. 4):83-106, 2008; IJT 39(S2):59-90, 2020",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+      "publication_date": "2024-10-01",
+      "retrieved_at": "2026-04-24T20:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2008",
+      "source_type": "cir_report",
+      "title": "Final report of the cosmetic ingredient review expert panel on the safety assessment of Polyisobutene and Hydrogenated Polyisobutene as used in cosmetics (IJT Vol. 27 Suppl. 4:83-106, 2008; PMID 19101833)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19101833/",
+      "publication_date": "2008-01-01",
+      "retrieved_at": "2026-04-24T20:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2020",
+      "source_type": "cir_report",
+      "title": "Safety Assessment of Polyene Group as Used in Cosmetics — reaffirmation of Polyisobutene and Hydrogenated Polyisobutene (IJT Vol. 39 S2:59S-90S, 2020; PMID 32975153)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32975153/",
+      "publication_date": "2020-09-01",
+      "retrieved_at": "2026-04-24T20:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Polyisobutene    S                   IJT 27 (Suppl. 4):83-106, 2008;IJT 39(S2):59-90,2020",
+        "page_reference": "QRT-Update-100824_0.pdf, p. 249",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "f5e3a1b2c4d7e8f9"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "19101833",
+      "32975153"
+    ],
+    "evidence_summary": "Polyisobutene is a synthetic hydrocarbon polymer (homopolymer of isobutene) used as a film-former and emollient binder in cosmetics. The CIR Expert Panel conducted a full safety assessment co-covering Polyisobutene and Hydrogenated Polyisobutene (IJT 2008, PMID 19101833): the ingredient is not a dermal irritant, not a sensitizer, not phototoxic, and not carcinogenic in mouse studies. Very limited systemic absorption is expected due to large polymer molecular weight and low water solubility. The 2020 reaffirmation (PMID 32975153) reviewed the polyene group including Polyisobutene and confirmed the original safe conclusion remains in force.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Non-biodegradable synthetic polymer — environmental persistence concern (not a human safety concern at cosmetic use concentrations)"
+    ],
+    "known_benefits": [
+      "Effective film-forming emollient and binder; used in lip products, mascaras, and skincare at concentrations up to approximately 95% in some lipstick formulations",
+      "Not a dermal irritant or sensitizer at cosmetic use concentrations (CIR 2008)",
+      "Not phototoxic or photoallergenic — suitable for leave-on sun-exposed formulations",
+      "Fully synthetic — no refining-history conditions or PAH contamination risk unlike petrolatum",
+      "Not carcinogenic in animal studies; did not promote carcinogenicity of DMBA in mouse studies"
+    ]
+  }
+}

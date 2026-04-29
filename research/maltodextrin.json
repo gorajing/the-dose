@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "MALTODEXTRIN",
+    "cas_number": "9050-36-6",
+    "common_names": [
+      "Maltodextrin",
+      "Starch hydrolysate"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T18:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — MALTODEXTRIN row: Finding=S, Citation='Final report 09/2015 available from CIR'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Maltodextrin | S | | Final report 09/2015 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 73",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a3f9b1c4e82d7f56"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "Maltodextrin (CAS 9050-36-6) is a polysaccharide derived by partial hydrolysis of starch (typically corn, wheat, or potato), yielding a mixture of glucose oligomers with dextrose equivalent (DE) less than 20. In cosmetics it functions as a binder, absorbent, and film-former. The CIR Expert Panel assessed maltodextrin and issued a final safety report in September 2015, finding it safe for use in cosmetic formulations (Finding=S, no qualifying conditions). No dedicated peer-reviewed PubMed studies on cosmetic skin safety of maltodextrin were identified; the evidence base rests on the CIR assessment and the ingredient's long history of food use (FDA GRAS).",
+    "evidence_quality": "limited",
+    "known_concerns": [],
+    "known_benefits": [
+      "Functions as binder, absorbent, and film-former in cosmetic formulations",
+      "High-molecular-weight polysaccharide with negligible skin penetration at typical use concentrations",
+      "CIR Expert Panel concluded safe as used in cosmetics (Final report 09/2015)",
+      "Long history of safe food use; FDA GRAS status supports safety plausibility"
+    ]
+  }
+}

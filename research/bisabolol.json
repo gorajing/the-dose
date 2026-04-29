@@ -1,0 +1,110 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "BISABOLOL",
+    "cas_number": "515-69-5",
+    "common_names": [
+      "alpha-Bisabolol",
+      "α-Bisabolol",
+      "(-)-alpha-Bisabolol",
+      "Levomenol"
+    ],
+    "chemical_formula": "C15H26O",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T18:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — BISABOLOL row: Finding=S, Citation=IJT 18(S3):33-40, 1999",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-24894548",
+      "source_type": "pubmed_study",
+      "title": "Alpha-bisabolol reduces pro-inflammatory cytokine production and ameliorates skin inflammation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24894548/",
+      "publication_date": "2014-01-01",
+      "retrieved_at": "2026-04-22T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-29025339",
+      "source_type": "pubmed_study",
+      "title": "Bisabolol (IJT Safety Assessment re-review, Fiume MM, Int J Toxicol 2017 36(5 Suppl 2):24S-25S)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29025339/",
+      "publication_date": "2017-09-01",
+      "retrieved_at": "2026-04-22T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-38433250",
+      "source_type": "pubmed_study",
+      "title": "The combination of allantoin, bisabolol, D-panthenol and dipotassium glycyrrhizinate mitigates UVB-induced PGE(2) synthesis by keratinocytes",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38433250/",
+      "publication_date": "2024-01-01",
+      "retrieved_at": "2026-04-22T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Bisabolol S  IJT 18(S3):33-40, 1999",
+        "page_reference": "QRT-122017revised072018.pdf, p. 13",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a3f2c8e1d94b7051"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["24894548", "29025339", "38433250", "38527566"],
+    "evidence_summary": "Bisabolol (as the cosmetically relevant (−)-α-enantiomer, CAS 23089-26-1, or the racemic mixture, CAS 515-69-5) has been assessed safe for use in cosmetic formulations by the CIR Expert Panel (1999, reaffirmed 2015). In vitro and in vivo studies support anti-inflammatory activity via reduction of pro-inflammatory cytokines; genotoxicity studies (Ames, chromosome aberration, Drosophila SMART assay) were negative. Dermal toxicity NOAEL was 200 mg/kg/day at a 4% α-bisabolol solution in a 28-day rat study; maximum reported use concentration in leave-on products is 1%.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Penetration enhancer activity — may increase dermal absorption of co-formulated ingredients whose safety depends on limited absorption (notably when used with propylene glycol)",
+      "Case reports of contact sensitization in atopic dermatitis patients at 1–5% patch test concentrations; rare, not seen in general population at cosmetic use levels",
+      "Cytotoxic to Salmonella TA100 strain without metabolic activation at high in vitro concentrations — not relevant to cosmetic use levels"
+    ],
+    "known_benefits": [
+      "Anti-inflammatory and anti-irritant activity — reduces pro-inflammatory cytokine production in skin",
+      "Soothing agent widely used in sensitive-skin and baby product formulations",
+      "Mild skin-lightening effect via inhibition of melanogenesis (inhibits intracellular cAMP elevation)",
+      "Naturally sourced from chamomile (Matricaria recutita) essential oil and Brazilian candeia tree (Vanillosmopsis erythropappa) bark; also available synthetic"
+    ]
+  }
+}

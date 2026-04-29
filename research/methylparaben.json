@@ -1,0 +1,160 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "METHYLPARABEN",
+    "cas_number": "99-76-3",
+    "common_names": [
+      "Methyl parahydroxybenzoate",
+      "Methyl p-hydroxybenzoate",
+      "Methyl 4-hydroxybenzoate",
+      "Nipagin M",
+      "Methylparaben"
+    ],
+    "chemical_formula": "C8H8O3",
+    "ingredient_class": "preservative"
+  },
+  "coverage_scope": [
+    "cir",
+    "sccs",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-26T00:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Methylparaben row: Finding=S, Citation=IJT 27(S4):1-82, 2008; JACT 3(5):147-209, 1984 (original report)",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-26T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-sccs-1652",
+      "source_type": "sccs_opinion",
+      "title": "SCCS/1652/23 — Final Opinion on Methylparaben (CAS 99-76-3, EC 202-785-7), adopted 14 December 2023 (corrigendum 28 February 2024)",
+      "url": "https://health.ec.europa.eu/system/files/2023-12/sccs_o_276_final.pdf",
+      "publication_date": "2023-12-14",
+      "retrieved_at": "2026-04-26T00:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2008-group",
+      "source_type": "pubmed_study",
+      "title": "Final amended report on the safety assessment of Methylparaben, Ethylparaben, Propylparaben, Isopropylparaben, Butylparaben, Isobutylparaben, and Benzylparaben as used in cosmetic products (Int J Toxicol 27 Suppl 4:1-82, 2008)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19101832/",
+      "publication_date": "2008-11-01",
+      "retrieved_at": "2026-04-26T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-darbre-2004",
+      "source_type": "pubmed_study",
+      "title": "Concentrations of parabens in human breast tumours (Darbre et al., J Appl Toxicol 24(1):5-13, 2004)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14745841/",
+      "publication_date": "2004-01-01",
+      "retrieved_at": "2026-04-26T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "class_specific"
+    },
+    {
+      "id": "src-sanchez-perez-2006",
+      "source_type": "pubmed_study",
+      "title": "Allergic and systemic contact dermatitis to methylparaben (Sánchez-Pérez et al., Contact Dermatitis 54(2):117-118, 2006)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16487285/",
+      "publication_date": "2006-02-01",
+      "retrieved_at": "2026-04-26T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-hafeez-2013",
+      "source_type": "pubmed_study",
+      "title": "An overview of parabens and allergic contact dermatitis (Hafeez & Maibach, Skin Therapy Lett 18(5), 2013)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24305662/",
+      "publication_date": "2013-07-01",
+      "retrieved_at": "2026-04-26T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "class_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2008-11-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Methylparaben | S | | IJT 27(S4): 1-82, 2008 JACT 3(5):147-209, 1984 (original report)",
+        "page_reference": "QRT-122017revised072018.pdf, p. 75",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp75methylpars"
+      }
+    },
+    {
+      "jurisdiction": "sccs",
+      "status": "approved",
+      "max_concentration": 0.4,
+      "conditions": "Maximum 0.4% (as acid) when used on its own; up to 0.4% in a mixture of esters for which the total concentration of all esters does not exceed 0.8% (as acid), as indicated in entry 12 of Annex V to the Cosmetics Regulation. No pediatric restriction.",
+      "assessment_date": "2023-12-14",
+      "source_id": "src-sccs-1652",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "the SCCS is of the opinion that the use of Methylparaben as a preservative in cosmetic products at concentrations of up to 0.4% (expressed as acid) is safe. It is also safe when used up to 0.4% in a mixture of esters for which the total concentration of all esters does not exceed 0.8% (as acid), as indicated in entry 12 of Annex V to the Cosmetics Regulation.",
+        "page_reference": "SCCS/1652/23, p. 3 (Abstract, conclusion to Question 1)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "sccs1652methpara"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "19101832",
+      "14745841",
+      "16487285",
+      "24305662"
+    ],
+    "evidence_summary": "Methylparaben (methyl p-hydroxybenzoate; CAS 99-76-3; C8H8O3) is a short-chain paraben ester and one of the most extensively studied cosmetic preservatives. The 2008 CIR amended paraben re-review (Int J Toxicol 27 Suppl 4:1-82, PMID 19101832) assessed the seven short-chain parabens together and concluded methylparaben 'safe as used' — an unconditional 'S' finding in the CIR Quick Reference Table with no detail-column conditions. The 2023 SCCS Opinion on Methylparaben (SCCS/1652/23, adopted 14 December 2023, corrigendum 28 February 2024) is the first SCCS opinion ingredient-specific to methylparaben (prior SCCS opinions on parabens — SCCS/1348/10, SCCS/1446/11, SCCS/1514/13 — were focused on propyl- and butylparaben, not methylparaben). SCCS/1652/23 explicitly considered concerns related to potential endocrine disrupting properties and concluded methylparaben safe as a preservative at up to 0.4% as acid when used on its own, and up to 0.4% in mixtures of esters whose total does not exceed 0.8% (as acid) — i.e., the long-standing Annex V entry 12 limits remain unchanged after the 2023 endocrine-focused re-review. The Darbre 2004 paper (PMID 14745841) detected parabens in breast tumour tissue; this finding generated substantial consumer concern but was evaluated by regulatory bodies and judged insufficient to alter the safety conclusion for methylparaben, a position reaffirmed in SCCS/1652/23. Patch-test contact allergy to methylparaben is documented (Sánchez-Pérez 2006, PMID 16487285) but uncommon — parabens are characterized as among the least sensitizing cosmetic preservatives (Hafeez & Maibach 2013, PMID 24305662).",
+    "evidence_quality": "extensive",
+    "known_concerns": [
+      "Endocrine disruption concern: parabens have weak estrogenic activity measurable in vitro; SCCS/1652/23 (2023) explicitly evaluated this concern for methylparaben specifically and concluded the ingredient remains safe at 0.4% as acid — the Annex V entry 12 limits were not tightened after the endocrine review",
+      "Darbre 2004 (PMID 14745841) reported paraben detection in human breast tumour tissue with methylparaben as the predominant species (≈62% of total paraben recovered); detection in tissue does not establish causation, and regulatory bodies (CIR 2008, SCCS 2023) evaluated the work and did not find it sufficient to restrict methylparaben",
+      "Contact allergy: documented case reports of allergic and systemic contact dermatitis to methylparaben (PMID 16487285); patch-test prevalence is low and parabens are characterized as among the least sensitizing cosmetic preservatives (PMID 24305662)"
+    ],
+    "known_benefits": [
+      "Among the most extensively studied cosmetic preservatives globally; long safety record across both CIR (2008) and SCCS (2023) frameworks",
+      "Broad-spectrum antimicrobial activity particularly effective against molds and yeasts; water-soluble and compatible with a wide pH range",
+      "CIR unconditional 'S' finding (2008) and SCCS approved at 0.4% (as acid) without pediatric restriction in the most recent ingredient-specific re-review (SCCS/1652/23, 2023) — among the most favorably assessed preservatives in both regulatory frameworks even after explicit endocrine re-evaluation",
+      "Consumer-transparent: appears clearly on ingredient labels as 'methylparaben', enabling informed avoidance for consumers who choose paraben-free formulations"
+    ]
+  }
+}

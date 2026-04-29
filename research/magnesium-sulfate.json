@@ -1,0 +1,85 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "MAGNESIUM SULFATE",
+    "cas_number": "7487-88-9",
+    "common_names": [
+      "Epsom salt",
+      "magnesium sulphate"
+    ],
+    "chemical_formula": "MgSO4",
+    "ingredient_class": "ph_buffer"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) \u2014 MAGNESIUM SULFATE row: Finding=S, Citation=IJT 37(Suppl. 1):47-54, 2018",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-29761729",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Magnesium Sulfate as Used in Cosmetics (IJT 37(Suppl. 1):47-54, 2018)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29761729/",
+      "publication_date": "2018-05-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2018-05-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Magnesium Sulfate\tS\t\tIJT 37(Suppl. 1):47-54, 2018",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 272",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "9a0eede692b06c7a"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "29761729",
+      "27417258"
+    ],
+    "evidence_summary": "The CIR Expert Panel concluded that Magnesium Sulfate is safe in cosmetics in the present practices of use and concentration described in the safety assessment (IJT 37(Suppl. 1):47-54, 2018). A topical safety study noted it is widely used in cosmetic and medicine and demonstrated safety in preclinical and Phase I clinical studies.",
+    "evidence_quality": "moderate",
+    "known_concerns": [],
+    "known_benefits": [
+      "pH buffering",
+      "mineral salt / bulking agent",
+      "osmotic agent (bath soaks / Epsom salt applications)"
+    ]
+  }
+}

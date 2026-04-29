@@ -1,0 +1,76 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PELARGONIUM GRAVEOLENS FLOWER OIL",
+    "cas_number": "90082-51-2",
+    "common_names": ["Geranium flower oil", "Rose geranium oil", "Geranium oil"],
+    "chemical_formula": null,
+    "ingredient_class": "fragrance"
+  },
+  "coverage_scope": ["pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-pubmed-23027699",
+      "source_type": "pubmed_study",
+      "title": "Chemical composition and biological activities of polar extracts and essential oil of rose-scented geranium, Pelargonium graveolens",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23027699/",
+      "publication_date": "2013-08-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-17428070",
+      "source_type": "pubmed_study",
+      "title": "Fragrance compound geraniol forms contact allergens on air exposure. Identification and quantification of oxidation products and effect on skin sensitization",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17428070/",
+      "publication_date": "2007-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-37522103",
+      "source_type": "pubmed_study",
+      "title": "Safety and efficacy of a feed additive consisting of an essential oil from the herbaceous parts of Pelargonium graveolens L'Her. (geranium rose oil) for all animal species (FEFANA asbl)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37522103/",
+      "publication_date": "2023-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["23027699", "17428070", "37522103"],
+    "evidence_summary": "Pelargonium Graveolens Flower Oil is a volatile essential oil distilled from the flowers of rose geranium (Pelargonium graveolens, Geraniaceae), used primarily as a fragrance and masking agent in cosmetics. Its major constituents are beta-citronellol (~19-22%), geraniol (~11-23%), citronellyl formate (~13%), and linalool (~3-4%). No completed CIR safety assessment exists as of 2026; CIR listed Pelargonium graveolens-derived ingredients on its 2024/2025 pending docket. An EFSA (2023) assessment for animal feed use found the oil safe at proposed use levels but flagged it as a skin and respiratory sensitiser at occupational handling concentrations. Geraniol, a major constituent, is documented to form oxidized contact allergens on air exposure (Hagvall et al., 2007).",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "Contains geraniol, citronellol, and linalool — all EU Annex III-listed fragrance allergens requiring label disclosure above threshold concentrations (0.01% in leave-on, 0.1% in rinse-off products). Note: the Pelargonium oil itself is a general-inventory ingredient; it is the constituent terpenes that carry the Annex III allergen obligation.",
+      "Geraniol undergoes autoxidation on air exposure to form hydroperoxide and aldehyde derivatives (geranial, neral) with moderate sensitizing capacity — substantially higher than pure geraniol (PMID 17428070).",
+      "EFSA (2023) classified the essential oil as a skin and eye irritant and skin and respiratory sensitiser at occupational handling levels (PMID 37522103); context is animal feed, not topical cosmetic use, but the constituent-level hazard is relevant.",
+      "CIR formal assessment is pending (2024/2025 docket) — no US regulatory safety conclusion available."
+    ],
+    "known_benefits": [
+      "Widely used fragrance and masking ingredient with long history in perfumery and cosmetics",
+      "Demonstrated antimicrobial activity against multiple bacterial strains in vitro (PMID 23027699)",
+      "Antioxidant activity attributed to high citronellol and geraniol content (PMID 23027699)"
+    ]
+  }
+}

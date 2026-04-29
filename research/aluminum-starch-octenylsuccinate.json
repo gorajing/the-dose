@@ -1,0 +1,107 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ALUMINUM STARCH OCTENYLSUCCINATE",
+    "cas_number": "9087-61-0",
+    "common_names": [
+      "Aluminum starch octenylsuccinate",
+      "Starch, hydrogen octenylbutanedioate, aluminum salt",
+      "Modified starch aluminum salt"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": null
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Aluminum Starch Octenylsuccinate row: Finding=SQ, Detail='safe as used provided that established limitations imposed on heavy metal concentrations are not exceeded', Citation=IJT 21(S1):1-7, 2002",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-2002",
+      "source_type": "pubmed_study",
+      "title": "Final report on the safety assessment of aluminum starch octenylsuccinate (Nair B, Yamarik TA; CIR Expert Panel, Int J Toxicol 21(Suppl 1):1-7, 2002)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12042058/",
+      "publication_date": "2002-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-2023",
+      "source_type": "pubmed_study",
+      "title": "Aluminum Starch Octenylsuccinate (Akinsulie A et al.; CIR Expert Panel re-review, Int J Toxicol 42(3_suppl):12S-13S, 2023)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37774506/",
+      "publication_date": "2023-12-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-2018",
+      "source_type": "pubmed_study",
+      "title": "Safety assessment of starch-based personal care products: Nanocapsules and pickering emulsions (Marto J et al., Toxicol Appl Pharmacol 342:14-21, 2018)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29407772/",
+      "publication_date": "2018-03-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe as used provided that established limitations imposed on heavy metal concentrations are not exceeded",
+      "assessment_date": "2002-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Aluminum Starch Octenylsuccinate | SQ | safe as used provided that established limitations imposed on heavy metal concentrations are not exceeded | IJT 21(S1):1-7, 2002",
+        "page_reference": "QRT-122017revised072018.pdf, p. 5",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a8f2c1d4e9b37c5f"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["12042058", "37774506", "29407772"],
+    "evidence_summary": "Aluminum Starch Octenylsuccinate (CAS 9087-61-0) is the aluminum salt of octenylsuccinic acid-modified starch, used as an absorbent, anti-caking agent, and viscosity modifier in cosmetic powders, deodorants, and primers at concentrations up to 30%. The CIR Expert Panel conducted a full safety assessment in 2002 (Nair & Yamarik, IJT 21(S1):1-7, PMID 12042058) covering oral, dermal, ocular, and inhalation toxicity data; no adverse systemic, reproductive, developmental, or sensitization effects were found. The panel determined the ingredient safe as used provided that heavy metal concentration limits applicable to modified food starches are not exceeded. In 2023, the CIR Expert Panel reviewed updated use data and confirmed the ingredient remains acceptable for cosmetic use (Akinsulie et al., IJT 42(3_suppl):12S-13S, PMID 37774506). Consumer concern about systemic aluminum exposure from cosmetics (e.g., antiperspirant/breast cancer hypotheses) is addressed factually by the CIR assessment: the modified starch matrix significantly limits aluminum bioavailability compared to soluble aluminum salts, and the 2002 and 2023 CIR reviews found no evidence of systemic aluminum toxicity from cosmetic use of this ingredient at reported concentrations.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Consumer concern about systemic aluminum exposure: aluminum salts in cosmetics have been the subject of public debate, particularly regarding antiperspirants. The CIR Expert Panel evaluated this ingredient specifically and found no evidence of systemic aluminum toxicity from cosmetic use; the octenylsuccinate-modified starch matrix limits aluminum bioavailability compared to soluble aluminum salts. The SQ finding (safe as used with heavy metal concentration limits) reflects a precautionary impurity control, not a systemic toxicity concern about aluminum itself.",
+      "Heavy metal impurity limits: the SQ condition requires that cosmetic-grade material meet established heavy metal concentration limits (equivalent to those for modified food starches), which controls for arsenic, lead, mercury, and cadmium as process-related impurities."
+    ],
+    "known_benefits": [
+      "Effective absorbent and anti-caking agent used in face powders, deodorant sticks, pressed powders, and primers to improve texture and reduce caking",
+      "Modified starch matrix provides good skin-feel and is derived from a natural polymer base",
+      "Inhalation study in rats was negative; minimal dermal irritation and no sensitization found in clinical testing"
+    ]
+  }
+}

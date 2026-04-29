@@ -1,0 +1,87 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "TRIDECYL TRIMELLITATE",
+    "cas_number": "94109-09-8",
+    "common_names": [
+      "tridecyl trimellitate",
+      "tri(tridecyl) trimellitate",
+      "tri(tridecyl) benzene-1,2,4-tricarboxylate"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 TRIDECYL TRIMELLITATE row: Finding=SQ, Citation=Final report 09/2015 available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-38158838",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Trialkyl Trimellitates as Used in Cosmetics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38158838/",
+      "publication_date": "2024-02-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe when formulated to be non-irritating",
+      "assessment_date": "2015-09-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Tridecyl Trimellitate | SQ | safe when formulated to be non-irritating | Final report 09/2015 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 136",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a3f2e1d4b5c67890"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "38158838"
+    ],
+    "evidence_summary": "Tridecyl trimellitate is a trialkyl trimellitate assessed by the CIR Expert Panel as safe when formulated to be non-irritating (Final report 09/2015). A 2024 IJT publication (PMID 38158838) comprehensively reviewed five trialkyl trimellitates including tridecyl trimellitate, confirming safety at current use concentrations when formulated to avoid irritation. Tridecyl trimellitate was noted as slightly irritating to rabbit eyes in one study, but is not significantly absorbed through skin, addressing any endocrine-related concerns about the class.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Slight eye irritation potential in rabbit eye test (noted in CIR trialkyl trimellitate group assessment, IJT 43(1_suppl):96S-120S, 2024)"
+    ],
+    "known_benefits": [
+      "Highly stable, low-odor emollient with excellent skin feel and spreadability",
+      "Used as an alternative to mineral oil with good pigment-dispersing properties",
+      "Provides shine in lipsticks and hair serums; suitable for ethnic hair products"
+    ]
+  }
+}

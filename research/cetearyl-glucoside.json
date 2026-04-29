@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CETEARYL GLUCOSIDE",
+    "cas_number": "246159-33-1",
+    "common_names": [
+      "Cetearyl glucoside",
+      "C16-18 alkyl glucoside",
+      "Cetostearyl glucoside"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "surfactant"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-25T18:49:27Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Cetearyl Glucoside row: Finding=SQ, Citation=IJT 32(S3):22-48, 2013",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-25T18:49:27Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-24174472",
+      "source_type": "pubmed_study",
+      "title": "Safety assessment of decyl glucoside and other alkyl glucosides as used in cosmetics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24174472/",
+      "publication_date": "2013-01-01",
+      "retrieved_at": "2026-04-25T18:49:27Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    },
+    {
+      "id": "src-pubmed-38575135",
+      "source_type": "pubmed_study",
+      "title": "Occurrence of alkyl glucosides in rinse-off cosmetics marketed as hypoallergenic or for sensitive skin",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38575135/",
+      "publication_date": "2024-01-01",
+      "retrieved_at": "2026-04-25T18:49:27Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "general_reference"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe for use in cosmetics when formulated to be non-irritating",
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Cetearyl Glucoside | SQ | safe for use in cosmetics when formulated to be non-irritating | IJT 32 (S3): 22-48, 2013",
+        "page_reference": "QRT-122017revised072018.pdf, p. 23",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "f43f2724323f82ed"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "24174472",
+      "38575135"
+    ],
+    "evidence_summary": "The CIR Expert Panel assessed 19 alkyl glucosides as a group, including cetearyl glucoside, and concluded they are safe in the present practices of use and concentration when formulated to be nonirritating (IJT 32(S3):22-48, 2013; PMID 24174472). A 2024 surveillance study (PMID 38575135) confirmed that alkyl glucosides are established contact allergens found in a notable proportion of hypoallergenic rinse-off products, underscoring the SQ finding that irritation avoidance is the key safety condition. The evidence base is moderate: one authoritative group safety assessment and corroborating post-market surveillance.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Established contact allergen class \u2014 alkyl glucosides can cause allergic contact dermatitis in sensitized individuals",
+      "Can enhance dermal penetration of co-formulated ingredients; care advised when paired with ingredients whose safety was assessed on low dermal absorption",
+      "Found in hypoallergenic products marketed to sensitive skin despite known sensitization potential"
+    ],
+    "known_benefits": [
+      "Nonionic emulsifier derived from fatty alcohols and glucose; considered a natural-origin alternative to ethoxylated emulsifiers",
+      "Biodegradable and mild skin profile relative to sulfate-based surfactants",
+      "Effective O/W emulsifier enabling stable formulations with light textures"
+    ]
+  }
+}

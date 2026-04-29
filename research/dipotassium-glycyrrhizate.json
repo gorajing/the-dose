@@ -1,0 +1,91 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "DIPOTASSIUM GLYCYRRHIZATE",
+    "cas_number": "68797-35-3",
+    "common_names": [
+      "Dipotassium Glycyrrhizinate",
+      "Licorice Root Extract (salt form)",
+      "GK2",
+      "DPG"
+    ],
+    "chemical_formula": "C42H60K2O16",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — DIPOTASSIUM GLYCYRRHIZATE row: Finding=S, Citation=IJT 26 (S2):79-112, 2007",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2007",
+      "source_type": "cir_report",
+      "title": "Final Report on the Safety Assessment of Glycyrrhetinic Acid, Potassium Glycyrrhetinate, Disodium Succinoyl Glycyrrhetinate, Glyceryl Glycyrrhetinate, Glycyrrhetinyl Stearate, Stearyl Glycyrrhetinate, Glycyrrhizic Acid, Ammonium Glycyrrhizate, Dipotassium Glycyrrhizate, Disodium Glycyrrhizate, Trisodium Glycyrrhizate, Methyl Glycyrrhizate, and Potassium Glycyrrhizinate (IJT 26(S2):79-112, 2007)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17613133/",
+      "publication_date": "2007-01-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2007-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Dipotassium Glycyrrhizate | S | | IJT 26 (S2):79-112, 2007",
+        "page_reference": "QRT-122017revised072018.pdf, p. 46",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "963ba65cc5005ec9"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "17613133",
+      "38972505",
+      "31105713",
+      "34087055"
+    ],
+    "evidence_summary": "Dipotassium Glycyrrhizate (CAS 68797-35-3) is the dipotassium salt of glycyrrhizic acid, derived from licorice root (Glycyrrhiza spp.). The CIR Expert Panel assessed this ingredient as part of a group of 13 glycyrrhizate and glycyrrhetinate compounds (IJT 26(S2):79-112, 2007; PMID 17613133) and concluded all are safe in current practices of use and concentration. Key findings: Dipotassium Glycyrrhizate was undetectable in the receptor chamber when tested for transepidermal permeation through pig skin, indicating minimal systemic exposure at cosmetic concentrations (up to ~1%). Little short-term, subchronic, or chronic toxicity was seen in animal studies. No significant skin irritation, sensitization, phototoxicity, or reproductive/developmental toxicity were observed at tested concentrations. The panel noted that total polychlorobiphenyl/pesticide contamination should be limited to not more than 40 ppm, with not more than 10 ppm for any specific residue, and toxic metal levels should not exceed 3 mg/kg arsenic, 0.002% heavy metals, or 1 mg/kg lead. Published evidence supports skin-soothing and anti-inflammatory activity relevant to sensitive skin, melasma, and post-procedural recovery formulations.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Systemic ingestion of glycyrrhizic acid (parent compound) is associated with sodium and water retention, hypertension, and hypokalemia at high doses — not relevant at topical cosmetic concentrations given negligible skin absorption",
+      "CIR panel advises industry to limit PCB/pesticide contamination to <40 ppm total and toxic metals (arsenic <3 mg/kg, lead <1 mg/kg) in the finished ingredient"
+    ],
+    "known_benefits": [
+      "Potent skin-soothing and anti-inflammatory active derived from licorice root; targets calming of irritation, redness, and reactive skin",
+      "Negligible transepidermal penetration in pig skin model, supporting favorable topical safety profile",
+      "CIR Expert Panel concluded safe as used in cosmetics (IJT 26(S2):79-112, 2007; PMID 17613133) covering 13 glycyrrhizate/glycyrrhetinate salts",
+      "Evidence of efficacy for melasma treatment and post-photorejuvenation skin recovery in clinical settings",
+      "Inhibits DPP4 activity and reduces periodontal pathogen burden; modulates inflammatory pathways via HMGB1/AMPK signaling"
+    ]
+  }
+}

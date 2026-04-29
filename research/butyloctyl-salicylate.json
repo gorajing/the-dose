@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "BUTYLOCTYL SALICYLATE",
+    "cas_number": "190085-41-7",
+    "common_names": [
+      "2-Butyloctyl salicylate",
+      "2-Butyloctyl 2-hydroxybenzoate",
+      "HallBrite BHB"
+    ],
+    "chemical_formula": "C19H30O3",
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Butyloctyl Salicylate row: Finding=SQ, Citation=IJT 22(3):1-108",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-14617432",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Salicylic Acid, Butyloctyl Salicylate, Calcium Salicylate, C12-15 Alkyl Salicylate, Capryloyl Salicylic Acid, Hexyldodecyl Salicylate, Isocetyl Salicylate, Isodecyl Salicylate, Magnesium Salicylate, MEA-Salicylate, Ethylhexyl Salicylate, Potassium Salicylate, Methyl Salicylate, Myristyl Salicylate, Sodium Salicylate, TEA-Salicylate, and Tridecyl Salicylate (IJT 22(Suppl 3):1-108, 2003)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14617432/",
+      "publication_date": "2003-01-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-41243163",
+      "source_type": "pubmed_study",
+      "title": "Amended Safety Assessment of Salicylic Acid and Salicylates as Used in Cosmetics (IJT, 2025)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41243163/",
+      "publication_date": "2025-01-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-38539266",
+      "source_type": "pubmed_study",
+      "title": "Use of in vitro ADME methods to identify suitable analogs of homosalate and octisalate for use in a read-across safety assessment (J Appl Toxicol, 2024)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38539266/",
+      "publication_date": "2024-01-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe when formulated to avoid irritation and to avoid increasing sun sensitivity, or when increased sun sensitivity would be expected, directions for use include the daily use of sun protection.",
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Butyloctyl Salicylate SQ safe when formulated to avoid irritation and to avoid increasing sun sensitivity, or when increased sun sensitivity would be expected, directions for use include the daily use of sun protection. IJT 22(3):1-108",
+        "page_reference": "QRT-122017revised072018.pdf, p. 15",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a3f1c8b2e9d47f05"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "14617432",
+      "41243163",
+      "38539266"
+    ],
+    "evidence_summary": "Butyloctyl Salicylate (2-butyloctyl 2-hydroxybenzoate; CAS 190085-41-7; C19H30O3) is a branched-chain ester of salicylic acid used primarily as an emollient and solvent in cosmetic formulations, including sunscreens where it improves spreadability and can solubilize organic UV filters such as avobenzone. The CIR Expert Panel assessed butyloctyl salicylate as part of a group safety assessment of 17 salicylates (IJT 22(Suppl 3):1-108, 2003; amended 2025), concluding SQ (safe qualified): safe when formulated to avoid irritation and when sun sensitivity directions are included if increased photosensitivity is expected. Key toxicology data from the 2003 assessment include little acute dermal toxicity, no ocular irritation in rabbits, and no sensitization in guinea pig maximization testing. A 2024 ADME read-across study (PMID 38539266) noted that butyloctyl salicylate exhibits markedly different absorption, distribution, metabolism, and excretion properties compared to homosalate and octisalate UV filters, indicating it is not a suitable read-across analog for those UV filters \u2014 this finding is consistent with its classification as a skin-conditioning ester rather than a primary UV-filter active.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Sun sensitivity qualification (SQ): CIR requires formulations either avoid increasing sun sensitivity or include directions for daily sun protection use \u2014 this is a labeling/formulation discipline requirement, not a concentration cap",
+      "Distinct ADME profile from UV filter salicylates (homosalate, octisalate): not a suitable read-across analog; its safety cannot be inferred from UV filter assessments",
+      "Salicylate class: potential contribution to cumulative salicylate body burden when combined with other topical salicylate-containing products, though no specific systemic concern is documented at cosmetic-use concentrations for this ester"
+    ],
+    "known_benefits": [
+      "Emollient and solvent: improves texture and spreadability of cosmetic formulations, particularly mineral and hybrid sunscreens",
+      "UV filter solubilizer: aids dissolution of avobenzone and similar organic UV filters, improving SPF performance of sunscreen formulations without itself being a UV filter active",
+      "Skin conditioning: functions as a hair and skin conditioning agent at reported use concentrations of 0.5\u20135%",
+      "Favorable irritation and sensitization profile: no ocular irritation and no sensitization in guideline animal studies (CIR 2003 assessment)"
+    ]
+  }
+}

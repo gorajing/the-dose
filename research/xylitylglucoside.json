@@ -1,0 +1,46 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "XYLITYLGLUCOSIDE",
+    "cas_number": "1095751-96-4",
+    "common_names": ["Xylityl Glucoside", "Xylitylglucoside"],
+    "chemical_formula": "C11H22O10",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-pubmed-36541033",
+      "source_type": "pubmed_study",
+      "title": "Evaluation of a new connected portable camera for the analysis of skin microrelief and the assessment of the effect of skin moisturisers (Gougeon et al., 2023) — xylitylglucoside–anhydroxylitol–xylitol test arm named explicitly",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36541033/",
+      "publication_date": "2023-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["36541033"],
+    "evidence_summary": "One peer-reviewed human skin study (PMID 36541033, Skin Research and Technology, 2023) explicitly tested a formulation containing xylitylglucoside–anhydroxylitol–xylitol and found significant reductions in skin roughness amplitude and plateau height after 8 hours of application, supporting its humectant efficacy. No dedicated safety toxicology studies were found in PubMed for xylitylglucoside as a standalone ingredient. Industry-supplied data cited in the 2021 CIR saccharide humectants report noted no skin irritation in rabbit OECD TG 404 testing and no sensitization in a maximization test for the Aquaxyl complex (which contains 35–50% xylitylglucoside), but these data were not assessed by the CIR for xylitylglucoside directly. CIR has not issued a standalone safety assessment for xylitylglucoside as of the QRT (12/2017 revised 07/2018) or in subsequent published final reports reviewed.",
+    "evidence_quality": "limited",
+    "known_concerns": [],
+    "known_benefits": [
+      "Humectant: improves epidermal water content and reduces skin surface roughness",
+      "Derived from plant sugars (xylitol and glucose from wheat/wood cellulose)"
+    ]
+  }
+}

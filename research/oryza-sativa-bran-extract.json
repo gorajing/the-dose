@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ORYZA SATIVA (RICE) BRAN EXTRACT",
+    "cas_number": null,
+    "common_names": [
+      "Rice Bran Extract",
+      "Oryza sativa bran extract",
+      "Rice (Oryza Sativa) Bran Extract"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-26T00:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "botanical-extract/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — Oryza Sativa (Rice) Bran Extract row: Finding=S, Citation=Final Report 2/2000 Available from CIR; Final Report 6/2001 Available from CIR; IJT 25(Suppl. 2):91-120, 2006",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-26T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-17090480",
+      "source_type": "pubmed_study",
+      "title": "Amended final report on the safety assessment of Oryza Sativa (rice) Bran Oil, Oryza Sativa (rice) Germ Oil, Rice Bran Acid, Oryza Sativa (rice) Bran Wax, Hydrogenated Rice Bran Wax, Oryza Sativa (rice) Bran Extract, Oryza Sativa (rice) Extract, Oryza Sativa (rice) Germ Powder, Oryza Sativa (rice) Starch, Oryza Sativa (rice) Bran, Hydrolyzed Rice Bran Extract, Hydrolyzed Rice Bran Protein, Hydrolyzed Rice Extract, and Hydrolyzed Rice Protein (PMID 17090480), Int J Toxicol. 2006;25(Suppl 2):91-120",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17090480/",
+      "publication_date": "2006-12-01",
+      "retrieved_at": "2026-04-26T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-35133117",
+      "source_type": "pubmed_study",
+      "title": "Hashemi K, Pham C, Sung C, Mamaghani T, Juhasz M, Mesinkovska N. A Systematic Review: Application of Rice Products for Hair Growth (PMID 35133117), J Drugs Dermatol. 2022 Feb 1;21(2):177-185",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35133117/",
+      "publication_date": "2022-02-01",
+      "retrieved_at": "2026-04-26T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-22235888",
+      "source_type": "pubmed_study",
+      "title": "Manosroi A, Chutoprapat R, Abe M, Manosroi W, Manosroi J. Anti-aging efficacy of topical formulations containing niosomes entrapped with rice bran bioactive compounds (PMID 22235888), Pharm Biol. 2012 Feb;50(2):208-24",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22235888/",
+      "publication_date": "2012-02-01",
+      "retrieved_at": "2026-04-26T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2006-12-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Oryza Sativa (Rice) Bran Extract S Final Report 2/2000 Available from CIR;Final Report 6/2001 Available from CIR;IJT 25(Suppl. 2):91-120, 2006",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 312",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a73c1f8e92b045d7"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["17090480", "35133117", "22235888"],
+    "evidence_summary": "The CIR Expert Panel concluded that Oryza Sativa (Rice) Bran Extract is Safe (S) — no formulation conditions imposed — in the 2006 Amended Final Report covering 14 rice-derived cosmetic ingredients (PMID 17090480, IJT 25(Suppl. 2):91-120). The Panel found that current levels of polychlorinated biphenyls (PCBs) and heavy metals in rice-derived ingredients used in cosmetics are not a safety concern, that rice bran protein hydrolysates are not acutely toxic and not skin/ocular irritants or sensitizers in animal and clinical tests, and that rice-derived ingredients generally are considered to be non-allergenic. The bran fraction is the pericarp/aleurone layer removed during rice milling and is the richest plant-part source of gamma-oryzanol (a mixture of ferulic acid esters of triterpene alcohols and sterols), tocotrienols, tocopherols, phytic acid, and B-vitamins. A 2022 J Drugs Dermatol systematic review (PMID 35133117) of 10 studies concluded that rice bran extract 'is non-genotoxic, non-cytotoxic, and appropriate for human use in cosmetics' and documents topical mechanisms relevant to hair growth (β-catenin upregulation, 5α-reductase inhibition). A 2012 niosome-encapsulated rice bran extract anti-aging study in 30 human volunteers (PMID 22235888) demonstrated improved hydration, pigmentation lightening, skin thickness, roughness, and elasticity over 28 days with no erythema or edema observed in 72-hour patch testing. The CIR cautioned that pesticides and heavy metals should not exceed currently reported levels for rice-derived cosmetic ingredients — a sourcing/manufacturing-quality concern, not a formulation restriction.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Pesticide and heavy metal contamination of source rice bran is a documented sourcing concern: the 2006 CIR amended final report (PMID 17090480) cautioned that pesticides and heavy metals should not exceed currently reported levels for rice-derived cosmetic ingredients. This is a manufacturing-quality control issue, not a formulation restriction — the CIR Finding remained S (Safe).",
+      "Plant-part identity discipline: Oryza sativa has multiple distinct INCI preparations covered as separate QRT rows in the same 2006 group assessment (Bran, Bran Extract, Bran Oil, Bran Wax, Extract, Germ Oil, Germ Powder, Starch — all S). This packet covers BRAN EXTRACT specifically; formulators using other rice-derived preparations should not inherit this packet's evidence wholesale. Distinct INCIs include rice flour, rice bran oil, hydrolyzed rice bran extract, and rice ferment filtrate (Bifida-style ferments are separate ingredients with separate research packets).",
+      "Cosmetic 'brightening' marketing claims for rice bran extract are weakly supported in topical clinical trials: in-vitro tyrosinase inhibition is well-documented for purple-glutinous rice bran cultivars (Plants 2023, PMID 36840317; Plants 2024, PMID 38999635) but standardized human trials of unfermented Oryza Sativa Bran Extract for hyperpigmentation are limited. Most clinical evidence in the corpus is for fermented or niosome-encapsulated preparations rather than the plain extract.",
+      "CAS number ambiguity: the EINECS-registered substance 'rice bran' (CAS 68553-81-1, EC 271-397-8) bundles bran, bran oil, and bran extract under a single botanical entry; some third-party INCI databases list 90106-37-9 instead; the 2006 CIR final report does not assign a CAS number. Packet records cas_number as null per the 'do not invent CAS numbers' rule.",
+      "Rare contact dermatitis to rice has been reported in Asian dermatology literature (occupational rice handlers), but the CIR Panel concluded rice-derived cosmetic ingredients are 'generally considered to be non-allergenic.'"
+    ],
+    "known_benefits": [
+      "CIR-assessed Safe (S) for cosmetic use without formulation conditions per the 2006 Amended Final Report (PMID 17090480, IJT 25(Suppl. 2):91-120) — among the cleanest CIR verdicts for any botanical extract in this corpus.",
+      "Antioxidant content: gamma-oryzanol (a mixture of ferulic acid esters of triterpene alcohols and plant sterols), tocotrienols, tocopherols (vitamin E), phytic acid, and ferulic acid are characteristic constituents of rice bran extract and support antioxidant cosmetic positioning.",
+      "Anti-aging activity in topical formulations: a 28-day human study of niosome-encapsulated rice bran extract bioactives (ferulic acid + gamma-oryzanol + phytic acid) demonstrated improved hydration, pigmentation lightening, skin thickness, roughness, and elasticity (PMID 22235888).",
+      "Hair-growth-relevant mechanisms documented in systematic review: β-catenin upregulation, 5α-reductase inhibition, and growth-factor expression for cell proliferation in the anagen phase; 'non-genotoxic, non-cytotoxic, and appropriate for human use in cosmetics' (PMID 35133117).",
+      "Plant: Oryza sativa L. (Poaceae/Gramineae family); the BRAN preparation specifically is the pericarp/aleurone fraction removed during rice milling — distinct from rice starch (endosperm), rice bran oil (lipid fraction extracted from bran), rice bran wax (high-MW ester fraction), rice germ oil (germ fraction), and hydrolyzed rice bran extract (enzymatically cleaved). Each has its own INCI and each has its own QRT row in the 2006 group assessment."
+    ]
+  }
+}

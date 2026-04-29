@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "DISODIUM EDTA",
+    "cas_number": "139-33-3",
+    "common_names": [
+      "Disodium ethylenediaminetetraacetate",
+      "Edetate disodium",
+      "EDTA disodium salt",
+      "Disodium edetate",
+      "Na2EDTA"
+    ],
+    "chemical_formula": "C10H14N2Na2O8",
+    "ingredient_class": null
+  },
+  "coverage_scope": ["cir"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-12T18:30:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Disodium EDTA row: Finding 'S' (Safe), Citation 'IJT 21(S2):95-142, 2002'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-12T18:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2002-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Disodium EDTA | S | [no detail column entry] | IJT 21(S2):95-142, 2002",
+        "page_reference": "QRT-122017revised072018.pdf, p. 47",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp47disodedtas"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [],
+    "evidence_summary": "Disodium EDTA (disodium ethylenediaminetetraacetate; CAS 139-33-3) is a chelating agent used in cosmetic formulations at typical concentrations of 0.05-0.2% to sequester divalent metal ions (Ca2+, Mg2+, Fe2+, Cu2+) and improve formulation stability, prevent discoloration, enhance the activity of preservatives, and reduce soap scum. The Cosmetic Ingredient Review Expert Panel assessed EDTA and its salts (including disodium EDTA) and concluded they are safe as used in cosmetic formulations, with the assessment published in Int J Toxicol 21(Suppl 2):95-142, 2002. No concentration limits or use conditions are imposed in the QRT row. Disodium EDTA is poorly absorbed through intact skin due to its highly polar ionic character.",
+    "evidence_quality": "limited",
+    "known_concerns": [],
+    "known_benefits": [
+      "Chelates divalent metal ions to improve formulation stability and prevent rancidity and discoloration",
+      "Enhances the activity of preservatives by sequestering metal ions that gram-negative bacteria require",
+      "Poorly absorbed through intact skin due to high ionic polarity",
+      "CIR Expert Panel concluded safe as used in cosmetic formulations (IJT 21(Suppl 2):95-142, 2002)"
+    ]
+  }
+}

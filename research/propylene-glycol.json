@@ -1,0 +1,90 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PROPYLENE GLYCOL",
+    "cas_number": "57-55-6",
+    "common_names": [
+      "1,2-Propanediol",
+      "Propane-1,2-diol",
+      "Methyl ethylene glycol",
+      "alpha-Propylene glycol",
+      "PG"
+    ],
+    "chemical_formula": "C3H8O2",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-13T07:15:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Propylene Glycol row: Finding 'SQ' (Safe Qualified) with Detail '50%', Citation 'JACT 13(6):437-91, 1994; IJT 31(2) 245-260, 2012'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-13T07:15:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-fiume-2012",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Propylene Glycol, Tripropylene Glycol, and PPGs as Used in Cosmetics (Fiume, Bergfeld, Belsito et al., Int J Toxicol 31(5 Suppl):245S-260S, 2012)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23064775/",
+      "publication_date": "2012-09-01",
+      "retrieved_at": "2026-04-13T07:15:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "manual_read",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": 50.0,
+      "conditions": "50%",
+      "assessment_date": "2012-09-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Propylene Glycol | SQ | 50% | JACT 13(6):437-91, 1994; IJT 31(2) 245-260, 2012",
+        "page_reference": "QRT-122017revised072018.pdf, p. 112",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp112propgly50"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "23064775"
+    ],
+    "evidence_summary": "Propylene Glycol (1,2-propanediol; CAS 57-55-6; C3H8O2) is a small aliphatic diol — the 1,2-regioisomer of propanediol — and one of the most historically widespread humectant/solvent ingredients in cosmetics and pharmaceutical formulations. Despite carrying 'propylene' in its common name, it is chemically distinct from propylene and is structurally a glycol (two hydroxyl groups on adjacent carbons). In cosmetic formulations it functions as a humectant, solvent for water-soluble and moderately lipophilic actives, viscosity decreasing agent, and fragrance carrier. The Cosmetic Ingredient Review Expert Panel originally assessed propylene glycol in 1994 (J Am Coll Toxicol 13(6):437-91) and concluded it is safe in cosmetic products at concentrations up to 50%. The 2012 re-review (Fiume, Bergfeld, Belsito et al., Safety Assessment of Propylene Glycol, Tripropylene Glycol, and PPGs as Used in Cosmetics, Int J Toxicol 31(5 Suppl):245S-260S, 2012, PMID 23064775) reaffirmed the 50% concentration limit and extended the safety determination to tripropylene glycol and the polypropylene glycol (PPG) series. Propylene glycol is generally non-toxic and non-carcinogenic; clinical studies showed no dermal sensitization at typical use concentrations, though skin irritation at high concentrations has been reported and contributed to the 50% cap. The QRT SQ finding with '50%' Detail reflects this concentration cap — concentrations above 50% are not within the safety conclusion. Propylene glycol is FDA GRAS as a direct food additive and widely used in pharmaceutical formulations as a solvent for injectable and oral drugs (including many common medications). It is also used industrially as a non-toxic antifreeze where its low toxicity makes it safer than ethylene glycol.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Dermal irritation reported at high concentrations (above 50%); the CIR 50% concentration cap explicitly addresses this — formulations above 50% propylene glycol are not covered by the CIR safety conclusion",
+      "Contact dermatitis occurs in a small subset of patch-test patients, particularly with leave-on applications on compromised skin; propylene glycol is a well-known 'sensitive skin' irritant and is sometimes excluded from hypoallergenic formulations for this reason",
+      "Distinct from propanediol (1,3-propanediol) — they are different regioisomers with different assessments and different natural-derivation profiles; propylene glycol is commonly petrochemical-derived while propanediol is commonly plant-fermentation-derived"
+    ],
+    "known_benefits": [
+      "Effective humectant and solvent with a long history of use in cosmetics and pharmaceuticals — one of the most widely-used functional ingredients across personal care",
+      "FDA Generally Recognized As Safe (GRAS) as a direct food additive; approved pharmaceutical excipient for oral and injectable drug formulations",
+      "CIR Expert Panel concluded safe in cosmetic products at concentrations up to 50% (JACT 13(6):437-91, 1994; reaffirmed Fiume et al. IJT 2012, PMID 23064775) — same assessment also clears tripropylene glycol and the polypropylene glycol series",
+      "Solvent for lipophilic and hydrophilic actives; enables formulation of fragrance, flavor, and active ingredients that are poorly water-soluble",
+      "Freezing-point depressant and cryoprotectant — also used industrially as non-toxic antifreeze in food-contact applications"
+    ]
+  }
+}

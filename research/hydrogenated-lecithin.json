@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "HYDROGENATED LECITHIN",
+    "cas_number": "92128-87-5",
+    "common_names": [
+      "Hydrogenated Lecithin",
+      "Hydrogenated Phosphatidylcholine"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "surfactant"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 HYDROGENATED LECITHIN row: Finding=S, Citation=IJT 20(S1):21-45, 2001; Final report 03/2015 available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2001",
+      "source_type": "cir_report",
+      "title": "Final Report on the Safety Assessment of Lecithin and Hydrogenated Lecithin (Fiume, 2001). Int J Toxicol 20(S1):21-45",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11358109/",
+      "publication_date": "2001-01-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2020",
+      "source_type": "cir_report",
+      "title": "Safety Assessment of Lecithin and Other Phosphoglycerides as Used in Cosmetics (Johnson et al., 2020). Int J Toxicol 39(2 Suppl):5S-25S",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32975152/",
+      "publication_date": "2020-09-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Hydrogenated Lecithin | S | | IJT 20(S1):21-45, 2001; Final report 03/2015 available from CIR",
+        "page_reference": "QRT-122017revised072018.pdf, p. 58",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "9386df02e4d47fea"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "11358109",
+      "32975152"
+    ],
+    "evidence_summary": "CIR determined Lecithin and Hydrogenated Lecithin safe as used in cosmetics (2001 final report; reaffirmed in 2020 updated phosphoglycerides assessment covering 17 phosphoglyceride ingredients). The 2001 report found these ingredients generally nontoxic, nonirritating, and nonsensitizing; the 2020 Expert Panel concluded the 17 phosphoglycerides including hydrogenated lecithin are safe in present practices of use and concentration. No skin sensitization or mutagenicity concerns identified.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Earlier 2001 assessment cautioned against use in products likely to be inhaled (inhalation data gap); 2020 assessment considered the available inhalation data sufficient"
+    ],
+    "known_benefits": [
+      "Phospholipid emulsifier that stabilizes oil-in-water formulations",
+      "More oxidatively stable than unhydrogenated lecithin",
+      "Skin-conditioning activity; supports epidermal barrier function as a physiological phospholipid",
+      "Film-forming and moisturizing properties"
+    ]
+  }
+}

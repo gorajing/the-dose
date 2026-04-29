@@ -1,0 +1,122 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ROSMARINUS OFFICINALIS (ROSEMARY) LEAF EXTRACT",
+    "cas_number": "84604-14-8",
+    "common_names": [
+      "Rosemary Leaf Extract",
+      "Rosemary Extract",
+      "Rosmarinus officinalis L. leaf extract"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-26T00:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "botanical-extract/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — Rosmarinus Officinalis (Rosemary) Leaf Extract row: Finding=SQ, Citation=Final Report 6/2014 Available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-26T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-fr-2014",
+      "source_type": "cir_report",
+      "title": "Safety Assessment of Rosmarinus Officinalis (Rosemary)-Derived Ingredients as Used in Cosmetics — Draft Final Report (May 16, 2014; Panel meeting June 9-10, 2014); published Fiume et al., Int J Toxicol 37(3_suppl):12S-50S, 2018",
+      "url": "https://www.cir-safety.org/sites/default/files/rosmarinus_2.pdf",
+      "publication_date": "2014-05-16",
+      "retrieved_at": "2026-04-26T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-22957812",
+      "source_type": "pubmed_study",
+      "title": "Relevance of carnosic acid, carnosol, and rosmarinic acid concentrations in the in vitro antioxidant and antimicrobial activities of Rosmarinus officinalis (L.) methanolic extracts (Jordán et al., J Agric Food Chem 60(38):9603-8, 2012)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22957812/",
+      "publication_date": "2012-09-26",
+      "retrieved_at": "2026-04-26T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-36477988",
+      "source_type": "pubmed_study",
+      "title": "Rosmarinus officinalis extract-loaded emulgel prevents UVB irradiation damage to the skin (Takayama et al., An Acad Bras Cienc 94(suppl 4):e20210965, 2022)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36477988/",
+      "publication_date": "2022-12-01",
+      "retrieved_at": "2026-04-26T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "restricted",
+      "max_concentration": 0.2,
+      "conditions": "Safe at <=0.2% in leave-on products and safe as used in rinse-off products, when formulated to be non-sensitizing. (Plant-part split-verdict from the 2014 group assessment: Leaf Extract and Flower Extract carry the 0.2% leave-on cap; the other 8 Rosmarinus ingredients in the same report — Extract, Flower/Leaf/Stem Extract, Flower/Leaf/Stem Water, Leaf, Leaf Oil, Leaf Powder, Leaf Water, Water — are safe as used when formulated to be non-sensitizing, with no numerical cap.)",
+      "assessment_date": "2014-06-10",
+      "source_id": "src-cir-fr-2014",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The Panel also concluded that Rosmarinus Officinalis (Rosemary) Leaf Extract and Rosmarinus Officinalis (Rosemary) Flower Extract are safe at <=0.2% in leave-on products and safe as used in rinse-off products, when formulated to be non-sensitizing.",
+        "page_reference": "rosmarinus_2.pdf, p. 51 (CONCLUSION)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "b02aed1d97b6e4c0"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 0.2,
+      "threshold_source": "CIR Expert Panel (Draft Final Report May 2014; Panel meeting June 9-10, 2014; published Fiume et al., Int J Toxicol 37(3_suppl):12S-50S, 2018) concluded Rosmarinus Officinalis (Rosemary) Leaf Extract is safe at <=0.2% in leave-on products and safe as used in rinse-off products, when formulated to be non-sensitizing. This 0.2% cap applies specifically to Leaf Extract and Flower Extract within the 10-ingredient Rosmarinus group assessment.",
+      "threshold_date": "2014-06-10",
+      "source_id": "src-cir-fr-2014",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific"
+    }
+  ],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["22957812", "36477988"],
+    "evidence_summary": "The CIR Expert Panel (2014 group assessment, published Fiume et al., Int J Toxicol 2018) assessed 10 Rosmarinus officinalis (rosemary)-derived ingredients and reached a plant-part split verdict: 8 ingredients (Extract, Flower/Leaf/Stem Extract, Flower/Leaf/Stem Water, Leaf, Leaf Oil, Leaf Powder, Leaf Water, Water) are safe as used when formulated to be non-sensitizing, while LEAF EXTRACT and FLOWER EXTRACT carry an explicit cap: safe at <=0.2% in leave-on products and safe as used in rinse-off products, when formulated to be non-sensitizing. This split reflects the higher concentration-of-use data submitted for the extract preparations in leave-on cosmetics, where reported maximum use concentrations approached or exceeded levels for which adequate sensitization-margin data were available. The Sept 2022 QRT row summarizes the conclusion in abbreviated form (the 0.2% cap is collapsed into the generic 'non-sensitizing' qualifier); the Final Report PDF is the source of truth — see deferred_judgment QRT-vs-FR cross-check rule. Active constituents are the diterpene phenols carnosic acid and carnosol (lipophilic antioxidants) and rosmarinic acid (a hydrophilic caffeic acid ester). PMID 22957812 (Jordán et al., 2012) characterized 27 methanolic extracts and showed that carnosic acid and carnosol equally drive in vitro antioxidant activity at comparable diterpene levels, while carnosol-dominant extracts demonstrate superior antibacterial activity against skin-relevant organisms. PMID 36477988 (Takayama et al., 2022) demonstrated that a topical rosemary-extract-loaded emulgel inhibited UVB-induced edema, oxidative stress, and myeloperoxidase activity in murine skin, with a measured SPF contribution of 7.56 — supporting the marketed antioxidant/photoprotective positioning at the leave-on concentrations covered by the CIR cap.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Sensitization potential is the load-bearing safety concern: CIR explicitly requires formulation to be non-sensitizing for all 10 Rosmarinus ingredients and additionally caps Leaf Extract at 0.2% in leave-on products. Specific sensitizer-suspect constituents identified in the assessment include caffeic acid, thujone, and terpenes (linalool, linalyl acetate, limonene, methyleugenol)",
+      "Plant-part split verdict means LEAF EXTRACT specifically has a stricter conclusion than other rosemary preparations (e.g., Leaf Oil, Leaf Powder, Leaf Water are safe as used with no numerical cap) — formulators substituting between preparations cannot assume equivalent regulatory headroom",
+      "Constituent ratios vary substantially across extract preparations (carnosic acid + carnosol from 5-7% to 30% by extraction method); efficacy and sensitization profile both shift with the carnosic acid:carnosol ratio",
+      "Photopatch reactivity has been reported in case-series literature; sensitized individuals may have stronger reactions on photo-exposure than on standard patch testing",
+      "QRT-vs-FR documentation note: Sept 2022 QRT row at p. 494 collapses the 0.2% cap into the generic 'non-sensitizing' qualifier; the actual numerical cap is in the Final Report only — packet uses FR as source of truth per template rule"
+    ],
+    "known_benefits": [
+      "Antioxidant: carnosic acid + carnosol (lipophilic diterpene phenols) plus rosmarinic acid (hydrophilic polyphenol) provide broad-spectrum free-radical scavenging; equally weighted carnosic acid:carnosol ratio drives in vitro antioxidant activity (PMID 22957812)",
+      "Anti-inflammatory / photoprotective: topical rosemary extract emulgel inhibits UVB-induced edema, GSH depletion, and myeloperoxidase activity in murine skin; modest UV-absorbing capacity (SPF ~7.56 as formulated extract; PMID 36477988)",
+      "Antimicrobial: carnosol-dominant extracts show enhanced antibacterial activity against skin-relevant organisms (PMID 22957812); supports use in preservative-boosting formulations",
+      "Plant: Rosmarinus officinalis L. (synonym Salvia rosmarinus), family Lamiaceae; principal active constituents are carnosic acid, carnosol (diterpene phenols), and rosmarinic acid (caffeic acid ester)",
+      "CIR plant-part-specific assessment: Leaf Extract restricted to <=0.2% in leave-on, safe as used in rinse-off, when formulated to be non-sensitizing (Final Report 06/2014; published Int J Toxicol 37(3_suppl):12S-50S, 2018)"
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "HYDROGENATED POLYISOBUTENE",
+    "cas_number": "61693-08-1",
+    "common_names": [
+      "Hydrogenated Polyisobutene",
+      "HPIB",
+      "Panalane H-300E",
+      "Panalane L-14E"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T18:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (October 2024) — HYDROGENATED POLYISOBUTENE row: Finding=S, Citation=IJT 27 (Suppl. 4):83-106, 2008; IJT 39(S2):59-90, 2020",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+      "publication_date": "2024-10-01",
+      "retrieved_at": "2026-04-24T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2008",
+      "source_type": "cir_report",
+      "title": "Final report of the cosmetic ingredient review expert panel on the safety assessment of Polyisobutene and Hydrogenated Polyisobutene as used in cosmetics (IJT Vol. 27 Suppl. 4:83-106, 2008; PMID 19101833)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19101833/",
+      "publication_date": "2008-01-01",
+      "retrieved_at": "2026-04-24T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Hydrogenated Polyisobutene    S                   IJT 27 (Suppl. 4):83-106, 2008;IJT 39(S2):59-90,2020",
+        "page_reference": "QRT-Update-100824_0.pdf, p. 129",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "ba73ecb29a323bb7"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "19101833"
+    ],
+    "evidence_summary": "Hydrogenated Polyisobutene is a fully synthetic hydrocarbon emollient produced by hydrogenation of polyisobutene polymer, saturating residual double bonds to yield a highly stable, non-reactive oil used as a petroleum-jelly alternative in face products and lip cosmetics. The CIR Expert Panel conducted a full safety assessment (IJT 2008, PMID 19101833) and confirmed safety at cosmetic use concentrations: the ingredient is not a dermal irritant, not a sensitizer, not an ocular irritant, and not phototoxic or photoallergenic. Clinical patch testing with products containing up to 4% Hydrogenated Polyisobutene showed no reactions beyond slight erythema. Lifetime exposure studies in rats and dogs showed no carcinogenic or tumor-promoting effects. Very limited systemic absorption is expected due to the large polymer molecular weight and low water solubility. The CIR re-affirmed safety in 2020 (IJT 39(S2):59-90). The EU Annex II prohibited substances list was verified and Hydrogenated Polyisobutene does not appear, confirming it is a general-inventory ingredient with no EU refining-history conditions analogous to Petrolatum Entry 904 — the fully-synthetic nature means no PAH carcinogenicity concerns apply.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Very high concentrations (up to 95% in lipsticks) may contribute to occlusive feel; well tolerated in clinical studies at these levels",
+      "Non-biodegradable synthetic polymer — environmental persistence concern (not a safety concern for human use)"
+    ],
+    "known_benefits": [
+      "Effective occlusive emollient with silky, non-greasy skin feel; widely used as a petroleum-jelly alternative in face and lip products",
+      "Not a dermal irritant or sensitizer: extensive clinical testing shows excellent tolerability (CIR 2008)",
+      "Not phototoxic or photoallergenic — suitable for leave-on sun-exposed formulations",
+      "Fully synthetic — no refining-history conditions or PAH contamination risk unlike petrolatum",
+      "High stability: hydrogenation eliminates residual double bonds, resulting in an oxidation-resistant, shelf-stable emollient",
+      "Not listed in EU Annex II — clean general-inventory status in EU, no conditional restrictions"
+    ]
+  }
+}

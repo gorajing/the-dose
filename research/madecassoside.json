@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "MADECASSOSIDE",
+    "cas_number": "34540-22-2",
+    "common_names": [
+      "Madecassoside",
+      "Asiaticoside A",
+      "Centella asiatica triterpene saponin"
+    ],
+    "chemical_formula": "C48H78O20",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-shen-2019",
+      "source_type": "pubmed_study",
+      "title": "Propionibacterium acnes related anti-inflammation and skin hydration activities of madecassoside, a pentacyclic triterpene saponin from Centella asiatica (Shen et al., Biosci Biotechnol Biochem 83(3):561-568, 2019)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30452312/",
+      "publication_date": "2019-03-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-hou-2016",
+      "source_type": "pubmed_study",
+      "title": "Burn wound healing properties of asiaticoside and madecassoside (Hou et al., Exp Ther Med 12(3):1269-1274, 2016)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27588048/",
+      "publication_date": "2016-09-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-li-2016",
+      "source_type": "pubmed_study",
+      "title": "Increased cutaneous wound healing effect of biodegradable liposomes containing madecassoside: preparation optimization, in vitro dermal permeation, and in vivo bioevaluation (Li et al., Int J Nanomedicine 11:3995-4009, 2016)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27486319/",
+      "publication_date": "2016-08-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "30452312",
+      "27588048",
+      "27486319"
+    ],
+    "evidence_summary": "Madecassoside, a pentacyclic triterpenoid saponin purified from Centella asiatica, has a moderate published safety and efficacy profile at concentrations relevant to cosmetic use. Cell-based studies demonstrate anti-inflammatory activity (inhibition of IL-1β, TLR2, and NF-κB), enhanced skin hydration via aquaporin-3 and hyaluronan upregulation, and non-cytotoxicity up to 500 ppm (Hou et al. 2016). CIR has not issued a standalone safety assessment for madecassoside as a cosmetic ingredient; the 2015 CIR group report on Centella asiatica-derived ingredients covers whole-plant extracts and cell cultures only, not this isolated triterpene.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "Contact sensitization potential at higher concentrations: the 2015 CIR Centella asiatica group report references an industry sensitization/cutaneous compatibility study of a mascara containing 0.5% madecassoside (ref 45 in centel062015FR.pdf), suggesting sensitization risk warrants evaluation at elevated concentrations",
+      "Contact dermatitis reported with madecassol (topical madecassoside-containing preparation): Eun & Lee, Contact Dermatitis 1985;13(5):310-313, cited in CIR 2015 group report"
+    ],
+    "known_benefits": [
+      "Anti-inflammatory: significantly inhibits pro-inflammatory cytokine IL-1β, TLR2, and nuclear translocation of NF-κB in P. acnes-stimulated keratinocytes (PMID 30452312)",
+      "Skin hydration: increases aquaporin-3, loricrin, and involucrin expression and stimulates hyaluronan secretion in dermal fibroblasts (PMID 30452312)",
+      "Wound healing: promotes burn wound healing in animal models; compounds non-cytotoxic up to 500 ppm (PMID 27588048)",
+      "Enhanced dermal delivery: liposomal encapsulation of madecassoside significantly improves transdermal permeation and in vivo burn wound healing efficacy (PMID 27486319)"
+    ]
+  }
+}

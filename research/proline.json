@@ -1,0 +1,97 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PROLINE",
+    "cas_number": "147-85-3",
+    "common_names": [
+      "Proline",
+      "L-Proline",
+      "(S)-Pyrrolidine-2-carboxylic acid"
+    ],
+    "chemical_formula": "C5H9NO2",
+    "ingredient_class": "humectant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T19:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Proline row: Finding=S, Citation=IJT 32(S4):41-64, 2013",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T19:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-24335967",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of α-Amino Acids as Used in Cosmetics (Burnett et al., Int J Toxicol 32(6 Suppl):41S-64S, 2013)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24335967/",
+      "publication_date": "2013-11-01",
+      "retrieved_at": "2026-04-22T19:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-38534748",
+      "source_type": "pubmed_study",
+      "title": "Use of Collagen in Cosmetic Products (Curr Issues Mol Biol 2024) — references proline as a principal collagen amino acid",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38534748/",
+      "publication_date": "2024-01-01",
+      "retrieved_at": "2026-04-22T19:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2013-11-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Proline | S | | IJT 32(S4):41-64, 2013",
+        "page_reference": "QRT-122017revised072018.pdf, p. 112",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "7c05f927faa36ad7"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["24335967", "38534748"],
+    "evidence_summary": "Proline (CAS 147-85-3; L-Proline) is the only proteinogenic amino acid with a secondary amine — its pyrrolidine ring makes it uniquely rigid and interrupts alpha-helical structures, which is why it is critical to collagen's triple-helix stability. The CIR Expert Panel assessed all 21 α-amino acids in cosmetics (Burnett et al., IJT 32(6 Suppl):41S-64S, 2013; PMID 24335967); Proline is named in the study scope and the Panel concluded these amino acids are safe as used in the present practices of use and concentration. The QRT records Proline with Finding=S (Safe), no qualifying conditions, citation IJT 32(S4):41-64, 2013. Table 4 of the CIR assessment shows 279 total uses for Proline at up to 2% concentration in cosmetics. A 2024 review (PMID 38534748) confirms proline's structural role as a principal constituent of collagen, underpinning its use in anti-aging and skin-conditioning cosmetic formulations.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "No known sensitization at cosmetic use concentrations — the CIR panel found no dermal irritation or sensitization signals for α-amino acids as a class",
+      "Marketed collagen-precursor claims (proline as a topical source for collagen synthesis) are biologically plausible but not directly demonstrated for topical application; the CIR safety scope does not assess efficacy claims"
+    ],
+    "known_benefits": [
+      "Secondary amine with cyclic pyrrolidine ring — the only proteinogenic amino acid with this structure; the ring restricts backbone conformation, making proline essential to collagen triple-helix formation and stability",
+      "Collagen synthesis precursor: proline and its hydroxylated derivative hydroxyproline together account for approximately 25% of collagen's amino acid composition; marketed as a topical collagen-support ingredient",
+      "Skin-conditioning and humectant: free amino acids including proline are endogenous NMF (natural moisturizing factor) components in the stratum corneum; attracts and retains water",
+      "CIR Expert Panel concluded proline is safe as used in cosmetics in the present practices of use and concentration (IJT 32(S4):41-64, 2013; QRT Finding=S); used at up to 2% in 279 cosmetic products per Table 4 usage data",
+      "Excellent tolerability profile: as an endogenous human amino acid, proline is non-reactive under normal cosmetic conditions"
+    ]
+  }
+}

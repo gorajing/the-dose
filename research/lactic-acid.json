@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "LACTIC ACID",
+    "cas_number": "50-21-5",
+    "common_names": [
+      "L-Lactic acid",
+      "2-Hydroxypropanoic acid",
+      "Alpha-hydroxypropionic acid",
+      "Milk acid"
+    ],
+    "chemical_formula": "C3H6O3",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "sccs", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-16T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt-cetyl-lactate",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (October 2024) — Cetyl Lactate row encoding AHA group assessment conclusion for Glycolic and Lactic Acid: Finding=SQ, Citation=JACT 1(2):97-107, 1982; IJT 17(S1):1-241, 1998; IJT 36(Suppl 2):14-58, 2017",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+      "publication_date": "2024-10-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-sccnfp-0799-04",
+      "source_type": "sccs_opinion",
+      "title": "SCCNFP Updated Position Paper Concerning Consumer Safety of Alpha-Hydroxy Acids (SCCNFP/0799/04), adopted 25 May 2004, 28th plenary meeting",
+      "url": "https://ec.europa.eu/health/ph_risk/committees/sccp/documents/out284_en.pdf",
+      "publication_date": "2004-05-25",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "document_specific"
+    },
+    {
+      "id": "src-sccnfp-0370-00",
+      "source_type": "sccs_opinion",
+      "title": "SCCNFP Position Paper on the Safety of Alpha-Hydroxy Acids (SCCNFP/0370/00, final), adopted 28 June 2000, 13th plenary meeting",
+      "url": "https://ec.europa.eu/health/ph_risk/committees/sccp/documents/out121_en.pdf",
+      "publication_date": "2000-06-28",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "document_specific"
+    },
+    {
+      "id": "src-pubmed-11268769",
+      "source_type": "pubmed_study",
+      "title": "Evaluating the Efficacy and Safety of Alpha-Hydroxy Acids in Dermatological Practice: A Comprehensive Clinical and Legal Review (PMC11268769, CCID 2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11268769/",
+      "publication_date": "2024-01-01",
+      "retrieved_at": "2026-04-16T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": 10.0,
+      "conditions": "safe for use in cosmetic products at concentrations less than or equal to 10%, at final formulation pH greater than or equal to 3.5, when formulated to avoid increasing sun sensitivity or when directions for use include the daily use of sun protection. Safe for use in salon products at concentrations less than or equal to 30%, at final formulation pH greater than or equal to 3.0, in products designed for brief, discontinuous use followed by thorough rinsing from the skin, when applied by trained professionals, and when application is accompanied by directions for the daily use of sun protection.",
+      "assessment_date": "2017-01-01",
+      "source_id": "src-cir-qrt-cetyl-lactate",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Based on the available information included in this report, the CIR Expert Panel concludes that Glycolic and Lactic Acid, their common salts and their simple esters, are safe for use in cosmetic products at concentrations less than or equal to 10%, at final formulation pH greater than or equal to 3.5, when formulated to avoid increasing sun sensitivity or when directions for use include the daily use of sun protection. These ingredients are safe for use in salon products at concentrations less than or equal to 30%, at final formulation pH greater than or equal to 3.0, in products designed for brief, discontinuous use followed by thorough rinsing from the skin, when applied by trained professionals, and when application is accompanied by directions for the daily use of sun protection...Cetyl Lactate...",
+        "page_reference": "QRT-Update-100824_0.pdf, Cetyl Lactate row (Conclusion column)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "cirtlacticacid2017"
+      }
+    },
+    {
+      "jurisdiction": "sccs",
+      "status": "approved",
+      "max_concentration": 2.5,
+      "conditions": "lactic acid up to a maximum level of 2.5% and a pH >= 5.0; avoid contact with eyes; avoid or afford protection from UV whilst using products containing AHA because of the suggestion of susceptibility to increased damage from UV whilst cosmetic products containing them are being used",
+      "assessment_date": "2004-05-25",
+      "source_id": "src-sccnfp-0799-04",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The SCCNFP maintains its previous opinion (SCCNFP/0370/00, 28 June 2000) because of the inadequate nature of the data submitted for evaluation. [From SCCNFP/0370/00:] lactic acid up to a maximum level of 2.5 % and a pH >= 5",
+        "page_reference": "SCCNFP/0799/04, Section 5 (Conclusion); SCCNFP/0370/00, Section 2 (Position of the SCCNFP, Discussion paragraph)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "sccnfp0799lactate25"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "11268769"
+    ],
+    "evidence_summary": "Lactic Acid (2-hydroxypropanoic acid; CAS 50-21-5; C3H6O3) is an alpha-hydroxy acid (AHA) naturally present in the skin's Natural Moisturising Factor (NMF) and produced commercially by fermentation of carbohydrates. In cosmetic formulations at exfoliant-active concentrations (typically 2–10%), it functions as a keratolytic by reducing intercorneocyte cohesion and accelerating stratum corneum cell turnover; at lower concentrations or in its salt form (sodium lactate), it acts as a humectant. The CIR Expert Panel assessed lactic acid together with glycolic acid, their common salts, and simple esters (AHA group assessment, originally IJT 17(S1):1-241, 1998; updated IJT 36(Suppl 2):14-58, 2017) and concluded these ingredients are safe at concentrations up to 10% at pH >= 3.5 for leave-on consumer products, with sun-sensitivity labelling required, and up to 30% at pH >= 3.0 for brief-contact salon professional use. The EU SCCNFP issued a more conservative precautionary position (SCCNFP/0370/00, June 2000; reaffirmed SCCNFP/0799/04, May 2004) recommending lactic acid not exceed 2.5% at pH >= 5.0 in consumer products, based on concerns about AHA-induced UV photosensitivity and incomplete long-term safety data. The SCCNFP limits are substantially more restrictive than the CIR consumer-tier limits, reflecting the precautionary principle rather than a dose-response NOEL. The FDA has confirmed sun-sensitivity concerns for AHA-containing products and requires labelling guidance. Both the CIR 10%/pH 3.5 consumer limit and the SCCS 2.5%/pH 5.0 limit are current and unresolved.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Increases skin UV sensitivity (increased sunburn cell formation and reduced minimal erythema dose demonstrated at >=4% glycolic acid, pH 3.5 — used as AHA class proxy for lactic acid): both CIR and SCCS require sun-protection labelling for leave-on AHA products",
+      "SCCS precautionary limit (2.5%, pH >= 5.0) is substantially more conservative than CIR consumer-tier limit (10%, pH >= 3.5); the inter-jurisdictional conflict reflects different risk frameworks (precautionary principle vs. weight-of-evidence), not a safety determination against either limit",
+      "Stinging, tingling, and irritation reported at concentrations >8% and low pH, especially in sensitive skin; 26% of subjects perceived irritation at 0.5% lactic acid/glycolic acid mixture applied to face daily for 6 weeks (per SCCNFP/0370/00 citation)",
+      "The SCCNFP notes that no NOEL (no-observed-effect level) was identified for UV sensitivity effects in the studies reviewed; precautionary limits therefore represent conservative upper bounds, not established safety thresholds"
+    ],
+    "known_benefits": [
+      "AHA exfoliant — accelerates stratum corneum cell turnover by reducing intercorneocyte ionic bonding; effective for photoaged skin, hyperpigmentation, and rough texture at clinical concentrations",
+      "Humectant and NMF component at lower concentrations: sodium lactate (lactic acid salt) is a primary NMF constituent and is well-tolerated in moisturising formulations",
+      "Well-characterised safety profile across both the CIR AHA group assessment (IJT 36(Suppl 2):14-58, 2017) and SCCS/SCCNFP position papers (0370/00 and 0799/04)",
+      "CIR consumer-tier approval: safe at <=10%, pH >= 3.5, with sun-protection labelling — covers the full range of typical OTC AHA exfoliant formulations",
+      "Long history of dermatological use; naturally occurring metabolite (Krebs cycle, NMF) with no systemic toxicity at cosmetically relevant exposure levels"
+    ]
+  }
+}

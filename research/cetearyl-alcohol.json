@@ -1,0 +1,127 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CETEARYL ALCOHOL",
+    "cas_number": "8005-44-5",
+    "common_names": [
+      "Cetostearyl alcohol",
+      "Cetyl/stearyl alcohol",
+      "C16-C18 fatty alcohol",
+      "Cetearyl alcohol (NF)"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-10T17:15:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-1988",
+      "source_type": "cir_report",
+      "title": "CIR Final Report on the Safety Assessment of Cetearyl Alcohol, Cetyl Alcohol, Isostearyl Alcohol, Myristyl Alcohol, and Behenyl Alcohol (J Am Coll Toxicol 7(3):359-413, 1988) - available via CIR Meeting 115 Buff Book 3A Supplemental PDF",
+      "url": "https://www.cir-safety.org/sites/default/files/115_buff3a_suppl.pdf",
+      "publication_date": null,
+      "retrieved_at": "2026-04-10T17:15:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Cetearyl Alcohol row: Finding 'S' (Safe), Citation 'JACT 7(3):359-413, 1988 confirmed 12/05'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-10T17:15:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-hannuksela-1988",
+      "source_type": "pubmed_study",
+      "title": "Skin contact allergy to emulsifiers (Hannuksela, 1988)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19456905/",
+      "publication_date": "1988-01-01",
+      "retrieved_at": "2026-04-10T17:15:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    },
+    {
+      "id": "src-rademaker-1997",
+      "source_type": "pubmed_study",
+      "title": "Contact dermatitis from cetostearyl alcohol (Rademaker, Wood, Greig, 1997)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9431722/",
+      "publication_date": "1997-11-01",
+      "retrieved_at": "2026-04-10T17:15:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-nishioka-2022",
+      "source_type": "pubmed_study",
+      "title": "Seven cases of contact dermatitis due to stearyl alcohol contained in topical medications (Nishioka, Koizumi, Takita, 2022)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35174533/",
+      "publication_date": "2022-05-01",
+      "retrieved_at": "2026-04-10T17:15:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_search",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Cetearyl Alcohol | S | [no detail column entry] | JACT 7(3):359-413, 1988 confirmed 12/05",
+        "page_reference": "QRT-122017revised072018.pdf, p. 23",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp23cetearyls"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "19456905",
+      "9431722",
+      "35174533"
+    ],
+    "evidence_summary": "Cetearyl alcohol is a long-chain fatty alcohol mixture (C16 cetyl + C18 stearyl, typically 65-80% stearyl / 20-35% cetyl in technical grade) used as an emollient and emulsion stabiliser. The 1988 CIR Expert Panel concluded it 'safe as cosmetic ingredients in the present practices of use' (J Am Coll Toxicol 7(3):359-413), a verdict reaffirmed by the CIR in December 2005 without reopening the assessment. Patch-test sensitization is uncommon in the general eczema population (approximately 0.8% positive at 20% cetylstearyl alcohol per Hannuksela 1988), but documented allergic contact dermatitis cases cluster in patients with stasis eczema, leg ulcers, or heavy topical-medicament exposure (Rademaker 1997; Nishioka 2022); Hannuksela suggested impurities in commercial-grade material may drive the observed reactivity rather than the pure fatty alcohols themselves.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "Allergic contact dermatitis in sensitised individuals, particularly in patients with stasis eczema, leg ulcers, or heavy topical-medicament exposure (Rademaker 1997; Nishioka 2022)",
+      "Approximately 0.8% positive patch-test rate in eczema populations at 20% cetylstearyl alcohol (Hannuksela 1988)",
+      "Sensitization may be driven by impurities in commercial-grade material (hydrocarbons 0.1-1.4%, odd-chain alcohols 1-3.5%, branched-chain primary alcohols 0.2-2%) rather than by pure cetyl or stearyl alcohol (Hannuksela 1988; CIR 1988 page 363)",
+      "Mild skin irritation observed in rabbits at 3.0% cream formulations (CIR 1988 animal data)"
+    ],
+    "known_benefits": [
+      "Primary function as an emollient providing smoothness and hydration in creams and lotions",
+      "Emulsion stabiliser and viscosity controller in oil-in-water cosmetic emulsions",
+      "Long history of safe use since 1913 (cetyl alcohol first isolated by Chevreul) with practical nontoxicity on oral exposure (LD50 > 5 g/kg in rats)",
+      "No human sensitization observed in a 3.0% cream formulation tested on human subjects (CIR 1988)"
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "EUCALYPTUS GLOBULUS LEAF OIL",
+    "cas_number": "8000-48-4",
+    "common_names": [
+      "Eucalyptus oil",
+      "Blue gum eucalyptus leaf oil",
+      "Eucalyptus essential oil"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — EUCALYPTUS GLOBULUS LEAF OIL row: Finding=SQ, Citation=Final Report 09/2018 available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-37010839",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Eucalyptus globulus (Eucalyptus)-Derived Ingredients as Used in Cosmetics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37010839/",
+      "publication_date": "2023-06-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-35335937",
+      "source_type": "pubmed_study",
+      "title": "Chemical Composition and Effect against Skin Alterations of Bioactive Extracts Obtained by the Hydrodistillation of Eucalyptus globulus Leaves",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35335937/",
+      "publication_date": "2022-03-03",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-34986500",
+      "source_type": "pubmed_study",
+      "title": "Safety and efficacy of combined essential oils for the skin barrier properties: In vitro, ex vivo and clinical studies",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34986500/",
+      "publication_date": "2022-01-18",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe when formulated to be non-sensitizing",
+      "assessment_date": "2018-09-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Eucalyptus Globulus Leaf Oil | SQ | The CIR Expert Panel concluded that the following ingredients are safe in cosmetics in the present practices of use and concentration described in this safety assessment when formulated to be non-sensitizing:...Eucalyptus Globulus Leaf Oil... | Final Report 09/2018 available from CIR",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 191",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a7f2c3e84b1d9056"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["37010839", "35335937", "34986500"],
+    "evidence_summary": "Eucalyptus Globulus Leaf Oil is the volatile essential oil steam-distilled from fresh leaves of Eucalyptus globulus (blue gum eucalyptus, Myrtaceae), composed predominantly of 1,8-cineole (eucalyptol, 70-91%), with minor amounts of alpha-pinene, limonene, and other monoterpenes. The CIR Expert Panel published a standalone safety assessment in 2023 (IJT 42(1 suppl):57S-92S, PMID 37010839) covering six Eucalyptus globulus-derived ingredients; the Panel concluded these are safe in cosmetics at the concentrations described when formulated to be non-sensitizing, with the highest leave-on use concentration for the oil at 0.4%. A 2022 study (PMID 35335937) confirmed absence of skin irritation and sensitization from eucalyptus globulus essential oil in cell-based assays, and documented anti-aging and anti-inflammatory properties including tyrosinase inhibition. A 2022 clinical trial (PMID 34986500) found a eucalyptus-containing essential oil blend to be non-toxic and non-phototoxic at study concentrations, improving skin barrier function and hydration in 40 participants over 90 days.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Essential oil with documented sensitization potential: the CIR SQ qualification specifically requires non-sensitizing formulation; Human Repeat Insult Patch Test (HRIPT) was submitted at 0.5% concentration during CIR review",
+      "Major constituent 1,8-cineole (eucalyptol) is a known fragrance allergen category compound; may trigger reactions in fragrance-sensitized individuals",
+      "Oral/ingestion toxicity of eucalyptus oil is well-established (eucalyptol is toxic by ingestion even in small quantities in children); this is NOT a topical cosmetic safety concern at typical use levels (max 0.4% leave-on) but is relevant for product safety framing",
+      "Formulators advised to monitor cumulative constituent levels when multiple botanical ingredients each contribute eucalyptol or related monoterpenes to a formulation"
+    ],
+    "known_benefits": [
+      "Anti-inflammatory activity: reduces pro-inflammatory markers in in vitro and ex vivo skin models (PMID 35335937)",
+      "Anti-aging properties: decreases age-related senescence markers and inhibits tyrosinase (depigmenting effect) in vitro (PMID 35335937)",
+      "Skin barrier support: clinical study (PMID 34986500) showed improved barrier function, increased hydration, and decreased sebum in 90-day human trial",
+      "Antimicrobial and antiseptic properties attributable to high 1,8-cineole content",
+      "CIR-assessed safe in the present practices of use and concentration when formulated to be non-sensitizing"
+    ]
+  }
+}

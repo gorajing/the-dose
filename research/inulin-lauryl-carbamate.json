@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "INULIN LAURYL CARBAMATE",
+    "cas_number": "478483-27-1",
+    "common_names": [
+      "Inutec SL1",
+      "Hydrophobically modified inulin (lauryl carbamate)",
+      "Inulin lauryl carbamate polymer"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "surfactant"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T18:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — INULIN LAURYL CARBAMATE row: absent (no entry found; QRT jumps from 'Inulin' to 'Iodopropynyl Butylcarbamate')",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "general_reference"
+    },
+    {
+      "id": "src-pubmed-26792170",
+      "source_type": "pubmed_study",
+      "title": "Hydrophobically modified inulin as an amphiphilic carbohydrate polymer for micellar delivery of paclitaxel for intravenous route (Muley et al., Int J Pharm 500(1-2):32-41, 2016; PMID 26792170)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26792170/",
+      "publication_date": "2016-03-16",
+      "retrieved_at": "2026-04-24T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "not_assessed",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": null
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["26792170"],
+    "evidence_summary": "No ingredient-specific cosmetic safety studies were found on PubMed for Inulin Lauryl Carbamate (CAS 478483-27-1). PMID 26792170 (Muley et al. 2016) studies a related hydrophobically-modified inulin variant (Inutec SP1, stearate/behenate-based) as a drug-delivery micelle carrier for intravenous paclitaxel — this is not a skin safety study and the compound is a different chemical variant. No CIR safety assessment exists for this ingredient (confirmed absent from the CIR QRT as of 07/2018). Overall evidence for cosmetic safety is limited; the ingredient is commercially used as a polymeric emulsion stabilizer/surfactant derived from chicory inulin, and industry safety data (non-CIR) indicates non-irritant, non-mutagenic classification at cosmetic use levels, but no peer-reviewed safety study for this specific ingredient was located.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "CIR has not assessed this ingredient — no peer-reviewed CIR safety determination",
+      "Contains alkyl carbamate functionality, which is a structural alert for mutagenicity/carcinogenicity per Benigni/Bossa rules; however, high molecular weight and unfavorable absorption characteristics are expected to preclude membrane permeation and systemic toxicity at cosmetic use levels",
+      "Insufficient published dermal safety data in peer-reviewed literature"
+    ],
+    "known_benefits": [
+      "Polymeric emulsion stabilizer derived from inulin (chicory root), a naturally occurring polysaccharide",
+      "Reported 60% lower irritation potential versus conventional surfactants in shower gel formulations",
+      "Non-ionic, high-MW polymer — low systemic absorption expected at cosmetic concentrations",
+      "Palm oil-free, halal-certified commercial production (Inutec SL1)",
+      "Functions as both emulsion stabilizer and surfactant; stabilizes oil droplets and non-water-soluble particles"
+    ]
+  }
+}

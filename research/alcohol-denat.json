@@ -1,0 +1,106 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ALCOHOL DENAT.",
+    "cas_number": null,
+    "common_names": [
+      "Denatured alcohol",
+      "Denatured ethanol",
+      "SD Alcohol",
+      "Alcohol denat"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": null
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T22:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) \u2014 Alcohol Denat. row: Finding=UNS, Citation=IJT 27(Suppl. 1):1-43, 2008",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-22T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2008",
+      "source_type": "cir_report",
+      "title": "Final Report of the Safety Assessment of Alcohol Denat., including SD Alcohol 3-A, 30, 39, 39-B, 39-C, 40, 40-B, 40-C, and the denaturants Quassin, Brucine Sulfate/Brucine, and Denatonium Benzoate (CIR Expert Panel, IJT 27 Suppl 1:1-43, 2008)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18569160/",
+      "publication_date": "2008-01-01",
+      "retrieved_at": "2026-04-22T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-lachenmeier-2008",
+      "source_type": "pubmed_study",
+      "title": "Safety evaluation of topical applications of ethanol on the skin and inside the oral cavity (Lachenmeier DW, J Occup Med Toxicol 3:26, 2008)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19014531/",
+      "publication_date": "2008-01-01",
+      "retrieved_at": "2026-04-22T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "Safe only when denatured with t-Butyl Alcohol, Denatonium Benzoate, Diethyl Phthalate, or Methyl Alcohol. Insufficient data to support safety of Alcohol Denat. denatured with Quassin, Brucine, or Brucine Sulfate; insufficient data to support safety of Quassin, Brucine, and Brucine Sulfate as denaturants.",
+      "assessment_date": "2008-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Alcohol Denat. | UNS | The CIR Expert Panel concluded that Alcohol Denat.... denatured with t-Butyl Alcohol, Denatonium Benzoate, Diethyl Phthalate, or Methyl Alcohol are safe in the practices of use and concentration as described in this safety assessment, and, that Denatonium Benzoate is safe as a denaturant. The CIR Expert Panel concluded that the available data are insufficient to support the safety of Alcohol Denat.... denatured with Quassin, Brucine, and Brucine Sulfate in cosmetic products, and that the available data are insufficient to support the safety of Quassin, Brucine, and Brucine Sulfate as denaturants. | IJT 27(Suppl. 1):1-43, 2008",
+        "page_reference": "QuickReferenceTable_AllConclusionTypes.pdf, p. 17",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "3d716afaaa706853"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "18569160",
+      "19014531"
+    ],
+    "evidence_summary": "The 2008 CIR Expert Panel final report (IJT 27 Suppl 1:1-43) is the primary authoritative assessment. The panel's verdict is denaturant-dependent: Alcohol Denat. formulations denatured with t-Butyl Alcohol, Denatonium Benzoate, Diethyl Phthalate, or Methyl Alcohol are concluded safe as used; those denatured with Quassin, Brucine, or Brucine Sulfate lack sufficient safety data. Lachenmeier (2008) reviewed topical ethanol safety more broadly, noting ethanol on intact skin does not cause acute systemic toxicity in adults but can transiently disrupt the stratum corneum lipid barrier and act as a penetration enhancer; individuals with aldehyde dehydrogenase deficiency show heightened irritation sensitivity.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "CIR verdict is denaturant-dependent: the UNS (unsafe/not-supported) classification applies to Alcohol Denat. denatured with Quassin, Brucine, or Brucine Sulfate due to reproductive toxicity (Quassin) and CNS toxicity (Brucine) signals in rodent studies",
+      "Topical ethanol can transiently extract stratum corneum lipids, increasing skin permeability and acting as a penetration enhancer for co-formulants",
+      "Individuals with aldehyde dehydrogenase (ALDH) deficiency experience heightened irritation and contact dermatitis from topical alcohol exposure",
+      "Consumer perception controversy: Alcohol Denat. is frequently flagged in 'clean beauty' discourse as drying or damaging; the science distinguishes between short-contact rinse-off use (minimal concern) and heavy leave-on use (possible barrier disruption with repeated exposure), a distinction consumer-facing ingredient databases often collapse",
+      "SD Alcohol 39 and 40 (denatured with Quassin/Brucine) remain without a positive CIR safety conclusion as of the 2008 report"
+    ],
+    "known_benefits": [
+      "At concentrations typical in cosmetics (under ~40%), ethanol is an effective solvent, penetration enhancer, and antimicrobial vehicle",
+      "When denatured with approved denaturants (especially Denatonium Benzoate or t-Butyl Alcohol), Alcohol Denat. produces formulas with desirable sensory properties: fast-evaporating, lightweight, low residue",
+      "CIR concluded safe as used for the most commercially prevalent denatured forms (SD Alcohol 40-B with Denatonium Benzoate is the predominant variant in modern cosmetics)",
+      "No evidence of systemic toxicity in healthy adults from topical exposure at typical cosmetic use concentrations"
+    ]
+  }
+}

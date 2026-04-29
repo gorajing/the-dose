@@ -1,0 +1,105 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ALCOHOL",
+    "cas_number": "64-17-5",
+    "common_names": [
+      "Ethanol",
+      "Ethyl alcohol",
+      "Grain alcohol",
+      "Undenatured ethanol"
+    ],
+    "chemical_formula": "C2H6O",
+    "ingredient_class": "solvent"
+  },
+  "coverage_scope": [
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-25T00:00:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": "F5E3",
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt-no-row",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (September 2022) — verified absence of any standalone 'Alcohol' (ethanol, CAS 64-17-5) row in the alphabetical listing. The sequence on p. 17 goes 'Alaria Esculenta Extract' → 'Alcaligenes Polysaccharides' → 'Alcohol Denat.' (Finding=UNS) → 'Aldioxa', with no entry for plain Alcohol. Cross-confirmed in the September 2020 QRT (qrt-r.pdf, p. 7), same gap. CIR's 2008 report on Alcohol Denat. (IJT 27 Suppl. 1:1-43) explicitly defers ethanol safety to denaturant safety, stating that dermal/inhalation exposure to cosmetic products containing these ingredients does not produce significant systemic exposure to ethanol itself — i.e., CIR has structurally chosen not to issue an ethanol-as-an-ingredient verdict.",
+      "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+      "publication_date": "2022-09-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "general_reference"
+    },
+    {
+      "id": "src-pubmed-19014531",
+      "source_type": "pubmed_study",
+      "title": "Safety evaluation of topical applications of ethanol on the skin and inside the oral cavity (Lachenmeier DW, J Occup Med Toxicol 3:26, 2008) — narrative review of dermal ethanol exposure: regular topical use produces low but measurable blood ethanol/acetaldehyde, below acute toxic levels in adults; pediatric percutaneous toxicity possible through compromised skin; ethanol acts as a penetration enhancer; ALDH-deficient individuals show heightened irritation/contact dermatitis sensitivity.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19014531/",
+      "publication_date": "2008-11-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-27578266",
+      "source_type": "pubmed_study",
+      "title": "Effect of different alcohols on stratum corneum kallikrein 5 and phospholipase A2 together with epidermal keratinocytes and skin irritation (Cartner T, Brand N, Tian K, Saud A, Carr T, Stapleton P, Lane ME, Rawlings AV, Int J Cosmet Sci 39(2):188-196, 2017) — head-to-head comparison ranks irritation severity n-propanol > isopropanol > ethanol; ethanol had the mildest effects on keratinocyte metabolic activity and cytokine secretion; ethanol-based sanitizers were better tolerated than other alcohols in high-use settings.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27578266/",
+      "publication_date": "2017-04-01",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-25283951",
+      "source_type": "pubmed_study",
+      "title": "Absorption of ethanol, acetone, benzene and 1,2-dichloroethane through human skin in vitro: a test of diffusion model predictions (Gajjar RM, Kasting GB, Toxicol Appl Pharmacol 281(1):109-117, 2014) — in vitro Franz cell study quantifying ethanol percutaneous absorption: maximum percentage of radiolabel reaching receptor solutions was 0.3%; ethanol uniquely fits a diffusion model among VOCs tested; ethanol becomes trapped in upper skin layers, with evidence of skin swelling on solvent exposure.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25283951/",
+      "publication_date": "2014-11-15",
+      "retrieved_at": "2026-04-25T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "19014531",
+      "27578266",
+      "25283951"
+    ],
+    "evidence_summary": "Ethanol (INCI: ALCOHOL, CAS 64-17-5) is a workhorse cosmetic solvent functioning as a fragrance/active carrier, astringent, antimicrobial at higher concentrations, and rapid-evaporation sensory agent. The regulatory landscape is structurally unusual: the Cosmetic Ingredient Review has not issued a standalone safety verdict on plain 'Alcohol' (verified absent from both the September 2022 and September 2020 QRTs — the alphabetical listing jumps from 'Alcaligenes Polysaccharides' directly to 'Alcohol Denat.' (Finding=UNS) at p. 17). The 2008 CIR report on Alcohol Denat. (IJT 27 Suppl 1:1-43) explicitly defers ethanol safety to denaturant safety, on the rationale that dermal and inhalation exposure to cosmetic ethanol does not produce significant systemic exposure to ethanol itself. The published cosmetic-science literature has examined ethanol directly: Lachenmeier (2008, PMID 19014531) reviewed topical ethanol broadly and found that regular dermal use produces blood ethanol/acetaldehyde levels well below acute-toxic thresholds in adults but flagged pediatric percutaneous toxicity through compromised skin and ALDH-deficiency-mediated heightened irritation; Cartner et al. (2017, PMID 27578266) ranked alcohol irritation severity n-propanol > isopropanol > ethanol and concluded ethanol has the mildest stratum corneum and keratinocyte effects of the three; Gajjar and Kasting (2014, PMID 25283951) quantified Franz-cell percutaneous ethanol absorption at <=0.3% and noted ethanol uniquely fits a simple diffusion model among the VOCs tested but causes measurable upper-skin swelling. The absence of an admissible CIR regulatory entry here is a structural pattern (mirrors AQUA): no jurisdiction in this directory's scope has issued a standalone ethanol verdict, so this packet documents that absence honestly rather than fabricating coverage.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Skin barrier disruption at high leave-on concentrations: ethanol extracts stratum corneum lipids and increases trans-epidermal water loss; Cartner et al. (2017) confirm ethanol perturbs keratinocyte metabolic activity and cytokine secretion (less so than n-propanol or isopropanol, but non-zero), and Gajjar/Kasting (2014) document upper-skin swelling on solvent exposure",
+      "Penetration-enhancer effect: Lachenmeier (2008) explicitly notes topical ethanol facilitates absorption of co-formulants; this is desirable in transdermal drug delivery but a safety concern when paired with sensitizers, allergens, or other irritants in leave-on cosmetics",
+      "ALDH (aldehyde dehydrogenase) deficiency, common in East Asian populations, produces heightened irritation and contact dermatitis from topical ethanol exposure due to slower metabolism of acetaldehyde at the skin surface (Lachenmeier 2008)",
+      "Pediatric percutaneous toxicity is documented through lacerated/compromised skin (Lachenmeier 2008) — a product-formulation/labeling concern, not an ingredient-level safety issue at intact-skin use",
+      "No CIR safety verdict on plain ethanol exists — the 2008 CIR Alcohol Denat. report explicitly defers ethanol safety to denaturant safety, leaving an INSUFFICIENT_DATA tier outcome that is structurally correct rather than a research gap",
+      "Flammability is a product-safety concern (Class I flammable liquid) but not an ingredient-toxicity issue; relevant to packaging and storage, outside the scope of dermal safety verdicts",
+      "Pregnancy/lactation oral ethanol exposure is a well-established teratogen (FAS) but the evidence base does not extend to dermal cosmetic use at typical concentrations — no admissible regulatory body has restricted dermal cosmetic ethanol on this basis"
+    ],
+    "known_benefits": [
+      "Versatile solvent for fragrance, plant extracts, salicylates, and other lipophilic and amphiphilic actives — enables aqueous-phase delivery of compounds that water alone cannot solubilize",
+      "Rapid evaporation produces lightweight, non-residue sensory profile prized in toners, setting sprays, hair sprays, and fragrance products",
+      "Antimicrobial at concentrations ≥60-70%, providing self-preservation in alcohol-forward formulas (mouthwashes, sanitizers, splash colognes) and reducing reliance on added preservatives",
+      "Astringent / pore-tightening sensory effect at moderate concentrations is desirable in oily/acneic skin care toners — the same mechanism critics call 'drying' is a feature in that product category",
+      "Cartner et al. (2017) confirmed ethanol is the best-tolerated of the three common cosmetic alcohols (vs. isopropanol, n-propanol) for high-frequency-use applications such as hand sanitizers",
+      "Low percutaneous absorption (Gajjar/Kasting 2014: ≤0.3% Franz-cell absorption) means systemic exposure from cosmetic use is negligible in healthy adults"
+    ]
+  }
+}

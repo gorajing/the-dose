@@ -1,0 +1,88 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "CANANGA ODORATA FLOWER OIL",
+    "cas_number": "83863-30-3",
+    "common_names": [
+      "Ylang ylang oil",
+      "Ylang-ylang flower oil",
+      "Cananga oil",
+      "Ylang ylang essential oil"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "fragrance"
+  },
+  "coverage_scope": [
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T22:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-pubmed-28614106",
+      "source_type": "pubmed_study",
+      "title": "Positive Patch-Test Reactions to Essential Oils in Consecutive Patients From North America and Central Europe (Warshaw et al., Dermatitis 2017)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28614106/",
+      "publication_date": "2017-07-01",
+      "retrieved_at": "2026-04-24T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-35417610",
+      "source_type": "pubmed_study",
+      "title": "Contact sensitization to essential oils: IVDK data of the years 2010-2019 (Geier et al., Contact Dermatitis 2022)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35417610/",
+      "publication_date": "2022-01-01",
+      "retrieved_at": "2026-04-24T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-17980945",
+      "source_type": "pubmed_study",
+      "title": "Safety assessment of Ylang-Ylang (Cananga spp.) as a food ingredient (Burdock & Carabin, Food Chem Toxicol 2008)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17980945/",
+      "publication_date": "2008-01-01",
+      "retrieved_at": "2026-04-24T22:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "28614106",
+      "35417610",
+      "17980945"
+    ],
+    "evidence_summary": "Cananga Odorata Flower Oil (ylang ylang essential oil) is produced by steam distillation of fresh flowers of Cananga odorata (Annonaceae) and is used primarily as a fragrance ingredient. It is a complex mixture containing multiple EU Annex III-listed fragrance allergens as major constituents: benzyl benzoate (2-10%), linalool (1-19%), benzyl salicylate, geraniol, eugenol, and isoeugenol, with sensitizers collectively comprising a substantial fraction of the oil. The 2022 IVDK contact sensitization study (PMID 35417610) found a 3.9% positive patch test rate across 10,930 dermatitis patients — the highest rate among 12 essential oils tested. A 2017 cross-continental study (PMID 28614106) reported 1.1% (North America) and 2.4% (Central Europe) positive patch test reactions in consecutive dermatology patients. Ylang ylang oil is not listed in the CIR Expert Panel September 2022 Quick Reference Table — no CIR safety verdict for this specific ingredient was found. Burdock & Carabin (2008) confirmed dermal sensitization in animals and humans but noted the specific causative constituents remain incompletely characterized.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Documented skin sensitizer with positive patch test rates of 1.1-3.9% in dermatology patient populations (IVDK 2022, NACDG/IVDK 2017)",
+      "Contains multiple EU Annex III-listed fragrance allergens as major constituents: benzyl benzoate, linalool, benzyl salicylate, geraniol, eugenol, isoeugenol — each requires individual on-label disclosure in the EU above threshold concentrations (0.001% leave-on / 0.01% rinse-off)",
+      "High sensitization potential particularly in leave-on product categories; IFRA restrictions apply to concentration of the whole oil in finished products by product category",
+      "Ylang ylang oil is identified as a 'frequently sensitizing fragrance material' in European dermatology literature; risk is elevated for women, older adults, and occupational groups (masseurs, cosmeticians)",
+      "No CIR Expert Panel safety verdict found for this ingredient in the September 2022 QRT — leaves regulatory coverage gap under US framework"
+    ],
+    "known_benefits": [
+      "Distinctive floral fragrance widely used in luxury perfumery and cosmetic formulations",
+      "Long history of use in traditional Southeast Asian cosmetics and aromatherapy",
+      "FEMA/FDA GRAS status at food-use concentrations (not directly applicable to topical cosmetic use)"
+    ]
+  }
+}

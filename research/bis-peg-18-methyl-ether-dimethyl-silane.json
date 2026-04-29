@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "BIS-PEG-18 METHYL ETHER DIMETHYL SILANE",
+    "cas_number": "67846-47-3",
+    "common_names": [
+      "PEG-18 silane",
+      "Dimethyl silane PEG-18 methyl ether",
+      "Water-dispersible silicone"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": [
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-25T18:59:31Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-pubmed-35023806",
+      "source_type": "pubmed_study",
+      "title": "In vivo effects of 1,4-dioxane on genotoxic parameters and behavioral alterations in Drosophila melanogaster (J Toxicol Environ Health A, 2022)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35023806/",
+      "publication_date": "2022-01-01",
+      "retrieved_at": "2026-04-25T18:59:31Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "general_reference"
+    },
+    {
+      "id": "src-cir-qrt-searched",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — searched for BIS-PEG-18 METHYL ETHER DIMETHYL SILANE; no entry found",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-25T18:59:31Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "general_reference"
+    }
+  ],
+  "regulatory_entries": [],
+  "safety_thresholds": [],
+  "byproducts": [
+    {
+      "byproduct_name": "1,4-Dioxane",
+      "byproduct_cas": "123-91-1",
+      "formation_process": "Trace contaminant generated during ethoxylation of the PEG chains; common byproduct of all PEG-containing ingredients synthesized via ethylene oxide addition",
+      "typical_contamination_level": null,
+      "safety_threshold": null,
+      "detectable_on_label": false,
+      "source_id": "src-pubmed-35023806",
+      "support_origin": "directly_stated",
+      "support_specificity": "class_specific"
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": [
+      "35023806"
+    ],
+    "evidence_summary": "No PubMed studies specific to Bis-PEG-18 Methyl Ether Dimethyl Silane were identified. A search for the ingredient by name returned 12 unrelated results. The CIR Quick Reference Table (QRT-122017revised072018.pdf) was searched and contains no entry for this ingredient — the table lists Bis-PEG-15 Methyl Ether Dimethicone and Bis-PEG-20 Dimethicone but skips Bis-PEG-18 Methyl Ether Dimethyl Silane entirely, confirming it has not been assessed by CIR as of the 2018 QRT. The 1,4-dioxane byproduct concern applies at the class level to all PEG-ethoxylated ingredients; no ingredient-specific dioxane data exists. The Good Scents Company database (CAS 67846-47-3) notes that oral, dermal, and inhalation toxicity have not been determined for this ingredient.",
+    "evidence_quality": "none",
+    "known_concerns": [
+      "1,4-dioxane potential trace contaminant from ethoxylation process (class-level concern for all PEG ingredients; no ingredient-specific data available)",
+      "No CIR safety assessment on record as of QRT-122017revised072018",
+      "No peer-reviewed toxicological studies specific to this ingredient identified in PubMed"
+    ],
+    "known_benefits": [
+      "Water-dispersible silicone providing emollient skin feel and smoothing properties",
+      "Used in light, watery formulations; reduces tackiness; provides silky texture",
+      "Non-comedogenic (comedogenicity rating 0 per cosmetic industry sources)"
+    ]
+  }
+}

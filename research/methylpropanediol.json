@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "METHYLPROPANEDIOL",
+    "cas_number": "2163-42-0",
+    "common_names": [
+      "2-Methyl-1,3-propanediol",
+      "MPD",
+      "2-Methyltrimethylene glycol"
+    ],
+    "chemical_formula": "C4H10O2",
+    "ingredient_class": "solvent"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T18:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-adiols-2017tr",
+      "source_type": "cir_report",
+      "title": "CIR Safety Assessment of Alkane Diols as Used in Cosmetics (Tentative Report April 2017; Final published IJT 43(Suppl. 2):70S-131S, 2024) — Methylpropanediol (2-Methyl-1,3-Propanediol) CAS 2163-42-0: Finding S (Safe)",
+      "url": "https://www.cir-safety.org/sites/default/files/ADIOLS042017TR.pdf",
+      "publication_date": "2024-01-04",
+      "retrieved_at": "2026-04-24T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-scott-2024",
+      "source_type": "pubmed_study",
+      "title": "Safety Assessment of Alkane Diols as Used in Cosmetics (Scott LN, Fiume M, Bergfeld WF et al., Int J Toxicol 43(Suppl. 2):70S-131S, 2024; PMID 38174390)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38174390/",
+      "publication_date": "2024-01-04",
+      "retrieved_at": "2026-04-24T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-fowles-2017",
+      "source_type": "pubmed_study",
+      "title": "Studies on the environmental fate, ecotoxicology and toxicology of 2-methyl-1,3-propanediol (Fowles J, Lewis C, Rushton E; Regul Toxicol Pharmacol 92:261-268, 2017; PMID 29097239)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29097239/",
+      "publication_date": "2017-12-01",
+      "retrieved_at": "2026-04-24T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2024-01-04",
+      "source_id": "src-cir-adiols-2017tr",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Methylpropanediol (2-Methyl-1,3-Propanediol)",
+        "page_reference": "ADIOLS042017TR.pdf, p. 17",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "f8457c1f6099accc"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "38174390",
+      "29097239"
+    ],
+    "evidence_summary": "Methylpropanediol (2-methyl-1,3-propanediol; CAS 2163-42-0) is a branched C4 alkane diol used in cosmetics as a solvent and humectant, with 541 reported uses in FDA VCRP data as of 2017. The CIR Expert Panel reviewed it as part of a 10-ingredient alkane diol group assessment and concluded it is safe in the present practices of use and concentration (IJT 43(Suppl. 2):70S-131S, 2024; PMID 38174390). Supporting toxicology data from Fowles et al. (2017; PMID 29097239) confirmed low acute toxicity (LD50 >5 g/kg in rats), negative genotoxicity (Ames and chromosomal aberration tests), no mutagenicity, and a favorable biodegradation profile. Human skin irritation studies showed the compound was non-irritating at 100% and 50% aqueous dilution in 14-day cumulative studies. Methylpropanediol is rapidly metabolized to 3-hydroxybutyrate and excreted with a short half-life of approximately 3.6 hours.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Mild sensitization potential observed in guinea pigs at high concentrations (up to 100% at challenge) and mixed results in some human sensitization studies, though CIR Panel concluded overall non-sensitizing profile",
+      "Alkane diols can enhance dermal penetration of co-formulated ingredients; CIR Panel noted care should be taken when formulating with other ingredients for which safety is based on lack of dermal absorption"
+    ],
+    "known_benefits": [
+      "Effective solvent and humectant with high water solubility and low toxicity profile",
+      "Rapidly biodegradable with low environmental hazard (log Kow -0.6; low bioaccumulation potential)",
+      "Non-irritating to skin at cosmetic use concentrations in human patch studies",
+      "Negative genotoxicity in multiple in vitro and in vivo assays",
+      "Well-studied metabolism: rapidly converted to 3-hydroxybutyrate, a normal metabolite, with short half-life"
+    ]
+  }
+}

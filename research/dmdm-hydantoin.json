@@ -1,0 +1,134 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "DMDM HYDANTOIN",
+    "cas_number": "6440-58-0",
+    "common_names": [
+      "Dimethyloldimethyl hydantoin",
+      "1,3-Bis(hydroxymethyl)-5,5-dimethylimidazolidine-2,4-dione",
+      "Glydant"
+    ],
+    "chemical_formula": "C7H12N2O4",
+    "ingredient_class": "preservative"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T18:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — DMDM Hydantoin row: Finding=S, Citation=JACT 7(3):245-77, 1988 confirmed 09/05",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-lv-2015",
+      "source_type": "pubmed_study",
+      "title": "Investigation on formaldehyde release from preservatives in cosmetics (Lv et al., 2015, PMID 25704726)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25704726/",
+      "publication_date": "2015-10-01",
+      "retrieved_at": "2026-04-24T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-degroot-2010",
+      "source_type": "pubmed_study",
+      "title": "Formaldehyde-releasers in cosmetics: relationship to formaldehyde contact allergy. Part 1 (de Groot et al., 2010, PMID 20136875)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20136875/",
+      "publication_date": "2010-01-01",
+      "retrieved_at": "2026-04-24T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-patch-1988",
+      "source_type": "pubmed_study",
+      "title": "Patch test reactivity to DMDM hydantoin. Relationship to formaldehyde allergy (PMID 3378426)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3378426/",
+      "publication_date": "1988-01-01",
+      "retrieved_at": "2026-04-24T18:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "DMDM Hydantoin | S | [no Detail entry] | JACT 7(3):245-77, 1988 confirmed 09/05",
+        "page_reference": "QRT-122017revised072018.pdf, p. 41",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "c05c8070aefb0652"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [
+    {
+      "byproduct_name": "Formaldehyde",
+      "byproduct_cas": "50-00-0",
+      "formation_process": "DMDM Hydantoin is a formaldehyde-releaser preservative that slowly hydrolyzes in aqueous cosmetic formulations to release formaldehyde. Release rate is matrix-, pH-, time-, and temperature-dependent; aqueous matrices release more than finished formulations.",
+      "typical_contamination_level": "Release amount ranked third among studied preservatives (DMDM ≈ quaternium-15 ≈ imidazolidinyl urea); in a shampoo formulation containing 1% DMDM Hydantoin, released formaldehyde is approximately 0.02%.",
+      "safety_threshold": null,
+      "detectable_on_label": false,
+      "source_id": "src-lv-2015",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The amounts of formaldehyde release were in the order of PF > DU > DMDM ≈ QU ≈ IU > MA > BP > PTSAF.",
+        "page_reference": "PMID 25704726, Int J Cosmet Sci 2015 abstract/results",
+        "extraction_method": "web_text",
+        "excerpt_hash": "36ebd30fbf16ef08"
+      }
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": [
+      "25704726",
+      "20136875",
+      "3378426",
+      "37177794"
+    ],
+    "evidence_summary": "DMDM Hydantoin is a widely studied formaldehyde-releasing preservative with a CIR unqualified Safe (S) finding from a 1988 assessment confirmed in 2005 (JACT 7(3):245-77). The primary safety concern is the slow release of formaldehyde in aqueous formulations, which can trigger reactions in formaldehyde-allergic individuals. de Groot et al. (2010) documented sensitization frequencies to formaldehyde-releasers in European patch-test populations at 0.3–1.4% depending on the specific compound, with DMDM Hydantoin showing a direct relationship between positive patch tests and prior formaldehyde allergy. Lv et al. (2015) quantified release rates across eight preservatives, finding DMDM Hydantoin in the mid-range, with release dependent on matrix, pH, time, and temperature. A 2023 quantitative risk assessment (PMID 37177794) found the margin of safety for a shampoo containing 1% DMDM Hydantoin was above 1 for typical use scenarios in healthy individuals, indicating low induction risk.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Formaldehyde releaser: hydrolyzes in aqueous formulations to release free formaldehyde, which is a known contact allergen and Category 1B skin sensitizer",
+      "Patients with pre-existing formaldehyde allergy can develop allergic contact dermatitis from DMDM Hydantoin-containing cosmetics (cross-reactivity mechanism)",
+      "EU Annex V (Entry 33) restricts max concentration to 0.6% with mandatory warning label if released formaldehyde exceeds 0.05% (pre-2026 threshold); EU is tightening the warning threshold to >0.001% formaldehyde effective July 2026",
+      "Patch test data shows direct correlation between DMDM Hydantoin reactivity and formaldehyde allergy",
+      "Formaldehyde is classified as a human carcinogen (IARC Group 1) at high inhalation exposures; dermal exposure from rinse-off cosmetics is considered lower risk"
+    ],
+    "known_benefits": [
+      "Broad-spectrum antimicrobial preservative effective against bacteria, yeasts, and molds",
+      "Widely used in rinse-off products (shampoos, conditioners) where short contact time limits exposure",
+      "CIR Expert Panel found it safe in cosmetic use at the concentrations studied (1988, reconfirmed 2005)",
+      "Mid-range formaldehyde releaser — releases less than paraformaldehyde and diazolidinyl urea at equivalent concentrations"
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ISOPROPYL MYRISTATE",
+    "cas_number": "110-27-0",
+    "common_names": [
+      "IPM",
+      "isopropyl tetradecanoate",
+      "Crodamol IPM",
+      "Cetiol A"
+    ],
+    "chemical_formula": "C17H34O2",
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-16T08:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 ISOPROPYL MYRISTATE row: Finding=SQ, Detail='safe for use in cosmetics when formulated to be non-irritating', Citation='JACT 1(4):55-80, 1982 confirmed 06/02 IJT 24(S1):63-67, 2005; IJT 34(Suppl.2):5-69, 2015'",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-16T08:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-6229554",
+      "source_type": "pubmed_study",
+      "title": "Comedogenicity of current therapeutic products, cosmetics, and ingredients in the rabbit ear (Fulton et al., J Am Acad Dermatol, 1984, PMID 6229554)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6229554/",
+      "publication_date": "1984-01-01",
+      "retrieved_at": "2026-04-16T08:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-22614257",
+      "source_type": "pubmed_study",
+      "title": "Study of the influence of the penetration enhancer isopropyl myristate on the nanostructure of stratum corneum lipid model membranes using neutron diffraction and deuterium labelling (Engelbrecht et al., Skin Pharmacol Physiol, 2012, PMID 22614257)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22614257/",
+      "publication_date": "2012-01-01",
+      "retrieved_at": "2026-04-16T08:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe for use in cosmetics when formulated to be non-irritating",
+      "assessment_date": "2015-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Isopropyl Myristate | SQ | safe for use in cosmetics when formulated to be non-irritating | JACT 1(4):55-80, 1982 confirmed 06/02 IJT 24(S1):63-67, 2005; IJT 34(Suppl.2):5-69, 2015",
+        "page_reference": "QRT-122017revised072018.pdf, p. 65",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "qrtp65isopmyris"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "6229554",
+      "22614257"
+    ],
+    "evidence_summary": "ISOPROPYL MYRISTATE (CAS 110-27-0; C17H34O2) is the ester of isopropyl alcohol and myristic acid (C14 fatty acid). It is one of the most widely used synthetic emollients in cosmetics, valued for its lightweight, dry skin feel, low viscosity, and capacity to enhance percutaneous absorption of co-formulated lipophilic actives. The CIR Expert Panel originally assessed it in 1982 (JACT 1(4):55-80) alongside other isopropyl esters, reaffirmed the finding in 2002/2005 (IJT 24(S1):63-67), and included it in the 2015 amended fatty acid esters safety assessment (IJT 34(Suppl.2):5-69), concluding it is safe when formulated to be non-irritating (Finding=SQ). Comedogenicity is a documented consumer concern: Fulton et al. 1984 (PMID 6229554) classified isopropyl myristate as highly comedogenic in the rabbit ear model; it should be used with caution in formulations targeting acne-prone skin. Mechanistically, IPM disrupts the lamellar lipid structure of the stratum corneum by inserting into and phase-separating within the lipid bilayers, which underlies both its penetration-enhancing effect and its potential to promote follicular plugging.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Classified as highly comedogenic in rabbit ear assay (Fulton et al. 1984, PMID 6229554); widely regarded as a high-risk ingredient for acne-prone skin",
+      "Penetration enhancer: disrupts stratum corneum lipid lamellar structure (Engelbrecht et al. 2012, PMID 22614257), potentially increasing systemic exposure to co-formulated actives at higher use concentrations"
+    ],
+    "known_benefits": [
+      "Lightweight, low-viscosity emollient with excellent skin feel, spreadability, and slip \u2014 reduces greasy after-feel compared to plant oils",
+      "Effective skin penetration enhancer for lipophilic actives (retinoids, vitamins, fragrance compounds) \u2014 commonly used in transdermal delivery formulations",
+      "CIR Expert Panel found safe as used across three assessment cycles (1982 original, 2005 re-review, 2015 amended fatty esters assessment)"
+    ]
+  }
+}

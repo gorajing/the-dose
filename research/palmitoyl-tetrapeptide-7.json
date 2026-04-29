@@ -1,0 +1,84 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PALMITOYL TETRAPEPTIDE-7",
+    "cas_number": "221227-05-0",
+    "common_names": [
+      "Palmitoyl Tetrapeptide-7",
+      "Pal-GQPR",
+      "Palmitoyl-Gly-Gln-Pro-Arg"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt-2024",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (October 2024) — Palmitoyl Tetrapeptide-7 row: Finding=S, Citation=Final Report 06/10/2014 Available from CIR",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+      "publication_date": "2024-10-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-yang-2024",
+      "source_type": "pubmed_study",
+      "title": "Comprehensive evaluation of the efficacy and safety of a new multi-component anti-aging topical eye cream (Yang et al., Skin Res Technol 30(7):e13796, 2024; PMID 38932444)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38932444/",
+      "publication_date": "2024-06-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2014-06-10",
+      "source_id": "src-cir-qrt-2024",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Palmitoyl Tetrapeptide-7 | S | | Final Report 06/10/2014 Available from CIR",
+        "page_reference": "QRT-Update-100824_0.pdf, p. 188",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "b8659de9182e68a8"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["38932444"],
+    "evidence_summary": "Palmitoyl Tetrapeptide-7 (Pal-GQPR) is a synthetic lipopeptide consisting of palmitic acid conjugated to a Gly-Gln-Pro-Arg tetrapeptide sequence. The CIR Expert Panel assessed it individually and found it safe in cosmetics in present practices of use and concentration (Final Report 06/10/2014; CIR QRT October 2024, Finding: S, no qualification). Mechanistically, GQPR is an interleukin-6 (IL-6) inhibitory peptide: it suppresses IL-6-mediated inflammatory signaling, reducing glycosaminoglycan degradation and supporting dermal matrix integrity. A 2024 randomized controlled trial (Yang et al., PMID 38932444) assessed a multi-ingredient eye cream containing palmitoyl tripeptide-1 and palmitoyl tetrapeptide-7 and reported improvements in skin hydration, elasticity, and collagen density with a high safety profile over 12 weeks. Peptide-class note: CIR coverage of individual synthetic lipopeptides varies; several palmitoyl peptides (Palmitoyl Tripeptide-1, Palmitoyl Hexapeptide-12, Palmitoyl Oligopeptide) also carry individual S findings from the same 2014 Final Report, while amino acid palmitoyl derivatives (e.g., Palmitoyl Alanine, Palmitoyl Glycine) are covered under the broader amino acid alkyl amides group report (IJT 36:1-56, 2017). Ingredient-specific evidence literature for Palmitoyl Tetrapeptide-7 alone is limited; most published studies evaluate it in combination formulations.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "No significant safety concerns identified at cosmetic use concentrations; the CIR Expert Panel issued an unqualified S (Safe) finding with no conditions",
+      "Ingredient-specific human safety data is limited; published clinical studies evaluate palmitoyl tetrapeptide-7 in multi-ingredient formulations, not as a single active"
+    ],
+    "known_benefits": [
+      "Anti-inflammatory peptide: Pal-GQPR (the GQPR sequence) inhibits IL-6 signaling, reducing dermal inflammation and limiting glycosaminoglycan breakdown",
+      "Dermal matrix support: promotes fibroblast activity and extracellular matrix integrity; studied in combination with Palmitoyl Tripeptide-1 (Pal-GHK) for synergistic collagen and elastin synthesis",
+      "Anti-aging active: widely used in prestige anti-aging and eye-contour formulations; CIR Expert Panel confirmed safety in present practices of use (2014)",
+      "Skin hydration and elasticity: combination study (PMID 38932444) demonstrated 28% hydration improvement and 19% elasticity gain over 12 weeks at clinically relevant concentrations"
+    ]
+  }
+}

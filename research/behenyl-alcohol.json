@@ -1,0 +1,114 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "BEHENYL ALCOHOL",
+    "cas_number": "661-19-8",
+    "common_names": [
+      "1-Docosanol",
+      "Docosanol",
+      "n-Docosanol",
+      "C22 fatty alcohol",
+      "Docosan-1-ol"
+    ],
+    "chemical_formula": "C22H46O",
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-16T12:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Behenyl Alcohol row: Finding=S, Citation=JACT 7(3):359-413, 1988 confirmed 12/05",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-16T12:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-19456905",
+      "source_type": "pubmed_study",
+      "title": "Skin contact allergy to emulsifiers (Hannuksela, 1988)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19456905/",
+      "publication_date": "1988-02-01",
+      "retrieved_at": "2026-04-16T12:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    },
+    {
+      "id": "src-pubmed-35174533",
+      "source_type": "pubmed_study",
+      "title": "Seven cases of contact dermatitis due to stearyl alcohol contained in topical medications (Nishioka, Koizumi, Takita, 2022)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35174533/",
+      "publication_date": "2022-05-01",
+      "retrieved_at": "2026-04-16T12:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    },
+    {
+      "id": "src-pubmed-11464183",
+      "source_type": "pubmed_study",
+      "title": "Clinical efficacy of topical docosanol 10% cream for herpes simplex labialis: A multicenter, randomized, placebo-controlled trial (Sacks et al., 2001)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11464183/",
+      "publication_date": "2001-08-01",
+      "retrieved_at": "2026-04-16T12:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Behenyl Alcohol | S | [no detail column entry] | JACT 7(3):359-413, 1988 confirmed 12/05",
+        "page_reference": "QRT-122017revised072018.pdf, p. 11",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "ec2c0fef46da7a65"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "19456905",
+      "35174533",
+      "11464183"
+    ],
+    "evidence_summary": "Behenyl alcohol (1-docosanol, C22 straight-chain saturated fatty alcohol, CAS 661-19-8) is a waxy emollient and co-emulsifier derived from natural fats or synthetic reduction of behenic acid. The 1988 CIR Expert Panel group assessment (JACT 7(3):359-413) found behenyl alcohol safe as used in cosmetics, a finding confirmed without reopening in December 2005. The ingredient is the same molecule used pharmaceutically as 10% docosanol cream (FDA-approved OTC antiviral for herpes labialis), where clinical trials document a benign dermal safety profile at concentrations far exceeding typical cosmetic use levels. No specific sensitization reports for behenyl alcohol were identified in the PubMed literature; class-level contact dermatitis data for C16-C18 fatty alcohols (Hannuksela 1988, Nishioka et al. 2022) are not directly attributable to C22, and sensitization in those cases was primarily associated with impurities rather than the pure fatty alcohol.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "Class-level data for C16-C18 fatty alcohols documents rare allergic contact dermatitis in sensitised individuals, particularly those with stasis eczema or heavy topical-medicament exposure; direct evidence for C22 behenyl alcohol as a sensitiser is absent from the published literature",
+      "Sensitisation to commercial-grade fatty alcohols may be driven by impurities (odd-chain, branched, or unsaturated alcohols) rather than the pure primary alcohol, consistent with the CIR 1988 group assessment"
+    ],
+    "known_benefits": [
+      "Emollient, viscosity builder, and co-emulsifier in creams, conditioners, and lotions",
+      "CIR Expert Panel found safe as used in cosmetics (JACT 7(3):359-413, 1988; confirmed 12/05)",
+      "FDA-approved as 10% topical OTC antiviral (docosanol cream) for herpes labialis, with clinical trial safety data at high concentrations (Sacks et al. 2001, PMID 11464183)",
+      "Long history of safe cosmetic and pharmaceutical use; practically non-toxic on dermal and oral exposure"
+    ]
+  }
+}

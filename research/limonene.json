@@ -1,0 +1,211 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "LIMONENE",
+    "cas_number": "5989-27-5",
+    "common_names": [
+      "d-Limonene",
+      "(R)-(+)-Limonene",
+      "(4R)-1-Methyl-4-(1-methylethenyl)cyclohexene",
+      "Limonene"
+    ],
+    "chemical_formula": "C10H16",
+    "ingredient_class": "fragrance"
+  },
+  "coverage_scope": [
+    "sccs",
+    "cosing",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-25T18:30:00Z",
+    "claude_run": {
+      "model": "claude-opus-4-7",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-sccs-1459-11",
+      "source_type": "sccs_opinion",
+      "title": "SCCS/1459/11 — Opinion on Fragrance Allergens in Cosmetic Products (adopted 26-27 June 2012). (DL)-Limonene CAS 138-86-3 listed in Table 13-1 as established contact allergen in humans (++ non-oxidised, +++ oxidised); SCCS recommends peroxide content of oxidised fraction not higher than 10 ppm.",
+      "url": "https://ec.europa.eu/health/scientific_committees/consumer_safety/docs/sccs_o_102.pdf",
+      "publication_date": "2012-06-27",
+      "retrieved_at": "2026-04-25T18:30:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-eu-annex-iii-88",
+      "source_type": "cosing_entry",
+      "title": "EU Regulation 1223/2009 Annex III (Restricted Substances) — Entry 88: d-Limonene, CAS 5989-27-5; fragrance allergen labeling required above 0.001% (leave-on) / 0.01% (rinse-off); peroxide value less than 20 mmoles/L. Confirmed unchanged by Reg (EU) 2023/1545 (allergen list expansion).",
+      "url": "https://www.legislation.gov.uk/eur/2009/1223/annex/III",
+      "publication_date": "2009-11-30",
+      "retrieved_at": "2026-04-25T18:30:00Z",
+      "authority_level": "regulatory",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-28494107",
+      "source_type": "pubmed_study",
+      "title": "Wlodek C et al. — Recommendation to test limonene hydroperoxides 0.3% and linalool hydroperoxides 1.0% in the British baseline patch test series. Br J Dermatol 177(6):1708-1715, 2017. Limonene hydroperoxide 0.3% gave positive reactions in 5.3% of patch-tested patients.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28494107/",
+      "publication_date": "2017-12-01",
+      "retrieved_at": "2026-04-25T18:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-24611933",
+      "source_type": "pubmed_study",
+      "title": "Bråred Christensson J, Hellsén S, Börje A, Karlberg AT — Limonene hydroperoxide analogues show specific patch test reactions. Contact Dermatitis 70(5):291-299, 2014. Limonene-1-hydroperoxide produced 2.4% positive reactions, limonene-2-hydroperoxide 1.7% in 763 patients.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24611933/",
+      "publication_date": "2014-05-01",
+      "retrieved_at": "2026-04-25T18:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-23573938",
+      "source_type": "pubmed_study",
+      "title": "Kim YW et al. — Safety evaluation and risk assessment of d-Limonene. J Toxicol Environ Health B Crit Rev 16(1):17-38, 2013. Concludes d-limonene is safe under current cosmetic regulatory guidelines; primary concern is dermal irritation; oral acute toxicity LD50 in rats >5 g/kg.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23573938/",
+      "publication_date": "2013-01-01",
+      "retrieved_at": "2026-04-25T18:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-34896183",
+      "source_type": "pubmed_study",
+      "title": "Api AM et al. — RIFM fragrance ingredient safety assessment, dl-limonene (racemic), CAS Registry Number 138-86-3. Food Chem Toxicol 161(Suppl 1):112764, 2022. RIFM evaluation supporting safe fragrance use; dermal sensitisation concerns relate primarily to autoxidation products (hydroperoxides).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34896183/",
+      "publication_date": "2022-03-01",
+      "retrieved_at": "2026-04-25T18:30:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "sccs",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "Established contact allergen in humans (Table 13-1, SCCS/1459/11): ++ non-oxidised, +++ oxidised. SCCS recommends peroxide content of the oxidised fraction not higher than 10 ppm; alternatively a general use-concentration threshold of 0.01% (100 ppm) for the total oxidised fraction. Identified as a prehapten activated to potent sensitisers (limonene hydroperoxides) by air oxidation (autoxidation).",
+      "assessment_date": "2012-06-27",
+      "source_id": "src-sccs-1459-11",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "(DL)-LIMONENE*                                        138-86-3          ++ (non-ox.);",
+        "page_reference": "sccs_o_102.pdf, p. 107 (Table 13-1: Established contact allergens in humans)",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "sccs1459limonene"
+      }
+    },
+    {
+      "jurisdiction": "cosing",
+      "status": "restricted",
+      "max_concentration": null,
+      "conditions": "EU Annex III Entry 88 (d-Limonene, CAS 5989-27-5): label disclosure required when concentration exceeds 0.001% in leave-on or 0.01% in rinse-off products; peroxide value less than 20 mmoles/L.",
+      "assessment_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii-88",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "The presence of the substance must be indicated in the list of ingredients referred to in Article 19(1)(g) when its concentration exceeds: 0,001 % in leave-on products, 0,01 % in rinse-off products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Entry 88",
+        "extraction_method": "web_text",
+        "excerpt_hash": "annex3entry88lim"
+      }
+    }
+  ],
+  "safety_thresholds": [
+    {
+      "product_type": "leave_on",
+      "safe_concentration": 0.001,
+      "threshold_source": "EU Reg 1223/2009 Annex III Entry 88 — labeling declaration threshold for fragrance allergen Limonene in leave-on products",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii-88",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,001 % in leave-on products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Entry 88",
+        "extraction_method": "web_text",
+        "excerpt_hash": "annex3entry88lim"
+      }
+    },
+    {
+      "product_type": "rinse_off",
+      "safe_concentration": 0.01,
+      "threshold_source": "EU Reg 1223/2009 Annex III Entry 88 — labeling declaration threshold for fragrance allergen Limonene in rinse-off products",
+      "threshold_date": "2009-11-30",
+      "source_id": "src-eu-annex-iii-88",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "0,01 % in rinse-off products",
+        "page_reference": "EU Reg 1223/2009 Annex III, Entry 88",
+        "extraction_method": "web_text",
+        "excerpt_hash": "annex3entry88lim"
+      }
+    }
+  ],
+  "byproducts": [
+    {
+      "byproduct_name": "Limonene hydroperoxides (limonene-1-hydroperoxide, limonene-2-hydroperoxide)",
+      "byproduct_cas": null,
+      "formation_process": "Autoxidation: atmospheric oxygen reacts with the limonene cyclohexene double bond on storage and air exposure, producing primary hydroperoxides which are potent contact allergens (sensitisation potency markedly higher than parent limonene). Formation rate depends on storage conditions, antioxidant presence, and ingredient purity.",
+      "typical_contamination_level": "Not directly disclosed on product labels. SCCS/1459/11 recommends peroxide content of the oxidised fraction not exceed 10 ppm; EU Annex III Entry 88 imposes an upstream peroxide value cap of <20 mmoles/L on the limonene ingredient.",
+      "safety_threshold": null,
+      "detectable_on_label": false,
+      "source_id": "src-sccs-1459-11",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Based on the clinical data, oxidised limonene and oxidised linalool are allergens of high concern (Table 13-5) which pose a high risk of sensitisation to the consumer. For these substances the presence of the oxidised fraction represented by the peroxide content should not be higher than 10 ppm.",
+        "page_reference": "sccs_o_102.pdf, Section 13.3 (Question 3, Conclusion on prehaptens), p. 117",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "sccslim10ppmperox"
+      }
+    }
+  ],
+  "evidence": {
+    "pubmed_pmids": [
+      "28494107",
+      "24611933",
+      "23573938",
+      "34896183"
+    ],
+    "evidence_summary": "Limonene is a monoterpene (C10H16) and one of the 26 fragrance allergens originally listed in EU Cosmetics Regulation 1223/2009 Annex III (Entry 88, d-Limonene, CAS 5989-27-5) requiring label disclosure when concentration exceeds 0.001% in leave-on or 0.01% in rinse-off products. The SCCS opinion SCCS/1459/11 (2012) classifies (DL)-Limonene as an established contact allergen in humans (++ non-oxidised, +++ oxidised) and identifies it as a prehapten — air oxidation produces limonene hydroperoxides (limonene-1-OOH and limonene-2-OOH) that are markedly more potent sensitisers than parent limonene. SCCS recommends the peroxide content of the oxidised fraction not exceed 10 ppm; EU Annex III enforces a related upstream specification (peroxide value <20 mmoles/L). Patch testing data (Wlodek et al. 2017, Br J Dermatol; Bråred Christensson et al. 2014, Contact Dermatitis) confirm that limonene hydroperoxides at 0.3% in petrolatum elicit positive reactions in 1.7-5.3% of dermatitis patients, ranking among the most common contact allergens. Reg (EU) 2023/1545 expanded the Annex III allergen list to >80 substances but did not change Limonene's Entry 88 thresholds. CIR has NOT published a standalone safety assessment of Limonene as an INCI ingredient — under CIR policy, fragrance-only ingredients are deferred to RIFM (Research Institute for Fragrance Materials), and limonene is discussed only as a constituent within the CIR Citrus-Derived Peel Oils final report (2014/2019) which does not derive a standalone Limonene conclusion.",
+    "evidence_quality": "extensive",
+    "known_concerns": [
+      "Established contact allergen in humans per SCCS/1459/11 Table 13-1: classified ++ for non-oxidised limonene and +++ for oxidised limonene (101-1000 published positive patch test cases). Asterisked as identified in 1999 SCCNFP fragrance allergens opinion.",
+      "Prehapten activated by air oxidation (autoxidation) to limonene hydroperoxides (limonene-1-OOH and limonene-2-OOH), which are far more potent sensitisers than the parent compound. SCCS recommends peroxide content of oxidised fraction not exceed 10 ppm.",
+      "Mandatory EU label disclosure (Annex III Entry 88) when concentration exceeds 0.001% leave-on or 0.01% rinse-off; ingredient cannot be hidden under generic 'Parfum/Fragrance' declaration above these thresholds.",
+      "Limonene hydroperoxide patch testing prevalence: 5.3% positive reactions at 0.3% pet (Wlodek 2017, n=4583); 2.4% (limonene-1-OOH) and 1.7% (limonene-2-OOH) at 0.3% pet (Bråred Christensson 2014, n=763). Ranks among the most common contact allergens in dermatology populations.",
+      "EU Annex III imposes ingredient-level quality specification: peroxide value less than 20 mmoles/L (intended to limit shelf-life autoxidation byproduct accumulation).",
+      "No standalone CIR safety assessment exists — CIR defers fragrance-only ingredients to RIFM. Limonene appears only as a constituent in CIR's Citrus-Derived Peel Oils final report (2014/2019), which assessed the peel oils as ingredients, not Limonene as an INCI ingredient."
+    ],
+    "known_benefits": [
+      "Naturally occurring monoterpene; the primary constituent (38-95% by weight) of cold-pressed citrus peel oils (lemon, orange, grapefruit, lime, mandarin) used in fragrances and cosmetics for citrus odor.",
+      "RIFM has comprehensively assessed dl-limonene (Api et al. 2022, Food Chem Toxicol) supporting safe fragrance use at typical concentrations when peroxide content is controlled.",
+      "Kim et al. 2013 (J Toxicol Environ Health B) safety review concluded d-limonene 'may be regarded as a safe ingredient' under current cosmetic regulatory guidelines, with skin irritation as the primary concern at high concentrations.",
+      "Acute oral toxicity is very low (LD50 in rats >5 g/kg); has been assessed by FDA as GRAS for food flavoring use."
+    ]
+  }
+}

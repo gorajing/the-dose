@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ISOHEXADECANE",
+    "cas_number": "93685-79-1",
+    "common_names": [
+      "Isohexadecane",
+      "Branched C16 hydrocarbon",
+      "2,2,4,4,6,6,8,8-octamethylnonane"
+    ],
+    "chemical_formula": "C16H34",
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": [
+    "cir",
+    "pubmed"
+  ],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Isohexadecane row: Finding=SQ, Detail=safe when formulated to be non-irritating, Citation=IJT 31(S3): 269-295 (2012)",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-15186389",
+      "source_type": "pubmed_study",
+      "title": "Allergic contact dermatitis from isohexadecane and isopropyl myristate (Bharati and King, 2004)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15186389/",
+      "publication_date": "2004-04-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-32446159",
+      "source_type": "pubmed_study",
+      "title": "Complementary approaches to understand the spreading behavior on skin of O/W emulsions containing different emollients (Gore, Picard, Savary, 2020)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32446159/",
+      "publication_date": "2020-09-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": "safe when formulated to be non-irritating",
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Isohexadecane | SQ | safe when formulated to be non- irritating | IJT 31(S3): 269-295 (2012)",
+        "page_reference": "QRT-122017revised072018.pdf, p. 64",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a3f7c2d9e1b8450f"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "15186389",
+      "32446159"
+    ],
+    "evidence_summary": "Isohexadecane is a branched-chain synthetic C16 hydrocarbon (isoalkane) widely used as a lightweight emollient and solvent in cosmetics. The CIR Expert Panel assessed it as safe when formulated to be non-irritating (IJT 31(S3): 269-295, 2012), consistent with the class-wide assessment covering related isoalkanes (isododecane, isoeicosane). A 2004 case report (Bharati and King, Contact Dermatitis) documents a confirmed case of allergic contact dermatitis from isohexadecane via patch testing, indicating rare sensitisation potential. Emollient spreading studies (Gore et al. 2020) characterise its in-use behaviour in O/W emulsions but do not raise safety concerns.",
+    "evidence_quality": "limited",
+    "known_concerns": [
+      "Rare allergic contact dermatitis documented by patch-test-confirmed case report (Bharati and King 2004, PMID 15186389)",
+      "CIR approval is qualified: formulations must be non-irritating (SQ finding)"
+    ],
+    "known_benefits": [
+      "Lightweight, non-greasy emollient providing skin smoothness and spreadability",
+      "Solvent for actives and lipophilic ingredients in cosmetic formulations",
+      "CIR Expert Panel found safe when formulated to be non-irritating (IJT 31(S3): 269-295, 2012)",
+      "Good oxidative stability as a saturated hydrocarbon; no rancidity concerns"
+    ]
+  }
+}

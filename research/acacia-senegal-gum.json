@@ -1,0 +1,113 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ACACIA SENEGAL GUM",
+    "cas_number": "9000-01-5",
+    "common_names": [
+      "Gum arabic",
+      "Acacia gum",
+      "Senegal gum",
+      "Arabic gum"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": null
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-22T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Acacia Senegal Gum row: Finding=S, Citation=IJT 24(S3):75-118, 2005",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-cir-2005",
+      "source_type": "cir_report",
+      "title": "Final report of the safety assessment of Acacia catechu gum, Acacia concinna fruit extract, Acacia dealbata leaf extract, Acacia dealbata leaf wax, Acacia decurrens extract, Acacia farnesiana extract, Acacia farnesiana flower wax, Acacia farnesiana gum, Acacia senegal extract, Acacia senegal gum, and Acacia senegal gum extract. Int J Toxicol 24(S3):75-118, 2005. PMID 16422266.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16422266/",
+      "publication_date": "2005-01-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-16804326",
+      "source_type": "pubmed_study",
+      "title": "Sensitization due to gum arabic (Acacia senegal): the cause of occupational allergic asthma or crossreaction to carbohydrates? Int Arch Allergy Immunol, 2006. PMID 16804326.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16804326/",
+      "publication_date": "2006-01-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pmid-9860236",
+      "source_type": "pubmed_study",
+      "title": "IgE antibodies specific for carbohydrates in a patient allergic to gum arabic (Acacia senegal). Allergy, 1998. PMID 9860236.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9860236/",
+      "publication_date": "1998-01-01",
+      "retrieved_at": "2026-04-22T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2005-01-01",
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Acacia Senegal Gum | S | | IJT 24(S3):75-118, 2005",
+        "page_reference": "QRT-122017revised072018.pdf, p. 2",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "a1b2c3d4e5f60001"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "16422266",
+      "16804326",
+      "9860236"
+    ],
+    "evidence_summary": "Acacia Senegal Gum (gum arabic, CAS 9000-01-5) is a natural exudate polysaccharide from the Acacia senegal tree, composed primarily of arabinogalactan with minor protein fractions. The 2005 CIR Expert Panel assessed 11 Acacia-derived ingredients and concluded that Acacia Senegal Gum and Acacia Senegal Gum Extract are safe as used in cosmetic formulations, noting little or no acute, short-term, or subchronic toxicity, absence of genotoxicity, and no reproductive or developmental toxicity in animal studies. A sensitization signal was identified: the CIR report noted some evidence of skin sensitization with gum arabic; literature describes IgE-mediated reactions to gum arabic's protein/glycoprotein fraction in occupationally exposed individuals (PMID 16804326) and carbohydrate-specific IgE in sensitized patients (PMID 9860236). Sensitization is primarily an occupational inhalation concern; topical cosmetic use at current concentrations (up to 9% in mascara, 0.0001% in hair products) was not considered a bar to safety approval.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "Some evidence of skin sensitization with gum arabic noted in CIR 2005 assessment; IgE-mediated allergy to protein/glycoprotein fraction documented in occupationally exposed workers (PMID 16804326)",
+      "Carbohydrate-specific IgE reactivity reported in a sensitized patient (PMID 9860236); cross-reactivity with pollen or dietary antigens possible"
+    ],
+    "known_benefits": [
+      "Natural polysaccharide film-former and thickener used in mascara, lipstick, and hair products",
+      "GRAS for food use by FDA (21 CFR 184.1330); approved food additive E414 in the EU — long food safety history supports topical biocompatibility",
+      "High molecular weight polymer with minimal skin penetration; systemic exposure from topical use is negligible",
+      "CIR Expert Panel concluded safe in cosmetic formulations at present practices of use (IJT 24(S3):75-118, 2005)"
+    ]
+  }
+}

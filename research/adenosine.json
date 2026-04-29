@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "ADENOSINE",
+    "cas_number": "58-61-7",
+    "common_names": [
+      "Adenosine",
+      "9-beta-D-Ribofuranosyladenine",
+      "Adenine riboside"
+    ],
+    "chemical_formula": "C10H13N5O4",
+    "ingredient_class": "active"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-17T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-2024",
+      "source_type": "cir_report",
+      "title": "Safety Assessment of Adenosine as Used in Cosmetics (Expert Panel for Cosmetic Ingredient Safety; Int J Toxicol 43(1_suppl):50S-63S, 2024)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38146080/",
+      "publication_date": "2024-02-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-kang-2018",
+      "source_type": "pubmed_study",
+      "title": "Adenosine-loaded dissolving microneedle patches to improve skin wrinkles, dermal density, elasticity and hydration (Kang et al., Int J Cosmet Sci 40(2):199-206, 2018)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29574973/",
+      "publication_date": "2018-04-01",
+      "retrieved_at": "2026-04-17T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": "2024-02-01",
+      "source_id": "src-cir-2024",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "the five adenosine ingredients reviewed in this report are safe in cosmetics in the present practices of use and concentration described in this safety assessment",
+        "page_reference": "PubMed abstract, PMID 38146080",
+        "extraction_method": "web_text",
+        "excerpt_hash": "a3f2c7e1b9d04512"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": [
+      "38146080",
+      "29574973"
+    ],
+    "evidence_summary": "The CIR Expert Panel for Cosmetic Ingredient Safety concluded in 2024 that adenosine and four related ingredients are safe in cosmetics in present practices of use and concentration (IJT 43(1_suppl):50S-63S, 2024; PMID 38146080). Clinical studies demonstrate adenosine improves skin wrinkles, dermal density, elasticity, and hydration with no adverse effects observed; adenosine-loaded microneedle patches achieved comparable results at 140-fold lower doses than topical cream application (Kang et al. 2018, PMID 29574973). Adenosine is also approved in South Korea (KFDA) as a functional cosmetic ingredient for wrinkle improvement at 0.04%.",
+    "evidence_quality": "moderate",
+    "known_concerns": [
+      "No significant safety concerns identified at cosmetic use concentrations; the CIR Expert Panel found the ingredient safe in present practices of use"
+    ],
+    "known_benefits": [
+      "Anti-wrinkle activity: adenosine is approved by the KFDA as a functional ingredient for wrinkle improvement at 0.04%; clinical studies confirm improvements in skin wrinkles, dermal density, elasticity, and hydration",
+      "Skin-conditioning agent: functions as a miscellaneous skin-conditioning agent in cosmetics",
+      "CIR Expert Panel concluded adenosine and related compounds are safe in cosmetics in present practices of use and concentration (PMID 38146080, 2024)",
+      "Endogenous nucleoside: adenosine is a naturally occurring molecule in all living cells, contributing to its favorable safety profile; serves as a building block for ATP, RNA, and coenzymes"
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schema_version": "2.0",
+  "ingredient": {
+    "inci_name": "PERSEA GRATISSIMA (AVOCADO) OIL",
+    "cas_number": "8024-32-6",
+    "common_names": [
+      "Avocado Oil",
+      "Avocado Fruit Oil"
+    ],
+    "chemical_formula": null,
+    "ingredient_class": "emollient"
+  },
+  "coverage_scope": ["cir", "pubmed"],
+  "research_metadata": {
+    "last_researched_at": "2026-04-24T00:00:00Z",
+    "claude_run": {
+      "model": "claude-sonnet-4-6",
+      "session_id": null,
+      "prompt_version": "research-ingredient/1.0"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-cir-qrt",
+      "source_type": "cir_report",
+      "title": "CIR Quick Reference Table (12/2017, revised 07/2018) — Persea Gratissima (Avocado) Oil row: Finding=S, Citation=Final report amended 03/11 available from CIR; JEPT 4(4):93-103, 1980 (original) re-review IJT 22(S1):1-35, 2003",
+      "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+      "publication_date": "2018-07-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "pdf_text",
+      "verification_method": "pdf_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-23573130",
+      "source_type": "pubmed_study",
+      "title": "Effect of avocado oil on wound healing in rats",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23573130/",
+      "publication_date": "2013-01-01",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    },
+    {
+      "id": "src-pubmed-29280987",
+      "source_type": "pubmed_study",
+      "title": "Anti-Inflammatory and Skin Barrier Repair Effects of Topical Application of Some Plant Oils",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29280987/",
+      "publication_date": "2017-12-27",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "document_specific"
+    },
+    {
+      "id": "src-pubmed-31185591",
+      "source_type": "pubmed_study",
+      "title": "Avocado Oil: Characteristics, Properties, and Applications",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31185591/",
+      "publication_date": "2019-05-24",
+      "retrieved_at": "2026-04-24T00:00:00Z",
+      "authority_level": "peer_reviewed",
+      "retrieval_method": "web_text",
+      "verification_method": "web_text",
+      "source_specificity": "ingredient_specific"
+    }
+  ],
+  "regulatory_entries": [
+    {
+      "jurisdiction": "cir",
+      "status": "approved",
+      "max_concentration": null,
+      "conditions": null,
+      "assessment_date": null,
+      "source_id": "src-cir-qrt",
+      "support_origin": "directly_stated",
+      "support_specificity": "ingredient_specific",
+      "support_excerpt": {
+        "excerpt_text": "Persea Gratissima (Avocado) Oil | S | | Final report amended 03/11 available from CIR; JEPT 4(4):93-103, 1980 (original) re-review IJT 22(S1):1-35, 2003",
+        "page_reference": "QRT-122017revised072018.pdf, p. 100",
+        "extraction_method": "pdf_text",
+        "excerpt_hash": "f5e3b9c4d2071a58"
+      }
+    }
+  ],
+  "safety_thresholds": [],
+  "byproducts": [],
+  "evidence": {
+    "pubmed_pmids": ["23573130", "29280987", "31185591"],
+    "evidence_summary": "Avocado oil has a long-established safety record in cosmetics with a CIR standalone final report (amended 2011, original 1980, re-reviewed 2003 in IJT 22(S1):1-35). The oil is rich in oleic acid (55-80%), palmitic acid, and linoleic acid, with documented skin-penetrating properties and wound-healing benefits in animal studies (PMID 23573130). A plant oil review (PMID 29280987) confirms avocado oil's skin barrier and anti-inflammatory effects. A 2019 characteristics review (PMID 31185591) summarizes its composition and cosmetic applications.",
+    "evidence_quality": "extensive",
+    "known_concerns": [
+      "Avocado allergy (latex-fruit syndrome) is documented in latex-allergic individuals, but topical avocado oil is generally well-tolerated as the protein fraction responsible for IgE-mediated reactions is largely absent from refined oil",
+      "Contact sensitization to avocado has been reported but is rare; refined cosmetic-grade avocado oil carries minimal allergenicity risk"
+    ],
+    "known_benefits": [
+      "Rich emollient: high oleic acid content (55-80%) supports skin moisturization and barrier function",
+      "Penetrating oil with documented wound-healing activity in animal studies, promoting collagen synthesis (PMID 23573130)",
+      "Contains natural sterols (notably beta-sitosterol) and vitamin E (tocopherols) with antioxidant and anti-inflammatory properties",
+      "Considered safe as used in cosmetic formulations by the CIR Expert Panel (amended final report 03/2011, original JEPT 4(4):93-103, 1980)"
+    ]
+  }
+}
