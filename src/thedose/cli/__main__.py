@@ -102,9 +102,9 @@ def _run_verify_for_packet(
     no path is available — this is the historical behavior, kept for
     backward compatibility.
 
-    Returns a one-word status string ("verified_live", "verified_archived",
-    "verified_document", "unverifiable_legacy", "mismatch", etc.) parsed
-    from the script's stdout, or None if the script could not be invoked.
+    Returns a one-word packet status string ("verified_live", "partial",
+    "live_unavailable", "mismatch", etc.) parsed from the script's stdout,
+    or None if the script could not be invoked.
     Does not raise: the verify hook is best-effort, never blocks import.
 
     Test isolation: when running under pytest (PYTEST_CURRENT_TEST is set
@@ -135,7 +135,11 @@ def _run_verify_for_packet(
         return None
 
     if packet_path is not None:
-        cmd = ["uv", "run", "python", str(script), "--file", str(packet_path)]
+        # Resolve before subprocess.run(cwd=repo_root). click.Path preserves
+        # relative inputs, and without this a valid relative path from a
+        # non-repo cwd would be reinterpreted relative to the repo root.
+        packet_file = packet_path.expanduser().resolve()
+        cmd = ["uv", "run", "python", str(script), "--file", str(packet_file)]
     elif packet_stem is not None:
         cmd = ["uv", "run", "python", str(script), "--packet", packet_stem]
     else:
@@ -154,12 +158,14 @@ def _run_verify_for_packet(
             click.echo(f"      verify: SKIPPED ({type(exc).__name__})", err=True)
         return None
 
-    # Parse status from stdout. The script emits lines like:
+    # Parse status from stdout. The script emits summary lines like:
     #   "  verified_live: 1"
     #   "  verified_archived: 1"
     #   "  unverifiable_legacy: 1"
+    #   "  partial: 1"
+    #   "  live_unavailable: 1"
     for line in result.stdout.splitlines():
-        m = re.match(r"\s+(verified_\w+|unverifiable_\w+|mismatch|fetch_error|page_drift_flagged):\s+\d+", line)
+        m = re.match(r"\s+([a-z_]+):\s+\d+", line)
         if m:
             return m.group(1)
     return None

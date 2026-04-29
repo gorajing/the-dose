@@ -102,3 +102,55 @@ class TestPytestIsolationGuard:
                 "subprocess.run — otherwise the production CLI workflow "
                 "skips verification entirely."
             )
+
+    def test_resolves_relative_packet_path_before_changing_cwd(
+        self, monkeypatch, tmp_path
+    ):
+        """Relative import paths must be anchored to the caller's cwd.
+
+        Regression for PR #9 Codex P2: _run_verify_for_packet sets
+        subprocess.run(cwd=repo_root). If it passes a relative --file path
+        through unchanged, verify_sources.py interprets it relative to the
+        repo root instead of the user's current directory.
+        """
+        monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
+        packet_dir = tmp_path / "staging"
+        packet_dir.mkdir()
+        packet = packet_dir / "relative-packet.json"
+        packet.write_text("{}")
+        monkeypatch.chdir(tmp_path)
+
+        with patch("subprocess.run") as run_spy:
+            run_spy.return_value.stdout = "  verified_live: 1\n"
+            run_spy.return_value.returncode = 0
+            _run_verify_for_packet(packet_path=Path("staging/relative-packet.json"))
+
+        cmd = run_spy.call_args.args[0]
+        assert cmd[-2:] == ["--file", str(packet.resolve())]
+        assert Path(cmd[-1]).is_absolute()
+
+    @pytest.mark.parametrize(
+        "stdout, expected",
+        [
+            ("  partial: 1\n", "partial"),
+            ("  live_unavailable: 1\n", "live_unavailable"),
+            ("  error: 1\n", "error"),
+        ],
+    )
+    def test_parses_all_terminal_verifier_statuses(
+        self, monkeypatch, stdout, expected
+    ):
+        """Non-green terminal statuses must not be mislabeled as skipped."""
+        monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
+        real_packet = (
+            Path(__file__).resolve().parents[3] / "research" / "glycerin.json"
+        )
+        if not real_packet.exists():
+            pytest.skip("research/glycerin.json missing; skip behavior test")
+
+        with patch("subprocess.run") as run_spy:
+            run_spy.return_value.stdout = stdout
+            run_spy.return_value.returncode = 0
+            result = _run_verify_for_packet(packet_path=real_packet)
+
+        assert result == expected
