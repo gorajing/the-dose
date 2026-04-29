@@ -67,6 +67,164 @@ from thedose.infrastructure.validation.product_intake_packet import (
 )
 
 
+# --------------------------------------------------------------------------- #
+# Post-import verify hook (added 2026-04-28)
+# --------------------------------------------------------------------------- #
+# Codex flagged the same class of finding 5 times across PRs #5/#6/#7/#8:
+# packets are added or refreshed via import-research / batch-import-research,
+# but web/verification.json is not regenerated, so the verifier's hash/
+# provenance/excerpt-status records drift out of sync with the corpus.
+# Resulting symptom is always the same: ingredient pages render without
+# verification badges OR with stale per-source IDs.
+#
+# The hook below invokes the importable verifier for any successfully
+# imported (or replaced) packet. Default-on so the failure mode disappears
+# without user opt-in. Disable with --no-auto-verify when you explicitly
+# want fast batch imports without the per-packet verification cost (~5-10s
+# per packet, dominated by NCBI / source-PDF fetches).
+def _run_verify_for_packet(
+    packet_path: Path | None = None,
+    packet_stem: str | None = None,
+    quiet: bool = False,
+) -> str | None:
+    """Invoke the importable source verifier for a single packet.
+
+    Codex P2 (PR #9): the original implementation passed only --packet
+    <stem>, which the verifier resolves against ``REPO_ROOT/research/<stem>.json``.
+    But import-research / batch-import-research accept arbitrary file/dir
+    paths, so imports from staging folders (e.g. ``/tmp/sub-batch/*.json``)
+    were silently failing verification with "Packet not found", reintroducing
+    the drift the hook was meant to prevent.
+
+    Fix: prefer ``packet_path`` (passed via --file) when available so the
+    verifier reads the actual imported file regardless of where it lives.
+    Fall back to ``packet_stem`` (--packet, research/-relative) only when
+    no path is available — this is the historical behavior, kept for
+    backward compatibility.
+
+    Returns a one-word packet status string ("verified_live", "partial",
+    "live_unavailable", "mismatch", etc.) parsed from the verifier's stdout,
+    or None if the verifier could not be invoked.
+    Does not raise: the verify hook is best-effort, never blocks import.
+
+    Test isolation: when running under pytest (PYTEST_CURRENT_TEST is set
+    automatically by pytest for every test), the hook short-circuits and
+    returns None. Without this guard, integration tests that exercise
+    import-research / batch-import-research with placeholder-source fixtures
+    (e.g. tests/fixtures/packets/glycerin_research_v2.json with src-1, src-2)
+    would invoke verify_sources.py, which writes to the hardcoded production
+    path web/verification.json — overwriting the canonical glycerin entry
+    with test-fixture data. This was the root cause of the glycerin
+    verification corruption surfaced in commit ba6d6c2's Codex review.
+    """
+    import os
+    import re
+    import subprocess
+
+    def workspace_root_for_verify(packet_file: Path | None = None) -> Path:
+        """Find the workspace that owns research/ and web/verification.json."""
+        candidates: list[Path] = []
+        if packet_file is not None:
+            resolved_packet = packet_file.expanduser().resolve()
+            candidates.extend([resolved_packet.parent, *resolved_packet.parents])
+
+        cwd = Path.cwd().resolve()
+        candidates.extend([cwd, *cwd.parents])
+
+        # Source-tree fallback for the local authoring workflow.
+        module_path = Path(__file__).resolve()
+        candidates.extend(module_path.parents)
+
+        for root in candidates:
+            if (root / "research").is_dir() and (root / "web").is_dir():
+                return root
+        return cwd
+
+    # Test-isolation guard. pytest sets PYTEST_CURRENT_TEST for every test;
+    # if it's set, we are inside a test run and must not touch production
+    # verification state. Returning None matches the "hook unavailable"
+    # path so callers behave identically (they never assume verification
+    # actually ran).
+    if os.environ.get("PYTEST_CURRENT_TEST"):
+        return None
+
+    if packet_path is not None:
+        # Resolve before subprocess.run(cwd=repo_root). click.Path preserves
+        # relative inputs, and without this a valid relative path from a
+        # non-repo cwd would be reinterpreted relative to the repo root.
+        packet_file = packet_path.expanduser().resolve()
+        repo_root = workspace_root_for_verify(packet_file)
+        cmd = [
+            sys.executable,
+            "-m",
+            "thedose.ops.verify_sources",
+            "--file",
+            str(packet_file),
+        ]
+    elif packet_stem is not None:
+        repo_root = workspace_root_for_verify()
+        cmd = [
+            sys.executable,
+            "-m",
+            "thedose.ops.verify_sources",
+            "--packet",
+            packet_stem,
+        ]
+    else:
+        return None
+
+    try:
+        result = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            timeout=120,
+            cwd=repo_root,
+        )
+    except (subprocess.TimeoutExpired, FileNotFoundError) as exc:
+        if not quiet:
+            click.echo(f"      verify: SKIPPED ({type(exc).__name__})", err=True)
+        return None
+
+    if result.returncode != 0:
+        if not quiet:
+            detail = (result.stderr or result.stdout).strip().splitlines()
+            message = detail[-1] if detail else f"exit {result.returncode}"
+            click.echo(f"      verify: FAILED ({message})", err=True)
+        return None
+
+    # Parse status from stdout. The verifier emits summary lines like:
+    #   "  verified_live: 1"
+    #   "  verified_archived: 1"
+    #   "  unverifiable_legacy: 1"
+    #   "  partial: 1"
+    #   "  live_unavailable: 1"
+    for line in result.stdout.splitlines():
+        m = re.match(r"\s+([a-z_]+):\s+\d+", line)
+        if m:
+            return m.group(1)
+    return None
+
+
+def _packet_stem_from_inci(inci_name: str, packet_path: Path | None = None) -> str:
+    """Derive verify_sources --packet stem from a packet path or INCI.
+
+    Prefer the packet path's stem (matches research/<stem>.json filename
+    convention) when available. Fall back to a slug from the INCI name.
+    """
+    if packet_path is not None:
+        return packet_path.stem
+    return (
+        inci_name.lower()
+        .replace("(", "")
+        .replace(")", "")
+        .replace("/", "-")
+        .replace(" ", "-")
+        .replace("--", "-")
+        .strip("-")
+    )
+
+
 @click.group()
 @click.version_option(package_name="thedose")
 def cli() -> None:
@@ -131,7 +289,17 @@ def intake_product(file: Path) -> None:
     "file",
     type=click.Path(exists=True, path_type=Path, dir_okay=False),
 )
-def import_research(file: Path) -> None:
+@click.option(
+    "--auto-verify/--no-auto-verify",
+    default=True,
+    help=(
+        "Run verify_sources.py for the packet after a successful import "
+        "(default: enabled). This keeps web/verification.json in sync with "
+        "the corpus and prevents the recurring Codex P2 finding pattern. "
+        "Disable for fast imports when you'll re-verify later."
+    ),
+)
+def import_research(file: Path, auto_verify: bool = True) -> None:
     """Import an ingredient research packet produced by Claude Code."""
     try:
         raw = json.loads(file.read_text())
@@ -161,6 +329,23 @@ def import_research(file: Path) -> None:
             sys.exit(3)
 
     click.echo(format_import_report(report))
+
+    # Post-import verify hook: regenerate web/verification.json entry for
+    # this packet so the verifier's per-source records match the imported
+    # state. Skip on no-op (nothing changed) and on rejected (the snapshot
+    # didn't supersede prior accepted state, so verification.json shouldn't
+    # update either).
+    #
+    # Codex P2 (PR #9): pass the actual imported file path so verify_sources.py
+    # can read the packet from wherever it was imported from (e.g., a staging
+    # dir like /tmp/sub-batch/), not just from research/<stem>.json. Otherwise
+    # imports from staging folders silently fail verification.
+    if auto_verify and not report.no_op and report.snapshot_status != "rejected":
+        status = _run_verify_for_packet(packet_path=file, quiet=False)
+        if status:
+            click.echo(f"  verify: {status}")
+        else:
+            click.echo("  verify: SKIPPED (verify_sources.py not invoked)")
 
 
 # --------------------------------------------------------------------------- #
@@ -437,7 +622,10 @@ def verify_projection(sample_size: int, json_mode: bool = False) -> None:
 # batch-import-research
 # --------------------------------------------------------------------------- #
 def _run_batch_import(
-    directory: Path, quiet: bool = False, allow_v1: bool = False,
+    directory: Path,
+    quiet: bool = False,
+    allow_v1: bool = False,
+    auto_verify: bool = False,
 ) -> dict:
     """Core batch import logic. Returns a summary dict.
 
@@ -450,6 +638,13 @@ def _run_batch_import(
     path. This prevents obsolete packets from silently consuming
     operator time while keeping the v1.0 code path available for
     deliberate deprecation-window testing.
+
+    When ``auto_verify`` is True, each successfully imported or replaced
+    packet triggers verify_sources.py for that packet's path. The helper
+    defaults to False because it is also used by `dry-run`, which must stay
+    fast and side-effect-free with respect to web/verification.json. The
+    `batch-import-research` CLI opts in explicitly via its default-enabled
+    --auto-verify flag.
     """
     files = sorted(directory.glob("*.json"))
 
@@ -460,6 +655,8 @@ def _run_batch_import(
         "rejected": 0,
         "failed": 0,
         "skipped_v1": 0,
+        "verify_run": 0,
+        "verify_skipped": 0,
         "errors": [],
     }
 
@@ -515,6 +712,26 @@ def _run_batch_import(
                 summary["imported"] += 1
                 if not quiet:
                     click.echo(f"  [+] {f.name}: imported ({report.inci_name})")
+                # Post-import verify hook: skipped on no-op (nothing
+                # changed) and rejected (truth wasn't promoted). For
+                # imported / replaced packets, regenerate the
+                # web/verification.json entry so per-source records
+                # stay aligned with the imported state.
+                #
+                # Codex P2 (PR #9): pass the actual file path (`f`) — not
+                # just `f.stem` — so verify_sources.py reads from the
+                # staging dir, not from research/<stem>.json which may
+                # not exist when batch-importing from /tmp/.
+                if auto_verify:
+                    status = _run_verify_for_packet(packet_path=f, quiet=quiet)
+                    if status:
+                        summary["verify_run"] += 1
+                        if not quiet:
+                            click.echo(f"      verify: {status}")
+                    else:
+                        summary["verify_skipped"] += 1
+                        if not quiet:
+                            click.echo("      verify: SKIPPED")
         except Exception as exc:
             summary["failed"] += 1
             summary["errors"].append({"file": f.name, "error": str(exc)[:120]})
@@ -534,8 +751,21 @@ def _run_batch_import(
     "--allow-v1/--no-allow-v1", default=False,
     help="Allow schema v1.0 packets (default: skip them).",
 )
+@click.option(
+    "--auto-verify/--no-auto-verify",
+    default=True,
+    help=(
+        "Run verify_sources.py for each successfully imported packet "
+        "(default: enabled). Adds ~5-10s per packet but keeps "
+        "web/verification.json in sync with the corpus and prevents "
+        "the recurring Codex P2 finding pattern across PRs."
+    ),
+)
 def batch_import_research(
-    directory: Path, json_mode: bool = False, allow_v1: bool = False,
+    directory: Path,
+    json_mode: bool = False,
+    allow_v1: bool = False,
+    auto_verify: bool = True,
 ) -> None:
     """Import all .json research packets in a directory.
 
@@ -547,6 +777,10 @@ def batch_import_research(
     through conservative defaults to the §8.3 rejected path under
     current rules and are operationally dead weight). Pass
     ``--allow-v1`` to opt into the v1.0 code path.
+
+    By default, web/verification.json is regenerated for each successfully
+    imported packet (--auto-verify). Pass ``--no-auto-verify`` for fast
+    bulk imports when you'll re-verify later.
     """
     files = sorted(directory.glob("*.json"))
     if not files:
@@ -556,7 +790,9 @@ def batch_import_research(
             click.echo(f"[X] No .json files found in {directory}", err=True)
         sys.exit(1)
 
-    summary = _run_batch_import(directory, quiet=json_mode, allow_v1=allow_v1)
+    summary = _run_batch_import(
+        directory, quiet=json_mode, allow_v1=allow_v1, auto_verify=auto_verify,
+    )
 
     if json_mode:
         click.echo(json.dumps(summary))

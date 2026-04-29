@@ -215,7 +215,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 214,Prunus Amygdalus Dulcis Oil,PRUNUS AMYGDALUS DULCIS OIL,3,"Cetaphil Moisturizing Cream; Kiehl's Ultra Facial Cream; The Inkey List Oat Cleansing Balm",plant_oil,yes,done
 215,Palmitoyl Pentapeptide-4,PALMITOYL PENTAPEPTIDE-4,3,"Olay Regenerist Micro-Sculpting Cream; Olay Regenerist Retinol 24 Night Moisturizer; Dr. Jart+ Ceramidin Cream",peptide,yes,done
 216,Ethylparaben,ETHYLPARABEN,3,"Olay Regenerist Micro-Sculpting Cream; Neutrogena Ultra Sheer Dry-Touch Sunscreen Broad Spectrum SPF 55; Kiehl's Creamy Eye Treatment with Avocado",preservative,yes,done
-217,Rosmarinus Officinalis (Rosemary) Leaf Extract,ROSMARINUS OFFICINALIS (ROSEMARY) LEAF EXTRACT,3,"The Ordinary Retinol 0.5% in Squalane; Supergoop! Play Everyday Lotion SPF 50; Weleda Skin Food",botanical_extract,no,pending
+217,Rosmarinus Officinalis (Rosemary) Leaf Extract,ROSMARINUS OFFICINALIS (ROSEMARY) LEAF EXTRACT,3,"The Ordinary Retinol 0.5% in Squalane; Supergoop! Play Everyday Lotion SPF 50; Weleda Skin Food",botanical_extract,no,done
 218,Glucose,GLUCOSE,3,"The Ordinary Natural Moisturizing Factors + HA; The Ordinary Buffet; Farmacy Honey Halo Ultra-Hydrating Ceramide Moisturizer",sugar_polyol,yes,done
 219,Linoleic Acid,LINOLEIC ACID,3,"The Ordinary Natural Moisturizing Factors + HA; Drunk Elephant Protini Polypeptide Cream; Shani Darden Retinol Reform",fatty_acid,yes,done
 220,Mannitol,MANNITOL,3,"Eucerin Advanced Repair Lotion; Bioderma Sensibio H2O Micellar Water; Supergoop! Unseen Sunscreen SPF 40",sugar_polyol,yes,done
@@ -247,12 +247,12 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 246,Hydrolyzed Wheat Protein,HYDROLYZED WHEAT PROTEIN,3,"Drunk Elephant Umbra Tinte Physical Daily Defense SPF 30; Drunk Elephant C-Firma Day Serum; Glow Recipe Watermelon Glow Pink Juice Moisturizer",other,yes,done
 247,Sorbic Acid,SORBIC ACID,3,"Drunk Elephant C-Firma Day Serum; SK-II Facial Treatment Essence; Origins GinZing Refreshing Eye Cream",other,yes,done
 248,PPG-26-Buteth-26,PPG-26-BUTETH-26,3,"Paula's Choice C15 Super Booster; The Ordinary Buffet; The Ordinary Alpha Arbutin 2% + HA",other,yes,pending
-249,Oryza Sativa Bran Extract,ORYZA SATIVA BRAN EXTRACT,3,"Paula's Choice C15 Super Booster; Shani Darden Retinol Reform; Beauty of Joseon Dynasty Cream",botanical_extract,no,pending
+249,Oryza Sativa Bran Extract,ORYZA SATIVA BRAN EXTRACT,3,"Paula's Choice C15 Super Booster; Shani Darden Retinol Reform; Beauty of Joseon Dynasty Cream",botanical_extract,no,done
 250,Cyclohexasiloxane,CYCLOHEXASILOXANE,3,"La Roche-Posay Pure Vitamin C10 Serum; Laneige Water Sleeping Mask; Beauty of Joseon Dynasty Cream",silicone,yes,pending
 251,Polysilicone-11,POLYSILICONE-11,3,"La Roche-Posay Pure Vitamin C10 Serum; Sunday Riley A+ High Dose Retinoid Serum; The Ordinary Azelaic Acid Suspension 10%",other,yes,pending
 252,Sodium Ascorbyl Phosphate,SODIUM ASCORBYL PHOSPHATE,3,"Mad Hippie Vitamin C Serum; Klairs Supple Preparation Facial Toner; Klairs Freshly Juiced Vitamin C Serum",vitamin_c,yes,done
 253,Chamomilla Recutita Flower Extract,CHAMOMILLA RECUTITA FLOWER EXTRACT,3,"Mad Hippie Vitamin C Serum; Anua Heartleaf 77% Soothing Toner; Glamglow Supermud Clearing Treatment",botanical_extract,no,pending
-254,Arctium Lappa Root Extract,ARCTIUM LAPPA ROOT EXTRACT,3,"Paula's Choice Clinical 1% Retinol Treatment; Anua Heartleaf 77% Soothing Toner; Kiehl's Calendula Herbal Extract Toner",botanical_extract,no,pending
+254,Arctium Lappa Root Extract,ARCTIUM LAPPA ROOT EXTRACT,3,"Paula's Choice Clinical 1% Retinol Treatment; Anua Heartleaf 77% Soothing Toner; Kiehl's Calendula Herbal Extract Toner",botanical_extract,no,done
 255,Glycine Soja Sterols,GLYCINE SOJA STEROLS,3,"Paula's Choice Clinical 1% Retinol Treatment; Shani Darden Retinol Reform; Sunday Riley CEO 15 Percent Vitamin C Brightening Serum",other,yes,pending
 256,Tribehenin,TRIBEHENIN,3,"Paula's Choice Clinical 1% Retinol Treatment; The Inkey List Oat Cleansing Balm; Origins GinZing Refreshing Eye Cream",other,yes,pending
 257,Pentaerythrityl Tetraisostearate,PENTAERYTHRITYL TETRAISOSTEARATE,3,"Paula's Choice Clinical 1% Retinol Treatment; Ole Henriksen Banana Bright Eye Creme; Farmacy Honey Halo Ultra-Hydrating Ceramide Moisturizer",emollient_ester,yes,pending
@@ -263,7 +263,7 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 262,Polyquaternium-51,POLYQUATERNIUM-51,3,"Klairs Supple Preparation Facial Toner; Hada Labo Premium Hydrating Lotion; Hada Labo Gokujyun Premium Hyaluronic Acid Lotion",other,yes,pending
 263,Lavandula Angustifolia Oil,LAVANDULA ANGUSTIFOLIA OIL,3,"Klairs Supple Preparation Facial Toner; Kiehl's Midnight Recovery Concentrate; Goodal Green Tangerine Vita C Dark Spot Serum",plant_oil,yes,done
 264,Cellulose Gum,CELLULOSE GUM,3,"Skin1004 Madagascar Centella Asiatica 100 Ampoule; Sulwhasoo First Care Activating Serum; Dr. Jart+ Ceramidin Cream",other,yes,done
-265,Houttuynia Cordata Extract,HOUTTUYNIA CORDATA EXTRACT,3,"Anua Heartleaf 77% Soothing Toner; Tatcha The Water Cream; Dr. Jart+ Cicapair Tiger Grass Color Correcting Treatment",botanical_extract,no,pending
+265,Houttuynia Cordata Extract,HOUTTUYNIA CORDATA EXTRACT,3,"Anua Heartleaf 77% Soothing Toner; Tatcha The Water Cream; Dr. Jart+ Cicapair Tiger Grass Color Correcting Treatment",botanical_extract,no,done
 266,Saccharum Officinarum Extract,SACCHARUM OFFICINARUM EXTRACT,3,"Anua Heartleaf 77% Soothing Toner; Goodal Green Tangerine Vita C Dark Spot Serum; Round Lab 1025 Dokdo Toner",botanical_extract,no,done
 267,Polyglyceryl-4 Caprate,POLYGLYCERYL-4 CAPRATE,3,"Some By Mi AHA-BHA-PHA 30 Days Miracle Toner; Ole Henriksen Banana Bright Eye Creme; Glow Recipe Plum Plump Hyaluronic Serum",nonionic_emulsifier,yes,pending
 268,Hydroxyethyl Urea,HYDROXYETHYL UREA,3,"Some By Mi AHA-BHA-PHA 30 Days Miracle Toner; Hada Labo Premium Hydrating Lotion; Hada Labo Gokujyun Premium Hyaluronic Acid Lotion",other,yes,pending
@@ -274,11 +274,11 @@ rank,ingredient,normalized_inci,frequency,example_products,class_guess,non_trivi
 273,Caffeine,CAFFEINE,3,"Estee Lauder Advanced Night Repair Synchronized Multi-Recovery Complex; The Ordinary Caffeine Solution 5% + EGCG; Origins GinZing Refreshing Eye Cream",other,yes,done
 274,PEG-60 Hydrogenated Castor Oil,PEG-60 HYDROGENATED CASTOR OIL,3,"Lancome Advanced Genifique Youth Activating Serum; Sulwhasoo First Care Activating Serum; Nature Republic Soothing and Moisture Aloe Vera 92 Soothing Gel",nonionic_emulsifier,yes,pending
 275,Beta-Carotene,BETA-CAROTENE,3,"La Mer Creme de la Mer Moisturizing Cream; Kiehl's Creamy Eye Treatment with Avocado; Jurlique Skin Balancing Face Oil",other,yes,done
-276,Rosa Canina Fruit Oil,ROSA CANINA FRUIT OIL,3,"Kiehl's Midnight Recovery Concentrate; Jurlique Skin Balancing Face Oil; Mario Badescu Rose Hips Nourishing Oil",plant_oil,yes,pending
+276,Rosa Canina Fruit Oil,ROSA CANINA FRUIT OIL,3,"Kiehl's Midnight Recovery Concentrate; Jurlique Skin Balancing Face Oil; Mario Badescu Rose Hips Nourishing Oil",plant_oil,yes,done
 277,Hedera Helix Extract,HEDERA HELIX EXTRACT,3,"Kiehl's Calendula Herbal Extract Toner; Glamglow Supermud Clearing Treatment; Dr. Jart+ Cicapair Tiger Grass Color Correcting Treatment",botanical_extract,no,done
-278,Passiflora Edulis Seed Oil,PASSIFLORA EDULIS SEED OIL,3,"Drunk Elephant T.L.C. Sukari Babyfacial; Drunk Elephant Lala Retro Whipped Cream; Drunk Elephant Kamili Cream Body Cleanser",plant_oil,yes,pending
+278,Passiflora Edulis Seed Oil,PASSIFLORA EDULIS SEED OIL,3,"Drunk Elephant T.L.C. Sukari Babyfacial; Drunk Elephant Lala Retro Whipped Cream; Drunk Elephant Kamili Cream Body Cleanser",plant_oil,yes,done
 279,Diglycerin,DIGLYCERIN,3,"Tatcha The Water Cream; Hada Labo Premium Hydrating Lotion; Hada Labo Gokujyun Premium Hyaluronic Acid Lotion",other,yes,pending
-280,Aloe Barbadensis Flower Extract,ALOE BARBADENSIS FLOWER EXTRACT,3,"Biossance Squalane + Copper Peptide Rapid Plumping Serum; Herbivore Bakuchiol Retinol Alternative Smoothing Serum; Herbivore Emerald Deep Moisture Glow Oil",botanical_extract,no,pending
+280,Aloe Barbadensis Flower Extract,ALOE BARBADENSIS FLOWER EXTRACT,3,"Biossance Squalane + Copper Peptide Rapid Plumping Serum; Herbivore Bakuchiol Retinol Alternative Smoothing Serum; Herbivore Emerald Deep Moisture Glow Oil",botanical_extract,no,done
 281,Coccinia Indica Fruit Extract,COCCINIA INDICA FRUIT EXTRACT,3,"Biossance Squalane + Copper Peptide Rapid Plumping Serum; Herbivore Bakuchiol Retinol Alternative Smoothing Serum; Herbivore Emerald Deep Moisture Glow Oil",botanical_extract,no,pending
 282,Guar Hydroxypropyltrimonium Chloride,GUAR HYDROXYPROPYLTRIMONIUM CHLORIDE,3,"Dove Deep Moisture Body Wash; CeraVe Hydrating Body Wash; Aveeno Skin Relief Body Wash Fragrance Free",cationic_conditioner,yes,pending
 283,Chamomilla Recutita (Matricaria) Flower Extract,CHAMOMILLA RECUTITA (MATRICARIA) FLOWER EXTRACT,3,"Weleda Skin Food; Jurlique Skin Balancing Face Oil; Youth To The People Superfood Air-Whip Moisture Cream",botanical_extract,no,done
