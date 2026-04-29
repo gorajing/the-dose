@@ -2,13 +2,16 @@
 
 The full subprocess flow is exercised by the manual smoke test in the
 Tranche 7 commit message; these tests cover only the pure-Python helpers
-that do path / stem derivation. The actual subprocess.run call is
-out-of-scope for unit testing (would require mocking subprocess + the
-verify_sources.py output format).
+that do path / stem derivation, plus the test-isolation guard that prevents
+the hook from polluting production verification.json during pytest runs.
 """
+import os
 from pathlib import Path
+from unittest.mock import patch
 
-from thedose.cli.__main__ import _packet_stem_from_inci
+import pytest
+
+from thedose.cli.__main__ import _packet_stem_from_inci, _run_verify_for_packet
 
 
 class TestPacketStemDerivation:
@@ -31,3 +34,71 @@ class TestPacketStemDerivation:
             "PERSEA GRATISSIMA (AVOCADO) OIL",
             packet_path=Path("/tmp/research/persea-gratissima-oil.json"),
         ) == "persea-gratissima-oil"
+
+
+class TestPytestIsolationGuard:
+    """Regression test for the glycerin verification.json pollution bug.
+
+    Before this guard, integration tests that exercised import-research /
+    batch-import-research with placeholder-source fixtures (e.g.
+    tests/fixtures/packets/glycerin_research_v2.json with src-1, src-2)
+    would invoke verify_sources.py. The script writes to a hardcoded path
+    (web/verification.json), which meant pytest runs were silently
+    overwriting production verification state with test fixture data.
+
+    The fix: _run_verify_for_packet checks PYTEST_CURRENT_TEST (set by
+    pytest for every test) and short-circuits before subprocess.run.
+    """
+
+    def test_returns_none_when_pytest_current_test_is_set(self):
+        # PYTEST_CURRENT_TEST is set by pytest for the duration of every
+        # test; assert it's actually set so this test is meaningful.
+        assert os.environ.get("PYTEST_CURRENT_TEST"), (
+            "Sanity check: pytest must set PYTEST_CURRENT_TEST for this "
+            "test to verify the right thing."
+        )
+        # Pass a real packet path that DOES exist so the only reason to
+        # return None is the guard. If the guard regresses, the call would
+        # actually invoke verify_sources.py and return a status string.
+        result = _run_verify_for_packet(
+            packet_path=Path(__file__).resolve().parents[3]
+            / "research"
+            / "glycerin.json"
+        )
+        assert result is None, (
+            "Guard regression: _run_verify_for_packet ran verify_sources.py "
+            "during a pytest run. Production web/verification.json may have "
+            "been overwritten by test fixture data."
+        )
+
+    def test_does_not_invoke_subprocess_when_under_pytest(self):
+        # The strongest assertion: subprocess.run must never be called when
+        # PYTEST_CURRENT_TEST is set. Patch subprocess.run inside the CLI
+        # module so we can spy on it.
+        with patch("subprocess.run") as run_spy:
+            _run_verify_for_packet(packet_stem="glycerin")
+            assert not run_spy.called, (
+                "Guard regression: subprocess.run was invoked from "
+                "_run_verify_for_packet during a pytest run."
+            )
+
+    def test_runs_when_pytest_current_test_is_unset(self, monkeypatch, tmp_path):
+        # Clear PYTEST_CURRENT_TEST to simulate a real CLI invocation.
+        # Patch subprocess.run so we don't actually fork verify_sources.py
+        # (and so we don't write to web/verification.json from this test).
+        monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
+        # Point at a real packet path so the existence checks pass.
+        real_packet = (
+            Path(__file__).resolve().parents[3] / "research" / "glycerin.json"
+        )
+        if not real_packet.exists():
+            pytest.skip("research/glycerin.json missing; skip behavior test")
+        with patch("subprocess.run") as run_spy:
+            run_spy.return_value.stdout = "  verified_live: 1\n"
+            run_spy.return_value.returncode = 0
+            _run_verify_for_packet(packet_path=real_packet)
+            assert run_spy.called, (
+                "When PYTEST_CURRENT_TEST is unset, the hook MUST invoke "
+                "subprocess.run — otherwise the production CLI workflow "
+                "skips verification entirely."
+            )

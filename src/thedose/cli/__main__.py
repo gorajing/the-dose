@@ -106,9 +106,28 @@ def _run_verify_for_packet(
     "verified_document", "unverifiable_legacy", "mismatch", etc.) parsed
     from the script's stdout, or None if the script could not be invoked.
     Does not raise: the verify hook is best-effort, never blocks import.
+
+    Test isolation: when running under pytest (PYTEST_CURRENT_TEST is set
+    automatically by pytest for every test), the hook short-circuits and
+    returns None. Without this guard, integration tests that exercise
+    import-research / batch-import-research with placeholder-source fixtures
+    (e.g. tests/fixtures/packets/glycerin_research_v2.json with src-1, src-2)
+    would invoke verify_sources.py, which writes to the hardcoded production
+    path web/verification.json — overwriting the canonical glycerin entry
+    with test-fixture data. This was the root cause of the glycerin
+    verification corruption surfaced in commit ba6d6c2's Codex review.
     """
+    import os
     import re
     import subprocess
+
+    # Test-isolation guard. pytest sets PYTEST_CURRENT_TEST for every test;
+    # if it's set, we are inside a test run and must not touch production
+    # verification state. Returning None matches the "hook unavailable"
+    # path so callers behave identically (they never assume verification
+    # actually ran).
+    if os.environ.get("PYTEST_CURRENT_TEST"):
+        return None
 
     repo_root = Path(__file__).resolve().parents[3]
     script = repo_root / "docs/ops/scripts/verify_sources.py"
