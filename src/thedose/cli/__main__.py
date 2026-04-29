@@ -590,7 +590,7 @@ def _run_batch_import(
     directory: Path,
     quiet: bool = False,
     allow_v1: bool = False,
-    auto_verify: bool = True,
+    auto_verify: bool = False,
 ) -> dict:
     """Core batch import logic. Returns a summary dict.
 
@@ -604,10 +604,12 @@ def _run_batch_import(
     operator time while keeping the v1.0 code path available for
     deliberate deprecation-window testing.
 
-    When ``auto_verify`` is True (default), each successfully imported
-    or replaced packet triggers verify_sources.py for that packet's
-    stem. Keeps web/verification.json in sync with the corpus and
-    eliminates the recurring per-PR Codex P2 finding pattern.
+    When ``auto_verify`` is True, each successfully imported or replaced
+    packet triggers verify_sources.py for that packet's path. The helper
+    defaults to False because it is also used by `dry-run`, which must stay
+    fast and side-effect-free with respect to web/verification.json. The
+    `batch-import-research` CLI opts in explicitly via its default-enabled
+    --auto-verify flag.
     """
     files = sorted(directory.glob("*.json"))
 

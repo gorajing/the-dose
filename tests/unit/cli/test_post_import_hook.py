@@ -6,12 +6,18 @@ that do path / stem derivation, plus the test-isolation guard that prevents
 the hook from polluting production verification.json during pytest runs.
 """
 import os
+from contextlib import contextmanager
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
 
-from thedose.cli.__main__ import _packet_stem_from_inci, _run_verify_for_packet
+from thedose.cli.__main__ import (
+    _packet_stem_from_inci,
+    _run_batch_import,
+    _run_verify_for_packet,
+)
 
 
 class TestPacketStemDerivation:
@@ -154,3 +160,92 @@ class TestPytestIsolationGuard:
             result = _run_verify_for_packet(packet_path=real_packet)
 
         assert result == expected
+
+
+class TestBatchImportAutoVerifyDefault:
+    """Regression tests for dry-run inheriting the shared helper default."""
+
+    @pytest.fixture()
+    def importable_packet_dir(self, tmp_path: Path) -> Path:
+        packet = tmp_path / "packet.json"
+        packet.write_text('{"schema_version": "2.0"}')
+        return tmp_path
+
+    @pytest.fixture(autouse=True)
+    def fake_import_dependencies(self, monkeypatch):
+        """Patch DB/import dependencies so tests isolate the helper contract."""
+
+        @contextmanager
+        def fake_session_scope():
+            yield object()
+
+        class FakeUseCase:
+            def __init__(self, **_kwargs):
+                pass
+
+            def execute(self, _validated):
+                return SimpleNamespace(
+                    no_op=False,
+                    snapshot_status="active",
+                    inci_name="TEST INGREDIENT",
+                )
+
+        monkeypatch.setattr("thedose.cli.__main__.validate_packet", lambda raw: raw)
+        monkeypatch.setattr("thedose.cli.__main__.session_scope", fake_session_scope)
+        monkeypatch.setattr(
+            "thedose.cli.__main__.SQLAlchemyIngredientRepository",
+            lambda _session: object(),
+        )
+        monkeypatch.setattr(
+            "thedose.cli.__main__.SQLAlchemySourceRepository",
+            lambda _session: object(),
+        )
+        monkeypatch.setattr(
+            "thedose.cli.__main__.SQLAlchemyResearchSnapshotRepository",
+            lambda _session: object(),
+        )
+        monkeypatch.setattr(
+            "thedose.cli.__main__.SQLAlchemyResearchQueueRepository",
+            lambda _session: object(),
+        )
+        monkeypatch.setattr(
+            "thedose.cli.__main__.ImportIngredientResearchUseCase",
+            FakeUseCase,
+        )
+
+    def test_shared_helper_default_does_not_verify(
+        self, monkeypatch, importable_packet_dir: Path
+    ):
+        """dry-run relies on this default and must not write verification.json."""
+        verify_calls = []
+        monkeypatch.setattr(
+            "thedose.cli.__main__._run_verify_for_packet",
+            lambda **kwargs: verify_calls.append(kwargs) or "verified_live",
+        )
+
+        summary = _run_batch_import(importable_packet_dir, quiet=True)
+
+        assert summary["imported"] == 1
+        assert summary["verify_run"] == 0
+        assert summary["verify_skipped"] == 0
+        assert verify_calls == []
+
+    def test_cli_batch_can_still_opt_in_to_auto_verify(
+        self, monkeypatch, importable_packet_dir: Path
+    ):
+        verify_calls = []
+        monkeypatch.setattr(
+            "thedose.cli.__main__._run_verify_for_packet",
+            lambda **kwargs: verify_calls.append(kwargs) or "verified_live",
+        )
+
+        summary = _run_batch_import(
+            importable_packet_dir,
+            quiet=True,
+            auto_verify=True,
+        )
+
+        assert summary["imported"] == 1
+        assert summary["verify_run"] == 1
+        assert summary["verify_skipped"] == 0
+        assert len(verify_calls) == 1
