@@ -185,3 +185,43 @@ Refresh PRs from the triage list ride on the CI gate landed in PRs
 #10/#11 — pytest, projection drift, audit errors, web build, sync
 drift. That means each cap-omission refresh is automatically validated
 end-to-end, and the historical PR-#9 manual-validation tax is gone.
+
+## Calibration update (Tranche 8 triage, 2026-04-30)
+
+Triage doc: `docs/ops/tranche_8_triage_log.md`
+
+Stratified manual triage of 16 candidates (batch 1 of 6 high-impact
+formulation workhorses + 10-candidate stratified sample across 7
+ingredient classes — botanical extracts, emollient butters/esters,
+alkali salts, fragrance allergens, preservatives, surfactants, fatty
+acids) found:
+
+- **0 `true_cap_omission`**
+- **14 `false_positive_as_used`** (FR conclusion is qualifier-only,
+  packet's encoding is faithful)
+- **2 `already_encoded_non_percent_cap`** (FR cap is non-percentage —
+  MW for hydrolyzed wheat protein, product-type guidance for potassium
+  hydroxide — and packet's `conditions` field already captures it)
+
+**The Rosmarinus pattern is rare, not a class.** The audit's
+qualifier-text predicate is high-recall but near-zero precision because
+"when formulated to be [non-X]" is the standard CIR conclusion language
+across the entire CIR safety-assessment corpus — it appears in nearly
+every FR with an "as-used safe" verdict where the Panel does NOT impose
+a numerical cap. Treating that wording as a signal of cap omission was
+a category error.
+
+**The actual signal of a Rosmarinus-pattern issue** is an FR sentence
+matching `safe.{0,200}\d+(\.\d+)?\s*%[^.]{0,80}(leave-on|rinse-off|in
+lip|maximum)` for the INCI, where the corresponding QRT row does NOT
+carry that percentage. A future Phase 2 PDF-parsing audit targeting
+that narrower predicate could find the next Rosmarinus if one exists,
+but it's no longer urgent — the calibrated base rate of true cap-omissions
+in the triaged sample is 0/16, consistent with Rosmarinus being a
+~1-in-273 outlier rather than a corpus-wide failure mode.
+
+**Tranche 8 closed as a calibration tranche.** No corpus refreshes
+shipped. Deliverables: audit script (PR #12), triage log
+(`tranche_8_triage_log.md`), and the calibrated rate of QRT-vs-FR
+abbreviation drift on the current corpus (effectively zero in the
+triaged sample, with 1 known true positive — Rosmarinus itself).
