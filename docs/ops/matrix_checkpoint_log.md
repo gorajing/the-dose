@@ -706,3 +706,142 @@ update).
 
 **Next checkpoint:** Triggered by Tranche 8 close-out, OR after the
 QRT cap-omission audit script lands (whichever comes first).
+
+---
+
+## Checkpoint #8 — 2026-04-30
+
+**Corpus state:** 273 packets in DB / 273 files / 273 web/data / 273
+verification entries — full 4-way alignment, **unchanged from
+checkpoint #7**. This is the first checkpoint where the corpus did not
+grow between checkpoints. Tranche 8 was a calibration tranche, not a
+research-throughput tranche.
+
+**Reviewer:** Claude Code (autonomous tranche close-out following the
+hybrid-cadence call from this checkpoint's planning discussion:
+tranche-aligned for documentation continuity, packet-count-aligned
+substantive review deferred to checkpoint #9 at corpus=300).
+
+**Deferred entries since last review:** 0 NEW files. The existing
+Rosmarinus entry (`2026-04-28-cir-qrt-cap-omission-rosmarinus.md`)
+was UPDATED with a calibration section reflecting the Tranche 8 audit
+outcome, but no new entries were created.
+
+### What Tranche 8 actually did
+
+Tranche 8 was the watch-list aging policy in action: checkpoint #7
+named the QRT cap-omission audit pass as the next bounded-audit-script
+deliverable. Tranche 8 wrote it, ran it, and triaged the output.
+
+1. **PR #12 (commit 5ff8307): QRT cap-omission audit script + initial
+   triage report.** New script
+   `docs/ops/scripts/audit_qrt_cap_omission.py` modeled on
+   `audit_phase0_pmids.py` (pattern reuse — third script following the
+   "bounded audit + bucket findings + actionable triage" template).
+   Output: 273 packets scanned, 43 candidates against the predicate
+   (status approved/restricted + null max_concentration + empty
+   safety_thresholds + qualifier text in conditions), bucketed
+   31 `needs_fr_check` / 12 `qrt_only` / 0 `no_cir_source`. Codex
+   review during the PR refined the source classifier to recognize
+   CIR-style PubMed/IJT safety assessments as FR-like cross-check
+   material — a meaningful classifier improvement that nearly doubled
+   the actionable count without changing total candidates.
+
+2. **PR #13 (commit dcca82f): triage log + calibration update.**
+   Stratified manual triage of 16 candidates (batch 1: 6 high-impact
+   formulation workhorses + stratified sample of 10 across 7 ingredient
+   classes — botanicals, emollients, salts, fragrance allergens,
+   preservatives, surfactants, fatty acids). Triage outcome: **0
+   `true_cap_omission`, 14 `false_positive_as_used`, 2
+   `already_encoded_non_percent_cap`**. New artifact
+   `docs/ops/tranche_8_triage_log.md` documents per-candidate findings,
+   methodology, calibration insight, and refined hypothesis.
+
+### Findings reviewed
+
+| Finding | Type | Captured in | Matrix? |
+|---------|------|-------------|---------|
+| QRT cap-omission audit script written | architectural | PR #12 | NO — operational tooling |
+| 43 candidates surfaced by Phase-1 predicate | audit output | `qrt_cap_omission_audit_report.json` | NO |
+| Codex P1 classifier refinement (PubMed/IJT as FR-like) | audit precision improvement | PR #12 commit d172fd3 | NO |
+| Stratified triage of 16 candidates → 0 true cap-omissions | calibration outcome | `tranche_8_triage_log.md` | NO — calibration, not classification |
+| **Rosmarinus reframed: rare specific case, not corpus-wide class** | hypothesis revision | Rosmarinus deferred-judgment doc updated | NO — encoding-completeness, not admissibility |
+| Phase-2 PDF-parsing audit deferred (no urgency given calibration) | scope decision | This checkpoint | NO |
+
+**Outcome: NO matrix changes.** EIGHT consecutive "no change"
+checkpoints (#1–#8). The matrix continues to perform as designed.
+
+### Meta-finding: calibration as a valid tranche outcome
+
+Checkpoint #7 noted that the bounded-audit-script pattern had
+generalized into a standard "detect a research-quality bug class →
+audit script → targeted refresh" loop. **Tranche 8 demonstrates the
+loop's other terminal state**: the audit confirms the bug class
+exists at low prevalence (or doesn't generalize beyond the original
+discovery), and the right outcome is calibration + log + close, NOT
+refresh.
+
+This matters for trust architecture. A directory that publishes only
+confirmed findings looks less trustworthy than one that publishes
+*disconfirmed* hypotheses too. The Tranche 8 triage log explicitly
+documents that the original "30-60 candidates" estimate was
+disconfirmed by stratified manual triage — that's a calibration
+artifact future research sessions can cite.
+
+The bounded-audit-script pattern now has both terminal states
+demonstrated:
+- **Audit confirms class** → Tranche 6 (PMID fabrication, 4 confirmed
+  across 2 packets, refresh shipped)
+- **Audit disconfirms class** → Tranche 8 (QRT cap-omission, 0/16
+  confirmed, calibration logged, no refresh)
+
+### Watch list updates from prior checkpoints
+
+- **🟢 RESOLVED — Phase-0 QRT cap-omission audit pass** (was the top
+  new item from checkpoint #7). Audit ran. 0 true cap-omissions in
+  triaged stratified sample. Phase-2 PDF-parsing audit deferred.
+- **STILL QUEUED for pre-launch sprint — Captcha-class fetcher
+  hardening**. Unchanged.
+- **🟡 STILL QUEUED — SCCS PDF URL drift**. Unchanged.
+- **🟡 STILL QUEUED — EU Reg 2023/1545 source-availability gap**.
+  Unchanged.
+- **🟡 STILL QUEUED — Houttuynia refresh trigger** (CIR Tentative or
+  Final Report still in flight). Unchanged.
+- **🟡 STILL QUEUED — Plant-Derived Edible Oils CIR Draft Report
+  refresh trigger**. Unchanged.
+
+### New watch list items from Tranche 8
+
+- **🟡 CONDITIONAL — Phase-2 narrower-predicate audit**: only build
+  if a future packet refresh surfaces another genuine cap-omission
+  case. The narrower predicate would target FR sentences matching
+  `safe.{0,200}\d+(\.\d+)?\s*%[^.]{0,80}(leave-on|rinse-off|in
+  lip|maximum)` for the INCI where the QRT row does NOT carry the
+  percentage. Trigger: 1 more confirmed Rosmarinus-pattern case
+  found in normal research. Otherwise leave deferred — the calibrated
+  base rate doesn't justify the parser-build cost.
+
+### Cadence note
+
+Eight consecutive "no change" checkpoints. The matrix is demonstrably
+stable across 273 packets, ~15 dispatch waves, and the full
+"integrity infrastructure" rollout (post-import hook, CI gate, two
+audit scripts, two terminal states demonstrated for the audit-loop
+pattern).
+
+This checkpoint is the **first lightweight one** in the log — Tranche
+8 was a calibration tranche that did not grow the corpus, so the
+checkpoint is intentionally short. The convention being established
+here: tranche-aligned checkpoints stay in the log for cadence
+continuity even when substantively empty, but their length tracks the
+substantive content of the tranche, not the period since the prior
+checkpoint.
+
+**Time to review:** ~15 min (lightweight; calibration content
+already documented in PR #12 + #13).
+
+**Next checkpoint:** Triggered by corpus reaching 300 packets at the
+close of Tranche 9 (research-throughput tranche). At that point the
+checkpoint becomes substantive again — new deferred-judgment entries
+expected from Tranche 9's research output, plus matrix-relevance
+review of any new failure modes surfaced.
