@@ -63,10 +63,11 @@ QUALIFIER_PATTERNS = [
     "if formulated to",
 ]
 
-# CIR QRT URLs follow these patterns. Anything cir-safety.org NOT matching
-# these is treated as a Final Report (FR) — the actual source document
-# the QRT abbreviates from. The presence of an FR source means a manual
-# cross-check is feasible; absence means QRT-only encoding (softer flag).
+# CIR QRT URLs follow these patterns. cir_report sources NOT matching these
+# are treated as Final Report (FR)-like sources — the underlying document the
+# QRT abbreviates from. Some older packets also cite CIR final reports as
+# PubMed/IJT records rather than cir_report PDFs; title heuristics catch those
+# so the audit does not incorrectly down-bucket them as QRT-only.
 QRT_URL_PATTERNS = [
     "QRT-",
     "QuickReferenceTable",
@@ -77,6 +78,54 @@ QRT_URL_PATTERNS = [
 def is_qrt_url(url: str) -> bool:
     """Return True if a URL points at the QRT abbreviation document."""
     return any(p in url for p in QRT_URL_PATTERNS)
+
+
+def is_cir_final_report_source(source: dict[str, Any]) -> bool:
+    """Return True when a source is usable as CIR FR-like cross-check material.
+
+    Most packets encode CIR final reports as source_type=cir_report PDFs. Some
+    older packets cite the same CIR/IJT safety assessments through PubMed, so
+    source_type alone undercounts ready-to-check candidates. Keep the PubMed
+    branch conservative: include CIR-style final/safety assessment titles and
+    exclude RIFM fragrance reviews, read-across papers, and product-specific
+    confirmation studies.
+    """
+    source_type = source.get("source_type")
+    url = source.get("url", "")
+    if source_type == "cir_report":
+        return not is_qrt_url(url)
+
+    if source_type != "pubmed_study":
+        return False
+
+    title = source.get("title", "")
+    lower = title.lower()
+    if any(
+        excluded in lower
+        for excluded in (
+            "rifm",
+            "fragrance ingredient safety assessment",
+            "read-across safety assessment",
+            "confirmation of",
+        )
+    ):
+        return False
+
+    has_safety_assessment = (
+        "safety assessment" in lower or "final report" in lower
+    )
+    has_cir_signal = (
+        "as used in cosmetics" in lower
+        or "as used in cosmetic products" in lower
+        or re.search(r"\bijt\b", title, flags=re.IGNORECASE) is not None
+        or "int j toxicol" in lower
+        or ("final report" in lower and "safety assessment" in lower)
+        or (
+            "amended safety assessment" in lower
+            and ("cosmetic" in lower or "ijt" in lower)
+        )
+    )
+    return has_safety_assessment and has_cir_signal
 
 
 def has_qualifier_text(conditions: str | None) -> bool:
@@ -92,19 +141,17 @@ def has_qualifier_text(conditions: str | None) -> bool:
 def classify_cir_sources(packet: dict[str, Any]) -> tuple[list[dict], list[dict]]:
     """Split CIR sources into (qrt_sources, fr_sources).
 
-    cir_report sources whose URL matches QRT patterns are classified as
-    QRT abbreviations. Other cir_report sources are treated as Final
-    Reports (FR) — the underlying authoritative document.
+    cir_report sources whose URL matches QRT patterns are classified as QRT
+    abbreviations. Other cir_report sources, plus CIR-style PubMed/IJT safety
+    assessments, are treated as FR-like cross-check material.
     """
     qrt: list[dict[str, Any]] = []
     fr: list[dict[str, Any]] = []
     for source in packet.get("sources", []):
-        if source.get("source_type") != "cir_report":
-            continue
         url = source.get("url", "")
-        if is_qrt_url(url):
+        if source.get("source_type") == "cir_report" and is_qrt_url(url):
             qrt.append(source)
-        else:
+        elif is_cir_final_report_source(source):
             fr.append(source)
     return qrt, fr
 
@@ -160,8 +207,9 @@ def audit_packet(packet_path: Path) -> dict[str, Any] | None:
     if fr_sources:
         bucket = "needs_fr_check"
         rationale = (
-            "CIR FR cited; manual: open FR PDF, search for percentage near INCI, "
-            "compare against packet conditions/max_concentration."
+            "CIR FR-like source cited; manual: open cited FR PDF or PubMed/IJT "
+            "record, search for percentage near INCI, compare against packet "
+            "conditions/max_concentration."
         )
     elif qrt_sources:
         bucket = "qrt_only"
@@ -188,11 +236,21 @@ def audit_packet(packet_path: Path) -> dict[str, Any] | None:
             "conditions": triggering_entry.get("conditions"),
         },
         "qrt_sources": [
-            {"id": s.get("id"), "url": s.get("url"), "title": s.get("title", "")[:120]}
+            {
+                "id": s.get("id"),
+                "source_type": s.get("source_type"),
+                "url": s.get("url"),
+                "title": s.get("title", "")[:120],
+            }
             for s in qrt_sources
         ],
         "fr_sources": [
-            {"id": s.get("id"), "url": s.get("url"), "title": s.get("title", "")[:120]}
+            {
+                "id": s.get("id"),
+                "source_type": s.get("source_type"),
+                "url": s.get("url"),
+                "title": s.get("title", "")[:120],
+            }
             for s in fr_sources
         ],
     }
@@ -221,7 +279,8 @@ def main() -> None:
             "no_cir_source": "❓",
             "parse_error": "💥",
         }.get(bucket, "  ")
-        print(f"  {marker} {finding['ingredient'][:50]:50s}  [{bucket}]")
+        ingredient = finding.get("ingredient") or "(unknown ingredient)"
+        print(f"  {marker} {ingredient[:50]:50s}  [{bucket}]")
 
     report = {
         "audited_at": datetime.now(timezone.utc).isoformat(),
@@ -253,9 +312,10 @@ def main() -> None:
     print()
     print(
         "Next step (per CLAUDE.md): Jin reviews each `needs_fr_check` candidate "
-        "by opening the cited FR PDF, searching for percentage limits near the "
-        "INCI name, and refreshing packets where caps were dropped. Refresh PRs "
-        "ride on the CI gate (pytest, projection, audit, sync drift)."
+        "by opening the cited FR PDF or PubMed/IJT record, searching for "
+        "percentage limits near the INCI name, and refreshing packets where caps "
+        "were dropped. Refresh PRs ride on the CI gate (pytest, projection, "
+        "audit, sync drift)."
     )
 
 
