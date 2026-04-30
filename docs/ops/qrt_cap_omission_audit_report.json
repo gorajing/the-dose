@@ -1,0 +1,922 @@
+{
+  "audited_at": "2026-04-30T00:08:22.058869+00:00",
+  "predicate": {
+    "jurisdiction": "cir",
+    "status_in": [
+      "approved",
+      "restricted"
+    ],
+    "max_concentration_is": null,
+    "safety_thresholds_empty": true,
+    "qualifier_patterns": [
+      "non-sensitizing",
+      "non-irritating",
+      "when formulated to",
+      "to be non-",
+      "qualified",
+      "if formulated to"
+    ]
+  },
+  "totals": {
+    "packets_scanned": 273,
+    "candidates": 43,
+    "needs_fr_check": 16,
+    "qrt_only": 27
+  },
+  "candidates": [
+    {
+      "packet": "acetyl-glucosamine.json",
+      "ingredient": "ACETYL GLUCOSAMINE",
+      "bucket": "needs_fr_check",
+      "rationale": "CIR FR cited; manual: open FR PDF, search for percentage near INCI, compare against packet conditions/max_concentration.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe when formulated to be non-irritating"
+      },
+      "qrt_sources": [],
+      "fr_sources": [
+        {
+          "id": "src-cir-2022",
+          "url": "https://www.cir-safety.org/sites/default/files/FR_Glucosamine_062022.pdf",
+          "title": "CIR Final Report: Safety Assessment of Glucosamine Ingredients as Used in Cosmetics (June 2022) \u2014 covers Acetyl Glucosam"
+        }
+      ]
+    },
+    {
+      "packet": "behentrimonium-methosulfate.json",
+      "ingredient": "BEHENTRIMONIUM METHOSULFATE",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Behentrimonium Methosulfate row: Finding=SQ, Citation=IJT 31(S3):"
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "benzyl-salicylate.json",
+      "ingredient": "BENZYL SALICYLATE",
+      "bucket": "needs_fr_check",
+      "rationale": "CIR FR cited; manual: open FR PDF, search for percentage near INCI, compare against packet conditions/max_concentration.",
+      "current_encoding": {
+        "status": "restricted",
+        "max_concentration": null,
+        "conditions": "Safe when formulated to be non-irritating and non-sensitizing, which may be based on a quantitative risk assessment (QRA) \u2014 CIR FR778, June 2019"
+      },
+      "qrt_sources": [],
+      "fr_sources": [
+        {
+          "id": "src-cir-fr778",
+          "url": "https://www.cir-safety.org/sites/default/files/bensal042019FR.pdf",
+          "title": "Safety Assessment of Benzyl Salicylate As Used in Cosmetics \u2014 CIR Final Report FR778 (June 26, 2019): Finding=SQ (safe w"
+        }
+      ]
+    },
+    {
+      "packet": "betaine.json",
+      "ingredient": "BETAINE",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe for use in cosmetics when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 BETAINE row: Finding=SQ, Citation=Final report 03/2014 available "
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "butyloctyl-salicylate.json",
+      "ingredient": "BUTYLOCTYL SALICYLATE",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe when formulated to avoid irritation and to avoid increasing sun sensitivity, or when increased sun sensitivity would be expected, directions for use include the daily use of sun protection."
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Butyloctyl Salicylate row: Finding=SQ, Citation=IJT 22(3):1-108"
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "butyrospermum-parkii-butter.json",
+      "ingredient": "BUTYROSPERMUM PARKII (SHEA) BUTTER",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe when formulated to be non-sensitizing"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Butyrospermum Parkii (Shea) Butter row: Finding=SQ, Citation=IJT "
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "camellia-sinensis-leaf-extract.json",
+      "ingredient": "CAMELLIA SINENSIS LEAF EXTRACT",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe for use in cosmetics when formulated to be non-sensitizing"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Camellia Sinensis Leaf Extract row: Finding=SQ, Citation=Final re"
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "caprylyl-methicone.json",
+      "ingredient": "CAPRYLYL METHICONE",
+      "bucket": "needs_fr_check",
+      "rationale": "CIR FR cited; manual: open FR PDF, search for percentage near INCI, compare against packet conditions/max_concentration.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "Safe in cosmetics in the present practices of use and concentration when formulated to be non-irritating; available data are insufficient to make a determination of safety for use in products that may be incidentally inhaled when applied using airbrush devices."
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt-2024",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+          "title": "CIR Quick Reference Table (October 2024) \u2014 CAPRYLYL METHICONE row: Finding=SQ;I, Citation=Final Report 03/2022 Available"
+        }
+      ],
+      "fr_sources": [
+        {
+          "id": "src-cir-amended-2022",
+          "url": "https://www.cir-safety.org/sites/default/files/methic122020revTAR.pdf",
+          "title": "Amended Safety Assessment of Dimethicone, Methicone, and Substituted-Methicone Polymers as Used in Cosmetics (Final Repo"
+        }
+      ]
+    },
+    {
+      "packet": "centella-asiatica-extract.json",
+      "ingredient": "CENTELLA ASIATICA EXTRACT",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe as used when formulated to be non-sensitizing"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Centella Asiatica Extract row: Finding=SQ, Citation=Final report "
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "ceteareth-20.json",
+      "ingredient": "CETEARETH-20",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "Safe as used in cosmetics when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Ceteareth-20 row: Finding=SQ, Detail='Safe as used in cosmetics w"
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "cetearyl-glucoside.json",
+      "ingredient": "CETEARYL GLUCOSIDE",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe for use in cosmetics when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Cetearyl Glucoside row: Finding=SQ, Citation=IJT 32(S3):22-48, 20"
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "cetearyl-olivate.json",
+      "ingredient": "CETEARYL OLIVATE",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe for use in cosmetics when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 CETEARYL OLIVATE row: Finding=SQ, Citation=IJT 34(Suppl.2):5-69, "
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "chamomilla-recutita-matricaria-flower-extract.json",
+      "ingredient": "CHAMOMILLA RECUTITA (MATRICARIA) FLOWER EXTRACT",
+      "bucket": "needs_fr_check",
+      "rationale": "CIR FR cited; manual: open FR PDF, search for percentage near INCI, compare against packet conditions/max_concentration.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "Safe in the present practices of use and concentration in cosmetics, described in this safety assessment, when formulated to be non-sensitizing."
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "title": "CIR Quick Reference Table (September 2022) \u2014 Chamomilla Recutita (Matricaria) Flower Extract row: Finding=SQ, Citation=F"
+        }
+      ],
+      "fr_sources": [
+        {
+          "id": "src-cir-fr-2016",
+          "url": "https://www.cir-safety.org/sites/default/files/chamomilla%20recutita.pdf",
+          "title": "Amended Safety Assessment of Chamomilla recutita-Derived Ingredients as Used in Cosmetics (Johnson et al.) \u2014 Draft Final"
+        }
+      ]
+    },
+    {
+      "packet": "cocamidopropyl-betaine.json",
+      "ingredient": "COCAMIDOPROPYL BETAINE",
+      "bucket": "needs_fr_check",
+      "rationale": "CIR FR cited; manual: open FR PDF, search for percentage near INCI, compare against packet conditions/max_concentration.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe for use in cosmetics when formulated to be non-sensitizing, which may be based on a quantitative risk assessment"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 COCAMIDOPROPYL BETAINE row: Finding=SQ, Detail='safe for use in c"
+        }
+      ],
+      "fr_sources": [
+        {
+          "id": "src-cir-final-2012",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22869896/",
+          "title": "Final report of the Cosmetic Ingredient Review Expert Panel on the safety assessment of cocamidopropyl betaine (CAPB) \u2014 "
+        }
+      ]
+    },
+    {
+      "packet": "coco-caprylate-caprate.json",
+      "ingredient": "COCO-CAPRYLATE/CAPRATE",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe for use in cosmetics when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 COCO-CAPRYLATE/CAPRATE row: Finding=SQ, Detail='safe for use in c"
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "decyl-glucoside.json",
+      "ingredient": "DECYL GLUCOSIDE",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe for use in cosmetics when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Decyl Glucoside row: Finding=SQ, Citation=IJT 32 (S3): 22-48, 201"
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "dipotassium-phosphate.json",
+      "ingredient": "DIPOTASSIUM PHOSPHATE",
+      "bucket": "needs_fr_check",
+      "rationale": "CIR FR cited; manual: open FR PDF, search for percentage near INCI, compare against packet conditions/max_concentration.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "Safe when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "title": "CIR Quick Reference Table (September 2022) \u2014 DIPOTASSIUM PHOSPHATE row: Finding=SQ, Citation=IJT 40(S1):34-85;2021"
+        }
+      ],
+      "fr_sources": [
+        {
+          "id": "src-pubmed-34259064",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34259064/",
+          "title": "Safety Assessment of Phosphoric Acid and Its Salts as Used in Cosmetics"
+        }
+      ]
+    },
+    {
+      "packet": "ethylhexyl-salicylate.json",
+      "ingredient": "ETHYLHEXYL SALICYLATE",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe when formulated to avoid irritation and to avoid increasing sun sensitivity, or when increased sun sensitivity would be expected, directions for use include the daily use of sun protection."
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Ethylhexyl Salicylate row: Finding=SQ, Citation=IJT 22(3):1-108"
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "eucalyptus-globulus-leaf-oil.json",
+      "ingredient": "EUCALYPTUS GLOBULUS LEAF OIL",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe when formulated to be non-sensitizing"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "title": "CIR Quick Reference Table (September 2022) \u2014 EUCALYPTUS GLOBULUS LEAF OIL row: Finding=SQ, Citation=Final Report 09/2018"
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "hydrolyzed-wheat-protein.json",
+      "ingredient": "HYDROLYZED WHEAT PROTEIN",
+      "bucket": "needs_fr_check",
+      "rationale": "CIR FR cited; manual: open FR PDF, search for percentage near INCI, compare against packet conditions/max_concentration.",
+      "current_encoding": {
+        "status": "restricted",
+        "max_concentration": null,
+        "conditions": "Safe for use in cosmetics when formulated to restrict peptides to a weight-average molecular weight of 3500 Da or less. Polypeptides at or below this MW lack the size required to bridge two IgE receptors and therefore lack the potency to induce Type 1 immediate hypersensitivity. Per the CIR Final Report (June 24, 2014; republished IJT 37(Suppl. 1):55S-66S, 2018), high-MW HWP (>10,000 Da; particularly the ~40,000-50,000 Da preparation linked to the Japan facial-soap epidemic) carries documented sensitization potential via percutaneous and permucosal exposure."
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt-2022",
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "title": "CIR Quick Reference Table (September 2022) \u2014 Hydrolyzed Wheat Protein row: Finding=SQ; Conclusion=safe when peptides res"
+        }
+      ],
+      "fr_sources": [
+        {
+          "id": "src-cir-fr-2014",
+          "url": "https://www.cir-safety.org/sites/default/files/wheatp062014final.pdf",
+          "title": "CIR Final Report \u2014 Safety Assessment of Hydrolyzed Wheat Protein and Hydrolyzed Wheat Gluten as Used in Cosmetics (Burne"
+        }
+      ]
+    },
+    {
+      "packet": "isoceteth-20.json",
+      "ingredient": "ISOCETETH-20",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe for use in cosmetics when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Isoceteth-20 row: Finding=SQ, Citation=IJT 31(S2):169-244, 2012"
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "isodecyl-neopentanoate.json",
+      "ingredient": "ISODECYL NEOPENTANOATE",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe for use in cosmetics when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 ISODECYL NEOPENTANOATE row: Finding=SQ, Detail=safe for use in co"
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "isododecane.json",
+      "ingredient": "ISODODECANE",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 ISODODECANE row: Finding=SQ, Citation=IJT 31(S3): 269-295 (2012)"
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "isohexadecane.json",
+      "ingredient": "ISOHEXADECANE",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Isohexadecane row: Finding=SQ, Detail=safe when formulated to be "
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "isopropyl-myristate.json",
+      "ingredient": "ISOPROPYL MYRISTATE",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe for use in cosmetics when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 ISOPROPYL MYRISTATE row: Finding=SQ, Detail='safe for use in cosm"
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "laureth-7.json",
+      "ingredient": "LAURETH-7",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe for use in cosmetics when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Laureth-7 row: Finding=SQ, Citation=IJT 31(S2):169-244, 2012"
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "leuconostoc-radish-root-ferment-filtrate.json",
+      "ingredient": "LEUCONOSTOC/RADISH ROOT FERMENT FILTRATE",
+      "bucket": "needs_fr_check",
+      "rationale": "CIR FR cited; manual: open FR PDF, search for percentage near INCI, compare against packet conditions/max_concentration.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe when formulated to be non-sensitizing"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt-2024",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+          "title": "CIR Quick Reference Table (10/2024) \u2014 LEUCONOSTOC/RADISH ROOT FERMENT FILTRATE row: Finding=SQ (Safe Qualified), Citatio"
+        }
+      ],
+      "fr_sources": [
+        {
+          "id": "src-cir-assessment-2022",
+          "url": "https://www.cir-safety.org/sites/default/files/TR_RadishRoot_122021.pdf",
+          "title": "CIR Safety Assessment of Radish Root-Derived Ingredients as Used in Cosmetics (TR_RadishRoot_122021, finalized 06/2022)"
+        }
+      ]
+    },
+    {
+      "packet": "linoleic-acid.json",
+      "ingredient": "LINOLEIC ACID",
+      "bucket": "needs_fr_check",
+      "rationale": "CIR FR cited; manual: open FR PDF, search for percentage near INCI, compare against packet conditions/max_concentration.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "Safe when formulated to be non-irritating and non-sensitizing; non-irritancy and non-sensitization may be determined based on a quantitative risk assessment (QRA)."
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt-2024",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-100824_0.pdf",
+          "title": "CIR Quick Reference Table Update October 2024 \u2014 Linoleic Acid row: Finding=SQ, Conclusion='...safe in the present practi"
+        }
+      ],
+      "fr_sources": [
+        {
+          "id": "src-cir-facids-2019",
+          "url": "https://www.cir-safety.org/sites/default/files/facids042019finalrep.pdf",
+          "title": "CIR Final Report on the Safety Assessment of Fatty Acids and Fatty Acid Salts (Int J Toxicol 38(Suppl 1):5-102, 2019)"
+        }
+      ]
+    },
+    {
+      "packet": "myristyl-myristate.json",
+      "ingredient": "MYRISTYL MYRISTATE",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe for use in cosmetics when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 MYRISTYL MYRISTATE row: Finding=SQ, Detail=safe for use in cosmet"
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "peg-40-hydrogenated-castor-oil.json",
+      "ingredient": "PEG-40 HYDROGENATED CASTOR OIL",
+      "bucket": "needs_fr_check",
+      "rationale": "CIR FR cited; manual: open FR PDF, search for percentage near INCI, compare against packet conditions/max_concentration.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe for use in cosmetics when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 PEG-40 Hydrogenated Castor Oil row: Finding=SQ, Citation=IJT 16(S"
+        }
+      ],
+      "fr_sources": [
+        {
+          "id": "src-cir-pegyloils-2013",
+          "url": "https://www.cir-safety.org/sites/default/files/pegoil122012final_faa-final%20for%20posting.pdf",
+          "title": "Amended Safety Assessment of PEGylated Oils as Used in Cosmetics \u2014 CIR Final Amended Report, January 2013"
+        }
+      ]
+    },
+    {
+      "packet": "polysorbate-20.json",
+      "ingredient": "POLYSORBATE 20",
+      "bucket": "needs_fr_check",
+      "rationale": "CIR FR cited; manual: open FR PDF, search for percentage near INCI, compare against packet conditions/max_concentration.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe as used when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Polysorbate 20 row: Finding 'SQ' (Safe Qualified) with Detail 'sa"
+        }
+      ],
+      "fr_sources": [
+        {
+          "id": "src-cir-polysorbates-2015",
+          "url": "https://www.cir-safety.org/sites/default/files/PSorba_062015_FR_0.pdf",
+          "title": "CIR Amended Safety Assessment of Polysorbates as Used in Cosmetics (Final Amended Report, June 2015). Scope covers Polys"
+        }
+      ]
+    },
+    {
+      "packet": "polysorbate-60.json",
+      "ingredient": "POLYSORBATE 60",
+      "bucket": "needs_fr_check",
+      "rationale": "CIR FR cited; manual: open FR PDF, search for percentage near INCI, compare against packet conditions/max_concentration.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe as used when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 Polysorbate 60 row: Finding=SQ, Detail='safe as used when formula"
+        }
+      ],
+      "fr_sources": [
+        {
+          "id": "src-cir-polysorbates-2015",
+          "url": "https://www.cir-safety.org/sites/default/files/PSorba_062015_FR_0.pdf",
+          "title": "CIR Amended Safety Assessment of Polysorbates as Used in Cosmetics (Final Amended Report, June 2015). Scope covers Polys"
+        }
+      ]
+    },
+    {
+      "packet": "portulaca-oleracea-extract.json",
+      "ingredient": "PORTULACA OLERACEA EXTRACT",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "Safe in cosmetics in the present practices of use and concentration described in the safety assessment when formulated to be non-sensitizing."
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "title": "CIR Quick Reference Table (September 2022) \u2014 Portulaca Oleracea Extract row: Finding=SQ, Citation=Final Report Available"
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "potassium-cetyl-phosphate.json",
+      "ingredient": "POTASSIUM CETYL PHOSPHATE",
+      "bucket": "needs_fr_check",
+      "rationale": "CIR FR cited; manual: open FR PDF, search for percentage near INCI, compare against packet conditions/max_concentration.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "Safe when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "title": "CIR Quick Reference Table (September 2022) \u2014 POTASSIUM CETYL PHOSPHATE row: Finding=SQ, Citation=IJT 38(S2):12-32,2019"
+        }
+      ],
+      "fr_sources": [
+        {
+          "id": "src-pubmed-31522649",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31522649/",
+          "title": "Safety Assessment of Alkyl Phosphates as Used in Cosmetics"
+        }
+      ]
+    },
+    {
+      "packet": "potassium-hydroxide.json",
+      "ingredient": "POTASSIUM HYDROXIDE",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe in hair straighteners and depilatories under conditions of recommended use; users should minimize skin contact; all other uses safe when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 POTASSIUM HYDROXIDE row: Finding=SQ, Citation=Final report 12/201"
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "potassium-phosphate.json",
+      "ingredient": "POTASSIUM PHOSPHATE",
+      "bucket": "needs_fr_check",
+      "rationale": "CIR FR cited; manual: open FR PDF, search for percentage near INCI, compare against packet conditions/max_concentration.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "Safe when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt-2022",
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "title": "CIR Quick Reference Table (September 2022) \u2014 POTASSIUM PHOSPHATE row: Finding=SQ, Citation=IJT 40(S1):34-85;2021"
+        }
+      ],
+      "fr_sources": [
+        {
+          "id": "src-pubmed-34259064",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34259064/",
+          "title": "Safety Assessment of Phosphoric Acid and Its Salts as Used in Cosmetics"
+        }
+      ]
+    },
+    {
+      "packet": "pyrus-malus-fruit-extract.json",
+      "ingredient": "PYRUS MALUS (APPLE) FRUIT EXTRACT",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "Safe in the present practices of use and concentration as described in the safety assessment, when formulated to be non-irritating and non-sensitizing."
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "title": "CIR Quick Reference Table (September 2022) \u2014 Pyrus Malus (Apple) Fruit Extract row: Finding=SQ, Citation=Final Report 4/"
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "sodium-hydroxide.json",
+      "ingredient": "SODIUM HYDROXIDE",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe in hair straighteners and depilatories under conditions of recommended use; users should minimize skin contact; all other uses safe when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) - Sodium Hydroxide row: Finding 'SQ' (Safe Qualified) with conditio"
+        },
+        {
+          "id": "src-cir-inorganic-hydroxides-2015",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Final Safety Assessment on Inorganic Hydroxides as Used in Cosmetics (Final Report, September 2015). Sodium Hydroxid"
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "sodium-lauroyl-lactylate.json",
+      "ingredient": "SODIUM LAUROYL LACTYLATE",
+      "bucket": "needs_fr_check",
+      "rationale": "CIR FR cited; manual: open FR PDF, search for percentage near INCI, compare against packet conditions/max_concentration.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe in cosmetics in the present practices of use and concentration when formulated to be nonirritating and nonsensitizing"
+      },
+      "qrt_sources": [],
+      "fr_sources": [
+        {
+          "id": "src-cir-alkanoyl-2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39039928/",
+          "title": "Safety Assessment of Alkanoyl Lactyl Lactate Salts as Used in Cosmetics \u2014 Johnson et al., Int J Toxicol, 43(4_suppl):108"
+        }
+      ]
+    },
+    {
+      "packet": "sodium-polyacrylate.json",
+      "ingredient": "SODIUM POLYACRYLATE",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "Safe in cosmetics in the present practices of use and concentration when formulated to be non-irritating."
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt-sept2022",
+          "url": "https://www.cir-safety.org/sites/default/files/QuickReferenceTable_AllConclusionTypes.pdf",
+          "title": "CIR Quick Reference Table (September 2022) \u2014 SODIUM POLYACRYLATE row: Finding=SQ, Citation=IJT 21(Suppl 3):1-50, 2002; F"
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "sodium-stearoyl-glutamate.json",
+      "ingredient": "SODIUM STEAROYL GLUTAMATE",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe for use in cosmetics when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 SODIUM STEAROYL GLUTAMATE row: Finding=SQ, Citation=IJT 36(Suppl."
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "tridecyl-trimellitate.json",
+      "ingredient": "TRIDECYL TRIMELLITATE",
+      "bucket": "qrt_only",
+      "rationale": "Only QRT cited (no FR in packet sources). May be safe to assume no cap, OR FR may have a cap that wasn't checked. Locate the FR for this ingredient via cir-safety.org and cross-check.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe when formulated to be non-irritating"
+      },
+      "qrt_sources": [
+        {
+          "id": "src-cir-qrt",
+          "url": "https://www.cir-safety.org/sites/default/files/QRT-122017revised072018.pdf",
+          "title": "CIR Quick Reference Table (12/2017, revised 07/2018) \u2014 TRIDECYL TRIMELLITATE row: Finding=SQ, Citation=Final report 09/2"
+        }
+      ],
+      "fr_sources": []
+    },
+    {
+      "packet": "zinc-gluconate.json",
+      "ingredient": "ZINC GLUCONATE",
+      "bucket": "needs_fr_check",
+      "rationale": "CIR FR cited; manual: open FR PDF, search for percentage near INCI, compare against packet conditions/max_concentration.",
+      "current_encoding": {
+        "status": "approved",
+        "max_concentration": null,
+        "conditions": "safe in cosmetics in the present practices of use and concentration when formulated to be non-irritating"
+      },
+      "qrt_sources": [],
+      "fr_sources": [
+        {
+          "id": "src-cir-2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38279815/",
+          "title": "Safety Assessment of Zinc Salts as Used in Cosmetics \u2014 Scott et al., Int J Toxicol 43(2 Suppl):3S-57S, 2024 (PMID 382798"
+        }
+      ]
+    }
+  ]
+}
