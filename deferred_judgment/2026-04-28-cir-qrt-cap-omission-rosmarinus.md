@@ -83,8 +83,9 @@ FR but didn't make it into the packet because only the QRT was read).
 
 Audit pass would need to:
 1. Identify candidate packets matching the signal (above)
-2. For each, fetch the FR PDF cited in the source records
-3. Search the FR PDF for numerical concentration limits applied to the
+2. For each, fetch the FR PDF or PubMed/IJT safety assessment cited in
+   the source records
+3. Search the FR/source text for numerical concentration limits applied to the
    specific INCI
 4. If found and not encoded in the packet → flag for refresh
 
@@ -113,8 +114,9 @@ verdict is admissible regardless of whether the cap is encoded. The
 encoding-completeness issue is research-quality, not admissibility.
 
 But the verifier OR the import pipeline could add a heuristic check:
-when a packet's source.title contains an FR PDF reference AND the
-packet's conditions text contains qualifier language AND
+when a packet's source.title contains an FR PDF or PubMed/IJT safety
+assessment reference AND the packet's conditions text contains qualifier
+language AND
 max_concentration is null, surface a warning ("Did you check the FR for
 a numerical cap?"). That would be a soft signal at import time, not
 a blocking gate.
@@ -129,3 +131,57 @@ surfaced. **Both findings now have proposed audit scripts; Tranche 7's
 post-import hook + the two audit scripts together form a "structural-bug
 prevention" trio that should be part of the standard pre-launch sprint
 deliverables.**
+
+## Audit pass results (Tranche 8, 2026-04-30)
+
+**Audit script lives at:** `docs/ops/scripts/audit_qrt_cap_omission.py`
+**Report:** `docs/ops/qrt_cap_omission_audit_report.json`
+
+Phase 1 (predicate-only) audit ran against the full 273-packet corpus.
+The predicate filters CIR regulatory entries that are status-{approved,
+restricted}, have null max_concentration, empty safety_thresholds, AND
+contain qualifier language ("non-sensitizing"/"non-irritating"/etc).
+
+**Findings:**
+- **43 candidates total** — within the "30-60 candidates" estimate from
+  the original spec, calibration was sound.
+- **31 `needs_fr_check`** — packet cites a CIR Final Report (FR) PDF
+  or CIR-style PubMed/IJT safety assessment. Manual cross-check is
+  feasible: open the FR or PubMed/IJT record, search for percentage
+  limits near the INCI name, compare to the packet's encoded
+  conditions/max_concentration. These are highest-priority refresh
+  candidates because the cross-check material is already in the packet.
+- **12 `qrt_only`** — packet cites only the QRT abbreviation, no FR-like
+  source.
+  Soft flag: may be safe to assume no cap (QRT abbreviation is
+  authoritative absent contradiction), OR the FR may have a cap that
+  was never read because the FR isn't in the packet's source list.
+  Lower priority than `needs_fr_check`; may need locating the FR via
+  cir-safety.org first.
+- **0 `no_cir_source`** — defensive bucket for predicate-vs-source
+  inconsistency; clean (predicate hits all had at least one CIR source,
+  as expected).
+
+**Calibration update on the failure mode:**
+Rosmarinus was discovered as a single-packet finding via Tranche 7
+sub-batch 15. The audit shows the failure mode is meaningfully more
+prevalent: 31 packets with FR-like cross-check material may have
+the same cap-omission encoding error. Even if half of those turn out
+to be "FR truly has no cap" (false positives), that's still ~15 real
+cap-omission cases — about 5.5% of the corpus, larger than the
+Phase-0 PMID-fabrication rate.
+
+**Heuristic limitation observed:**
+The qualifier-text predicate catches false-positives where the FR
+genuinely has no numerical cap (the SQ verdict is purely
+qualifier-conditional). Phase 1 doesn't distinguish those from real
+cap-omission cases — that's a manual judgment in triage. Phase 2 (FR
+PDF parsing) could automate the distinction by searching for
+percentage patterns near the INCI in the cited FR; deferred until
+manual triage volume proves unsustainable.
+
+**Triage workflow:**
+Refresh PRs from the triage list ride on the CI gate landed in PRs
+#10/#11 — pytest, projection drift, audit errors, web build, sync
+drift. That means each cap-omission refresh is automatically validated
+end-to-end, and the historical PR-#9 manual-validation tax is gone.
