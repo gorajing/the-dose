@@ -8,24 +8,35 @@ name: CI
 #      during the test run (regression guard for the test-isolation pollution
 #      that surfaced as Codex P1 on commit ba6d6c2 — the PYTEST_CURRENT_TEST
 #      guard in src/thedose/cli/__main__.py exists for this reason).
-#   3. Frontend lint + build pass. The build runs `prebuild → sync-packets.sh`
+#   3. DB bootstrap from canonical research/ source (added in PR #11):
+#        - mkdir -p data
+#        - uv run alembic upgrade head    (~0.3s, applies all migrations)
+#        - uv run thedose batch-import-research research/ --no-auto-verify
+#          (~4.5s for 272 packets; --no-auto-verify because we don't need
+#          to fetch source PDFs from NCBI/CIR in CI)
+#      Bootstrapping from canonical research/ means the next two checks
+#      validate the import pipeline as well as state, not just operator-
+#      local DB state.
+#   4. verify-projection: zero packets drifted between research/ and the
+#      projected accepted-truth state. Runs against the freshly-bootstrapped
+#      DB so a regression in the import use case (producing inconsistent
+#      state) gets caught here.
+#   5. audit: zero errors. Warnings are tolerated for now — the 27 active
+#      warnings are all `active_snapshot_empty_truth`, the by-design
+#      honest-insufficiency category. A future PR will add an explicit
+#      whitelist so "warnings" means "something new to investigate."
+#   6. Frontend lint + build pass. The build runs `prebuild → sync-packets.sh`
 #      which mirrors research/*.json -> web/data/*.json. After build, a
-#      `git diff --exit-code` over web/data and web/verification.json catches
-#      the case where someone updated research/ but forgot to commit the
-#      web/data/ mirror change. The sync-packets script is idempotent on
-#      synchronized state, so the diff only surfaces preexisting incoherence.
+#      `git status --porcelain` over web/data and web/verification.json
+#      catches the case where someone updated research/ but forgot to
+#      commit the web/data/ mirror change. The sync-packets script is
+#      idempotent on synchronized state, so the diff only surfaces
+#      preexisting incoherence.
 #
 # Not in scope (intentionally, to keep the gate cheap and meaningful):
 #   - Coverage thresholds. Coverage games incentivize bad tests.
 #   - Performance benchmarks. The benchmark CLI is for manual investigation.
 #   - Audit warning gating. Defer until honest-insufficiency whitelist exists.
-#
-# Deferred to a follow-up PR (need DB bootstrap):
-#   - `thedose verify-projection` and `thedose audit` query data/thedose.db
-#     (gitignored), which doesn't exist on a clean clone. The follow-up will
-#     add `mkdir -p data && uv run alembic upgrade head &&
-#     uv run thedose batch-import-research research/ --no-auto-verify` before
-#     running these checks. Surfaced on PR #10's second CI run.
 #
 # Workflow injection safety: the only `${{ ... }}` expression in this file is
 # `github.ref` in the concurrency group, which is a git ref name (safe). No
@@ -84,26 +95,53 @@ jobs:
               exit 1
           fi
 
-      # Note: `thedose verify-projection` and `thedose audit` are intentionally
-      # NOT run here yet. Both query the SQLite DB (data/thedose.db, gitignored
-      # because per-developer state) and currently assume a populated corpus.
-      # On a clean clone the DB doesn't exist, so the commands fail with
-      # `sqlite3.OperationalError: unable to open database file` (surfaced on
-      # PR #10's second CI run).
+      # DB bootstrap: build a fresh corpus DB from canonical research/. This
+      # makes the next two integrity checks meaningful in CI (they query the
+      # SQLite DB at data/thedose.db, which is per-developer-machine state
+      # and not in git). Bootstrapping from research/ also exercises the
+      # import pipeline as part of CI, so regressions there get caught.
       #
-      # Follow-up PR: bootstrap the DB in CI before running these checks:
-      #   1. `mkdir -p data`
-      #   2. `uv run alembic upgrade head`  (init schema)
-      #   3. `uv run thedose batch-import-research research/ --no-auto-verify`
-      #   4. then verify-projection + audit run against a freshly-populated DB
-      # That makes the checks catch a real class of regression (the import
-      # pipeline producing inconsistent state) without depending on operator-
-      # local DB state. Estimated +30-60s wall time per CI run; reasonable
-      # given research/*.json is now tracked and the bootstrap is reproducible.
-      #
-      # Until the bootstrap step lands, projection/audit remain Jin-runs-them-
-      # locally checks. Pytest + diff guards + web build still cover the
-      # regressions the gate was originally designed for.
+      # Local timing (273 packets): alembic ~0.3s + batch-import ~4.5s ≈ 5s.
+      # --no-auto-verify because we don't need to fetch source PDFs from
+      # NCBI/CIR in CI (verification.json is regenerated by Jin locally
+      # when packets change; the test-mutation guard above already proved
+      # nothing in pytest writes to it).
+      - name: Bootstrap CI DB from canonical research/
+        run: |
+          mkdir -p data
+          uv run alembic upgrade head
+          uv run thedose batch-import-research research/ --no-auto-verify
+
+      - name: Verify projection (must report 0 drifted)
+        run: |
+          uv run thedose verify-projection --json-output > /tmp/projection.json
+          cat /tmp/projection.json
+          python3 -c "
+          import json, sys
+          r = json.load(open('/tmp/projection.json'))
+          drifted = r.get('drifted', -1)
+          if drifted != 0:
+              print(f'FAIL: {drifted} packets drifted', file=sys.stderr)
+              sys.exit(1)
+          print(f'OK: {r[\"total_checked\"]} checked, 0 drifted')
+          "
+
+      - name: Audit corpus (errors must be 0; warnings tolerated)
+        run: |
+          uv run thedose audit --json-output > /tmp/audit.json
+          python3 -c "
+          import json, sys
+          r = json.load(open('/tmp/audit.json'))
+          errors = r.get('errors', -1)
+          warnings = r.get('warnings', 0)
+          if errors != 0:
+              print(f'FAIL: {errors} audit errors', file=sys.stderr)
+              for f in r.get('findings', []):
+                  if f.get('severity') == 'error':
+                      print(f'  {f}', file=sys.stderr)
+              sys.exit(1)
+          print(f'OK: 0 errors, {warnings} warnings (tolerated)')
+          "
 
   web:
     name: Web (lint + build + sync drift)
