@@ -79,7 +79,7 @@ Every PR must pass [`.github/workflows/ci.yml`](.github/workflows/ci.yml):
 
 ## Live site
 
-Coming soon.
+**[the-dose.vercel.app](https://the-dose.vercel.app)**
 
 ## License
 
